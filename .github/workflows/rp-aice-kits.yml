@@ -1,0 +1,33 @@
+name: RP-AICE kit regressions
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Integrity audit or full regression suites
+        type: choice
+        options:
+          - integrity
+          - full
+        default: integrity
+permissions:
+  contents: read
+jobs:
+  kits:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Test CI controllers
+        run: python3 -m unittest discover -s ci -v
+      - name: Audit all pinned archives
+        if: inputs.mode == 'integrity'
+        run: python3 ci/run_kits.py --integrity-only
+      - name: Run all specialist and Bridge suites
+        if: inputs.mode == 'full'
+        run: python3 ci/run_kits.py --workers 2 --timeout 180
+      - name: Print structured results
+        if: always()
+        run: |
+          if [ -f kit-report/results.json ]; then cat kit-report/results.json; fi
