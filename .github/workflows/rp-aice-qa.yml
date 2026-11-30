@@ -1,0 +1,17 @@
+name: RP-AICE offline QA
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  production-qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Test the archive integrity gate
+        run: python3 -m unittest discover -s ci -p test_run_ci.py -v
+      - name: Reproduce production QA and Local Agent tests
+        run: python3 ci/run_ci.py --local-tests
