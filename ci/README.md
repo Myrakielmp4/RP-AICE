@@ -1,4 +1,4 @@
-# RP-AICE CI — V 0.2.2 (2026-11-30)
+# RP-AICE CI — V 0.2.3 (2026-12-01)
 
 Optional developer-only offline runner. No installation, model, platform account or paid API required. On GitHub, use Actions > RP-AICE offline QA > Run workflow. There is no push, PR or scheduled trigger. A private-repository hosted runner may consume the account's Actions allowance. Local usage from the repository root:
 
@@ -34,3 +34,7 @@ Only the active Bridge pin changes from 0.56.2 to 0.56.3. The previous baseline 
 ## V 0.2.2 — Local Agent 0.3.0-alpha
 
 The production QA runner pins the new Local Agent archive. Its suite now includes 153 tests, with 14 specialized adapter tests. The 37 kit pins are unchanged. Historical CI 0.2.1 remains the fixed input for the separate specialized parity verifier; it is not silently replaced. Hosted Actions execution is unverified.
+
+## V 0.2.3 — Local Agent 0.4.0-alpha
+
+The production QA runner pins Local Agent 0.4.0-alpha (165 unit tests). All 37 kit pins are unchanged. The separate secondary compatibility verifier uses the archived CI 0.2.2 baseline, with 26 positive and 26 negative independent source comparisons and 13 cross-target refusals. Hosted Actions execution is unverified.
