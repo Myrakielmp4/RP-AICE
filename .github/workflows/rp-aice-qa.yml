@@ -13,5 +13,5 @@ jobs:
           persist-credentials: false
       - name: Test the archive integrity gate
         run: python3 -m unittest discover -s ci -p test_run_ci.py -v
-      - name: Reproduce production QA and Local Agent tests
-        run: python3 ci/run_ci.py --local-tests
+      - name: Reproduce native content production QA
+        run: python3 ci/run_ci.py

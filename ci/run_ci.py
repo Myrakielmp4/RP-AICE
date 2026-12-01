@@ -10,7 +10,6 @@ import tempfile
 import zipfile
 
 QA = ('RP-AICE Production QA V 0.1.0.2026.11.30.zip', '75a7590abd0f3d3fe8dce61c50f517d47473fa6de9c2d9c5c8e689282127e84d')
-LOCAL = ('RP-AICE Local Agent V 0.7.1-alpha.2026.12.01.zip', 'f654a51f25c8c1ae180397c8695bcb8b868b50c768b04a28156d3f3404ed28ea')
 TOOLS = ('JAICE', 'SPAICE', 'VFAICE', 'STAICE')
 
 def sha(data):
@@ -67,7 +66,7 @@ def resolve_pinned_kit(repo, filename, expected_sha):
     raise ValueError(f'Missing pinned QA kit: {filename}')
 
 
-def run(repo, local_tests=False):
+def run(repo):
     with tempfile.TemporaryDirectory(prefix='rp-aice-ci-') as tmp:
         work = Path(tmp)
         qa = verified_extract(repo / 'qa' / QA[0], work / 'qa', QA[1])
@@ -80,14 +79,10 @@ def run(repo, local_tests=False):
             roots[tool] = verified_extract(resolve_pinned_kit(repo, row['filename'], row['sha256']), work / tool, row['sha256'])
         for tool, root in roots.items():
             subprocess.run([sys.executable, str(qa / 'verify.py'), tool, str(root)], cwd=qa, check=True, timeout=180)
-        if local_tests:
-            root = verified_extract(repo / 'local' / LOCAL[0], work / 'local', LOCAL[1])
-            subprocess.run([sys.executable, '-m', 'unittest', 'discover', '-s', 'tests', '-q'], cwd=root, check=True, timeout=180)
         print('Production QA passed; no native import or live model tested.', flush=True)
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--repo', type=Path, default=Path(__file__).resolve().parents[1])
-    parser.add_argument('--local-tests', action='store_true')
     args = parser.parse_args()
-    run(args.repo.resolve(), args.local_tests)
+    run(args.repo.resolve())

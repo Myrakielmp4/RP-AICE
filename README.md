@@ -1,27 +1,18 @@
 # RP-AICE
 
-Development and test mirror of RP-AICE Suite (private repository).
+Suite de spécialistes conversationnels autonomes pour la création, la révision, la correction, la notation, l'optimisation et la conversion de contenus de roleplay destinés aux plateformes existantes. Lire impérativement [AGENTS.md](AGENTS.md) avant toute intervention de développement. Le contrat commun actuel est [V 0.34.0](docs/RP-AICE_COMMON_CONTRACT%20V%200.34.0.2026.12.01.md).
 
-The primary use remains conversational: load the relevant self-contained specialist ZIP into a compatible LLM. No installation, mandatory API or paid provider. The optional local adapter is separate.
+## Utilisation
 
-## Layout
+Charger le ZIP du spécialiste correspondant à la plateforme dans une conversation ou un projet LLM capable de lire ses ressources. Fournir le contenu ou la demande créative. Suivre AGENT.md et les références natives pertinentes. Bridge gère les conversions interplateformes. Aucune application, API, installation, service payant ou annexe de développement n'est nécessaire.
 
-- `kits/`: 36 active platform specialist ZIPs and Bridge, with their original version names, internal tests and manifests.
-- `local/`: optional Local Agent adapter (alpha).
-- `qa/`: independent synthetic production exercise, not a native import or part of the creator roster.
-- `docs/`: common contract and version/evidence register.
+## Dépôt
 
-## Reproduce the production exercise
+- `kits/` : 36 spécialistes et Bridge, autonomes.
+- `docs/` : contrat commun, référentiel de plateformes et historique de validation.
+- `ci/` et `qa/` : contrôles internes du développeur portant directement sur les kits et leur capacité à livrer des ressources natives. Pas des produits à distribuer ni des dépendances de création.
+- `archives/kits/` et `candidates/` : références de versions et candidats de spécialistes nécessaires à leur validation, distincts des kits actifs.
 
-Extract the production QA ZIP and each of the four exact kit ZIPs into separate temporary folders. Verify the SHA-256 values in `KIT_PROVENANCE.json` and the kit member manifests before running trusted kit code. From the extracted QA folder:
+[Distribution Google Drive](https://drive.google.com/drive/folders/1V6ywv5PhoRuEfgMZLHxDxfWAzz-1ae9y) · [Contrôles de développement](ci/README.md).
 
-```sh
-python verify.py JAICE /path/to/JAICE
-python verify.py SPAICE /path/to/SPAICE
-python verify.py VFAICE /path/to/VFAICE
-python verify.py STAICE /path/to/STAICE
-```
-
-The paths must point to the extracted kit root containing AGENT.md. The script writes verification reports only in the extracted QA folder. The four checks cover actual supplied source/candidate payloads, local structure, independent delivery inventory, literal conservation, and partial editorial review; they do not prove live platform import, policy compliance, model performance, or free entitlement. See the QA README for full scope and evidence. An optional manually triggered GitHub Actions workflow reproduces this pinned QA baseline and the Local Agent unit tests. See [CI instructions](ci/README.md). No automatic push, PR or scheduled execution is configured. Future revisions should preserve the original source and use the exact corresponding kit versions.
-
-Drive remains the distribution source: https://drive.google.com/drive/folders/1V6ywv5PhoRuEfgMZLHxDxfWAzz-1ae9y
+Les tests locaux ou simulés ne prouvent pas le comportement d'un LLM réel, une exécution native, une importation ou l'éligibilité gratuite. Toute affirmation de qualité doit reposer sur le livrable réel et les preuves correspondantes.

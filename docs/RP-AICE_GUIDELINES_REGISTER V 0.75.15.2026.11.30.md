@@ -1,5 +1,7 @@
 # RP-AICE Suite — Guidelines coverage register
 
+> **Priorité active — 2026-12-01 :** lire le contrat commun V 0.34.0 et le périmètre obligatoire (AGENTS.md). Les anciennes notes sont historiques : elles n'autorisent ni la relance d'un moteur de simulation ou d'une branche de mécaniques autonome, ni la relance d'une application/API auxiliaire. Les anciennes mentions de ces distributions et leurs liens ne constituent plus des ressources actives. Les seuls développements à reprendre sont les corrections des spécialistes qui permettent de livrer des contenus natifs complets.
+
 Revision V 0.75.15.2026.11.30 — Production QA and GitHub mirror
 
 Scope: 42 tracked folders: 36 platform-specific tools + Bridge, four pending platforms and one historical closed platform (status from prior project pass). This is a source inventory and work register, **not an approval of publication**. Archive versions below track the common free-only releases and subsequent targeted updates through 2026-11-30. The common pass had 37 successful Drive update responses; the targeted release records its own publication status separately. Policy evidence is inherited from the preceding register and the dated partial checks it records; archive replacement is not policy verification.
