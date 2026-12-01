@@ -1,4 +1,4 @@
-# RP-AICE CI — V 0.3.1 (2026-12-01)
+# RP-AICE CI — V 0.3.2 (2026-12-01)
 
 Optional developer-only offline runner. No installation, model, platform account or paid API required. On GitHub, use Actions > RP-AICE offline QA > Run workflow. There is no push, PR or scheduled trigger. A private-repository hosted runner may consume the account's Actions allowance. Local usage from the repository root:
 
@@ -80,3 +80,8 @@ A dedicated **RP-AICE version review** workflow can be manually dispatched with 
 ## V 0.3.1 — Local Agent 0.6.0-alpha
 
 The optional local test runner now pins Local Agent 0.6.0-alpha (206 tests, including 21 contextual resource selection tests). The historical Production QA inputs and all 37 active kit pins are unchanged. The five-kit contextual retrieval replay is separate from the historical production QA; run `python tests/verify_resource_selection.py --kit-dir /path/to/active/kits --pins /path/to/ci/KIT_PINS.json` from the extracted Local Agent archive. It verifies the five exact Git blob pins and complete internal manifests, uses a mock backend and checks that mandatory resources and full source survive budget checks. No actual model call, platform runtime or hosted Actions validation is claimed.
+
+
+## V 0.3.2 — Local Agent 0.7.0-alpha
+
+The optional local test runner now pins Local Agent 0.7.0-alpha (220 tests, including 14 session tests). All 37 specialist pins and historical Production QA inputs are unchanged. Reproduce the separate real-kit session replay with `python tests/verify_sessions.py --kit-dir DIRECTORY --pins /path/to/ci/KIT_PINS.json` from the extracted Local Agent archive. It verifies the exact JAICE and SPAICE archives, authenticated loopback HTTP, database reopen, restore, conflict and budget checks with a simulated backend. No actual model call, platform runtime or hosted Actions validation is claimed.

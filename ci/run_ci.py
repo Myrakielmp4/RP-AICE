@@ -10,7 +10,7 @@ import tempfile
 import zipfile
 
 QA = ('RP-AICE Production QA V 0.1.0.2026.11.30.zip', '75a7590abd0f3d3fe8dce61c50f517d47473fa6de9c2d9c5c8e689282127e84d')
-LOCAL = ('RP-AICE Local Agent V 0.6.0-alpha.2026.12.01.zip', '092c58627c6a831905cad51983ef7bcac0569401c5a966a8cc83d2d26839c9bd')
+LOCAL = ('RP-AICE Local Agent V 0.7.0-alpha.2026.12.01.zip', 'ddc540d9ba9c31d8295f3c01a8b5d1c525edafe8469c94bdd17cc11d3c4598d0')
 TOOLS = ('JAICE', 'SPAICE', 'VFAICE', 'STAICE')
 
 def sha(data):
