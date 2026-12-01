@@ -10,7 +10,7 @@ import tempfile
 import zipfile
 
 QA = ('RP-AICE Production QA V 0.1.0.2026.11.30.zip', '75a7590abd0f3d3fe8dce61c50f517d47473fa6de9c2d9c5c8e689282127e84d')
-LOCAL = ('RP-AICE Local Agent V 0.5.0-alpha.2026.12.01.zip', 'ca8c74c3fb14baf1b497ff96a8165e006b91a2402743b63911fae091430e7acd')
+LOCAL = ('RP-AICE Local Agent V 0.5.1-alpha.2026.12.01.zip', 'fbc35f4ad4efbbe557ba64fe4d422e9103a3fbe7ab8bf2100ade12d3167739ff')
 TOOLS = ('JAICE', 'SPAICE', 'VFAICE', 'STAICE')
 
 def sha(data):
@@ -52,6 +52,21 @@ def verified_extract(archive, destination, expected_sha):
     print(f'Verified {archive.name}: {len(expected)} members', flush=True)
     return destination / prefix
 
+def resolve_pinned_kit(repo, filename, expected_sha):
+    """Resolve an exact historical QA input without changing its digest pin."""
+    if (not isinstance(filename, str) or not filename.endswith('.zip')
+            or PurePosixPath(filename).name != filename
+            or any(c in filename for c in ('/', '\\', ':', '\x00'))):
+        raise ValueError(f'Unsafe pinned kit filename: {filename!r}')
+    for folder in (repo / 'kits', repo / 'archives' / 'kits'):
+        candidate = folder / filename
+        if candidate.exists() or candidate.is_symlink():
+            if candidate.is_symlink() or not candidate.is_file() or sha(candidate.read_bytes()) != expected_sha:
+                raise ValueError(f'Pinned kit digest or file mismatch: {candidate}')
+            return candidate
+    raise ValueError(f'Missing pinned QA kit: {filename}')
+
+
 def run(repo, local_tests=False):
     with tempfile.TemporaryDirectory(prefix='rp-aice-ci-') as tmp:
         work = Path(tmp)
@@ -62,7 +77,7 @@ def run(repo, local_tests=False):
         roots = {}
         for tool in TOOLS:
             row = provenance[tool]
-            roots[tool] = verified_extract(repo / 'kits' / row['filename'], work / tool, row['sha256'])
+            roots[tool] = verified_extract(resolve_pinned_kit(repo, row['filename'], row['sha256']), work / tool, row['sha256'])
         for tool, root in roots.items():
             subprocess.run([sys.executable, str(qa / 'verify.py'), tool, str(root)], cwd=qa, check=True, timeout=180)
         if local_tests:

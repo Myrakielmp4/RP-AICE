@@ -1,4 +1,4 @@
-# RP-AICE CI — V 0.2.4 (2026-12-01)
+# RP-AICE CI — V 0.2.5 (2026-12-01)
 
 Optional developer-only offline runner. No installation, model, platform account or paid API required. On GitHub, use Actions > RP-AICE offline QA > Run workflow. There is no push, PR or scheduled trigger. A private-repository hosted runner may consume the account's Actions allowance. Local usage from the repository root:
 
@@ -42,3 +42,7 @@ The production QA runner pins Local Agent 0.4.0-alpha (165 unit tests). All 37 k
 ## V 0.2.4 — Local Agent 0.5.0-alpha
 
 Pin Local Agent 0.5.0-alpha (179 tests) with 38 static checks across all 37 kits. The 37 kit pins and historical Production QA inputs are unchanged. The final eight-kit source parity verifier is separate and uses the archived CI 0.2.3 baseline (32 source/HTTP comparisons). Hosted Actions execution is unverified.
+
+## V 0.2.5 — JAICE 1.26.4 promotion-ready candidate
+
+The historic Production QA inputs retain their original SHA-256 pins. Exact filenames are resolved in `kits/`, then `archives/kits/` only if absent from the active directory. Existing mismatched active files are rejected instead of silently bypassed. Unknown, unsafe or missing filenames are rejected. The proposed active pins replace only JAICE 1.26.3 with 1.26.4; 36 other kit pins are unchanged. The Local Agent pin becomes 0.5.1-alpha. Do not apply these pins until the candidate distribution archives are available. Hosted workflow remains manual and unverified.
