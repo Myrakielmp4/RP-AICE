@@ -1,4 +1,4 @@
-# RP-AICE CI — V 0.2.6 (2026-12-01)
+# RP-AICE CI — V 0.3.0 (2026-12-01)
 
 Optional developer-only offline runner. No installation, model, platform account or paid API required. On GitHub, use Actions > RP-AICE offline QA > Run workflow. There is no push, PR or scheduled trigger. A private-repository hosted runner may consume the account's Actions allowance. Local usage from the repository root:
 
@@ -50,3 +50,28 @@ The historic Production QA inputs retain their original SHA-256 pins. Exact file
 ## V 0.2.6 — Bridge 0.56.4 promotion
 
 Only the active Bridge pin changes from 0.56.3 to 0.56.4. The Local Agent pin becomes 0.5.2-alpha. The historical QA inputs and 36 other kit pins are unchanged. All 72 Bridge test modules passed separately (1,123 tests). Hosted workflow remains manual and unverified.
+
+
+## V 0.3.0 — Digest-pinned version comparison and review gate
+
+`ci/compare_versions.py` compares two exact revisions of the same specialist (or Local Agent), read-only, without executing any archived code. Supply the actual SHA-256 of each ZIP, **not** its Git blob ID. Both complete member manifests, archive digests and version/filename identity must validate; no inference from a newer manifest alone. This is separate from specialist runtime tests, which are still required before promotion.
+
+```sh
+python ci/compare_versions.py "archives/kits/JAICE V 1.26.3.2026.11.30.zip" "kits/JAICE V 1.26.4.2026.12.01.zip" --baseline-sha256 "$BASELINE_SHA" --candidate-sha256 "$CANDIDATE_SHA" > version-report.json
+```
+
+Exit codes: `0` = byte inventory unchanged or all exact changes explicitly reviewed; `1` = at least one unreviewed change; `2` = invalid input/integrity/review error. The report goes to stdout; verification messages go to stderr. Do not direct the report to an input archive. The generated `MANIFEST.sha256` is checked but excluded from the content delta. All other files (including version metadata, newly added files, and removed files) require review when changed. Name-based categories are advisory, text line counts and JSON pointer changes are diagnostic only. Text/JSON diagnostics are bounded; exact byte comparisons always cover every member. A unique removed/added pair with identical bytes is a rename hint, not an approval.
+
+A reviewer may create a JSON file with exactly `baseline_sha256`, `candidate_sha256`, `changes` (list). Each change row has exactly `path`, `before_sha256`, `after_sha256`, `reason` (nonblank explanation after inspecting the actual diff). Use JSON `null` for an absent file on the corresponding side. Copy the exact hashes and paths from the report. Pass `--review review.json` on a second invocation. Missing approvals leave a nonzero result; unknown, duplicate or stale approvals fail closed. An example draft generator is shown below; its blank reasons must be replaced with actual review explanations, not blanket approvals.
+
+```python
+import json
+from pathlib import Path
+r = json.loads(Path('version-report.json').read_text(encoding='utf-8'))
+review = {'baseline_sha256': r['baseline']['sha256'],
+          'candidate_sha256': r['candidate']['sha256'],
+          'changes': [{k: row[k] for k in ('path','before_sha256','after_sha256')} | {'reason': ''} for row in r['changes']]}
+Path('review-draft.json').write_text(json.dumps(review, indent=2)+'\n', encoding='utf-8')
+```
+
+A dedicated **RP-AICE version review** workflow can be manually dispatched with repository-relative ZIP paths, their independently established SHA-256 values and an optional committed review JSON. It runs the existing CI controller tests and then the comparison; unreviewed changes intentionally fail the workflow. No automatic push/PR/scheduled trigger. Hosted runner use can consume private repository quota; hosted execution is not yet verified. Local execution needs only Python 3.10+ and does not require external packages or APIs. This gate is opt-in before promotion, not an automatic merge/publish mechanism. It does not claim semantic preservation, native import compatibility or runtime equivalence. No kit pins or historical QA inputs change in this release.
