@@ -8,7 +8,7 @@ from evidence_review import checklist,evidence_review
 from canon_review import review_canon
 TARGET='dreamgen'
 PLATFORM='DreamGen'
-VERSION='0.22.4.2026.12.02'
+VERSION='0.23.0.2026.12.06'
 from scenario import structure, audit, preview, budget, compare, test_cases, editor_plan, compare_observed
 DEEP={'structure-draft':structure,'audit-scenario':lambda q:audit(**q),'preview-opening':lambda q:preview(**q),'context-budget':lambda q:budget(**q),'compare-scenario':lambda q:compare(**q),'test-openings':lambda q:test_cases(**q),'plan-editor':editor_plan,'compare-observed':lambda q:compare_observed(**q)}
 def own(d):
