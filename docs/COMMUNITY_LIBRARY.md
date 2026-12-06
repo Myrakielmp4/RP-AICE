@@ -121,3 +121,23 @@ The direct native-array source route closes a concrete Janitor format gap. All 1
 In the existing Combat, Living Worlds and Dating Sim native projections, 168/168 source texts had unique exact vFlip Write matches and 168/168 unique Saucepan matches (100 exact bodies, 68 exact semantic-cue-prefix plus original bodies). The result is a parsed-source comparison, not runtime equivalence or a full Python conversion on the real corpus. The 209 missing flags and labels must not be reconstructed from another edition as facts.
 
 Bridge V 0.58.0.2026.12.06 recognizes the native array for inspection and existing direct vFlip/Saucepan static drafts, keeps original JSON Pointer paths and hashes, adds explicit activation/control review and retains source-bound build gates. vFlip remains disabled and Saucepan private pending review; scripts, actual gates/activation, dynamic state and attachment semantics remain separate. Strict Tavern and shared-stack formats are unchanged; same-format Janitor maintenance belongs to JAICE. Six isolated focused controls passed; full kit regression requested by release commit. No community files modified.
+
+The [Bridge V 0.58.0.2026.12.06 regression](https://github.com/Myrakielmp4/RP-AICE/actions/runs/47673383979) passed 1,179 tests, zero skipped; all 37 inventories verified.
+
+## Context-scope review cycle — final local regression evidence (2026-12-06)
+
+This table supersedes the earlier dated compatibility snapshot for the six updated specialists. These results belong to the separate, successful release-commit regression runs listed below, not one simultaneous all-kit run.
+
+| Specialist | Version | Passed tests | Skipped | Release regression |
+| --- | --- | ---: | ---: | --- |
+| STAICE | V 0.43.0.2026.12.06 | 998 | 0 | [Actions 47667021929](https://github.com/Myrakielmp4/RP-AICE/actions/runs/47667021929) |
+| ACCAICE | V 0.22.0.2026.12.06 | 598 | 0 | [Actions 47667842580](https://github.com/Myrakielmp4/RP-AICE/actions/runs/47667842580) |
+| JAICE | V 1.27.0.2026.12.06 | 974 | 0 | [Actions 47669189856](https://github.com/Myrakielmp4/RP-AICE/actions/runs/47669189856) |
+| VFAICE | V 0.48.0.2026.12.06 | 1210 | 0 | [Actions 47671202151](https://github.com/Myrakielmp4/RP-AICE/actions/runs/47671202151) |
+| SPAICE | V 0.78.0.2026.12.06 | 1282 | 0 | [Actions 47672278299](https://github.com/Myrakielmp4/RP-AICE/actions/runs/47672278299) |
+| RP-AICE-Bridge | V 0.58.0.2026.12.06 | 1179 | 0 | [Actions 47673383979](https://github.com/Myrakielmp4/RP-AICE/actions/runs/47673383979) |
+| **Total** | | **6241** | **0** | |
+
+The final Bridge release passed repository integrity for all 37 kits. The other 31 kits were not functionally regression-tested in this context-scope cycle. The six updated kits retain separate native routes and existing conversion, conservation and release gates. The public community revision remains pinned at 85203a7c9a86d6fbc285a2db34e5be13d590637291dfebce1b7943b70ac2c384; no new native community export was published by this tool-side cycle.
+
+This closes the local contextual audit and correction cycle, not hosted validation. Actual native retrieval, attachment, runtime/state persistence, effective prompt/token measurements, real model behavior and current policy/free readiness remain independent evidence requirements. Neither the 6,241 test results nor the static source measurements certify those properties. No mandatory runtime, installation, or additional creator attachment was introduced.
