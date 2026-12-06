@@ -1,6 +1,6 @@
 # V 0.23.0.2026.12.06 — Keyword Book source conservation and episode delivery
 
-- RED: original implementation plus nine synthetic cases, [Actions 47679401750](https://github.com/Myrakielmp4/RP-AICE/actions/runs/47679401750): 621 tests discovered, 3 failures, 4 errors, zero skipped; two controls and 612 prior tests passed. Corrected candidate requires full CVAICE regression before publication. No native editor, live Prompt Watch, script/widget/dice execution, or current free-entitlement certification.
+- RED: original implementation plus nine synthetic cases, [Actions 47679401750](https://github.com/Myrakielmp4/RP-AICE/actions/runs/47679401750): 621 tests discovered, 3 failures, 4 errors, zero skipped; two controls and 612 prior tests passed. GREEN: corrected candidate [Actions 47679575952](https://github.com/Myrakielmp4/RP-AICE/actions/runs/47679575952) passed all 621 tests, zero skipped; integrity passed for all 37 kits. The publication commit records these results. No native editor, live Prompt Watch, script/widget/dice execution, or current free-entitlement certification.
 
 # V 0.22.5.2026.12.02 — Character transfer completeness
 
