@@ -33,3 +33,22 @@ For vFlip, the editor template describes entry-local state; actual hosted coexis
 These are reviewed alpha-cycle native-shaped resources. Static, local and simulated evidence is distinct from live import, persistence, retrieval, model compliance and platform policy freshness. No hosted certification is claimed. The separate community repository has no assigned redistribution license in its current README; the suite's GPL does not automatically relicense it. Follow the actual rights and source terms.
 
 The inventory is development documentation. Individual kits remain usable independently; a creator need not fetch the library or run validation code.
+
+## Synchronized specialist snapshot (2026-12-06)
+
+These independent versions were synchronized with the pinned community inventory. They are the dated tool-side compatibility and safety baseline, not a requirement to install every specialist.
+
+| Specialist | Version | Focus of synchronization |
+| --- | --- | --- |
+| [VFAICE](../kits/VFAICE/README.md) | V 0.47.5.2026.12.06 | State scope and script composition checks |
+| [JAICE](../kits/JAICE/README.md) | V 1.26.9.2026.12.06 | Context marker substitution safety |
+| [SPAICE](../kits/SPAICE/README.md) | V 0.77.6.2026.12.06 | Playbook phase and message visibility checks |
+| [STAICE](../kits/STAICE/README.md) | V 0.42.6.2026.12.06 | Literal World Info preview compatibility |
+| [ACCAICE](../kits/ACCAICE/README.md) | V 0.21.6.2026.12.06 | Hybrid World Info alias safety |
+| [RP-AICE-Bridge](../kits/RP-AICE-Bridge/README.md) | V 0.57.0.2026.12.06 | Cross-format entry correspondence and conversion guards |
+
+The community Git tree was rechecked against the complete 101-file inventory: all paths, blob IDs and sizes match, with no extra or missing native files. The 15 packs provide 75 platform-specific semantic projections and 39 executable units across the three script-capable platform routes (13 each; vFlip combines lore and script in the same files). These are not 114 separate files.
+
+For the 15 SillyTavern/AICharacterCards pairs, all 1,003 exact content and ordered primary/secondary trigger tuples correspond uniquely, with no unmatched or ambiguous entries in this comparison. There are 32 reassigned local UIDs, 585 changed position values and 799 changed order values. These metadata differences overlap and must not be interpreted as text loss or automatically normalized. The count is from parsed source comparison, not native prompt inspection. All 224 hybrid entries in five AICharacterCards books have consistent observed identity, keyword and activation aliases. The 585 historical useRegex=false flags in SillyTavern exports are tolerated by STAICE's literal preview only, not automatically stripped from a conversion.
+
+Bridge V 0.57.0.2026.12.06 passed its full local-regression suite in GitHub Actions (1,167 tests, zero skipped), and all 37 kit inventories were verified in [the same run](https://github.com/Myrakielmp4/RP-AICE/actions/runs/47663468309). These are development tests, not hosted LLM or native-platform tests. See each kit's VALIDATION.md for the scope of its own evidence. The latest actual platform settings, policy/free entitlement, deployment, attachment, runtime equivalence and corpus reconstruction limitations still require independent review.

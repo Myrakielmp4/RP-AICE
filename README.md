@@ -23,13 +23,13 @@ The assistant must not invent missing canon, pretend to have read unavailable fi
 No RP-AICE installation is required.
 
 1. Choose a specialist from the platform table below. Open its directory and read its `README.md`.
-2. Retrieve that **entire specialist directory**, keeping the original relative paths. Clone the repository using the command in the local section or download individual files from GitHub. Do not mix different specialist versions.
+2. Retrieve that **entire specialist directory**, keeping the original relative paths, together with the root `LICENSE` and applicable notices. Clone the repository using the command in the local section or download the files from the same GitHub revision. Do not mix different specialist versions. The current distribution uses ordinary source directories: references to attaching a kit ZIP in older specialist instructions mean supplying the corresponding directory/files in this distribution. You do not need to create an archive.
 3. Start a new conversation or project in a compatible hosted LLM that can read uploaded files or a connected repository. Add the selected kit's resources. Set `PROJECT_INSTRUCTIONS.txt` as project instructions when the host supports this; otherwise provide its contents as the initial instruction message.
 4. Tell the assistant to read `AGENT.md` first, then the relevant references, skills, rules and templates. If it cannot access a required file, supply that file or let it explicitly mark the result provisional. A URL alone does not guarantee repository access.
 5. Provide your source material or creative brief, specify the target platform and desired content type, and select creation, review, optimization, or conversion. Keep originals separate from generated output.
 6. Review the result, ask for exact native fields or files, and import or paste only the relevant output into the target platform. Retain the source and verify the actual editor/import behavior.
 
-For hosts with attachment or context limits, use the entry-point instructions and only the applicable references and templates, loading additional files as needed. Do not silently substitute a generic prompt for a specialist. If the host cannot read the necessary files, use a compatible file-aware host or a local agent instead.
+For hosts with attachment or context limits, keep the full kit available locally or in a connected repository, provide the entry-point instructions and load only the applicable references and templates as needed. Do not spend the context budget on all kits or the entire community library. A referenced resource is not available until the host can actually read it. Do not silently substitute a generic prompt for a specialist. If the host cannot read the necessary files, use a compatible file-aware host or a local agent instead.
 
 ### Example first message
 
@@ -66,7 +66,7 @@ cd RP-AICE
 git sparse-checkout set kits/JAICE
 ```
 
-Replace JAICE with the specialist directory you need. Git preserves exact kit bytes via `.gitattributes`; do not normalize kit line endings or regenerate manifests to compensate for a modified checkout. If an older checkout has changed line endings, use a fresh clone.
+Replace JAICE with the specialist directory you need. For optional suite-wide references, include `docs` in the same selection (for example `git sparse-checkout set kits/JAICE docs`). The root license and applicable notices must accompany redistribution. Git preserves exact kit bytes via `.gitattributes`; do not normalize kit line endings or regenerate manifests to compensate for a modified checkout. If an older checkout has changed line endings, use a fresh clone. Sparse checkout is suitable for editorial work but does not contain every kit required by the repository-wide integrity check.
 
 ### 2. Connect your local model
 
@@ -93,7 +93,7 @@ Never grant an agent broader filesystem or network access than needed. Disable r
 
 The kits include optional tools and tests, where provided. Consult the specialist's README and its documented commands rather than guessing a common CLI. Python 3.10+ and, for relevant JavaScript simulation, Node.js may be required. They are **not prerequisites for the editorial chat workflow**.
 
-From the repository root:
+The following developer commands require a **complete checkout** of the repository, even when `--only` selects a subset of tests. If you previously used sparse checkout, run `git sparse-checkout disable` first. Do not treat a deliberately partial checkout as an integrity failure in the downloaded kit or regenerate its manifest. From the repository root:
 
 ```sh
 python -m unittest discover -s ci -v
@@ -101,7 +101,7 @@ python ci/run_kits.py --integrity-only
 python ci/run_kits.py --only JAICE --only SPAICE
 ```
 
-These commands check the suite and run available local tests; they do not prove a specific model's behavior, native platform execution, or a successful import. For developer controls, see [ci/README.md](ci/README.md).
+These commands check the suite and run available local tests; they do not prove a specific model's behavior, native platform execution, or a successful import. For developer controls and optional runtime dependencies, see [ci/README.md](ci/README.md). Individual-kit authoring and the host-side tools documented by that kit do not require a complete checkout.
 
 ### 5. Deliver and import
 
@@ -109,7 +109,7 @@ Ask the assistant to produce the requested native fields/files, keep incompatibl
 
 ## Platform specialists
 
-**Available** means a specialist is included in this repository. It does not imply that every feature, version, account tier, import/export route or live behavior has been verified. Each linked kit contains its own more detailed instructions and versioned references; use these rather than extrapolating capabilities from other platforms.
+**Available** means a specialist is included in this repository. It does not imply that every feature, version, account tier, import/export route or live behavior has been verified. Each linked kit contains its own more detailed instructions and versioned references; use these rather than extrapolating capabilities from other platforms. The 36 platform specialists and the separate Bridge have independent versions, listed in [the active kit inventory](ci/KIT_PINS.json).
 
 | Target platform | Specialist | Content focus |
 | --- | --- | --- |
@@ -193,7 +193,7 @@ The [common contract](docs/RP-AICE_COMMON_CONTRACT%20V%200.34.0.2026.12.01.md) a
 
 ## Optional community books
 
-The separate [RP-AICE Community Books](https://github.com/Myrakielmp4/RP-AICE-Community-Books) repository provides reusable native roleplay references and optional mechanics for supported platforms. See the [pinned release reference](docs/COMMUNITY_LIBRARY.md) for the audited snapshot, component versions and limitations. These books are optional, not dependencies of the specialists. Select only relevant resources and verify the actual target format; the suite does not automatically attach them or transfer the separate repository's rights.
+The separate [RP-AICE Community Books](https://github.com/Myrakielmp4/RP-AICE-Community-Books) repository provides reusable native roleplay references and optional mechanics for supported platforms. See the [pinned release reference](docs/COMMUNITY_LIBRARY.md) for the audited snapshot, component versions and limitations. These books are optional, not dependencies of the specialists. Select only relevant resources and verify the actual target format; the suite does not automatically attach them or transfer the separate repository's rights. Use the matching target-native book or mechanics file rather than importing a foreign format. The pinned reference records the synchronized specialist versions and the distinction between static comparisons, executable mechanics and actual runtime verification.
 
 ## Public distribution and limitations
 

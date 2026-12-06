@@ -2,7 +2,7 @@
 
 The public kits are ordinary directories. Their original member manifests are preserved, with updated hashes for narrowly documented public-distribution edits. `KIT_PINS.json` pins the active directory inventory, versions, member counts and manifest SHA-256 values.
 
-Run from the repository root with Python 3.10+:
+Run from a complete repository checkout with Python 3.10+, including all active kits. `--only` limits the regression selection, not the initial directory inventory check. If you used sparse checkout for individual-kit editorial work, run `git sparse-checkout disable` before these suite-level commands. Do not regenerate a manifest merely because files were not checked out. Run from the repository root:
 
 ```sh
 python -m unittest discover -s ci -v
