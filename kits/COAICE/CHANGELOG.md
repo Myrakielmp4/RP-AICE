@@ -1,3 +1,7 @@
+# V 0.23.0.2026.12.06 — Standalone character lore allocation and context review
+
+- Add optional explicit standalone_notes mapping from existing category/name note IDs to Personality or Scenario in the existing editor plan. Copy name, body and optional age/gender into the selected field without changing the original character or World Card. Report unplaced and always-on notes, conditional notes becoming fixed, body volumes and potential confidentiality exposure in the destination. Do not equate copied facts with retained native activation or a free entitlement. Separate exact body duplicates from normalized-only matches, report stored/candidate/selected/dropped body volumes and changed source fields and supplied costs. Nine regression cases; existing native schema, matching, selection, scoring and attachment restrictions preserved.
+
 # V 0.22.5.2026.12.01 — Character editor handoff
 
 - Accept an optional explicit Appearance section in the local CrushOn worksheet and transfer it without duplication. Preserve mixed legacy descriptions. Fall back to the title for a blank name, and keep a distinct title unresolved instead of claiming it was transferred. Label supplied World Cards as archival/review material pending free entitlement evidence. No native World Card format, rubric or executable mechanics change.

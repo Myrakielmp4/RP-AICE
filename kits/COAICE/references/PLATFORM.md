@@ -20,3 +20,8 @@ The official Basic Single character guide identifies Personality, Appearance and
 - https://aiwiki.crushon.ai/wiki/Basic_Single_character_guide (documentation retrieved; no live editor test).
 - https://aiwiki.crushon.ai/wiki/World_Card_Guides (documentation retrieved; overview names Ultra/select Pro, FAQ Q7 specifies Ultra; no free activation established).
 This targeted review does not certify full current policy, paid/free eligibility or actual import.
+
+
+## 2026-12-06 — World Card and standalone context refresh
+
+Rechecked official [World Card Guides](https://aiwiki.crushon.ai/wiki/World_Card_Guides) and [Basic Single character guide](https://aiwiki.crushon.ai/wiki/Basic_Single_character_guide) via indexed documentation. The former describes keyword/always-on notes, whole-note selection by priority, model-dependent budget, note-chip visibility, restricted creation access and inconsistent Ultra/select-Pro versus Ultra-only attachment statements. No free activation established. The latter distinguishes persistent Personality, Appearance and Scenario and recommends concise stable scenario information. Do not infer native field limits or actual prompt inclusion. The existing editor plan now accepts optional explicit standalone note placement into Personality/Scenario while retaining the source and reporting unplaced notes and lost conditional behavior. This is a manual preparation route only, not a native importer or verified free runtime.

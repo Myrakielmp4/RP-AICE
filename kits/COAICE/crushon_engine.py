@@ -39,6 +39,13 @@ def _find(code,locations,detail,confidence='review'):
 
 def _result(**kwargs):return dict(native_verified=False,**kwargs)
 
+def _body_volume(notes,ids):
+    rows=[notes[k]['description'] for k in ids]
+    return {'notes':len(rows),'body_chars':sum(len(v) for v in rows),'body_utf8_bytes':sum(len(v.encode('utf-8')) for v in rows)}
+
+def _world_inventory(notes):
+    return {'stored':_body_volume(notes,notes),'always_on':_body_volume(notes,(k for k,n in notes.items() if n['trigger_mode']=='always_on')),'conditional':_body_volume(notes,(k for k,n in notes.items() if n['trigger_mode']=='keyword'))}
+
 def simulate(world,text,budget=None,costs=None):
     _,notes=_index(world);msg=normalize(text);hits={}
     for key,n in notes.items():
@@ -48,6 +55,9 @@ def simulate(world,text,budget=None,costs=None):
     candidates=sorted(hits,key=lambda k:-notes[k]['priority_level'])
     result=_result(candidates=candidates,matched_keywords=hits,selected=None,dropped=None,
         selection_uncertain=None,model='local current user message; casefold; remove Unicode punctuation; literal substring; no width folding or recursive search')
+    candidate_ids=set(candidates);volume=_world_inventory(notes)
+    volume.update(candidates=_body_volume(notes,candidates),untriggered=_body_volume(notes,(k for k in notes if k not in candidate_ids)),selected=None,dropped=None)
+    result['context_volume']=volume
     if budget is None:
         if costs is not None:raise ValueError('Costs require an explicit budget')
         return result
@@ -68,12 +78,14 @@ def simulate(world,text,budget=None,costs=None):
         budget=budget,reverse_tie_selected=reverse,stop_at_first_overflow_selected=stopped,
         selection_uncertain=sum(costs[k] for k in candidates)>budget,
         selection_model='descending stars; original file order within ties; skip whole non-fitting notes; reverse tie and stop-on-overflow alternatives')
+    volume.update(selected=_body_volume(notes,selected),dropped=_body_volume(notes,result['dropped']))
     return result
 
 def audit_world(world):
-    w,notes=_index(world);findings=[];bodies=defaultdict(list);keywords=defaultdict(set)
+    w,notes=_index(world);findings=[];bodies=defaultdict(list);normalized_bodies=defaultdict(list);keywords=defaultdict(set)
     for key,n in notes.items():
-        bodies[' '.join(n['description'].split()).casefold()].append(key)
+        bodies[n['description']].append(key)
+        normalized_bodies[' '.join(n['description'].split()).casefold()].append(key)
         if n['trigger_mode']=='keyword':
             try:keys=_keys(n)
             except ValueError:
@@ -83,7 +95,9 @@ def audit_world(world):
                 if len(k.strip())<=2:findings.append(_find('short_keyword',[key],'Very short substring may match unrelated words'))
             if len(set(keys))<len(keys):findings.append(_find('normalized_duplicate_key',[key],'Keywords collapse under local normalization'))
     for ids in bodies.values():
-        if len(ids)>1:findings.append(_find('duplicate_body',ids,'Identical normalized description; review whether duplication is required'))
+        if len(ids)>1:findings.append(_find('duplicate_body',ids,'Exact description; review whether duplication is required'))
+    for ids in normalized_bodies.values():
+        if len({notes[k]['description'] for k in ids})>1:findings.append(_find('normalized_body_match',ids,'Distinct descriptions match after normalization; review meaning and scope before editing'))
     # Bound detailed overlap analysis; exact shared triggers are always reported.
     for k,ids in keywords.items():
         if len(ids)>1:findings.append(_find('keyword_overlap',sorted(ids),'Identical normalized trigger'))
@@ -102,7 +116,7 @@ def audit_world(world):
     if len(notes)>5 and len(stars)==1:findings.append(_find('flat_priority',list(notes),'All notes share the same priority; budget pressure cannot distinguish importance'))
     return _result(valid=True,world=w['name'],categories={g['note_type']:len(g['items']) for g in w['notes']},
         note_count=len(notes),always_on=always,priority_counts=dict(stars),description_chars=sum(len(n['description']) for n in notes.values()),
-        overlap_complete=overlap_complete,findings=findings,review_required=['canon and placement','public content and rights','live active-note chip','actual model budget'])
+        context_inventory=_world_inventory(notes),overlap_complete=overlap_complete,findings=findings,review_required=['canon and placement','public content and rights','live active-note chip','actual model budget'])
 
 def compare_worlds(before,after,messages,budget=None,before_costs=None,after_costs=None):
     a,old=_index(before);b,new=_index(after)
@@ -116,6 +130,7 @@ def compare_worlds(before,after,messages,budget=None,before_costs=None,after_cos
             sa=set(ra['selected']);sb=set(rb['selected']);row.update(selection_gained=sorted(sb-sa),selection_lost=sorted(sa-sb),selection_uncertain=ra['selection_uncertain'] or rb['selection_uncertain'],before_selection=ra,after_selection=rb)
         turns.append(row)
     return _result(added=sorted(new.keys()-old.keys()),removed=sorted(old.keys()-new.keys()),changed=changed,
+        changed_fields={k:sorted(f for f in old[k].keys()|new[k].keys() if old[k].get(f)!=new[k].get(f) or (f in old[k])!=(f in new[k])) for k in changed},cost_changed=sorted(k for k in old.keys()&new.keys() if budget is not None and before_costs[k]!=after_costs[k]),
         metadata_changed=[k for k in ('name','introduction') if a[k]!=b[k]],order_changed=list(old)!=list(new),turns=turns)
 
 def check_cases(world,cases):
@@ -188,7 +203,7 @@ def audit_bundle(character,worlds,character_visibility='unknown',world_visibilit
             findings.append(_find('private_literal_exposed',[path],'User-supplied confidential literal occurs on a potentially exposed surface','confirmed_local'))
     return _result(valid=True,findings=findings,attachment_count=len(worlds),review_required=['actual model eligibility','world attachment in new chat','definition visibility and note visibility','native trigger tests'])
 
-def plan_editor(character,worlds,opening_index=0,character_visibility='unknown',world_visibility='unknown',definition_visible=None,private_literals=None):
+def plan_editor(character,worlds,opening_index=0,character_visibility='unknown',world_visibility='unknown',definition_visible=None,private_literals=None,standalone_notes=None):
     audit=audit_bundle(character,worlds,character_visibility,world_visibility,definition_visible,private_literals)
     d=_character(character);s=d['sections'];_int(opening_index,'opening_index')
     if opening_index>=len(s['openings']):raise ValueError('Opening index out of range')
@@ -203,6 +218,29 @@ def plan_editor(character,worlds,opening_index=0,character_visibility='unknown',
     if 'premise' in s:fields['scenario']=s['premise']
     if 'examples' in s:fields['example_dialogue']=s['examples']
     if 'tags' in s:fields['tags']=s['tags']
+    # Explicit creator allocation only. A fixed field is not a native trigger or a secret store.
+    notes=_index(worlds[0])[1] if worlds else {}
+    if standalone_notes is None:standalone_notes={}
+    if not isinstance(standalone_notes,dict) or any(k not in notes or v not in ('personality','scenario') for k,v in standalone_notes.items()):
+        raise ValueError('Standalone note mapping requires known note IDs and personality or scenario')
+    placed={};fixed=[];review_findings=audit['findings']
+    for k,n in notes.items():
+        if k not in standalone_notes:continue
+        field=standalone_notes[k];heading=n['name']
+        if 'age' in n:heading+=' | Age: '+str(n['age'])
+        if 'gender' in n:heading+=' | Gender: '+n['gender']
+        block=heading+':\n'+n['description']
+        fields[field]='\n\n'.join(v for v in (fields.get(field,''),block) if v)
+        placed[k]=field
+        if n['trigger_mode']=='keyword':fixed.append(k)
+    if definition_visible is not False and private_literals:
+        for field in sorted(set(placed.values())):
+            if any(secret.casefold() in fields[field].casefold() for secret in private_literals):
+                review_findings.append(_find('private_literal_exposed',['editor/'+field],'User-supplied confidential literal occurs in a potentially exposed destination','confirmed_local'))
+    unplaced=[k for k in notes if k not in placed]
+    coverage={'placed':placed,'unplaced':unplaced,'unplaced_always_on':[k for k in unplaced if notes[k]['trigger_mode']=='always_on'],'conditional_became_fixed':fixed,'all_source_notes_placed':not unplaced,'native_activation_preserved':False,'placed_volume':_body_volume(notes,placed),'unplaced_volume':_body_volume(notes,unplaced)}
+    if coverage['unplaced_always_on']:review_findings.append(_find('standalone_always_on_unplaced',coverage['unplaced_always_on'],'Review essential permanent notes before standalone delivery'))
+    if fixed:review_findings.append(_find('conditional_note_became_fixed',fixed,'Selected note text is now permanent; keyword and priority behavior is unavailable'))
     mapped_sections={'title':'name','character_name':'name','publication':'introduction','openings':'greeting and alternatives','description':'personality','personality':'personality','appearance':'appearance','premise':'scenario','examples':'example_dialogue','tags':'tags'}
     # Only report a source name/title as transferred if its value is actually used.
     for key in ('title','character_name'):
@@ -214,9 +252,9 @@ def plan_editor(character,worlds,opening_index=0,character_visibility='unknown',
         source_title=s['title'],source_character_name=s.get('character_name'),
         world_candidate=validate_world(worlds[0]) if worlds else None,
         world_candidate_status='archival_only_pending_free_evidence' if worlds else 'not_requested',
-        free_runtime_verified=False,
+        free_runtime_verified=False,standalone_note_coverage=coverage,
         settings={'character_visibility':character_visibility,'world_visibility':world_visibility,'definition_visible':definition_visible},
-        findings=audit['findings'],review_required=audit['review_required']+['review combined Personality field, appearance allocation, history, instructions and all unmapped sections; do not publish review_only automatically']+(['World Card is source/review material only pending current free entitlement evidence; keep essential rules in standalone character fields and report unavailable conditional activation'] if worlds else []))
+        findings=review_findings,review_required=audit['review_required']+['review combined Personality field, appearance allocation, history, instructions and all unmapped sections; do not publish review_only automatically']+(['World Card is source/review material only pending current free entitlement evidence; keep essential rules in standalone character fields and report unavailable conditional activation'] if worlds else []))
 
 def context_budget(context_window,allocations,world_budget):
     _int(context_window,'context_window',1);_int(world_budget,'world_budget')

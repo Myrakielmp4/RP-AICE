@@ -1,4 +1,4 @@
-# COAICE V 0.22.5.2026.12.01 — CrushOn
+# COAICE V 0.23.0.2026.12.06 — CrushOn
 
 **Final package completeness:** derive an independent checklist from the request, original and native route; compare all required fields, variants, links and assets against the actual delivered files or inline fields. Read back the final ZIP/folder and reviewed bytes where available; missing or unresolved items prevent complete delivery claims. See `skills/INFORMATION_CONSERVATION.md`. Manual equivalent if tools unavailable. No native QA annex.
 
@@ -104,3 +104,7 @@ For mechanics design, correction and regression, apply `skills/MECHANICS_LIFECYC
 
 ## Universe and roster maintenance
 For multi-content creation, correction, consolidation or maintenance, apply `skills/UNIVERSE_MAINTENANCE.md` with the existing source-bound graph, revision, context and mechanics skills. The optional `universe_maintenance.py` compares supplied inventories and reports transitive impacts, scoped fact and duplicate candidates, and affected profiles. It never rewrites or merges resources. Inventory World Card sources and note categories as authoring/archival material, distinct from playable standalone character definitions and private notes. Maintain essential canonical rules in independent free character core projections; do not make World Card attachment a prerequisite or bypass entitlement with pre-attached cards. Review public introduction separately from private guidance. Recheck native formats, current free-only/guidelines and behavior before delivery.
+
+## Standalone lore allocation — V 0.23.0.2026.12.06
+
+The existing editor plan accepts explicit standalone_notes placement from an original World Card into Personality or Scenario, preserves source and flags unplaced knowledge and lost trigger behavior. Source and candidate body inventories and exact field/cost changes support review. World Card activation is not a verified free feature. See `references/WORLD_CARD_ENGINE.md` and `skills/CONTEXT_OPTIMIZATION.md`.
