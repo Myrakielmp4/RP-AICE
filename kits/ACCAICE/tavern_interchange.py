@@ -191,3 +191,51 @@ def revise_text(raw,source_sha256,edits):
     b=json.dumps(x,ensure_ascii=False,allow_nan=False,indent=2).encode('utf-8')
     if inspect_json(b)['errors']:raise ValueError('Invalid revised shape')
     return b
+
+
+def lore_inventory(sources):
+    """Inventory selected portable books without inferring downstream activation."""
+    if type(sources) is not dict or not 1<=len(sources)<=128 or any(type(k) is not str or not k.strip() or type(v) is not bytes for k,v in sources.items()):
+        raise ValueError('Expected 1–128 explicitly named JSON byte sources')
+    if sum(map(len,sources.values()))>64*1024*1024:
+        raise ValueError('Local aggregate input limit: 64 MiB')
+    buckets=('inventory','enabled_constant','enabled_nonconstant','enabled_constant_unknown','disabled','enablement_unknown')
+    def empty():return {k:{'entries':0,'characters':0,'utf8_bytes':0} for k in buckets}
+    totals=empty();books=[];keys={};texts={};hashes={}
+    for name,payload in sources.items():
+        report=inspect_json(payload)
+        if report['errors']:
+            raise ValueError('Source preflight failed for '+name+': '+report['errors'][0]['path']+' '+report['errors'][0]['reason'])
+        x=_load(payload);fmt=report['format'];world=fmt=='st-world-info'
+        if world or fmt=='character-book-unspecified':book=x;path=''
+        elif fmt=='lorebook-v3':book=x['data'];path='/data'
+        elif fmt in ('ccv2','ccv3') and 'character_book' in x['data']:book=x['data']['character_book'];path='/data/character_book'
+        else:raise ValueError('No supported lorebook in '+name)
+        volumes=empty();review_entries=0;entry_path=_ptr(path,'entries')
+        rows=book['entries'].items() if world else enumerate(book['entries'])
+        for i,e in rows:
+            flag='disable' if world else 'enabled'
+            if flag not in e:state='enablement_unknown'
+            elif e[flag]==world:state='disabled'
+            elif 'constant' not in e:state='enabled_constant_unknown'
+            else:state='enabled_constant' if e['constant'] else 'enabled_nonconstant'
+            content=e['content'];size={'entries':1,'characters':len(content),'utf8_bytes':len(content.encode('utf-8'))}
+            for k in ('inventory',state):
+                for metric,value in size.items():volumes[k][metric]+=value;totals[k][metric]+=value
+            occurrence={'book':name,'path':_ptr(entry_path,i),'state':state,'characters':size['characters']}
+            texts.setdefault(content,[]).append(occurrence)
+            primary=e['key' if world else 'keys']
+            mode_review=any(k in e and e[k] is not False for k in ('useRegex','use_regex'))
+            special=lambda k:not k.strip() or k.lstrip().startswith('/') or '{{' in k or '}}' in k
+            if mode_review or any(special(k) for k in primary):review_entries+=1
+            if not mode_review:
+                for k in dict.fromkeys(primary):
+                    if not special(k):keys.setdefault(k,[]).append(occurrence)
+        hashes.setdefault(report['raw_sha256'],[]).append(name)
+        books.append({'book':name,'format':fmt,'raw_sha256':report['raw_sha256'],'book_path':path,'volume':volumes,'primary_key_review_entries':review_entries,'review_path_count':len(report['review_paths'])})
+    return {'scope':'Original lore content only; explicit flags, not host defaults. Exact non-special primary-key strings are overlap hints, not matching or activation. No alias double counting, implicit deduplication, tokenization, budget or prompt assembly.',
+            'books':books,'totals':totals,'distinct_literal_keys':len(keys),
+            'shared_literal_keys':[{'key':k,'occurrences':v} for k,v in sorted(keys.items()) if len({o['book'] for o in v})>1],
+            'duplicate_content':[{'content_sha256':_hash(k.encode('utf-8')),'occurrences':v} for k,v in texts.items() if len(v)>1],
+            'duplicate_sources':[{'raw_sha256':k,'books':v} for k,v in hashes.items() if len(v)>1],
+            'activation':None,'token_count':None,'native_verified':False}

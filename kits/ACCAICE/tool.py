@@ -3,6 +3,7 @@ from pathlib import Path
 from trace_audit import audit_trace,compare_traces,read_long_trace,read_long_comparison
 from native import new_draft,validate_draft
 from json_io import strict_load
+from tavern_interchange import lore_inventory, MAX_BYTES
 from review_metrics import scorecard
 from evidence_review import checklist, evidence_review
 from canon_review import review_canon
@@ -15,15 +16,24 @@ def own(d):
  return d
 def run():
  p=argparse.ArgumentParser(description=PLATFORM+' editorial authoring, no native import');s=p.add_subparsers(dest='cmd',required=True);s.add_parser('version');q=s.add_parser('review-checklist');q.add_argument('kind')
- for name in ('trace-audit','trace-compare','trace-long','trace-long-compare','audit','build','scorecard','compare','canon-review','evidence-review'):
+ for name in ('trace-audit','trace-compare','trace-long','trace-long-compare','audit','build','scorecard','compare','canon-review','evidence-review','lore-volume'):
   q=s.add_parser(name);q.add_argument('input',type=Path);q.add_argument('--output',type=Path)
   if name=='compare':q.add_argument('other',type=Path)
+  if name=='lore-volume':q.add_argument('--also-book',type=Path,action='append',default=[],help='Additional explicitly selected portable JSON book')
  a=p.parse_args()
  try:
   if a.cmd=='version':r={'version':VERSION,'platform':PLATFORM}
   elif a.cmd=='review-checklist':r=checklist(a.kind)
   elif a.cmd in ('trace-long','trace-long-compare'):
    r=(read_long_trace if a.cmd=='trace-long' else read_long_comparison)(a.input)
+   if a.output:
+    with a.output.open('x',encoding='utf-8') as f:json.dump(r,f,ensure_ascii=False,indent=2,allow_nan=False)
+  elif a.cmd=='lore-volume':
+   paths=[a.input,*a.also_book]
+   if len(paths)>128 or len({p.resolve() for p in paths})!=len(paths):raise ValueError('Expected at most 128 distinct source paths')
+   sizes=[p.stat().st_size for p in paths]
+   if any(n>MAX_BYTES for n in sizes) or sum(sizes)>64*1024*1024:raise ValueError('Local lore-volume input limit exceeded')
+   r=lore_inventory({str(p):p.read_bytes() for p in paths})
    if a.output:
     with a.output.open('x',encoding='utf-8') as f:json.dump(r,f,ensure_ascii=False,indent=2,allow_nan=False)
   else:

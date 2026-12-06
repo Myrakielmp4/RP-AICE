@@ -1,4 +1,4 @@
-# ACCAICE V 0.21.6.2026.12.06 — AICharacterCards
+# ACCAICE V 0.22.0.2026.12.06 — AICharacterCards
 
 **Final package completeness:** derive an independent checklist from the request, original and native route; compare all required fields, variants, links and assets against the actual delivered files or inline fields. Read back the final ZIP/folder and reviewed bytes where available; missing or unresolved items prevent complete delivery claims. See `skills/INFORMATION_CONSERVATION.md`. Manual equivalent if tools unavailable. No native QA annex.
 
@@ -109,3 +109,13 @@ For an ordinary same-format character text revision, do not erase a previously n
 ## Optional community lorebooks
 
 See the [pinned community library](../../docs/COMMUNITY_LIBRARY.md) and its [inventory](../../docs/COMMUNITY_LIBRARY.json). The audited AICharacterCards snapshot contains 15 World Info-shaped files with 1,003 entries: ten plain books (779 entries) and five hybrid books (224 entries). The hybrid identity, primary/secondary keyword and enabled/disabled aliases agree in all 224 entries; priority and insertion order are independently reviewed. All 1,003 texts and primary and secondary key arrays have a matching counterpart in SillyTavern, subject to the unique content-based remapping in Combat (32 reallocated UIDs, 32 changed positions and five changed orders). Do not interpret that content check as activation parity. The local preflight now flags contradictory aliases without modifying any original data. No deterministic script engine equivalence, native upload test or automatic publication is claimed.
+
+## Portable lore selected-scope inventory (V 0.22.0.2026.12.06)
+
+For contextual review of selected portable lore resources, inventory actual original JSON carriers with their own preflight and source digests. Count Content text once per serialized entry (not once per alias); keep each book and local entry path distinct. Explicit enabled/disabled and constant/nonconstant flags describe the source, not native activation or a confirmed default. Missing primary flags remain unknown; do not infer them from unpaired hybrid aliases. Review shared exact non-special primary-key strings and duplicate content as potential overlap, never proof of coactivation or a reason to delete necessary context. Regex-mode and special keys need destination-specific review. Use the optional `python tool.py lore-volume BOOK.json --also-book OTHER.json` for source volumes and overlap; repeat the option for selected books. The report has `activation:null`, `token_count:null` and `native_verified:false`. Compare actual import associations, effective prompt, matching settings, budgets and behavior separately for each downstream application, with the context ledger. A catalog link, catalog estimate, or file size does not establish injection or free-plan fit. Work directly in chat if tooling is unavailable.
+
+```sh
+python tool.py lore-volume species.json --also-book worlds.json --output report.json
+```
+
+Supported JSON sources: World Info-shaped object, raw Character Book (edition unresolved), explicit V3 lorebook wrapper and embedded CCv2/CCv3 book. Existing source preflight must pass; a card without an embedded book is refused. No AICC-native carrier parser, PNG extraction, retrieval prediction, automatic rewrite or publication. Output is optional review evidence, not an import file. The report partitions inventory by explicit enablement/constant flags, preserves exact key strings, and flags identical complete texts or source bytes without deduplication. Local input bounds (128 sources, 8 MiB each, 64 MiB aggregate, existing 4,096 entries per book) are helper limits, not platform limits.

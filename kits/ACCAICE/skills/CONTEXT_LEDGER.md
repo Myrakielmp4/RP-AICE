@@ -33,3 +33,7 @@ Distribution is not inference: calculate each intended destination separately, i
 
 
 For placement and before/after optimization, consult `skills/CONTEXT_PLACEMENT.md`. Do not infer preserved behavior from a smaller arithmetic result.
+
+## Portable lore selected-scope inventory (2026-12-06)
+
+For contextual review of selected portable lore resources, inventory actual original JSON carriers with their own preflight and source digests. Count Content text once per serialized entry (not once per alias); keep each book and local entry path distinct. Explicit enabled/disabled and constant/nonconstant flags describe the source, not native activation or a confirmed default. Missing primary flags remain unknown; do not infer them from unpaired hybrid aliases. Review shared exact non-special primary-key strings and duplicate content as potential overlap, never proof of coactivation or a reason to delete necessary context. Regex-mode and special keys need destination-specific review. Use the optional `python tool.py lore-volume BOOK.json --also-book OTHER.json` for source volumes and overlap; repeat the option for selected books. The report has `activation:null`, `token_count:null` and `native_verified:false`. Compare actual import associations, effective prompt, matching settings, budgets and behavior separately for each downstream application, with the context ledger. A catalog link, catalog estimate, or file size does not establish injection or free-plan fit. Work directly in chat if tooling is unavailable.

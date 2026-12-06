@@ -1,3 +1,7 @@
+# V 0.22.0.2026.12.06 — Portable lore scope inventory
+
+- Extend the existing Tavern preflight workflow with a read-only inventory of explicitly selected books. Count original text once per entry; preserve local paths, digests and unknown flags. Report exact primary-key overlap and duplicate candidates without deduplication or activation assumptions. Add optional CLI route and regressions. No native export, conversion, score or runtime change.
+
 # V 0.21.6.2026.12.06 — Community World Info alias safety
 
 - Audit the pinned 15-book AICharacterCards corpus, document hybrid World Info carriers and cross-version identity remapping. Detect contradictory or malformed id/uid, primary and secondary key and activation aliases in local preflight. Preserve independent ordering metadata and all original bytes. Refresh catalog-format evidence; no new native upload, conversion or runtime support.
