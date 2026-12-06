@@ -4,6 +4,7 @@ import hashlib
 import re
 from .editor import issue
 from .native import audit_native
+from .structure import kind
 
 
 def _audit(data):
@@ -20,6 +21,40 @@ def _norm(text, row):
     return text if row.get('caseSensitive') is True else text.casefold()
 
 
+def _content_volume(texts):
+    points=units=size=0
+    for value in texts:
+        points+=len(value);units+=len(value.encode('utf-16-le',errors='surrogatepass'))//2
+        if size is not None:
+            try:size+=len(value.encode('utf-8'))
+            except UnicodeEncodeError:size=None
+    return {'code_points':points,'utf16_units':units,'utf8_bytes':size}
+
+
+def _context_inventory(data):
+    # Reuse the maintenance workflow's observed Write/Script classifier.
+    groups={'write':[],'script':[],'unknown_kind':[]}
+    for row in data['entries']:groups[kind(row) or 'unknown_kind'].append(row)
+    result={}
+    for name,rows in groups.items():
+        enabled={'enabled':[],'disabled':[],'unspecified':[]}
+        for row in rows:
+            state='enabled' if row.get('enabled') is True else 'disabled' if row.get('enabled') is False else 'unspecified'
+            enabled[state].append(row)
+        result[name]={'entries':len(rows),'enablement':{k:len(v) for k,v in enabled.items()},
+                      'content':_content_volume(r['content'] for r in rows),
+                      'content_by_enablement':{k:_content_volume(r['content'] for r in v) for k,v in enabled.items()},
+                      'enabled_constant_entries':sum(r.get('activation')=='constant' for r in enabled['enabled']),
+                      'unspecified_constant_entries':sum(r.get('activation')=='constant' for r in enabled['unspecified'])}
+    result['script'].update(source_utf8_bytes=_content_volume(r['scriptSource'] for r in groups['script'])['utf8_bytes'],
+                            output_utf8_bytes=None,state_utf8_bytes=None)
+    budget=data.get('token_budget')
+    result['token_budget']={'status':'absent' if 'token_budget' not in data else 'null' if budget is None else 'declared','value':budget}
+    result['actual_injected_tokens']=None
+    result['scope']='Stored source text and explicit metadata only; unknown kind/enablement stays unresolved. Script content, source, return text and state are separate. No runtime budget or activation inferred. UTF-8 bytes null for unencodable strings.'
+    return result
+
+
 def review_lorebook(data):
     result = _audit(data)
     if result['status'] == 'blocked': return result
@@ -32,14 +67,16 @@ def review_lorebook(data):
         chars += len(content); units += len(content.encode('utf-16-le',errors='surrogatepass'))//2
         identities[_identity(row)].append(i)
         if not title.strip(): warn('empty_title',p+'.title','Review identification of entry.')
-        if row.get('contentKind')=='script':
-            pass # empty content is native for script entries
+        entry_kind=kind(row)
+        if entry_kind=='script':
+            if content!='':warn('script_content_unexpected',p+'.content','Captured Script entries have empty content; preserve and inspect unexpected text separately.')
+        elif entry_kind is None:warn('entry_kind_unverified',p+'.contentKind','Unrecognized entry representation; do not treat as Write or Script without source evidence.')
         elif not content.strip(): warn('empty_content',p+'.content','No lore content; confirm intentional.')
         else: contents[hashlib.sha256(content.encode('utf-8',errors='surrogatepass')).digest()].append(i)
-        if re.search(r'(?im)^\s*```(?:js|javascript|ts|typescript)\b|\bfunction\s+run\s*\(',content):
+        if entry_kind=='write' and re.search(r'(?im)^\s*```(?:js|javascript|ts|typescript)\b|\bfunction\s+run\s*\(',content):
             warn('write_code_candidate',p+'.content','Check whether this is documentation or code intended for Scripts; Write is not an execution surface.')
         primary = row.get('keys',[])
-        if not primary and not (row.get('contentKind')=='script' and row.get('activation')=='constant'): warn('no_primary_keys',p+'.keys','Check intended retrieval strategy; no assumption about activation mode.')
+        if not primary and entry_kind is not None and row.get('activation')!='constant': warn('no_primary_keys',p+'.keys','Check intended retrieval strategy; no assumption about activation mode.')
         sec = row.get('secondary') or {}
         groups = [('keys',primary)]+[(f'secondary.{k}',sec.get(k,[])) for k in ('any','all','none','notAll')]
         for field,items in groups:
@@ -65,7 +102,9 @@ def review_lorebook(data):
         if len(group)>1:warn('duplicate_content',f'entries.{group[0]}.content',f'{len(group)} entries have identical nonempty text; may be intentional conditional variants.')
     shared=sorted((sorted(v) for v in keys.values() if len(v)>1),key=lambda v:(-len(v),v))
     for group in shared[:25]:warn('shared_key',f'entries.{group[0]}.keys',f'{len(group)} enabled or unspecified entries share a case-folded primary literal; inspect overlap, not confirmed activation.')
-    if max(chars,units)>1000000:warn('write_counter_candidate','entries','Content-only count exceeds reported Write counter; live counting method and import limit unverified.')
+    result['context_inventory']=_context_inventory(data)
+    write=result['context_inventory']['write']['content']
+    if max(write['code_points'],write['utf16_units'])>1000000:warn('write_counter_candidate','entries','Write content-only count exceeds reported Write counter; live counting method and import limit unverified.')
     result['lorebook_summary']={'entries':len(rows),'script_entries':sum(r.get('contentKind')=='script' for r in rows),'enabled_explicit_false':sum(r.get('enabled') is False for r in rows),'content_code_points':chars,'content_utf16_units':units,'activation_values':dict(Counter(str(r.get('activation')) for r in rows)), 'shared_literal_groups':len(shared),'largest_shared_literal_group':max(map(len,shared),default=0),'shared_group_examples':shared[:25]}
     result['scope']='offline editorial review; no runtime activation, token count or automatic score'
     return result
@@ -120,4 +159,24 @@ def probe_lorebook(data, text):
                 match=re.search(r'(?<!\w)'+re.escape(needle)+r'(?!\w)',hay) is not None
             else:match=needle in hay
             if match:candidates.append(i);break
-    return {'status':'reviewable','native_validated':False,'scope':'local literal primary-key probe only; not activation. Ignores secondary keys, probability, activation mode, recursion, timing, groups, history, budget and ranking. Python Unicode boundaries may differ from client.', 'literal_candidates':candidates,'not_evaluated':skipped,'findings':result['findings']}
+    # Keep the legacy literal result intact. The separate contextual view
+    # includes declared constants and leaves all potentially enabled Script
+    # outputs unresolved, even if no literal key matched.
+    context={'write_literal_indices':[],'write_constant_indices':[],'write_not_evaluated_indices':[],
+             'script_review_indices':[],'unknown_kind_indices':[],'enablement_unspecified_indices':[]}
+    candidate_set=set(candidates);skipped_set=set(skipped)
+    for i,row in enumerate(data['entries']):
+        if row.get('enabled') is False:continue
+        if row.get('enabled') is not True:context['enablement_unspecified_indices'].append(i)
+        k=kind(row)
+        if k=='script':context['script_review_indices'].append(i)
+        elif k is None:context['unknown_kind_indices'].append(i)
+        elif row.get('activation')=='constant':context['write_constant_indices'].append(i)
+        elif i in skipped_set:context['write_not_evaluated_indices'].append(i)
+        elif i in candidate_set:context['write_literal_indices'].append(i)
+    write_indices=context['write_constant_indices']+context['write_literal_indices']
+    context['write_candidate_content']=_content_volume(data['entries'][i]['content'] for i in write_indices)
+    context['actual_injected_tokens']=None
+    context['script_output_utf8_bytes']=None
+    context['scope']='Declared constant Write entries and literal Write matches, without double counting. Unknown enablement is flagged, not treated as confirmed active. All non-explicitly-disabled Scripts require separate output/state evidence. Other activation modes, semantic matches, filters and budgets remain unverified.'
+    return {'status':'reviewable','native_validated':False,'scope':'local literal primary-key probe only; not activation. Ignores secondary keys, probability, activation mode, recursion, timing, groups, history, budget and ranking. Python Unicode boundaries may differ from client.', 'literal_candidates':candidates,'not_evaluated':skipped,'context_candidates':context,'findings':result['findings']}

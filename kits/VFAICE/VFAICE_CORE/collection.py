@@ -5,6 +5,8 @@ import json
 import unicodedata
 from .native import audit_native, SCHEMAS
 from .editor import issue
+from .structure import kind as lore_kind
+from .lorebook_workflow import _context_inventory
 
 SCHEMA='vfaice.collection/v1'
 KINDS={s:s.removeprefix('vflip_').removesuffix('_v1') for s in SCHEMAS}
@@ -16,7 +18,7 @@ def audit_collection(plan):
     findings=[]; inventory=[]; links=[]; counts=Counter(); names=defaultdict(list); hashes=defaultdict(list); content=defaultdict(list); ids=defaultdict(list); local={}; external=set(); refs=[]; deps={}
     def add(code,path,severity='warning',message=''):findings.append(issue(code,path,severity,message))
     def finish():
-        return {'status':'blocked' if any(f['severity']=='blocking' for f in findings) else 'reviewable','native_validated':False,'scope':'supplied packages and declared identity only; no remote lookup or deletion','counts':{k:counts[k] for k in ('resources','characters','worlds','personas','lorebooks','resolved_links','external_links','unresolved_links','ambiguous_links','compact_cast_without_id','write_entries','script_entries')},'resources':inventory,'links':links,'findings':findings}
+        return {'status':'blocked' if any(f['severity']=='blocking' for f in findings) else 'reviewable','native_validated':False,'scope':'supplied packages and declared identity only; no remote lookup or deletion','counts':{k:counts[k] for k in ('resources','characters','worlds','personas','lorebooks','resolved_links','external_links','unresolved_links','ambiguous_links','compact_cast_without_id','write_entries','script_entries','unknown_lore_entries')},'resources':inventory,'links':links,'findings':findings}
     if not isinstance(plan,dict) or plan.get('schema')!=SCHEMA or not isinstance(plan.get('resources'),list):
         add('collection_schema','$','blocking','Expected internal collection manifest.');return finish()
     ext=plan.get('external',[])
@@ -76,10 +78,13 @@ def audit_collection(plan):
                     if not v.get('existingAvatarId'):counts['compact_cast_without_id']+=1
                     else:ref('character',v['existingAvatarId'],p+f'.package.world.cast.{j}.existingAvatarId')
         if kind=='lorebook' and isinstance(body.get('entries'),list):
+            if result['status']!='blocked':inventory[-1]['context_inventory']=_context_inventory(body)
             for j,e in enumerate(body['entries']):
                 if not isinstance(e,dict):continue
-                script=e.get('contentKind')=='script';mode='script' if script else 'write';counts[mode+'_entries']+=1
-                value=e.get('scriptSource' if script else 'content')
+                mode=lore_kind(e)
+                if mode is None:counts['unknown_lore_entries']+=1;continue
+                counts[mode+'_entries']+=1
+                value=e.get('scriptSource' if mode=='script' else 'content')
                 if valid_text(value):content[(mode,digest(value))].append(p+f'.package.entries.{j}')
     for group in hashes.values():
         for p in group[1:]:add('duplicate_package',p,message='Identical canonical JSON; keep versions and identities until reviewed.')

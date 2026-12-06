@@ -1,3 +1,7 @@
+# V 0.48.0.2026.12.06 — Mixed lorebook context review
+
+- Correct constant Write/no-key warnings and isolate the reported Write counter from unexpected Script content. Reuse the existing maintenance classifier for Write, Script and unknown kinds. Extend the existing single-book, collection and literal-probe reviews with distinct stored content/source, declared budget metadata, enablement and lexical/constant candidates. No change to native source, scripts, scoring, state model, actual execution or required dependencies.
+
 # V 0.47.5.2026.12.06 — Community composition evidence and state scope
 
 - Synchronize optional community reference with the pinned 101-file release. Add an advisory when independent Script entries own mutable state; distinguish documented entry-local scope from verified hosted behavior. Preserve all native fields, scoring weights, existing state owners and calculators. Ten new focused tests; no new runtime, required dependency, or game engine.
