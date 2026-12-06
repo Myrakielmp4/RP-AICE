@@ -6,14 +6,14 @@ from review_metrics import scorecard
 from evidence_review import checklist,evidence_review
 from canon_review import review_canon
 from scylla_contract import create_card,validate_world,validate_card,MAX_BYTES
-from deep import audit_card,audit_world,simulate,compare_lore,test_lore,audit_pipeline,context_budget,audit_bundle,compare_card
-VERSION='0.22.4.2026.12.02'
+from deep import build_embedded_card,audit_card,audit_world,simulate,compare_lore,test_lore,audit_pipeline,context_budget,audit_bundle,compare_card
+VERSION='0.23.0.2026.12.06'
 PLATFORM='ScyllaChat'
 PLATFORM_REVIEW=['Review Lua and JavaScript trigger permissions without running imported scripts.', 'Review lore timing, recursion, context sources and preset order.', 'Verify the target card version, asset references and greeting selection independently.']
 def run():
  p=argparse.ArgumentParser(description=PLATFORM+' offline authoring; not a native runtime')
  s=p.add_subparsers(dest='cmd',required=True);s.add_parser('version');s.add_parser('review-checklist').add_argument('kind')
- for name in ('trace-audit','trace-compare','trace-long','trace-long-compare','audit','build','scorecard','compare','canon-review','evidence-review','build-card','audit-card','build-world','audit-world','simulate-lore','compare-lore','test-lore','audit-pipeline','context-budget','audit-bundle','compare-card'):
+ for name in ('trace-audit','trace-compare','trace-long','trace-long-compare','audit','build','scorecard','compare','canon-review','evidence-review','build-card','build-embedded-card','audit-card','build-world','audit-world','simulate-lore','compare-lore','test-lore','audit-pipeline','context-budget','audit-bundle','compare-card'):
   q=s.add_parser(name);q.add_argument('input',type=Path);q.add_argument('--output',type=Path)
   if name=='compare':q.add_argument('other',type=Path)
  a=p.parse_args()
@@ -40,6 +40,7 @@ def run():
     x=validate(data)['data'];y=validate(strict_load(a.other.read_text(encoding='utf-8-sig')))['data'];r={'same':x==y,'changed_fields':sorted(k for k in x if x[k]!=y[k]),'native_verified':False}
    elif a.cmd=='scorecard':r=scorecard(**data)
    elif a.cmd=='build-card':r=create_card(**data)
+   elif a.cmd=='build-embedded-card':r=build_embedded_card(data)
    else:r={'audit-card':audit_card,'build-world':validate_world,'audit-world':audit_world,'simulate-lore':simulate,'compare-lore':compare_lore,'test-lore':test_lore,'audit-pipeline':audit_pipeline,'context-budget':context_budget,'audit-bundle':audit_bundle,'compare-card':compare_card}[a.cmd](data)
    if a.output:
     with a.output.open('x',encoding='utf-8') as f:json.dump(r,f,ensure_ascii=False,indent=2,allow_nan=False)

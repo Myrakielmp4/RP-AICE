@@ -135,9 +135,9 @@
     "manifest_sha256": "6704229c491127006ae5f35be1cd90f9d444cbc3d7ff2d480b75f641002c674b"
   },
   "SCYAICE": {
-    "version": "V 0.22.4.2026.12.02",
+    "version": "V 0.23.0.2026.12.06",
     "members": 146,
-    "manifest_sha256": "d4220633a9a67b271421525f99015d5d61258324740ba2f56ac4144e35878f4a"
+    "manifest_sha256": "004586cd090d489dacc376e43d390da9a1de09ecd999f0f2cf9acbd7694be447"
   },
   "SPAICE": {
     "version": "V 0.78.0.2026.12.06",

@@ -1,3 +1,7 @@
+# V 0.23.0.2026.12.06 — Embedded character lore and context scope
+
+- RED: [Actions 47694385783](https://github.com/Myrakielmp4/RP-AICE/actions/runs/47694385783): 614 discovered, 1 failure, 7 errors, zero skipped; eight new gaps reproduced, compatibility control and 605 prior tests passed. Corrected candidate requires full SCYAICE regression before publication. Official indexed Characters & chats, Lorebooks, Presets and changelog checked 2026-12-06. No actual app import, attachment, runtime, pipeline, script, tokenizer or provider test.
+
 # V 0.22.4.2026.12.02 — Character revision conservation
 
 - Six new local regression/control tests: four failed on the original, all six pass after correction. Full local unittest discovery passed 605 tests (11.704 s). Existing native formats, scoring, extensions and lore retention preserved. Official character field documentation refreshed on 2026-12-02; no native import, LLM or full policy/free-entitlement validation.

@@ -1,4 +1,4 @@
-# SCYAICE V 0.22.4.2026.12.02 — ScyllaChat
+# SCYAICE V 0.23.0.2026.12.06 — ScyllaChat
 
 **Final package completeness:** derive an independent checklist from the request, original and native route; compare all required fields, variants, links and assets against the actual delivered files or inline fields. Read back the final ZIP/folder and reviewed bytes where available; missing or unresolved items prevent complete delivery claims. See `skills/INFORMATION_CONSERVATION.md`. Manual equivalent if tools unavailable. No native QA annex.
 
@@ -101,3 +101,7 @@ For mechanics design, correction and regression, apply `skills/MECHANICS_LIFECYC
 
 ## Universe and roster maintenance
 For multi-content creation, correction, consolidation or maintenance, apply `skills/UNIVERSE_MAINTENANCE.md` with the existing source-bound graph, revision, context and mechanics skills. The optional `universe_maintenance.py` compares supplied inventories and reports transitive impacts, scoped fact and duplicate candidates, and affected profiles. It never rewrites or merges resources. Inventory card editions, lorebooks, presets, pipeline stages, script sources and permissions with explicit links. Compare actual stage input/output projections separately, preserve private persona and chat state, never infer coactivation or script execution. Review affected stage dependencies without executing imported scripts or requiring extra paid calls. Recheck native formats, current free-only/guidelines and behavior before delivery.
+
+## Embedded character lore — V 0.23.0.2026.12.06
+
+Optional `build-embedded-card` emits a bounded V2 card with `data.character_book`, preserving source order and supported controls. Existing text-only V2/V3 and standalone World Info routes are unchanged. `audit-card`, `audit-bundle` and `compare-card` now cover this local embedded profile, scope and preset wrapping review. See `references/SCYLLA_RUNTIME.md` and `references/PRODUCTION_EXAMPLE.md`. No native activation or import guarantee; the conversational route needs no CLI.

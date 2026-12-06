@@ -1,3 +1,7 @@
+# V 0.23.0.2026.12.06 — Embedded character lore and context scope
+
+- Add a bounded V2 character-book authoring route alongside existing text-only V2/V3 and World Info builders, retaining explicit settings, entry order, flags and before/after-character positions. Reject unsupported controls instead of stripping them; do not modify the shared Bridge contract. Audit embedded books, system-prompt wrapping, independent World Info and potential cross-resource repetition without inferring coactivation. Review private markers in nested shareable lore fields, including disabled rows. Distinguish exact and normalized-only body/opening matches, inventory stored and locally selected/omitted/disabled body lengths, and compare embedded book changes. Nine regression cases; no new native engine or required dependency.
+
 # V 0.22.4.2026.12.02 — Character revision conservation
 
 - Prevent accidental removal of populated identity, opening and entire character core in source-bound text revisions. Retain valid redistribution and incomplete draft repair, with opaque extensions and lore untouched. Clarify native optional fields versus local authoring criteria; no native contract or scoring changes.
