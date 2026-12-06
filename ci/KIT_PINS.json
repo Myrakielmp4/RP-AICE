@@ -75,9 +75,9 @@
     "manifest_sha256": "818299b10666343dd9447a101dfd489b955b4d1d091cf1c4e71b3ce07b0a1db4"
   },
   "DGAICE": {
-    "version": "V 0.22.4.2026.12.02",
+    "version": "V 0.23.0.2026.12.06",
     "members": 140,
-    "manifest_sha256": "43854cd098a815eae15f052d1ea179f9af258fc8a57aca3620fcf71922751eb2"
+    "manifest_sha256": "7141e2024e5e49bda8bb68620d7da5d02288e31fcedfa66c0c3fcd74af92303e"
   },
   "ERAICE": {
     "version": "V 0.23.0.2026.12.06",

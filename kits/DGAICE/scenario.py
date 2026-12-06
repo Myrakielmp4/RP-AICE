@@ -60,8 +60,18 @@ def structure(q):
         check(len(rows)==len(src),'Explicit mapping required for every '+group+' entry')
         out[group]=[]
         for row,content in zip(rows,src):
-            obj(row,('id','description','kind','speaker','visibility','sticky'),group+' mapping')
-            out[group].append({'id':row['id'],'description':row['description'],'interactions':[{k:v for k,v in row.items() if k not in ('id','description')}|{'text':content}]})
+            if isinstance(row,dict) and 'interactions' in row:
+                obj(row,('id','description','interactions'),group+' mapping')
+                interactions=seq(row['interactions'],group+' interactions')
+                check(bool(interactions),'Interaction list cannot be empty')
+                for i in interactions:
+                    obj(i,('kind','speaker','visibility','sticky','text'),'interaction mapping')
+                    text(i['text'],'interaction source text')
+                check('\n'.join(i['text'] for i in interactions)==content,'Split interactions must preserve source text exactly, including order and line breaks')
+                out[group].append(deepcopy(row))
+            else:
+                obj(row,('id','description','kind','speaker','visibility','sticky'),group+' mapping')
+                out[group].append({'id':row['id'],'description':row['description'],'interactions':[{k:v for k,v in row.items() if k not in ('id','description')}|{'text':content}]})
     return validate(out)
 
 def validate(s):
@@ -114,6 +124,25 @@ def preview(s,opening):
         if i['visibility']!='hidden':player.append(deepcopy(i))
     return {'native_verified':False,'opening':opening,'selection_description':o['description'],'player':player,'model':model,'examples_are_not_events':True,'warning':'Hidden is not a publication secrecy guarantee; preview only selected opening, not full prompt.'}
 
+def interaction_volume(rows):
+    rows=list(rows)
+    return {'interactions':len(rows),'body_chars':sum(len(i['text']) for i in rows),'body_utf8_bytes':sum(len(i['text'].encode('utf-8')) for i in rows)}
+
+def context_inventory(s):
+    openings={}
+    for o in s['openings']:
+        rows=o['interactions']
+        openings[o['id']]={'stored':interaction_volume(rows),'model':interaction_volume(i for i in rows if i['visibility']!='excluded'),'player':interaction_volume(i for i in rows if i['visibility']!='hidden'),'hidden':interaction_volume(i for i in rows if i['visibility']=='hidden'),'excluded':interaction_volume(i for i in rows if i['visibility']=='excluded'),'sticky':interaction_volume(i for i in rows if i['sticky']),'selection_description_chars':len(o['description'])}
+    examples={e['id']:{**interaction_volume(e['interactions']),'description_chars':len(e['description']),'description_utf8_bytes':len(e['description'].encode('utf-8'))} for e in s['examples']}
+    return {'openings':openings,'examples':examples,'sections':{k:{'body_chars':len(v),'body_utf8_bytes':len(v.encode('utf-8'))} for k,v in s['sections'].items() if isinstance(v,str)},'elements':{e['label']:{'group':e['group'],'body_chars':len(e['text']),'body_utf8_bytes':len(e['text'].encode('utf-8'))} for e in s['elements']},'scope':'Source text volumes, not token counts or assembled native context; openings are alternatives, examples are demonstrations.'}
+
+def repetition_relationship(a,b):
+    x=a.split('/');y=b.split('/')
+    if x[0]==y[0]=='openings' and x[1]!=y[1]:return 'alternative_openings'
+    if 'examples' in (x[0],y[0]):return 'style_demonstration'
+    if 'openings' in (x[0],y[0]):return 'opening_and_other_context'
+    return 'source_overlap'
+
 def audit(s,private_markers=None):
     s=validate(s);findings=[];indexed=[];public=[]
     def add(code,path,**extra):findings.append({'code':code,'path':path,'status':'review_required',**extra})
@@ -142,15 +171,20 @@ def audit(s,private_markers=None):
                 if group=='openings' and s['behavior'] in ('take-turns','npc-only') and i['kind'] in ('instruction','narrative'):
                     # Intentionally conservative clue, not a semantic verdict.
                     if re.search(r'\b(?:you|tu|vous)\s+(?:say|said|decide|feel|think|walk|réponds|décides|ressens|pensez|décidez)\b',i['text'],re.I):add('possible-player-control',path)
-    seen={}
+    exact={};normalized={}
     for path,t in indexed:
         if path.endswith('/description') and path.startswith('openings/'):continue # user-facing selection metadata is not model prompt
         for label in sorted(set(MACRO.findall(t))):
             if label not in known:add('unresolved-label',path,label=label)
         norm=' '.join(t.casefold().split())
         if len(norm)>=8:
-            if norm in seen:add('duplicate-text',path,other=seen[norm])
-            else:seen[norm]=path
+            if t in exact:
+                other=exact[t];add('duplicate-text',path,other=other,relationship=repetition_relationship(path,other))
+            else:exact[t]=path
+            variants=normalized.setdefault(norm,{})
+            if t not in variants and variants:
+                other=next(iter(variants.values()));add('normalized-text-match',path,other=other,relationship=repetition_relationship(path,other))
+            variants.setdefault(t,path)
     # Public scenario preview exposure is unverified: distinguish visible vs potential.
     markers=[] if private_markers is None else seq(private_markers,'private markers')
     for m in markers:
@@ -159,7 +193,7 @@ def audit(s,private_markers=None):
     for path,t in indexed:
         for j,m in enumerate(markers):
             if m.casefold() in t.casefold():add('private-marker' if path in public_paths else 'potential-preview-exposure',path,marker_index=j)
-    return {'native_verified':False,'findings':findings,'finding_count':len(findings),'counts':{'elements':len(s['elements']),'openings':len(s['openings']),'examples':len(s['examples'])},'review_required':['Canon and player agency beyond heuristics','Actual publication preview (Hidden is not a secrecy guarantee)','Model behavior and context inclusion']}
+    return {'native_verified':False,'context_inventory':context_inventory(s),'findings':findings,'finding_count':len(findings),'counts':{'elements':len(s['elements']),'openings':len(s['openings']),'examples':len(s['examples'])},'review_required':['Canon and player agency beyond heuristics','Actual publication preview (Hidden is not a secrecy guarantee)','Model behavior and context inclusion']}
 
 def budget(s,opening,capacity,output_reserve,overhead,costs,history):
     """Measured token counts only. Local policy: fixed, examples, sticky, recent.
@@ -180,12 +214,24 @@ def budget(s,opening,capacity,output_reserve,overhead,costs,history):
     for key,n in ordered:
         if not overflow and n<=left:chosen.append(key);left-=n
         else:omitted.append(key)
-    return {'native_verified':False,'policy':'local whole-item priority: fixed, examples in order, sticky, newest history; not native context algorithm','selected':chosen,'omitted':omitted,'remaining':left,'fixed_overflow':overflow,'capacity':c,'fixed':fixed,'output_reserve':out,'overhead':over,'warnings':['Excluded interactions and opening descriptions not counted. Example descriptions must be included in measured example cost.','Sticky is priority, not guaranteed retention. Fixed context overflow requires manual reduction.']}
+    omitted_set=set(omitted);sticky_keys={k for k,_ in early+hs};example_keys={k for k,_ in ex}
+    return {'complete_prompt_budget':False,'omitted_sticky':[k for k in omitted if k in sticky_keys],'omitted_examples':[k for k in omitted if k in example_keys],'selected_token_cost':sum(n for k,n in ordered if k not in omitted_set),'omitted_token_cost':sum(n for k,n in ordered if k in omitted_set),'native_verified':False,'policy':'local whole-item priority: fixed, examples in order, sticky, newest history; not native context algorithm','selected':chosen,'omitted':omitted,'remaining':left,'fixed_overflow':overflow,'capacity':c,'fixed':fixed,'output_reserve':out,'overhead':over,'warnings':['Excluded interactions and opening descriptions not counted. Example descriptions must be included in measured example cost.','Sticky is priority, not guaranteed retention. Fixed context overflow requires manual reduction.']}
 
 def compare(a,b):
     a=validate(a);b=validate(b);r={'native_verified':False,'changed_sections':sorted(k for k in set(a['sections'])|set(b['sections']) if a['sections'].get(k)!=b['sections'].get(k)),'review_metadata_changed':a['review_only']!=b['review_only'],'behavior_changed':any(a[k]!=b[k] for k in ('behavior','player_label','narrative_enabled'))}
     for group,key in [('elements','label'),('openings','id'),('examples','id')]:
         x={e[key]:e for e in a[group]};y={e[key]:e for e in b[group]};r['changed_'+group]=sorted(k for k in x.keys()&y.keys() if x[k]!=y[k]);r['added_'+group]=sorted(y.keys()-x.keys());r['removed_'+group]=sorted(x.keys()-y.keys());r[{'elements':'element','openings':'opening','examples':'example'}[group]+'_order_changed']=list(x)!=list(y)
+        detail={}
+        for k in r['changed_'+group]:
+            fields=sorted(f for f in x[k] if x[k][f]!=y[k][f]);entry={'fields':fields}
+            if group!='elements':
+                old=x[k]['interactions'];new=y[k]['interactions']
+                entry['changed_interactions']={str(i):sorted(f for f in u if u[f]!=v[f]) for i,(u,v) in enumerate(zip(old,new)) if u!=v}
+                entry['added_interaction_positions']=list(range(len(old),len(new)))
+                entry['removed_interaction_positions']=list(range(len(new),len(old)))
+                entry['interaction_comparison']='Positional comparison; insertion, deletion and reordering can shift subsequent positions.'
+            detail[k]=entry
+        r[{'elements':'element','openings':'opening','examples':'example'}[group]+'_changes']=detail
     return r
 
 def test_cases(s,cases):

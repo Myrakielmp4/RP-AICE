@@ -1,3 +1,7 @@
+# V 0.23.0.2026.12.06 — Structured interaction conservation and context review
+
+- Extend the existing structure-draft mapping with ordered interactions for each opening or example, requiring exact source reconstruction with newline separators; legacy single-interaction mapping remains valid. Preserve speakers, visibility, sticky flags, descriptions, alternative starts and review metadata. Reject reordered or lost source text and protected player speech in strict roleplay. Distinguish exact body repetitions from normalized-only matches and identify alternative-opening/style-demonstration relationships. Report body volumes by selected opening visibility and example, and changed fields and interaction positions independently of resource order. Report omitted sticky items and examples, and selected/omitted declared token costs without certifying full prompt fit. Nine synthetic regression cases; existing editor delivery, local budget policy and rubric preserved.
+
 # V 0.22.4.2026.12.02 — Native content delivery correction
 
 - A DreamGen scenario with a nonblank Setting and a playable opening can be delivered without Plot or a predefined Cast. Do not fabricate plot or cast solely to satisfy the worksheet. A blank setting is not sufficient. Preserve the selected mode and explicit opening speaker mappings. See https://v2.dreamgen.com/docs/scenario-editor (consulted 2026-12-02).

@@ -19,3 +19,8 @@ No actual platform import or runtime test. Worksheet field names and required fi
 The structured scenario validator implements a local editorial profile. It does not claim exact native JSON serialization, native label restrictions, retrieval/packing priority or runtime equivalence. No account or native test was performed. See SCENARIO_WORKFLOW.md for the documented/local distinction.
 
 A DreamGen scenario with a nonblank Setting and a playable opening can be delivered without Plot or a predefined Cast. Do not fabricate plot or cast solely to satisfy the worksheet. A blank setting is not sufficient. Preserve the selected mode and explicit opening speaker mappings. See https://v2.dreamgen.com/docs/scenario-editor (consulted 2026-12-02).
+
+
+## 2026-12-06 — Scenario Editor and roleplay guide recheck
+
+Opened official [Scenario Editor](https://v2.dreamgen.com/docs/scenario-editor) and [How to Role-Play](https://v2.dreamgen.com/docs/how-to-role-play). Confirmed optional plot and other elements, ordered narrative/character/instruction interactions, Hidden/Excluded roles, Sticky retention priority, user-facing opening descriptions, model-facing example descriptions and earlier-example priority. Take-Turns detects the player turn; Spectate plays all characters; NPC Only restricts spontaneous new characters and stops at configured limits rather than detecting the player turn. Narrative toggle and per-session editable scenario copies are documented. Local role protection, labels, splitting contract and context policy remain editorial safeguards, not native restrictions or a serializer. No fixed context entitlement, account-side execution, import or complete policy verification claimed.

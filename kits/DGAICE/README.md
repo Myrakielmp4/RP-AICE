@@ -1,4 +1,4 @@
-# DGAICE V 0.22.4.2026.12.02 — DreamGen
+# DGAICE V 0.23.0.2026.12.06 — DreamGen
 
 **Final package completeness:** derive an independent checklist from the request, original and native route; compare all required fields, variants, links and assets against the actual delivered files or inline fields. Read back the final ZIP/folder and reviewed bytes where available; missing or unresolved items prevent complete delivery claims. See `skills/INFORMATION_CONSERVATION.md`. Manual equivalent if tools unavailable. No native QA annex.
 
@@ -102,3 +102,7 @@ For mechanics design, correction and regression, apply `skills/MECHANICS_LIFECYC
 For multi-content creation, correction, consolidation or maintenance, apply `skills/UNIVERSE_MAINTENANCE.md` with the existing source-bound graph, revision, context and mechanics skills. The optional `universe_maintenance.py` compares supplied inventories and reports transitive impacts, scoped fact and duplicate candidates, and affected profiles. It never rewrites or merges resources. Inventory scenario setting, character definitions, plot, style, examples and selected opening/history independently. Preserve Hidden, Excluded and Sticky distinctions and actual model-facing projections; do not promote public synopsis or excluded lore to prompt. Review dependent scenarios and independent character projections after a canon revision, without rewriting historical events or inventing a full native scenario importer. Recheck native formats, current free-only/guidelines and behavior before delivery.
 
 A DreamGen scenario with a nonblank Setting and a playable opening can be delivered without Plot or a predefined Cast. Do not fabricate plot or cast solely to satisfy the worksheet. A blank setting is not sufficient. Preserve the selected mode and explicit opening speaker mappings. See https://v2.dreamgen.com/docs/scenario-editor (consulted 2026-12-02).
+
+## Structured interaction and context review — V 0.23.0.2026.12.06
+
+The existing structure-draft route now supports ordered multi-interaction openings/examples while requiring exact reconstruction of source text. Audit separates visibility, example and duplicate scope; compare identifies changed fields and positions, and budget identifies omitted sticky items/examples. See `references/SCENARIO_WORKFLOW.md` and `skills/CONTEXT_OPTIMIZATION.md`. No native import format or runtime added.

@@ -1,3 +1,7 @@
+# V 0.23.0.2026.12.06 — Structured interaction conservation and context review
+
+- RED: original implementation plus nine synthetic cases, [Actions 47682566927](https://github.com/Myrakielmp4/RP-AICE/actions/runs/47682566927): 611 discovered, 3 failures, 5 errors, zero skipped. Eight gaps reproduced; the legacy/alternate conservation control and 602 prior tests passed. Corrected candidate requires full DGAICE regression before publication. No native DreamGen import, actual roleplay, tokenizer measurement, or free-entitlement certification.
+
 # V 0.22.4.2026.12.02 — Native content delivery correction
 
 - Two targeted cases passed after correction. Full local unittest discovery passed 602 tests. Original ZIP member inventory preserved; no new dependencies. Relevant public documentation was consulted on 2026-12-02; no native import, real model conversation, full policy or free entitlement verification performed.
