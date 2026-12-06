@@ -24,10 +24,20 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
+          ref: ${{ github.ref }}
+      - name: Verify the triggering commit
+        env:
+          EXPECTED_SHA: ${{ github.sha }}
+        run: |
+          actual="$(git rev-parse HEAD)"
+          if [ "$actual" != "$EXPECTED_SHA" ]; then
+            echo "Checked-out commit does not match the workflow event." >&2
+            exit 1
+          fi
       - run: python3 -m unittest discover -s ci -v
       - run: python3 ci/run_kits.py --integrity-only
   regression:
-    if: github.event_name == 'workflow_dispatch' && inputs.full_regression
+    if: (github.event_name == 'workflow_dispatch' && inputs.full_regression) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[full-regression]'))
     needs: integrity
     runs-on: ubuntu-latest
     timeout-minutes: 60
@@ -35,4 +45,14 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
+          ref: ${{ github.ref }}
+      - name: Verify the triggering commit
+        env:
+          EXPECTED_SHA: ${{ github.sha }}
+        run: |
+          actual="$(git rev-parse HEAD)"
+          if [ "$actual" != "$EXPECTED_SHA" ]; then
+            echo "Checked-out commit does not match the workflow event." >&2
+            exit 1
+          fi
       - run: python3 ci/run_kits.py --workers 2 --timeout 180

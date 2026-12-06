@@ -66,7 +66,7 @@ cd RP-AICE
 git sparse-checkout set kits/JAICE
 ```
 
-Replace JAICE with the specialist directory you need.
+Replace JAICE with the specialist directory you need. Git preserves exact kit bytes via `.gitattributes`; do not normalize kit line endings or regenerate manifests to compensate for a modified checkout. If an older checkout has changed line endings, use a fresh clone.
 
 ### 2. Connect your local model
 
