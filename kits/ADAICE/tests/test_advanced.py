@@ -43,3 +43,56 @@ class AdvancedTests(unittest.TestCase):
  def test_counter(self):
   js=build_counter('scene',3);self.assertIn('modifier(text)',js);self.assertNotIn('require(',js)
   with self.assertRaises(ValueError):build_counter('__proto__',3)
+
+
+class StoryCardContextReview(unittest.TestCase):
+ def test_dormant_source_revision_is_not_hidden_by_selection(self):
+  before=cards();after=copy.deepcopy(before);after[1]['description']='Private creator note';after[1]['value']='A cat wakes.'
+  r=compare_activation(before,after,['Archive'],100,[10,10],[10,10])
+  self.assertEqual(r['changed_selected'],[])
+  self.assertEqual(r['source_changed'],[1])
+  self.assertEqual(r['source_fields_changed'],{'1':['description','value']})
+ def test_dormant_source_addition_and_removal(self):
+  before=cards();after=before+[{'keys':'mountain','value':'The summit is sacred.'}]
+  r=compare_activation(before,after,['Archive'],100,[10,10],[10,10,5])
+  self.assertEqual(r['added_candidates'],[]);self.assertEqual(r['source_added'],[2])
+  r=compare_activation(after,before,['Archive'],100,[10,10,5],[10,10])
+  self.assertEqual(r['removed_candidates'],[]);self.assertEqual(r['source_removed'],[2])
+ def test_candidate_budget_and_selection_changes_separate(self):
+  r=compare_activation(cards(),cards(),['Archive','cat sleeps'],10,[10,10],[5,11])
+  self.assertEqual(r['source_changed'],[])
+  self.assertEqual(r['cost_changed'],[0,1])
+  self.assertEqual(r['added_selected'],[0]);self.assertEqual(r['removed_selected'],[1])
+  self.assertTrue(r['selection_order_changed'])
+ def test_exact_and_normalized_body_match_distinct(self):
+  c=[{'keys':'A','value':'US'},{'keys':'B','value':'us'},{'keys':'C','value':'US'}]
+  findings=audit_cards(c)['findings']
+  self.assertEqual([x['cards'] for x in findings if x['code']=='duplicate_entry'],[[0,2]])
+  self.assertEqual([x['cards'] for x in findings if x['code']=='normalized_entry_match'],[[0,1,2]])
+ def test_source_body_and_metadata_volume_distinct(self):
+  c=[{'keys':'port','value':'é','title':'É','description':'水','type':'place','useForCharacterCreation':True}]
+  v=audit_cards(c)['volume']
+  self.assertEqual(v['stored'],{'entries':1,'body_chars':1,'body_utf8_bytes':2})
+  self.assertEqual(v['metadata_chars'],{'keys':4,'title':1,'type':5,'description':1})
+  self.assertEqual(v['creator_options'],1)
+ def test_simulation_partitions_stored_body_volume(self):
+  c=[{'keys':'port','value':'é'},{'keys':'port','value':'水'},{'keys':'mountain','value':'Hill'}]
+  r=simulate(c,['port'],5,[5,6,2]);v=r['context_volume']
+  self.assertEqual(v['stored'],{'entries':3,'body_chars':6,'body_utf8_bytes':9})
+  self.assertEqual(v['candidate_bodies']['entries'],2)
+  self.assertEqual(v['selected_bodies'],{'entries':1,'body_chars':1,'body_utf8_bytes':2})
+  self.assertEqual(v['budget_excluded_bodies']['entries'],1)
+  self.assertEqual(v['untriggered_bodies']['entries'],1)
+  self.assertEqual(r['used'],5)
+ def test_full_merge_preserves_distinct_metadata_and_order(self):
+  from advanced import build_merge
+  before=cards();before[0]['description']='Creator notes';before[0]['useForCharacterCreation']=False
+  incoming=[{'keys':'mountain','value':'The summit is sacred.','title':'Summit','type':'location','description':'Choose a trail.','useForCharacterCreation':True}]
+  snapshot=copy.deepcopy((before,incoming))
+  p=plan_merge(before,incoming)
+  result=build_merge(before,incoming,p['source_sha256'],p['cards_sha256'],True,True)
+  self.assertEqual(result,before+incoming);self.assertEqual((before,incoming),snapshot)
+ def test_positional_comparison_does_not_mutate_sources(self):
+  before=cards();after=list(reversed(copy.deepcopy(before)));snapshot=copy.deepcopy((before,after))
+  compare_activation(before,after,['Archive'],100,[10,10],[10,10])
+  self.assertEqual((before,after),snapshot)
