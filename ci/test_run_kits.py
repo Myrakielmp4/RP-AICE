@@ -2,7 +2,7 @@ import hashlib
 import tempfile
 import unittest
 from pathlib import Path
-from run_kits import verify_kit, check_inventory, compare_manifests, classify
+from run_kits import verify_kit, check_inventory, compare_manifests, classify, shared_module_inventory, shared_module_report
 
 class DirectoryKitTests(unittest.TestCase):
     def setUp(self):
@@ -84,3 +84,41 @@ class RegressionResultTests(unittest.TestCase):
 
     def test_skipped_count_cannot_exceed_total(self):
         self.assertEqual(classify(0, 'Ran 2 tests in 0.1s\n\nOK (skipped=3)\n'), ('incomplete', 2, 3))
+
+
+class SharedModuleInventoryTests(unittest.TestCase):
+    def test_identical_and_divergent_variants(self):
+        inventory = shared_module_inventory({'A': {'module.py': 'x'}, 'B': {'module.py': 'x'}, 'C': {'module.py': 'y'}, 'D': {}})
+        self.assertEqual(inventory, [{'path': 'module.py', 'variants': [{'sha256': 'x', 'kits': ['A', 'B']}, {'sha256': 'y', 'kits': ['C']}], 'absent_from': ['D']}])
+
+    def test_same_bytes_at_different_paths_are_not_equated(self):
+        self.assertEqual(shared_module_inventory({'A': {'a.py': 'x'}, 'B': {'b.py': 'x'}}), [])
+
+    def test_non_python_files_excluded(self):
+        self.assertEqual(shared_module_inventory({'A': {'README.md': 'x'}, 'B': {'README.md': 'x'}}), [])
+
+    def test_inventory_order_deterministic(self):
+        a = {'A': {'z.py': 'x', 'a.py': 'y'}, 'B': {'a.py': 'z', 'z.py': 'x'}}
+        self.assertEqual(shared_module_inventory(a), shared_module_inventory(dict(reversed(list(a.items())))))
+        self.assertEqual([x['path'] for x in shared_module_inventory(a)], ['a.py', 'z.py'])
+
+    def test_report_verifies_actual_member_bytes(self):
+        with tempfile.TemporaryDirectory() as d:
+            folder = Path(d)
+            pins = {}
+            for name in ('A', 'B'):
+                root = folder / name
+                root.mkdir()
+                files = {'AGENT.md': b'agent', 'PROJECT_INSTRUCTIONS.txt': b'instructions', 'README.md': b'readme', 'VERSION.txt': b'V 0.1.0\n', 'module.py': b'raise RuntimeError("never execute during inventory")\n'}
+                manifest = ''
+                for path, data in sorted(files.items()):
+                    (root / path).write_bytes(data)
+                    manifest += f'{hashlib.sha256(data).hexdigest()}  {path}\n'
+                (root / 'MANIFEST.sha256').write_bytes(manifest.encode())
+                pins[name] = {'version': 'V 0.1.0', 'members': 6, 'manifest_sha256': hashlib.sha256(manifest.encode()).hexdigest()}
+            report = shared_module_report(folder, pins)
+            self.assertEqual(report['kits'], ['A', 'B'])
+            self.assertEqual(report['shared_paths'][0]['variants'][0]['kits'], ['A', 'B'])
+            (folder / 'B' / 'module.py').write_bytes(b'changed')
+            with self.assertRaises(ValueError):
+                shared_module_report(folder, pins)

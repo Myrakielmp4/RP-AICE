@@ -73,6 +73,31 @@ def compare_manifests(before, after):
     return [{'path': name, 'before_sha256': before.get(name), 'after_sha256': after.get(name)}
             for name in sorted(set(before) | set(after)) if before.get(name) != after.get(name)]
 
+def shared_module_inventory(manifests):
+    """Group same-path Python files by exact hash, not by presumed compatibility."""
+    paths = {}
+    for kit, manifest in sorted(manifests.items()):
+        for path, digest in manifest.items():
+            if PurePosixPath(path).suffix == '.py':
+                paths.setdefault(path, {}).setdefault(digest, []).append(kit)
+    results = []
+    for path, variants in sorted(paths.items()):
+        present = {kit for kits in variants.values() for kit in kits}
+        if len(present) < 2:
+            continue
+        results.append({'path': path,
+                        'variants': [{'sha256': digest, 'kits': kits} for digest, kits in sorted(variants.items())],
+                        'absent_from': sorted(set(manifests) - present)})
+    return results
+
+
+def shared_module_report(folder, pins):
+    check_inventory(folder, pins)
+    manifests = {name: verify_kit(folder / name, pin) for name, pin in sorted(pins.items())}
+    return {'kits': sorted(manifests), 'shared_paths': shared_module_inventory(manifests),
+            'note': 'Same relative Python path and exact bytes only. No semantic equivalence, dependency or runtime certification.'}
+
+
 def classify(code, output):
     counts = re.findall(r'^Ran (\d+) tests? in [0-9.]+s\s*$', output, re.M)
     count = int(counts[-1]) if counts else 0
@@ -125,7 +150,10 @@ def main():
     p.add_argument('--integrity-only', action='store_true')
     p.add_argument('--only', action='append', help='Exact kit directory name; may be repeated')
     p.add_argument('--compare', type=Path, nargs=2, metavar=('BEFORE', 'AFTER'), help='Verify and compare two kit directories without executing them')
+    p.add_argument('--shared-modules', action='store_true', help='Inventory same-path Python files across all verified kits without executing them')
     args = p.parse_args()
+    if args.shared_modules and (args.compare or args.integrity_only or args.only):
+        p.error('--shared-modules requires the complete inventory and cannot be combined with --compare, --integrity-only or --only')
     if args.compare:
         before, after = args.compare
         changes = compare_manifests(read_manifest(before), read_manifest(after))
@@ -134,6 +162,9 @@ def main():
     if args.timeout <= 0:
         p.error('--timeout must be positive')
     pins = json.loads(Path(__file__).with_name('KIT_PINS.json').read_text(encoding='utf-8'))
+    if args.shared_modules:
+        print(json.dumps(shared_module_report(args.kits, pins), indent=2))
+        return 0
     check_inventory(args.kits, pins)
     if args.only and not set(args.only) <= set(pins):
         p.error('Unknown kit directory')
