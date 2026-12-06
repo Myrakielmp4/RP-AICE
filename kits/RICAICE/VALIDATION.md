@@ -1,6 +1,6 @@
 # V 0.22.0.2026.12.06 — Native route and context scope review
 
-- Seven new regression cases reproduce missing scope inventory and CLI output on the prior code ([RED CI](https://github.com/Myrakielmp4/RP-AICE/actions/runs/47705917558)); 580 pre-existing tests passed. Candidate cases check scoped character/byte counts, alternatives, duplicates, preservation, total coverage, unknown native limits, rejection of foreign extensions and CLI compatibility. GREEN results must be checked on the candidate commit. Current indexed official guides consulted 2026-12-06; native editor, AICC import/export, Game Mode, extension sandbox and live provider not executed.
+- Seven new regression cases reproduce missing scope inventory and CLI output on the prior code ([RED CI](https://github.com/Myrakielmp4/RP-AICE/actions/runs/47705917558)); 580 pre-existing tests passed. Candidate cases check scoped character/byte counts, alternatives, duplicates, preservation, total coverage, unknown native limits, rejection of foreign extensions and CLI compatibility. [GREEN CI](https://github.com/Myrakielmp4/RP-AICE/actions/runs/47706112136) passed all 587 tests (zero skipped), with all 37 kit inventories verified and 130 RICAICE members preserved. Current indexed official guides consulted 2026-12-06; native editor, AICC import/export, Game Mode, extension sandbox and live provider not executed.
 
 # V 0.21.4.2026.12.01 — Source revision conservation
 
