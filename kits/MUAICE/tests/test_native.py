@@ -41,3 +41,49 @@ class DraftTests(unittest.TestCase):
   self.assertEqual(new_draft('muahai','character',sections)['sections'],sections)
  def test_muah_look_like_alone_not_definition(self):
   with self.assertRaises(ValueError):new_draft('muahai','character',{'title':'A','look_like':'Grey hair','openings':['Hello.']})
+
+class MuahContextInventoryTests(unittest.TestCase):
+ def draft(self,**extra):
+  return new_draft('muahai','character',{'title':'Iona','core_data':'Café ⚓','look_like':'Grey hair','openings':['Opening A','Opening B longer'],**extra},{'creator_notes':'Private note'})
+ def inventory(self,d):
+  from native import context_inventory
+  return context_inventory(d)
+ def test_core_and_visual_are_separate(self):
+  r=self.inventory(self.draft())
+  self.assertEqual(r['groups']['core_data'],{'characters':6,'utf8_bytes':9})
+  self.assertEqual(r['groups']['visual'],{'characters':9,'utf8_bytes':9})
+  self.assertEqual(r['groups']['review_only']['characters'],12)
+ def test_openings_are_independent_candidates(self):
+  r=self.inventory(self.draft())
+  self.assertEqual(r['opening_variants'],[{'index':0,'characters':9,'utf8_bytes':9},{'index':1,'characters':16,'utf8_bytes':16}])
+  self.assertIsNone(r['selected_opening'])
+  self.assertIsNone(r['native_token_count'])
+  self.assertFalse(r['native_verified'])
+ def test_exact_and_normalized_duplicates_are_distinct(self):
+  r=self.inventory(self.draft(description='Café ⚓',personality='  CAFÉ ⚓  '))
+  self.assertIn(['sections.core_data','sections.description'],r['exact_duplicates'])
+  self.assertIn(['sections.core_data','sections.description','sections.personality'],r['normalized_matches'])
+ def test_stored_total_counts_all_text_once(self):
+  d=self.draft(examples=['One','Two'],tags=['tag'],publication='Public')
+  r=self.inventory(d)
+  vals=[v for area in ('sections','review_only') for raw in d[area].values() for v in (raw if isinstance(raw,list) else [raw]) if isinstance(v,str)]
+  self.assertEqual(r['stored_text'],{'characters':sum(map(len,vals)),'utf8_bytes':sum(len(v.encode('utf-8')) for v in vals)})
+ def test_xcard_has_no_invented_opening_or_token_count(self):
+  d=new_draft('muahai','xcard',{'title':'Iona','core_data':'Core','look_like':'Visual'})
+  r=self.inventory(d)
+  self.assertEqual(r['opening_variants'],[])
+  self.assertIsNone(r['selected_opening'])
+  self.assertFalse(r['native_verified'])
+ def test_inventory_preserves_input(self):
+  d=self.draft(description='  CAFÉ ⚓  ')
+  original=copy.deepcopy(d)
+  self.inventory(d)
+  self.assertEqual(d,original)
+ def test_cli_audit_includes_inventory_without_replacing_old_fields(self):
+  with tempfile.TemporaryDirectory() as t:
+   f=Path(t)/'draft.json';f.write_text(json.dumps(self.draft()),encoding='utf-8')
+   result=subprocess.run([sys.executable,str(ROOT/'tool.py'),'audit',str(f)],capture_output=True,text=True)
+   self.assertEqual(result.returncode,0)
+   r=json.loads(result.stdout)
+   self.assertEqual(r['section_sizes']['core_data'],6)
+   self.assertEqual(r['context_inventory']['groups']['core_data']['utf8_bytes'],9)
