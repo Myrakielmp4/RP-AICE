@@ -80,3 +80,49 @@ class DeepTests(unittest.TestCase):
   from scylla_contract import create_card
   c=create_card(dict(name='Ada',description='Private marker secret.',first_mes='Door opens.',group_only_greetings=['Welcome.']));a=audit_bundle({'card':c,'world':book(row()),'private_markers':['secret']});self.assertTrue(any(f.get('field')=='description' and f['kind']=='private_marker_in_shareable_field' for f in a['findings']))
   d=copy.deepcopy(c);d['data']['group_only_greetings']=['Come in.'];self.assertEqual(compare_card({'before':c,'after':d})['changed_fields'],['group_only_greetings'])
+
+
+class EmbeddedCardReviewTests(unittest.TestCase):
+ def source(self):
+  return {'fields':{'name':'Neris','description':'Lookout.','first_mes':'Amber again.'},'character_book':{'name':'Harbor','extensions':{},'scan_depth':2,'token_budget':400,'recursive_scanning':False,'entries':[{'id':7,'keys':['amber'],'content':'é','enabled':True,'insertion_order':12,'position':'after_char','extensions':{}},{'id':8,'keys':['gate'],'content':'水','enabled':False,'insertion_order':20,'position':'before_char','extensions':{}}]}}
+ def test_embedded_candidate_preserves_all_fields(self):
+  from deep import build_embedded_card,validate_editor_card
+  s=self.source();before=copy.deepcopy(s);c=build_embedded_card(s)
+  self.assertEqual(c['spec'],'chara_card_v2');self.assertEqual(c['data']['character_book'],s['character_book']);self.assertEqual(validate_editor_card(c),c);self.assertEqual(s,before)
+ def test_unsupported_book_controls_rejected(self):
+  from deep import build_embedded_card
+  for k,v in [('position',3),('extensions',{'sticky':2}),('enabled',1),('use_regex',True)]:
+   s=self.source();s['character_book']['entries'][0][k]=v
+   with self.assertRaises(ValueError):build_embedded_card(s)
+ def test_card_inventory_and_wrapping_system_prompt(self):
+  from deep import build_embedded_card
+  s=self.source();s['fields']['system_prompt']='{{original}} Respect agency.'
+  r=audit_card(build_embedded_card(s));self.assertEqual(r['system_prompt_mode'],'wraps_original')
+  self.assertEqual(r['embedded_book']['stored'],{'entries':2,'body_chars':2,'body_utf8_bytes':5})
+  self.assertEqual(r['embedded_book']['disabled']['entries'],1);self.assertFalse(r['native_verified'])
+ def test_embedded_and_independent_lore_not_same_scope(self):
+  from deep import build_embedded_card,audit_bundle
+  s=self.source();c=build_embedded_card(s);w=row();w['content']='é'
+  r=audit_bundle({'card':c,'world':book(w)})
+  self.assertTrue(any(f['kind']=='cross_resource_body_match' for f in r['findings']))
+  self.assertFalse(r['native_verified']);self.assertIsNotNone(r['world'])
+ def test_embedded_only_bundle_and_private_markers(self):
+  from deep import build_embedded_card,audit_bundle
+  s=self.source();s['character_book']['entries'][0]['keys']=['secret'];c=build_embedded_card(s)
+  r=audit_bundle({'card':c,'private_markers':['secret']})
+  self.assertIsNone(r['world']);self.assertTrue(any(f['kind']=='private_marker_in_embedded_lore' for f in r['findings']))
+ def test_world_exact_and_normalized_groups(self):
+  a,b,c=row(),row(1),row(2);a['content']='US';b['content']='us';c['content']='US'
+  fs=audit_world(book(a,b,c))['findings']
+  self.assertEqual([f['entries'] for f in fs if f['kind']=='duplicate_content'],[['0','2']]);self.assertEqual([f['entries'] for f in fs if f['kind']=='normalized_content_match'],[['0','1','2']])
+ def test_candidate_budget_and_source_inventory(self):
+  a,b,c=row(),row(1),row(2,disable=True);a['content']='é';b['content']='水';c['content']='x'
+  q=request(book(a,b,c),[['port']]);q['steps'][0]['budget']=1
+  r=simulate(q);self.assertEqual(r['context_inventory']['stored'],{'entries':3,'body_chars':3,'body_utf8_bytes':6})
+  self.assertEqual(r['steps'][0]['context_volume']['selected']['entries'],1);self.assertEqual(r['steps'][0]['context_volume']['excluded_budget']['entries'],1);self.assertEqual(r['steps'][0]['context_volume']['disabled']['entries'],1)
+ def test_compare_embedded_changes(self):
+  from deep import build_embedded_card,compare_card
+  a=build_embedded_card(self.source());b=copy.deepcopy(a);b['data']['character_book']['entries'][0]['content']='Updated'
+  self.assertEqual(compare_card({'before':a,'after':b})['changed_fields'],['character_book'])
+ def test_legacy_world_contract_stays_unchanged(self):
+  w=book(row(sticky=2));self.assertEqual(validate_world(w),w)

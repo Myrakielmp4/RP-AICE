@@ -137,7 +137,7 @@
   "SCYAICE": {
     "version": "V 0.22.4.2026.12.02",
     "members": 146,
-    "manifest_sha256": "e07180c77f42223cfd719fc526e3712eeb6dcd32797f16c0eb24a687716e1dcc"
+    "manifest_sha256": "d4220633a9a67b271421525f99015d5d61258324740ba2f56ac4144e35878f4a"
   },
   "SPAICE": {
     "version": "V 0.78.0.2026.12.06",
