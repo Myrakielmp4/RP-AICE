@@ -79,3 +79,55 @@ class SettingOnlyTests(unittest.TestCase):
   s=structure(q);r=editor_plan(s);self.assertEqual(r['editor']['setting'],sec['setting']);self.assertNotIn('plot',r['editor']);self.assertEqual(r['editor']['characters'],[])
  def test_blank_setting_does_not_replace_core(self):
   with self.assertRaises(ValueError):new_draft('dreamgen','scenario',{'title':'A','mode':'roleplay','setting':'  ','openings':['A door opens.']})
+
+
+class ContextReviewTests(unittest.TestCase):
+ def split_request(self):
+  q=req()
+  parts=[{'kind':'narrative','speaker':None,'visibility':'normal','sticky':False,'text':'Rain falls.'},{'kind':'character','speaker':'ada','visibility':'normal','sticky':False,'text':'Ada opens the door.'},{'kind':'instruction','speaker':None,'visibility':'hidden','sticky':True,'text':'Wait for the player.'}]
+  q['draft']['sections']['openings'][0]='\n'.join(i['text'] for i in parts)
+  q['openings'][0]={'id':'one','description':'Start A','interactions':parts}
+  return q
+ def test_structured_opening_preserves_all_interactions(self):
+  q=self.split_request();original=copy.deepcopy(q);s=structure(q)
+  from scenario import editor_plan
+  self.assertEqual(s['openings'][0]['interactions'],q['openings'][0]['interactions'])
+  self.assertEqual(preview(s,'one')['player'],q['openings'][0]['interactions'][:2])
+  self.assertEqual(preview(s,'one')['model'],q['openings'][0]['interactions'])
+  self.assertEqual(editor_plan(s)['editor']['openings'][0]['interactions'][2]['hidden'],True)
+  self.assertEqual(q,original)
+ def test_split_rejects_lost_or_reordered_text(self):
+  q=self.split_request();q['openings'][0]['interactions'].reverse()
+  with self.assertRaisesRegex(ValueError,'source text'):structure(q)
+ def test_split_examples_remain_demonstrations(self):
+  q=req();parts=[{'kind':'character','speaker':'ada','visibility':'normal','sticky':False,'text':'Ada welcomes the visitor.'},{'kind':'character','speaker':'user','visibility':'normal','sticky':False,'text':'A hypothetical reply.'}]
+  q['draft']['sections']['examples'][0]='\n'.join(i['text'] for i in parts)
+  q['examples'][0]={'id':'voice','description':'Style demonstration','interactions':parts}
+  s=structure(q);self.assertEqual(s['examples'][0]['interactions'],parts);self.assertNotIn('A hypothetical reply.',str(preview(s,'one')))
+ def test_split_protected_player_rejected(self):
+  q=self.split_request();q['openings'][0]['interactions'][1]['speaker']='user'
+  with self.assertRaisesRegex(ValueError,'Protected player'):structure(q)
+ def test_scope_and_exact_duplicate_distinction(self):
+  s=structure(req());s['openings'][1]['interactions'][0]['text']='Ada waits.';s['examples'][0]['interactions'][0]['text']='ADA WAITS.'
+  f=audit(s)['findings'];exact=[x for x in f if x['code']=='duplicate-text']
+  self.assertEqual(len(exact),1);self.assertEqual(exact[0]['relationship'],'alternative_openings')
+  self.assertTrue(any(x['code']=='normalized-text-match' for x in f))
+ def test_opening_inventory_separates_visibility_and_examples(self):
+  s=structure(req());s['openings'][0]['interactions']=[{'kind':'narrative','speaker':None,'text':t,'visibility':v,'sticky':False} for t,v in [('é','normal'),('秘密','hidden'),('note','excluded')]]
+  v=audit(s)['context_inventory']
+  self.assertEqual(v['openings']['one']['model']['body_chars'],3)
+  self.assertEqual(v['openings']['one']['player']['body_utf8_bytes'],6)
+  self.assertEqual(v['openings']['one']['excluded']['interactions'],1)
+  self.assertEqual(v['examples']['voice']['interactions'],1)
+  self.assertEqual(v['openings']['two']['model']['interactions'],1)
+ def test_compare_visibility_speaker_and_description_changes(self):
+  a=structure(req());b=copy.deepcopy(a);b['openings'][0]['description']='Different start';b['openings'][0]['interactions'][0].update(visibility='hidden',sticky=True)
+  r=compare(a,b);self.assertEqual(r['opening_changes']['one']['fields'],['description','interactions'])
+  self.assertEqual(r['opening_changes']['one']['changed_interactions'],{'0':['sticky','visibility']})
+ def test_budget_reports_omitted_sticky_and_examples_separately(self):
+  s=structure(req());s['openings'][0]['interactions'][0]['sticky']=True
+  r=budget(s,'one',65,20,10,{'fixed':20,'examples':{'voice':30},'opening':{'one:0':20}},[])
+  self.assertEqual(r['omitted_examples'],['example:voice']);self.assertEqual(r['omitted_sticky'],['opening:one:0'])
+  self.assertFalse(r['complete_prompt_budget']);self.assertEqual(r['remaining'],15)
+ def test_split_conservation_legacy_and_alternate(self):
+  q=req();s=structure(q);self.assertEqual(s['openings'][1]['interactions'][0]['text'],q['draft']['sections']['openings'][1])
