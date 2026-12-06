@@ -35,8 +35,10 @@
   ],
   "save_location": "local",
   "public_note": "Explore the northern archive.",
-  "rating": "SFW",
+  "rating": "Safe",
   "private_markers": [
     "Private review note"
-  ]
+  ],
+  "introduction": "Meet the archivist of the northern port.",
+  "display_name": "Ada — Northern Archive"
 }

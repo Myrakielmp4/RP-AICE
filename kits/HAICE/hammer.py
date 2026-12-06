@@ -40,6 +40,10 @@ def entries(book):
     require(sum(len(ks) for _,ks in out)<=1024,'Local total key safety limit')
     return out
 
+def body_volume(rows):
+    values=[e['value'] for e in rows]
+    return {'entries':len(values),'body_chars':sum(len(v) for v in values),'body_utf8_bytes':sum(len(v.encode('utf-8')) for v in values)}
+
 def audit_lore(book):
     es=entries(book); overlaps=[]; duplicates=[]; repeated=[]; short=[]
     for e,ks in es:
@@ -53,7 +57,7 @@ def audit_lore(book):
                 x,y=k.casefold(),l.casefold()
                 if x in y or y in x:overlaps.append({'ids':[a['id'],b['id']],'keys':[k,l]})
     chars=sum(len(e['keys'])+len(e['value']) for e,_ in es)
-    return {'native_verified':False,'entries':len(es),'overlaps':overlaps,'duplicate_values':duplicates,'repeated_keys':repeated,'short_keys':short,'key_value_characters':chars,'over_documented_10000_character_reference':chars>10000,'source_sha256':digest(book)}
+    return {'native_verified':False,'entries':len(es),'overlaps':overlaps,'duplicate_values':duplicates,'repeated_keys':repeated,'short_keys':short,'context_inventory':{'stored':body_volume(book),'scope':'Original body lengths, not measured prompt tokens'},'key_value_characters':chars,'over_documented_10000_character_reference':chars>10000,'source_sha256':digest(book)}
 
 def simulate_lore(book,history):
     es=entries(book); h=array(history,'history',10000)
@@ -64,7 +68,7 @@ def simulate_lore(book,history):
     for e,keys in es:
         hit=[{'message_index':i,'key':k} for i in indices for k in keys if k.casefold() in h[i]['text'].casefold()]
         if hit:matches[e['id']]=hit
-    return {'native_verified':False,'model':'literal, per-role last two, no recursion; casefold/trim local assumptions','window':indices,'active':list(matches),'matches':matches,'values':[e['value'] for e,_ in es if e['id'] in matches]}
+    return {'native_verified':False,'model':'literal, per-role last two, no recursion; casefold/trim local assumptions','window':indices,'active':list(matches),'matches':matches,'context_volume':{'stored':body_volume(book),'active_candidates':body_volume(e for e,_ in es if e['id'] in matches),'untriggered':body_volume(e for e,_ in es if e['id'] not in matches),'scope':'Local candidate bodies only; native insertion and actual token costs unverified'},'values':[e['value'] for e,_ in es if e['id'] in matches]}
 
 def compare_lore(before,after,history):
     a=simulate_lore(before,history);b=simulate_lore(after,history)
@@ -91,7 +95,7 @@ def context_budget(capacity,fixed,response,overhead,costs,active,history):
         for v in reversed(h):
             if v>remaining:break
             remaining-=v;kept+=1
-    return {'native_verified':False,'policy':'local contiguous suffix; no assumption about native eviction','lore_tokens':lore,'mandatory_tokens':mandatory,'overflow':mandatory>capacity,'history_kept':kept,'history_dropped':len(h)-kept,'remaining':remaining}
+    return {'native_verified':False,'complete_prompt_budget':False,'zero_cost_active':[i for i in ids if costs[i]==0],'policy':'local contiguous suffix; no assumption about native eviction','lore_tokens':lore,'mandatory_tokens':mandatory,'overflow':mandatory>capacity,'history_kept':kept,'history_dropped':len(h)-kept,'remaining':remaining}
 
 def plan_model(weights_bytes,overhead_bytes,context_tokens,model_max_context,layers,kv_heads,head_dim,kv_bits,sequences,free_vram_bytes,free_ram_bytes,free_disk_bytes,gpu_supported,unified_memory):
     for name,v,minimum in [('weights_bytes',weights_bytes,1),('overhead_bytes',overhead_bytes,0),('context_tokens',context_tokens,1),('model_max_context',model_max_context,1),('layers',layers,1),('kv_heads',kv_heads,1),('head_dim',head_dim,1),('kv_bits',kv_bits,1),('sequences',sequences,1),('free_vram_bytes',free_vram_bytes,0),('free_ram_bytes',free_ram_bytes,0),('free_disk_bytes',free_disk_bytes,0)]:integer(v,name,minimum)
@@ -126,12 +130,35 @@ def audit_settings(character,global_overrides,mode,mlock):
     if mode!='local':warnings.append('prompts leave the local inference environment; verify provider and storage separately')
     return {'native_verified':False,'effective':effective,'overridden':sorted(set(character)&set(global_overrides)),'offline_inference':mode=='local','warnings':warnings,'scope':'explicit global overrides only; slider limits and runtime applicability not certified'}
 
-def plan_editor(card,book,save_location,public_note,rating,private_markers=None):
-    d=validate(card)['data'];entries(book);require(save_location in ('local','cloud'),'Invalid save location');require(rating in ('SFW','NSFW'),'Explicit rating required');string(public_note,'public note',True)
-    fields={'name':d['name'],'description':d['description'],'personality':d['personality'],'scenario':d['scenario'],'first_message':d['first_mes'],'alternate_first_messages':deepcopy(d['alternate_greetings']),'example_dialogue':d['mes_example'],'system_prompt':d['system_prompt'],'creator_note':public_note,'lore':[{'keys':e['keys'],'value':e['value']} for e in book],'save_location':save_location,'rating':rating}
+# Public form counters observed in the indexed editor on 2026-12-06.
+# UTF-16 units are a conservative local reference, not a verified native counting algorithm.
+EDITOR_LIMITS={'display_name':100,'introduction':80,'creator_note':2000,'name':100,'personality':5000,'scenario':2200,'first_message':2200}
+RATING_LABELS={'SFW':'Safe','NSFW':'Mature','Safe':'Safe','Mature':'Mature'}
+
+def plan_editor(card,book,save_location,public_note,rating,private_markers=None,introduction=None,display_name=None,place_post_history=False):
+    d=validate(card)['data'];entries(book);require(save_location in ('local','cloud'),'Invalid save location')
+    require(isinstance(rating,str) and rating in RATING_LABELS,'Explicit rating required')
+    string(public_note,'public note',True)
+    require(type(place_post_history) is bool,'place_post_history must be boolean')
+    intro='' if introduction is None else string(introduction,'introduction',True)
+    display='' if display_name is None else string(display_name,'display name',True)
+    core_sources=[k for k in ('description','personality') if d[k]]
+    personality='\n\n'.join(d[k] for k in core_sources)
+    relocated=place_post_history and bool(d['post_history_instructions'].strip())
+    system='\n\n'.join(v for v in (d['system_prompt'],d['post_history_instructions']) if v) if relocated else d['system_prompt']
+    fields={'name':d['name'],'display_name':display,'introduction':intro,'personality':personality,'scenario':d['scenario'],'first_message':d['first_mes'],'alternate_first_messages':deepcopy(d['alternate_greetings']),'example_dialogue':d['mes_example'],'system_prompt':system,'creator_note':public_note,'lore':[{'keys':e['keys'],'value':e['value']} for e in book],'save_location':save_location,'rating':RATING_LABELS[rating]}
     for marker in array([] if private_markers is None else private_markers,'private markers'):
         string(marker,'private marker'); require(not any(marker.casefold() in text.casefold() for text in leaf_text(fields)),'Private marker in proposed editor fields')
-    return {'native_verified':False,'source_sha256':digest(card),'lore_sha256':digest(book),'editor_fields':fields,'review_only':{k:deepcopy(d[k]) for k in ('creator_notes','post_history_instructions','creator','character_version','tags','extensions')},'review_required':['field placement/combined definition','canon and agency','rights/rating/public note','model mode separate from storage location','verify imported fields before use']}
+    limits={k:{'limit':n,'body_chars':len(fields[k]),'utf16_units':len(fields[k].encode('utf-16-le'))//2} for k,n in EDITOR_LIMITS.items()}
+    over=[k for k,r in limits.items() if r['utf16_units']>r['limit']]
+    blockers=[]
+    if not intro.strip():blockers.append('introduction_required')
+    if not system.strip():blockers.append('system_prompt_required')
+    if d['post_history_instructions'].strip() and not relocated:blockers.append('post_history_unplaced')
+    blockers.extend('field_reference_exceeded:'+k for k in over)
+    review=['field placement/combined definition','canon and agency','rights/rating/public note','model mode separate from storage location','verify imported fields before use','review actual editor counters and all required media']
+    if relocated:review.append('Post-history text relocated into System Prompt by explicit request; original timing is not preserved. Review behavior before release.')
+    return {'native_verified':False,'source_sha256':digest(card),'lore_sha256':digest(book),'editor_fields':fields,'core_source_fields':core_sources,'source_rating':rating,'field_limits':limits,'over_reference_fields':over,'delivery_blockers':blockers,'post_history_relocated':relocated,'post_history_position_preserved':False if d['post_history_instructions'].strip() else None,'review_only':{k:deepcopy(d[k]) for k in ('creator_notes','post_history_instructions','creator','character_version','tags','extensions')},'review_required':review}
 
 def reconcile_import(expected,observed):
     require(isinstance(expected,dict) and isinstance(observed,dict),'Expected field dictionaries')
@@ -147,8 +174,11 @@ def leaf_text(v):
 
 def audit_bundle(card,book):
     d=validate(card)['data']; lore=audit_lore(book); openings=[d['first_mes']]+d['alternate_greetings'];fixed=[d[k] for k in ('description','personality','scenario','system_prompt','post_history_instructions')]
-    duplicate=[[a,b] for a,b in combinations(range(len(openings)),2) if openings[a].strip().casefold()==openings[b].strip().casefold()]
-    return {'native_verified':False,'card_sha256':digest(card),'lore':lore,'duplicate_openings':duplicate,'lore_in_fixed_fields':[e['id'] for e in book if any(e['value'].strip().casefold() in x.casefold() for x in fixed)],'opening_lore':[simulate_lore(book,[{'role':'character','text':o}])['active'] for o in openings],'macro_inventory':sorted(set(re.findall(r'\{\{[^{}]+\}\}', '\n'.join(leaf_text(d))))),'review_required':['agency, canon and content warnings','opening activation timing not verified','macro binding and example dialogue','private data exposure']}
+    duplicate=[[a,b] for a,b in combinations(range(len(openings)),2) if openings[a]==openings[b]]
+    normalized=[[a,b] for a,b in combinations(range(len(openings)),2) if openings[a]!=openings[b] and openings[a].strip().casefold()==openings[b].strip().casefold()]
+    exact_fixed=[e['id'] for e in book if any(e['value'] in x for x in fixed)]
+    normalized_fixed=[e['id'] for e in book if e['id'] not in exact_fixed and any(e['value'].strip().casefold() in x.casefold() for x in fixed)]
+    return {'native_verified':False,'card_sha256':digest(card),'lore':lore,'duplicate_openings':duplicate,'normalized_opening_matches':normalized,'lore_in_fixed_fields':exact_fixed,'normalized_lore_in_fixed_fields':normalized_fixed,'opening_lore':[simulate_lore(book,[{'role':'character','text':o}])['active'] for o in openings],'macro_inventory':sorted(set(re.findall(r'\{\{[^{}]+\}\}', '\n'.join(leaf_text(d))))),'review_required':['agency, canon and content warnings','opening activation timing not verified','macro binding and example dialogue','private data exposure']}
 
 def compare_observed(book,history,observed):
     local=simulate_lore(book,history);ids={e['id'] for e in book};obs=array(observed,'observed');require(all(isinstance(i,str) and i in ids for i in obs) and len(obs)==len(set(obs)),'Unknown/duplicate observed id')

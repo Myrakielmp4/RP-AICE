@@ -1,4 +1,4 @@
-# HAICE V 0.22.4.2026.12.02 — HammerAI
+# HAICE V 0.23.0.2026.12.06 — HammerAI
 
 **Final package completeness:** derive an independent checklist from the request, original and native route; compare all required fields, variants, links and assets against the actual delivered files or inline fields. Read back the final ZIP/folder and reviewed bytes where available; missing or unresolved items prevent complete delivery claims. See `skills/INFORMATION_CONSERVATION.md`. Manual equivalent if tools unavailable. No native QA annex.
 
@@ -100,3 +100,7 @@ For mechanics design, correction and regression, apply `skills/MECHANICS_LIFECYC
 
 ## Universe and roster maintenance
 For multi-content creation, correction, consolidation or maintenance, apply `skills/UNIVERSE_MAINTENANCE.md` with the existing source-bound graph, revision, context and mechanics skills. The optional `universe_maintenance.py` compares supplied inventories and reports transitive impacts, scoped fact and duplicate candidates, and affected profiles. It never rewrites or merges resources. Inventory character cards, lorebooks, selected greetings, creator notes and visual assets with separate identities and rights. Review literal trigger windows and collisions, dependent character cards and visual/public descriptions after canon corrections; keep images separate from model-facing facts. Verify actual model context and native attachment before treating copies as shared. Do not require paid generation, inference or model installation. Recheck native formats, current free-only/guidelines and behavior before delivery.
+
+## Corrected HammerAI editor placement — V 0.23.0.2026.12.06
+
+The existing plan-editor route conserves Description and Personality in the model-facing Personality, accepts separate Introduction and Display Name, maps rating labels, reports reference-counter excess without truncation, and identifies unplaced or explicitly relocated post-history guidance. The original source, review-only fields and V2 helper remain available. Lore inventories and budget qualifications are local review evidence. See `references/HAMMER_MODEL.md` and `skills/CONTEXT_OPTIMIZATION.md`.

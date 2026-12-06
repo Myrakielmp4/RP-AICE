@@ -1,3 +1,7 @@
+# V 0.23.0.2026.12.06 — HammerAI editor field conservation and context review
+
+- Correct the existing editor worksheet: combine the original Description and Personality into the native model-facing Personality without truncation; accept independent public Introduction and optional Display Name. Normalize legacy SFW/NSFW rating inputs to the current Safe/Mature labels. Report missing required text, unplaced post-history directives and over-reference fields without fabricating or shortening content. Permit explicitly authorized relocation of post-history text into System Prompt, reporting lost placement/timing. Preserve all original review-only metadata and check private literals in the new fields. Inventory stored and locally active lore bodies; distinguish exact from normalized-only opening and fixed-field overlaps; qualify zero supplied active costs. Eight synthetic regressions. Existing card transport, literal matcher, budget arithmetic and hardware estimates unchanged.
+
 # V 0.22.4.2026.12.02 — Native content delivery correction
 
 - Lorebook revision: report whole-source added and removed entry IDs even when inactive, and relative order changes of shared IDs; retain existing activation reports. Updated conversational workflow and optional host reference.

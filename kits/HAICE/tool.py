@@ -7,7 +7,7 @@ from evidence_review import checklist,evidence_review
 from canon_review import review_canon
 from hammer import (audit_lore,simulate_lore,compare_lore,test_lore_cases,context_budget,plan_model,plan_editor,audit_settings,reconcile_import,audit_bundle,compare_observed)
 COMMANDS={'audit-lore':audit_lore,'simulate-lore':simulate_lore,'compare-lore':compare_lore,'test-lore':test_lore_cases,'context-budget':context_budget,'plan-model':plan_model,'plan-editor':plan_editor,'audit-settings':audit_settings,'reconcile-import':reconcile_import,'audit-bundle':audit_bundle,'compare-observed':compare_observed}
-VERSION='0.22.4.2026.12.02'
+VERSION='0.23.0.2026.12.06'
 PLATFORM='HammerAI'
 def run():
  p=argparse.ArgumentParser(description=PLATFORM+' offline authoring; not a native runtime')
