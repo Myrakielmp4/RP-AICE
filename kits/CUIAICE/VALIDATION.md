@@ -1,6 +1,6 @@
 # V 0.23.0.2026.12.06 — Standalone ChatterUI lorebooks and import conservation
 
-- RED: original implementation plus nine synthetic cases, [Actions 47686235833](https://github.com/Myrakielmp4/RP-AICE/actions/runs/47686235833): 581 discovered, 1 failure, 7 errors, zero skipped; eight new gaps reproduced, compatibility control and 572 prior tests passed. Corrected candidate requires full CUIAICE regression before publication. Source inspected at upstream commit 81b5202469998ee012e388909bc729e7f2ccb57f; no native app import, database execution, tokenizer, LLM or device test. The enabled/enable discrepancy is a source-level risk, not an observed import failure.
+- RED: original implementation plus nine synthetic cases, [Actions 47686235833](https://github.com/Myrakielmp4/RP-AICE/actions/runs/47686235833): 581 discovered, 1 failure, 7 errors, zero skipped; eight new gaps reproduced, compatibility control and 572 prior tests passed. GREEN: corrected candidate [Actions 47686457019](https://github.com/Myrakielmp4/RP-AICE/actions/runs/47686457019) passed all 581 tests, zero skipped; integrity passed for all 37 kits. The publication commit records these results. Source inspected at upstream commit 81b5202469998ee012e388909bc729e7f2ccb57f; no native app import, database execution, tokenizer, LLM or device test. The enabled/enable discrepancy is a source-level risk, not an observed import failure.
 
 # V 0.22.5.2026.12.02 — Same-format text revision
 
