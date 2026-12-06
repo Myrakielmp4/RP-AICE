@@ -19,3 +19,13 @@ Optional private lore entry (name / keys / content): Tide Ledger / East Lantern 
 Public hook (editorial note, not a separate verified editor field): A patient signal clerk, a delayed ferry and a choice of what to do next. Tone: low-stakes maritime mystery. Portrait: illustrated adult clerk in a raincoat at a brass-lit station.
 
 Review: verify names, initial state and absence of unchosen actions against shared baseline. Evaluate using existing scorecard, cite exact lines and mark unknown native/free dimensions partial. This is a manual field draft, not proof of an import or native feature. No new code, paid feature, third-party account or external dependency is mandatory.
+
+
+## Standalone public version of the same Mara example
+
+For a public version with no attached lorebook, retain the complete original Personality, Scenario, Greeting and Example Dialogue. The Tide Ledger note above may be explicitly allocated to Scenario using standalone_notes {"0/0":"scenario"} when that fact is needed as permanent context. The added block is:
+
+Tide Ledger:
+The public ledger lists tide observations and amber advisories; it is not departure authorization.
+
+The original lorebook remains a separate source; it is not attached in this version. The original keywords no longer control retrieval of that fact. Review the partly overlapping core information before shortening anything; do not delete the initial no-clearance boundary. Keep the independent private-lore version and check the actual definition visibility, combined field limits and selected model. No paid memory or automatic publication. Deliver the reviewed native editor fields rather than the internal plan.

@@ -1,3 +1,7 @@
+# V 0.23.0.2026.12.06 — Standalone character lore allocation and context review
+
+- Add optional standalone_notes to the existing manual editor plan. When explicitly supplied, lorebooks are source-only, not attachments; zero-based book/entry IDs map to Personality or Scenario. Preserve original names, bodies and whole books, report unplaced material and lost conditional behavior, check the combined Personality limit again, and keep the original private attachment route unchanged. Source-only local matching findings do not block fixed text placement. Distinguish exact body/opening/core matches from normalized-only similarities and report original Unicode/UTF-8/UTF-16 body volumes for candidates, untriggered and budget-selected/omitted entries. Qualify zero supplied entry costs and incomplete prompt budget. Nine new synthetic cases; no native import schema, automatic publication, memory service or new runtime.
+
 # V 0.22.4.2026.12.01 — Native character field transfer
 
 - Transfer Name and Title independently; retain publication notes without inventing a native field. Check documented name/title/personality/greeting bounds without truncation. Preserve and flag long alternate openings. Accept documented unlisted visibility without lore attachment. Update manual authoring guidance and worked example.

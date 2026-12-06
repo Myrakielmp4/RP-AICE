@@ -4,6 +4,7 @@ No content is executed. All reports use zero-based entry/message indices.
 import re
 import unicodedata
 from collections import defaultdict
+from copy import deepcopy
 from native import validate_draft
 
 MAX_MESSAGES=200
@@ -64,14 +65,22 @@ def _result(findings,**kwargs):
     return dict(native_verified=False,blocking=any(f['severity']=='blocker' for f in findings),findings=findings,**kwargs)
 
 
+def body_volume(values):
+    rows=list(values)
+    return {'entries':len(rows),'body_chars':sum(len(v) for v in rows),
+            'body_utf8_bytes':sum(len(v.encode('utf-8')) for v in rows),
+            'body_utf16_units':sum(len(v.encode('utf-16-le'))//2 for v in rows)}
+
+
 def audit_lore(d):
     entries=_own(d,'lorebook')['entries'];findings=[]
-    by_key=defaultdict(set);by_body=defaultdict(list);by_name=defaultdict(list)
+    by_key=defaultdict(set);by_body=defaultdict(list);by_normalized=defaultdict(list);by_name=defaultdict(list)
     literals={};wildcards={}
     total=sum(len(e['keywords']) for e in entries)
     if total>MAX_KEYS:raise ValueError('Local analysis keyword cap exceeded')
     for i,e in enumerate(entries):
-        by_body[_norm(' '.join(e['content'].split()))].append(i)
+        by_body[e['content']].append(i)
+        by_normalized[_norm(' '.join(e['content'].split()))].append(i)
         by_name[_norm(e['name'].strip())].append(i)
         seen=set()
         for k in e['keywords']:
@@ -84,9 +93,12 @@ def audit_lore(d):
             if mode=='literal':literals.setdefault(_norm(base),set()).add(i)
             if mode in ('prefix','suffix'):wildcards.setdefault(nk,set()).add(i)
             if mode=='macro':findings.append(_finding('macro-review','minor','Actor name frequency may activate entry frequently',entry=i,keyword=k))
-    for mapping,code,detail in [(by_body,'duplicate-content','Equivalent content under whitespace and case normalization'),(by_name,'duplicate-name','Equivalent entry labels'),(by_key,'shared-key','Shared key activates multiple entries under local matching')]:
+    for mapping,code,detail in [(by_body,'duplicate-content','Exact original body text; review intended scope'),(by_name,'duplicate-name','Equivalent entry labels'),(by_key,'shared-key','Shared key activates multiple entries under local matching')]:
         for v,ids in mapping.items():
             if len(ids)>1:findings.append(_finding(code,'moderate' if code=='duplicate-content' else 'minor',detail,entries=sorted(ids),**({'keyword':v} if code=='shared-key' else {})))
+    for ids in by_normalized.values():
+        if len({entries[i]['content'] for i in ids})>1:
+            findings.append(_finding('normalized-content-match','minor','Distinct bodies match after NFC, whitespace and case normalization; review meaning',entries=ids))
     # Bounded deterministic witness scan; no quadratic unbounded wildcard expansion.
     witnesses=0;examined=0;truncated=False
     for k,ids in wildcards.items():
@@ -97,7 +109,7 @@ def audit_lore(d):
             if len(ids|lids)>1 and pattern.search(text):
                 findings.append(_finding('overlap-witness','minor','Literal key also activates wildcard in local model',entries=sorted(ids|lids),keyword=k,witness=text));witnesses+=1
         if truncated:break
-    return _result(findings,entry_count=len(entries),keyword_count=total,content_utf16=sum(len(e['content'].encode('utf-16-le'))//2 for e in entries),overlap_scan_truncated=truncated,overlap_scope='Literal/wildcard witnesses only; not exhaustive, macros need actor names.',semantic_review_required=True)
+    return _result(findings,context_inventory={'stored':body_volume(e['content'] for e in entries),'scope':'Original body lengths, not actual prompt costs'},entry_count=len(entries),keyword_count=total,content_utf16=sum(len(e['content'].encode('utf-16-le'))//2 for e in entries),overlap_scan_truncated=truncated,overlap_scope='Literal/wildcard witnesses only; not exhaustive, macros need actor names.',semantic_review_required=True)
 
 
 def simulate(req):
@@ -139,7 +151,9 @@ def simulate(req):
             for i in candidates:
                 if tokens[i]<=remaining:selected.append(i);remaining-=tokens[i]
                 else:omitted.append(i)
-        turns.append(dict(at=at,window_start=start,candidates=candidates,evidence=dict(evidence),candidate_tokens=total,over_budget=total>budget if total is not None and budget is not None else None,selected_model=selected,omitted_model=omitted,native_verified=False))
+        candidate_ids=set(candidates)
+        volume={'candidates':body_volume(entries[i]['content'] for i in candidates),'untriggered':body_volume(e['content'] for i,e in enumerate(entries) if i not in candidate_ids),'selected':None if selected is None else body_volume(entries[i]['content'] for i in selected),'omitted':None if omitted is None else body_volume(entries[i]['content'] for i in omitted)}
+        turns.append(dict(context_volume=volume,at=at,window_start=start,candidates=candidates,evidence=dict(evidence),candidate_tokens=total,over_budget=total>budget if total is not None and budget is not None else None,selected_model=selected,omitted_model=omitted,native_verified=False))
     checks=[];expected=req.get('expected',[])
     if not isinstance(expected,list):raise ValueError('Expected checks array')
     for c in expected:
@@ -147,15 +161,18 @@ def simulate(req):
         want=c['candidates']
         if not isinstance(want,list) or any(type(i) is not int or not 0<=i<len(entries) for i in want) or len(set(want))!=len(want):raise ValueError('Invalid expected candidate indices')
         actual=turns[c['at']]['candidates'];checks.append(dict(at=c['at'],expected=sorted(want),actual=actual,passed=sorted(want)==actual))
-    return dict(native_verified=False,model='spicychat-window-local/v1',assumptions=['NFC and case-folded matching unless case_sensitive=true; word boundaries and exact phrases modelled locally','Four actual messages only; no extra sticky timer inferred from approximate two-turn description','Budget selection uses greedy worksheet order for illustration, not documented native ranking','Token counts are caller-supplied; excludes injection overhead'],turns=turns,checks=checks,passed=all(c['passed'] for c in checks) if checks else None)
+    return dict(native_verified=False,complete_prompt_budget=False,zero_cost_entries=None if tokens is None else [i for i,t in enumerate(tokens) if t==0],context_inventory={'stored':body_volume(e['content'] for e in entries),'scope':'Original source bodies; no rendered macro or measured prompt claim'},model='spicychat-window-local/v1',assumptions=['NFC and case-folded matching unless case_sensitive=true; word boundaries and exact phrases modelled locally','Four actual messages only; no extra sticky timer inferred from approximate two-turn description','Budget selection uses greedy worksheet order for illustration, not documented native ranking','Token counts are caller-supplied; excludes injection overhead'],turns=turns,checks=checks,passed=all(c['passed'] for c in checks) if checks else None)
 
 
 def review_character(d):
-    s=_own(d,'character');findings=[];openings=s['openings'];seen={}
+    s=_own(d,'character');findings=[];openings=s['openings'];seen={};normalized_seen={}
     for i,text in enumerate(openings):
         normalized=_norm(' '.join(text.split()))
-        if normalized in seen:findings.append(_finding('duplicate-opening','moderate','Duplicate alternative opening',openings=[seen[normalized],i]))
-        else:seen[normalized]=i
+        if text in seen:findings.append(_finding('duplicate-opening','moderate','Exact duplicate alternative opening',openings=[seen[text],i]))
+        else:
+            if normalized in normalized_seen:findings.append(_finding('normalized-opening-match','minor','Distinct alternative opening matches after normalization',openings=[normalized_seen[normalized],i]))
+            seen[text]=i
+        normalized_seen.setdefault(normalized,i)
         # Heuristic only: quotation, conditional, and second-person narration need human review.
         if re.search(r'(?:\byou|\{\{user\}\})\s+(?:(?:decide|feel|think|say|walk|nod|agree|accept|choose|realize|want)s?|decided|felt|thought|said|walked|nodded|chose|must)\b',text,re.I):
             findings.append(_finding('agency-review','minor','Potential player action/thought attribution; inspect context and quotations',opening=i))
@@ -165,21 +182,35 @@ def review_character(d):
 
 
 def audit_bundle(req):
-    if not isinstance(req,dict) or set(req)-{'character','lorebooks','visibility','selected_opening'}:raise ValueError('Invalid bundle fields')
+    if not isinstance(req,dict) or set(req)-{'character','lorebooks','visibility','selected_opening','standalone_notes'}:raise ValueError('Invalid bundle fields')
     char=req.get('character');s=_own(char,'character');books=req.get('lorebooks',[]);visibility=req.get('visibility','unknown');index=req.get('selected_opening')
     if not isinstance(books,list) or visibility not in ('private','public','unlisted','unknown'):raise ValueError('Invalid attachments or visibility')
     findings=review_character(char)['findings'];reports=[audit_lore(b) for b in books]
-    if len(books)>1:findings.append(_finding('attachment-count','blocker','Documentation supports one attached lorebook'))
-    if books and visibility!='private':findings.append(_finding('visibility','blocker','Documented lore attachment requires private character; confirm actual editor'))
+    standalone='standalone_notes' in req
+    if not standalone and len(books)>1:findings.append(_finding('attachment-count','blocker','Documentation supports one attached lorebook'))
+    if not standalone and books and visibility!='private':findings.append(_finding('visibility','blocker','Documented lore attachment requires private character; confirm actual editor'))
     if type(index) is not int or not 0<=index<len(s['openings']):findings.append(_finding('opening-index','blocker','Explicit valid opening selection required for editorial transfer'))
-    findings.extend(_editor_field_findings(s,index))
-    fixed=[_norm(' '.join(s.get(k,'').split())) for k in ('description','personality','premise','instructions') if s.get(k,'').strip()]
+    coverage=None;fields=None
+    if standalone:
+        fields,coverage=_standalone_fields(s,index if type(index) is int and 0<=index<len(s['openings']) else 0,books,req['standalone_notes'])
+        if coverage['placed']:findings.append(_finding('standalone-fixed-lore','moderate','Selected bodies become fixed text; conditional activation is not retained',notes=list(coverage['placed'])))
+        if coverage['unplaced']:findings.append(_finding('standalone-unplaced-lore','moderate','Source notes remain unplaced; review essentiality before delivery',notes=coverage['unplaced']))
+    findings.extend(_editor_field_findings(s,index,fields))
+    fixed=[s[k] for k in ('description','personality','premise','instructions') if s.get(k,'').strip()]
+    normalized_fixed={_norm(' '.join(v.split())) for v in fixed}
     for j,b in enumerate(books):
         for i,e in enumerate(b['sections']['entries']):
-            if _norm(' '.join(e['content'].split())) in fixed:findings.append(_finding('core-lore-duplicate','moderate','Exact normalized duplication between character and lore',book=j,entry=i))
+            if e['content'] in fixed:findings.append(_finding('core-lore-duplicate','moderate','Exact original body match between character and lore source; injection not established',book=j,entry=i))
+            elif _norm(' '.join(e['content'].split())) in normalized_fixed:findings.append(_finding('core-lore-normalized-match','minor','Distinct normalized core/lore body match; review meaning',book=j,entry=i))
         for f in reports[j]['findings']:
-            findings.append(dict(f,book=j))
-    return _result(findings,semantic_review_required=True,attachment_count=len(books),visibility=visibility,selected_opening=index,scope='Editorial bundle review; no native publication or import')
+            row=dict(f,book=j)
+            if standalone:
+                row['source_only']=True
+                if row['severity']=='blocker':
+                    row['severity']='moderate'
+                    row['detail']+='; source-only note is not being attached or simulated'
+            findings.append(row)
+    return _result(findings,semantic_review_required=True,attachment_count=0 if standalone else len(books),source_book_count=len(books),standalone_note_coverage=coverage,visibility=visibility,selected_opening=index,scope='Editorial bundle review; no native publication or import')
 
 
 def _editor_fields(s,index):
@@ -190,9 +221,28 @@ def _editor_fields(s,index):
             'example_dialogue':'\n\n'.join(s.get('examples',[]))}
 
 
-def _editor_field_findings(s,index):
+def _standalone_fields(s,index,books,mapping):
+    # Source indices are local positions, not portable native identifiers.
+    notes={str(j)+'/'+str(i):e for j,b in enumerate(books) for i,e in enumerate(_own(b,'lorebook')['entries'])}
+    if not isinstance(mapping,dict) or any(k not in notes or v not in ('personality','scenario') for k,v in mapping.items()):
+        raise ValueError('standalone_notes requires known book/entry indices and personality or scenario')
+    fields=_editor_fields(s,index);placed={}
+    for k,e in notes.items():
+        if k not in mapping:continue
+        field=mapping[k];block=e['name']+':\n'+e['content']
+        fields[field]='\n\n'.join(v for v in (fields[field],block) if v)
+        placed[k]=field
+    unplaced=[k for k in notes if k not in placed]
+    coverage={'placed':placed,'unplaced':unplaced,'conditional_became_fixed':list(placed),
+              'all_source_notes_placed':not unplaced,'native_activation_preserved':False,
+              'placed_volume':body_volume(notes[k]['content'] for k in placed),
+              'unplaced_volume':body_volume(notes[k]['content'] for k in unplaced)}
+    return fields,coverage
+
+
+def _editor_field_findings(s,index,fields=None):
     # Conservative UTF-16 counts, as for lore entries; native Unicode counting is unverified.
-    fields=_editor_fields(s,index if type(index) is int and 0<=index<len(s['openings']) else 0)
+    if fields is None:fields=_editor_fields(s,index if type(index) is int and 0<=index<len(s['openings']) else 0)
     findings=[]
     for key,minimum,maximum in [('name',3,20),('title',3,100),('personality',1,5000)]:
         value=fields[key];count=len(value.encode('utf-16-le'))//2
@@ -211,16 +261,20 @@ def _editor_field_findings(s,index):
 def plan_editor_bundle(req):
     """Prepare manual field transfer; never claim an import or silently discard data."""
     report=audit_bundle(req)
+    standalone='standalone_notes' in req
+    books=req.get('lorebooks',[])
+    source_books=deepcopy(books) if standalone else []
     if report['blocking']:
-        return dict(report,editor_fields=None,scope='Blocked editorial transfer; correct findings first')
+        return dict(report,editor_fields=None,standalone_source_books=source_books,scope='Blocked editorial transfer; correct findings first')
     char=req['character'];s=char['sections'];index=req['selected_opening']
-    fields=_editor_fields(s,index)
+    fields=_standalone_fields(s,index,books,req['standalone_notes'])[0] if standalone else _editor_fields(s,index)
     mapped={'title','character_name','description','personality','openings','premise','examples'}
     return dict(report,editor_fields=fields,
                 retained_openings=[{'index':i,'text':t} for i,t in enumerate(s['openings']) if i!=index],
                 unmapped_sections={k:v for k,v in s.items() if k not in mapped},
-                review_only=char['review_only'],lorebook_worksheets=req.get('lorebooks',[]),
+                review_only=deepcopy(char['review_only']),lorebook_worksheets=[] if standalone else deepcopy(books),standalone_source_books=source_books,
                 review_required=['Verify actual field names, limits, visibility and greeting choice in editor.',
                                  'Review all unmapped sections and review-only metadata; do not paste them automatically.',
-                                 'Check dialogue delimiters, title, classification and native lore behavior; publication notes have no verified direct field.'],
+                                 'Check dialogue delimiters, title, classification and native lore behavior; publication notes have no verified direct field.',
+                                 'Review all standalone placements, unplaced facts and disclosure before delivery; fixed text does not retain keyword activation.'],
                 scope='Manual editorial transfer only; no native import, publication or equivalence claim')

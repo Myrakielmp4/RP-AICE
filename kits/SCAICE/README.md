@@ -1,4 +1,4 @@
-# SCAICE V 0.22.4.2026.12.01 — SpicyChat
+# SCAICE V 0.23.0.2026.12.06 — SpicyChat
 
 **Final package completeness:** derive an independent checklist from the request, original and native route; compare all required fields, variants, links and assets against the actual delivered files or inline fields. Read back the final ZIP/folder and reviewed bytes where available; missing or unresolved items prevent complete delivery claims. See `skills/INFORMATION_CONSERVATION.md`. Manual equivalent if tools unavailable. No native QA annex.
 
@@ -101,3 +101,7 @@ For mechanics design, correction and regression, apply `skills/MECHANICS_LIFECYC
 
 ## Universe and roster maintenance
 For multi-content creation, correction, consolidation or maintenance, apply `skills/UNIVERSE_MAINTENANCE.md` with the existing source-bound graph, revision, context and mechanics skills. The optional `universe_maintenance.py` compares supplied inventories and reports transitive impacts, scoped fact and duplicate candidates, and affected profiles. It never rewrites or merges resources. Inventory character core, alternate scenario projections, lorebook entries, actual attachments and group participants. Preserve private scope and independently playable public characters. Check literal/wildcard trigger collisions and effective context; no inferred import or expanded attachment limits. Do not equate retrieval with user memory. Recheck native formats, current free-only/guidelines and behavior before delivery.
+
+## Standalone lore and context review — V 0.23.0.2026.12.06
+
+The existing plan-editor-bundle optionally accepts standalone_notes for explicit source-only lore allocation into Personality or Scenario, with no attachment, original source preservation, limit checks and lost conditional-behavior review. The private attachment route remains unchanged. Exact versus normalized matches and body-volume inventories qualify the existing local lore model. See `references/LORE_MODEL.md` and `skills/CONTEXT_OPTIMIZATION.md`. No native import, paid dependency or new runtime.

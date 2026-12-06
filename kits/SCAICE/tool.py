@@ -9,7 +9,7 @@ from review_metrics import scorecard,context_budget
 from lore_engine import audit_lore,simulate,audit_bundle,review_character,plan_editor_bundle
 TARGET='spicychat'
 PLATFORM='SpicyChat'
-VERSION='0.22.4.2026.12.01'
+VERSION='0.23.0.2026.12.06'
 def own(d):
  d=validate_draft(d)
  if d['target']!=TARGET:raise ValueError('Wrong platform; use Bridge for conversions')
