@@ -1,3 +1,7 @@
+## V 1.26.9.2026.12.06 — Managed contextual overlay conservation
+
+Four lightweight standalone templates now remove only one exact recognized cue at complete boundaries, preserve ambiguous and unknown markers and non-text scenario values, and retain existing triggers, cue text and local size guards. Add focused regression tests and community composition evidence, synchronize CLI version identity, and reference the optional public library. No change to native lorebook schema, memory or advanced templates, scoring, or required dependencies.
+
 ## V 1.26.8.2026.12.02 — Native Janitor JSON editor root
 
 User-supplied example replaces speculative hybrid ST export: native top-level array, eleven baseline fields, explicit root gate and template generation. Historical ST reference preserved. No native execution certified.

@@ -20,7 +20,7 @@ Read the complete P0 section in `skills/INFORMATION_CONSERVATION.md` before opti
 ## Information conservation (mandatory)
 Apply `skills/INFORMATION_CONSERVATION.md` before and after every optimization, conversion, rebuild or substantive revision. Compare the complete baseline and complete destination resources. No unique source information may disappear; a reformulation or relocation must preserve meaning and effective availability. An archive alone is not equivalent to active retention. Unmapped or lost source information blocks replacement; unknowns remain provisional. A lower-level build or score is never sufficient.
 
-Version V 1.26.8.2026.12.02 — controlled character and integration review
+Version V 1.26.9.2026.12.06 — managed contextual overlay conservation
 
 JAICE is an English-first toolkit for a hosting conversational LLM such as ChatGPT or Claude. It creates, reviews, scores, corrects and optimizes Janitor.AI content. No application, user installation, interface, API, mandatory command line or external dependency is required for its use.
 
@@ -134,3 +134,6 @@ Confirmed ES6+ replay now supports orthogonal grid movement, blocked cells, terr
 
 
 **Narrative-first:** see `skills/MECHANICS_CODE_COMMON.md` for the mandatory context-protection gate; advanced simulation is opt-in, not the default bot workflow.
+
+
+Optional community composition: consult `skills/janitor-script-runtime.md` for the pinned public library and exact managed-span cleanup rules. The four lightweight cue templates preserve foreign text and abstain on ambiguous marker-shaped notes. Native persistence, scheduling and token use remain unverified.

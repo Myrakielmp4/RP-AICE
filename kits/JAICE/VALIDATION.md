@@ -1,3 +1,9 @@
+# V 1.26.9.2026.12.06 — Managed contextual overlay conservation
+
+- Four original template files checked against the pinned member hashes. RED: 84 failing subtests across eight test methods; GREEN: all eight methods and their subtests pass using local Node. Cases cover recognized cues, repeated and inactive calls, duplicate/unknown/inline/truncated/CRLF markers, non-text scenario, foreign notes, the local aggregate guard, existing triggers and all 24 cleanup orders. The test only executes these toolkit-owned templates.
+- Representative composition: all 13 published JanitorAI script files matched their Git SHA-256 blob IDs at community commit 85203a7c9a86d6fbc285a2db34e5be13d590637291dfebce1b7943b70ac2c384; twelve produced output under supplied synthetic inputs. 156 preservation assertions pass for the four revised templates applied to those results. No claim of native scheduling, input role provenance, or persistence; local simulation only.
+- The full JAICE suite and template-crash command were not run in this intervention. No manual Actions regression dispatch, live import, live LLM or policy freshness certification. Version identity now matches VERSION.txt; no native schema or scoring changes.
+
 # V 1.26.8.2026.12.02 — Native JSON editor input
 
 - User-supplied native entry and editor instruction are the delivery reference. Six new test methods (19 failing subcases/assertions on V1.26.7), all pass after the change. Full local unittest discovery: 958 passed. Six personal JSON outputs pass the strict preflight; active exports are the two complete arrays. No live native acceptance or optional ST-field behavior certified. Historical ST template/test preserved; old delivery acceptance expectations updated to reject envelopes.
