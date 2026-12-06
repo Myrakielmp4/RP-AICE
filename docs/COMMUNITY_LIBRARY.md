@@ -1,0 +1,35 @@
+# Optional community library — pinned release reference (2026-12-06)
+
+[Community Books repository](https://github.com/Myrakielmp4/RP-AICE-Community-Books/tree/85203a7c9a86d6fbc285a2db34e5be13d590637291dfebce1b7943b70ac2c384) · [English usage guide](https://github.com/Myrakielmp4/RP-AICE-Community-Books/blob/85203a7c9a86d6fbc285a2db34e5be13d590637291dfebce1b7943b70ac2c384/README.md)
+
+This reference is separate from the RP-AICE specialist kits. It identifies the public native resources verified in the community reconstruction cycle, not personal content or a mandatory framework. The machine-readable [inventory](COMMUNITY_LIBRARY.json) pins exact paths, component versions, byte sizes and Git SHA-256 blob IDs. It is a dated snapshot, not an automatically updated dependency. Consult the current upstream README and compare the actual source before adopting another revision.
+
+| Pack | Component versions | Native files |
+| --- | --- | ---: |
+| Combat | 0.2.0-alpha, 0.2.1-alpha, 0.2.2-alpha, 0.2.3-alpha | 7 |
+| Companion Care | 0.4.5-alpha | 7 |
+| Dating Sim | 0.2.0-alpha, 0.2.3-alpha | 7 |
+| Gameplay Mechanics | 0.11.0-alpha | 7 |
+| Living Roleplay | 0.3.3-alpha | 5 |
+| Living Species | 0.4.3-alpha, 0.4.4-alpha | 7 |
+| Living Worlds | 0.3.3-alpha, 0.3.5-alpha | 7 |
+| Memory & Context | 0.2.5-alpha | 7 |
+| Monster Tamer | 0.2.0-alpha, 0.2.3-alpha, 0.2.5-alpha | 7 |
+| Physical Dynamics | 0.4.2-alpha | 7 |
+| Power Atlas | 0.4.0-alpha | 7 |
+| Roguelike | 0.2.0-alpha, 0.2.2-alpha | 7 |
+| Scale Dynamics | 0.18.0-alpha, 0.18.11-alpha, 0.18.7-alpha | 7 |
+| Universal Comfort | 0.3.1-alpha | 5 |
+| Vorebook Encyclopedia | 0.8.6-alpha | 7 |
+
+All 15 have five semantic projections (JanitorAI, Saucepan, vFlip, SillyTavern, AICharacterCards). Thirteen additionally contain platform-specific JS/Lua executables for JanitorAI, vFlip and Saucepan; Living Roleplay and Universal Comfort are semantic-only. A file count includes both lore and script components, not unique notices. Living Species does not restore the full historical species corpus, and Vorebook Encyclopedia is only the limited non-graphic boundary/reference edition. Do not label these exhaustive restorations.
+
+## Use in a content task
+
+Choose the target specialist and only the relevant book. Read the actual native source; never infer fields, activation, facts, capabilities or legal permissions from a filename or this inventory. Keep character identity, universe canon, contextual references and mutable event ownership separate. Import the native target projection, not a foreign script; Bridge owns conversions. Do not import several versions of the same pack or attach all books by default. Keep normal chat free-form. Optional calculators derive results from established inputs; they do not own an event unless the actual script contract says so. Preserve the user's source and independently licensed material.
+
+For vFlip, the editor template describes entry-local state; actual hosted coexistence of independent stateful entries has not been confirmed. Combat, Dating Sim, Monster Tamer and Roguelike refuse foreign state in a local shared-root simulation, and leave the lorebook token budget unset. Do not infer native state sharing from that simulation. Verify the actual host, do not concatenate independent scripts, and treat declared budgets as settings rather than observed injection costs. VFAICE's existing design review and Script Lab provide optional diagnostics.
+
+These are reviewed alpha-cycle native-shaped resources. Static, local and simulated evidence is distinct from live import, persistence, retrieval, model compliance and platform policy freshness. No hosted certification is claimed. The separate community repository has no assigned redistribution license in its current README; the suite's GPL does not automatically relicense it. Follow the actual rights and source terms.
+
+The inventory is development documentation. Individual kits remain usable independently; a creator need not fetch the library or run validation code.

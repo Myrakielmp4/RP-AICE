@@ -1,0 +1,817 @@
+{
+  "schema": "rp-aice.community-release-reference/v1",
+  "repository": "https://github.com/Myrakielmp4/RP-AICE-Community-Books",
+  "commit": "85203a7c9a86d6fbc285a2db34e5be13d590637291dfebce1b7943b70ac2c384",
+  "tree": "5745fd05380ca3fbe6d69560026bc6ee54984626752be3b622d2f4e801a470b5",
+  "scope": "Optional public reference only. No required dependency, automatic retrieval, license transfer, or hosted runtime certification.",
+  "files": [
+    {
+      "pack": "Combat",
+      "path": "books/Combat/Combat V0.2.0-alpha - JanitorAI Lorebook.json",
+      "version": "0.2.0-alpha",
+      "format": "JanitorAI Lorebook.json",
+      "bytes": 57426,
+      "git_blob_sha256": "b728e34c8e82a22c854e0d3414489633b37712f18a7fb04202da137fa3afdda9"
+    },
+    {
+      "pack": "Combat",
+      "path": "books/Combat/Combat V0.2.0-alpha - JanitorAI.js",
+      "version": "0.2.0-alpha",
+      "format": "JanitorAI.js",
+      "bytes": 74884,
+      "git_blob_sha256": "f32c352f51138e839ba077471dec4ee17f851f6df16e145cb1aff2ea1e2e4b5b"
+    },
+    {
+      "pack": "Combat",
+      "path": "books/Combat/Combat V0.2.0-alpha - Saucepan Lorebook.json",
+      "version": "0.2.0-alpha",
+      "format": "Saucepan Lorebook.json",
+      "bytes": 45043,
+      "git_blob_sha256": "b120f9ce58c398855224a6553a28eac70d7e238318fd7494f241330271b3022a"
+    },
+    {
+      "pack": "Combat",
+      "path": "books/Combat/Combat V0.2.0-alpha - SillyTavern World Info.json",
+      "version": "0.2.0-alpha",
+      "format": "SillyTavern World Info.json",
+      "bytes": 63558,
+      "git_blob_sha256": "0ca4433bde6be482b1f88df45d860cf155b81894f0de98553b96f9dab15ca559"
+    },
+    {
+      "pack": "Combat",
+      "path": "books/Combat/Combat V0.2.1-alpha - vFlip Lorebook and Script.json",
+      "version": "0.2.1-alpha",
+      "format": "vFlip Lorebook and Script.json",
+      "bytes": 139291,
+      "git_blob_sha256": "2ca8b6ecb1956a88713f583114ad331bdd7c71edae22bdf7d6a480560e08999c"
+    },
+    {
+      "pack": "Combat",
+      "path": "books/Combat/Combat V0.2.2-alpha - Saucepan Playbook.json",
+      "version": "0.2.2-alpha",
+      "format": "Saucepan Playbook.json",
+      "bytes": 34286,
+      "git_blob_sha256": "212c49fb1acb95fc8db8c01d61590609e3b7738104c8fbe1a89f9a261ba2e4ee"
+    },
+    {
+      "pack": "Combat",
+      "path": "books/Combat/Combat V0.2.3-alpha - AICharacterCards.json",
+      "version": "0.2.3-alpha",
+      "format": "AICharacterCards.json",
+      "bytes": 83194,
+      "git_blob_sha256": "0f84a8625d586faf9e78c8ba57275448acf64efb710e34115b0c40cf5cb6cc85"
+    },
+    {
+      "pack": "Companion Care",
+      "path": "books/Companion Care/Companion Care V0.4.5-alpha - AICharacterCards.json",
+      "version": "0.4.5-alpha",
+      "format": "AICharacterCards.json",
+      "bytes": 90469,
+      "git_blob_sha256": "62a1370fa502c49934f9edf45d909cae5fee1f00a626567ab3bc64bb982624b4"
+    },
+    {
+      "pack": "Companion Care",
+      "path": "books/Companion Care/Companion Care V0.4.5-alpha - JanitorAI Lorebook.json",
+      "version": "0.4.5-alpha",
+      "format": "JanitorAI Lorebook.json",
+      "bytes": 91921,
+      "git_blob_sha256": "beb325c3ccaa7ad6819980496e67a1799c31221450d331b8a2e27d7681998ec7"
+    },
+    {
+      "pack": "Companion Care",
+      "path": "books/Companion Care/Companion Care V0.4.5-alpha - JanitorAI.js",
+      "version": "0.4.5-alpha",
+      "format": "JanitorAI.js",
+      "bytes": 9720,
+      "git_blob_sha256": "e4ba202a8c7d7830ec08556a5e2807ceed7a736d25177c0437b808f2a2180774"
+    },
+    {
+      "pack": "Companion Care",
+      "path": "books/Companion Care/Companion Care V0.4.5-alpha - Saucepan Lorebook.json",
+      "version": "0.4.5-alpha",
+      "format": "Saucepan Lorebook.json",
+      "bytes": 70150,
+      "git_blob_sha256": "10a3805f84568ed8831fe232665bbc0b9953e12169fc119320c2e7ac4a7f1e27"
+    },
+    {
+      "pack": "Companion Care",
+      "path": "books/Companion Care/Companion Care V0.4.5-alpha - Saucepan Playbook.json",
+      "version": "0.4.5-alpha",
+      "format": "Saucepan Playbook.json",
+      "bytes": 11390,
+      "git_blob_sha256": "8b24a4631187e6f69d506dd93a7b4f4af3f74b9d4534c41b4bb9e50a0fd78420"
+    },
+    {
+      "pack": "Companion Care",
+      "path": "books/Companion Care/Companion Care V0.4.5-alpha - SillyTavern World Info.json",
+      "version": "0.4.5-alpha",
+      "format": "SillyTavern World Info.json",
+      "bytes": 93588,
+      "git_blob_sha256": "6fd28d56eb6129cb6b0d244c7e87613a630b5a703c835833490417d24b22dbfc"
+    },
+    {
+      "pack": "Companion Care",
+      "path": "books/Companion Care/Companion Care V0.4.5-alpha - vFlip Lorebook and Script.json",
+      "version": "0.4.5-alpha",
+      "format": "vFlip Lorebook and Script.json",
+      "bytes": 125352,
+      "git_blob_sha256": "9d88306c1009b545af0425680d462e183ad44a3e4fc37485d85d187edd219346"
+    },
+    {
+      "pack": "Dating Sim",
+      "path": "books/Dating Sim/Dating Sim V0.2.0-alpha - JanitorAI Lorebook.json",
+      "version": "0.2.0-alpha",
+      "format": "JanitorAI Lorebook.json",
+      "bytes": 74859,
+      "git_blob_sha256": "96a4f578084643f051f3570e37ac19a3e2e9ad65e428aed20fe7918c221ce24f"
+    },
+    {
+      "pack": "Dating Sim",
+      "path": "books/Dating Sim/Dating Sim V0.2.0-alpha - Saucepan Lorebook.json",
+      "version": "0.2.0-alpha",
+      "format": "Saucepan Lorebook.json",
+      "bytes": 55557,
+      "git_blob_sha256": "3f48b37987c7d0caaee78c7ffa471c96e5357a73be138ef3fed7d9ea89ef4d73"
+    },
+    {
+      "pack": "Dating Sim",
+      "path": "books/Dating Sim/Dating Sim V0.2.0-alpha - SillyTavern World Info.json",
+      "version": "0.2.0-alpha",
+      "format": "SillyTavern World Info.json",
+      "bytes": 90839,
+      "git_blob_sha256": "28203e647618eacaeb4c21bfe135c626d68ef567d2c43284b1c78778bf8d6c02"
+    },
+    {
+      "pack": "Dating Sim",
+      "path": "books/Dating Sim/Dating Sim V0.2.3-alpha - AICharacterCards.json",
+      "version": "0.2.3-alpha",
+      "format": "AICharacterCards.json",
+      "bytes": 126377,
+      "git_blob_sha256": "a91d89fb8bd24f9b8fad760c558e4d7ffc69966ce0dcb0ab8f18f2f25ac91476"
+    },
+    {
+      "pack": "Dating Sim",
+      "path": "books/Dating Sim/Dating Sim V0.2.3-alpha - JanitorAI.js",
+      "version": "0.2.3-alpha",
+      "format": "JanitorAI.js",
+      "bytes": 54516,
+      "git_blob_sha256": "1e99a1b08b119cffd05ff5e2a2ed7663ee278a1d320e33cf1192d7ec64aca6af"
+    },
+    {
+      "pack": "Dating Sim",
+      "path": "books/Dating Sim/Dating Sim V0.2.3-alpha - Saucepan Playbook.json",
+      "version": "0.2.3-alpha",
+      "format": "Saucepan Playbook.json",
+      "bytes": 51038,
+      "git_blob_sha256": "8b77400c33e11d056fb362cd204ee262dd7dcbcfc9ca277b22db93bc557ea40a"
+    },
+    {
+      "pack": "Dating Sim",
+      "path": "books/Dating Sim/Dating Sim V0.2.3-alpha - vFlip Lorebook and Script.json",
+      "version": "0.2.3-alpha",
+      "format": "vFlip Lorebook and Script.json",
+      "bytes": 177578,
+      "git_blob_sha256": "6ef2d49e9cb3e2d7de41d2763a60a50c9c41a90419f372fafe989a88b3a17e89"
+    },
+    {
+      "pack": "Gameplay Mechanics",
+      "path": "books/Gameplay Mechanics/Gameplay Mechanics V0.11.0-alpha - AICharacterCards.json",
+      "version": "0.11.0-alpha",
+      "format": "AICharacterCards.json",
+      "bytes": 123414,
+      "git_blob_sha256": "51b0e609c996812245f675efa8121c92bd068b684f4fb4b28ddf9c36722df4af"
+    },
+    {
+      "pack": "Gameplay Mechanics",
+      "path": "books/Gameplay Mechanics/Gameplay Mechanics V0.11.0-alpha - JanitorAI Lorebook.json",
+      "version": "0.11.0-alpha",
+      "format": "JanitorAI Lorebook.json",
+      "bytes": 122978,
+      "git_blob_sha256": "45968033ffd8cf7826eccdeb7eceb72ee84c42c6cbacdaf33eb7e22dea578e52"
+    },
+    {
+      "pack": "Gameplay Mechanics",
+      "path": "books/Gameplay Mechanics/Gameplay Mechanics V0.11.0-alpha - JanitorAI.js",
+      "version": "0.11.0-alpha",
+      "format": "JanitorAI.js",
+      "bytes": 122899,
+      "git_blob_sha256": "fa6b45d9ae1b23ec6fdf715b34fa9fd9a777b4d4578916f045d5c029bc65b1f6"
+    },
+    {
+      "pack": "Gameplay Mechanics",
+      "path": "books/Gameplay Mechanics/Gameplay Mechanics V0.11.0-alpha - Saucepan Lorebook.json",
+      "version": "0.11.0-alpha",
+      "format": "Saucepan Lorebook.json",
+      "bytes": 96595,
+      "git_blob_sha256": "a5f83cdc7b797501c58a01d1fa9a48c8ef41bf1463e49b8a85bc3ae147ff8ff9"
+    },
+    {
+      "pack": "Gameplay Mechanics",
+      "path": "books/Gameplay Mechanics/Gameplay Mechanics V0.11.0-alpha - Saucepan Playbook.json",
+      "version": "0.11.0-alpha",
+      "format": "Saucepan Playbook.json",
+      "bytes": 96118,
+      "git_blob_sha256": "3efd9152c9bbc170644ec3215e0706673409bab90de6dc303e9a52280b109c0b"
+    },
+    {
+      "pack": "Gameplay Mechanics",
+      "path": "books/Gameplay Mechanics/Gameplay Mechanics V0.11.0-alpha - SillyTavern World Info.json",
+      "version": "0.11.0-alpha",
+      "format": "SillyTavern World Info.json",
+      "bytes": 122115,
+      "git_blob_sha256": "2bb54574d8888e8fd6b52145a90b3d89b5b040bdec72ffa54f08c604c3d19532"
+    },
+    {
+      "pack": "Gameplay Mechanics",
+      "path": "books/Gameplay Mechanics/Gameplay Mechanics V0.11.0-alpha - vFlip Lorebook and Script.json",
+      "version": "0.11.0-alpha",
+      "format": "vFlip Lorebook and Script.json",
+      "bytes": 262496,
+      "git_blob_sha256": "1fb54b1651a1584d58fc42c427fa2843668984846426d66bef19476d8e766d6f"
+    },
+    {
+      "pack": "Living Roleplay",
+      "path": "books/Living Roleplay/Living Roleplay V0.3.3-alpha - AICharacterCards.json",
+      "version": "0.3.3-alpha",
+      "format": "AICharacterCards.json",
+      "bytes": 90168,
+      "git_blob_sha256": "580a65b2d23607dcc51085dff6b8732a4dedeb50a365f1399bb5e358bfa15f81"
+    },
+    {
+      "pack": "Living Roleplay",
+      "path": "books/Living Roleplay/Living Roleplay V0.3.3-alpha - JanitorAI Lorebook.json",
+      "version": "0.3.3-alpha",
+      "format": "JanitorAI Lorebook.json",
+      "bytes": 90390,
+      "git_blob_sha256": "070a5bb23fa600ef22e0b9f435629ef463b82b54848f795e7359f7e59c302967"
+    },
+    {
+      "pack": "Living Roleplay",
+      "path": "books/Living Roleplay/Living Roleplay V0.3.3-alpha - Saucepan Lorebook.json",
+      "version": "0.3.3-alpha",
+      "format": "Saucepan Lorebook.json",
+      "bytes": 69472,
+      "git_blob_sha256": "d9298fefd985a0e1d474fe1e76259f7e42523bbfcfba33ac5d08cfd1da6da440"
+    },
+    {
+      "pack": "Living Roleplay",
+      "path": "books/Living Roleplay/Living Roleplay V0.3.3-alpha - SillyTavern World Info.json",
+      "version": "0.3.3-alpha",
+      "format": "SillyTavern World Info.json",
+      "bytes": 89255,
+      "git_blob_sha256": "074fbb20f1843fee7840b3c6e6f3eedb804980833492c2e712f11cdecf07bc7e"
+    },
+    {
+      "pack": "Living Roleplay",
+      "path": "books/Living Roleplay/Living Roleplay V0.3.3-alpha - vFlip Lorebook.json",
+      "version": "0.3.3-alpha",
+      "format": "vFlip Lorebook.json",
+      "bytes": 114334,
+      "git_blob_sha256": "2e1072ecf6cd255e46d2768f350c8d4de81fcc21daa432f6ba0b76356c413b61"
+    },
+    {
+      "pack": "Living Species",
+      "path": "books/Living Species/Living Species V0.4.3-alpha - JanitorAI.js",
+      "version": "0.4.3-alpha",
+      "format": "JanitorAI.js",
+      "bytes": 7307,
+      "git_blob_sha256": "07677549521a573c6e6b8d9a51bebe6c36f1667dc08eaed48f2439443c0b5dd0"
+    },
+    {
+      "pack": "Living Species",
+      "path": "books/Living Species/Living Species V0.4.3-alpha - Saucepan Playbook.json",
+      "version": "0.4.3-alpha",
+      "format": "Saucepan Playbook.json",
+      "bytes": 7614,
+      "git_blob_sha256": "a60bbb87fec00509802d1306a0a1553f346a9eb21752e36578e3dafa85104d36"
+    },
+    {
+      "pack": "Living Species",
+      "path": "books/Living Species/Living Species V0.4.4-alpha - AICharacterCards.json",
+      "version": "0.4.4-alpha",
+      "format": "AICharacterCards.json",
+      "bytes": 214435,
+      "git_blob_sha256": "0e3db0e05e75e0d310225e88baf04dc77dbeaefe4bfa28253f58c990d08e9d3b"
+    },
+    {
+      "pack": "Living Species",
+      "path": "books/Living Species/Living Species V0.4.4-alpha - JanitorAI Lorebook.json",
+      "version": "0.4.4-alpha",
+      "format": "JanitorAI Lorebook.json",
+      "bytes": 220810,
+      "git_blob_sha256": "161d77c04e40668ea5f6e4a5ed72b5700104ecb6ad6ab050b7ee19bf23b57dfc"
+    },
+    {
+      "pack": "Living Species",
+      "path": "books/Living Species/Living Species V0.4.4-alpha - Saucepan Lorebook.json",
+      "version": "0.4.4-alpha",
+      "format": "Saucepan Lorebook.json",
+      "bytes": 155945,
+      "git_blob_sha256": "2a6b600943b2c59874506ddcc1f11eb1e3fcd77ce28ca538a0884d4250160ded"
+    },
+    {
+      "pack": "Living Species",
+      "path": "books/Living Species/Living Species V0.4.4-alpha - SillyTavern World Info.json",
+      "version": "0.4.4-alpha",
+      "format": "SillyTavern World Info.json",
+      "bytes": 211567,
+      "git_blob_sha256": "5ec837217b08f2cc8c82b2a870c25c3b82b268c8bfe89580465aa9fb45e34130"
+    },
+    {
+      "pack": "Living Species",
+      "path": "books/Living Species/Living Species V0.4.4-alpha - vFlip Lorebook and Script.json",
+      "version": "0.4.4-alpha",
+      "format": "vFlip Lorebook and Script.json",
+      "bytes": 279064,
+      "git_blob_sha256": "0f164c13dbbf8ec1235c8b937f3d648ea38a77b0770021669fb09b66c5f4c69c"
+    },
+    {
+      "pack": "Living Worlds",
+      "path": "books/Living Worlds/Living Worlds V0.3.3-alpha - JanitorAI.js",
+      "version": "0.3.3-alpha",
+      "format": "JanitorAI.js",
+      "bytes": 5141,
+      "git_blob_sha256": "0697b523a5c81d1347f9cc87b5c6f317c044f6010c2312dfec52fd669b3cb3a8"
+    },
+    {
+      "pack": "Living Worlds",
+      "path": "books/Living Worlds/Living Worlds V0.3.5-alpha - AICharacterCards.json",
+      "version": "0.3.5-alpha",
+      "format": "AICharacterCards.json",
+      "bytes": 102196,
+      "git_blob_sha256": "ff453c826553ae347ba76df4b0c067cc717ca44ed8b394e48462719a3f5337b8"
+    },
+    {
+      "pack": "Living Worlds",
+      "path": "books/Living Worlds/Living Worlds V0.3.5-alpha - JanitorAI Lorebook.json",
+      "version": "0.3.5-alpha",
+      "format": "JanitorAI Lorebook.json",
+      "bytes": 101011,
+      "git_blob_sha256": "d27092a503f05e6b6d3c6bb04f6996e8c2a2b29daf51f100d036b76cf361692b"
+    },
+    {
+      "pack": "Living Worlds",
+      "path": "books/Living Worlds/Living Worlds V0.3.5-alpha - Saucepan Lorebook.json",
+      "version": "0.3.5-alpha",
+      "format": "Saucepan Lorebook.json",
+      "bytes": 76029,
+      "git_blob_sha256": "3dbe5ee9e525be66ff78fd1097d1cdaf4f2913d735b6cd912e8f948dd157137f"
+    },
+    {
+      "pack": "Living Worlds",
+      "path": "books/Living Worlds/Living Worlds V0.3.5-alpha - Saucepan Playbook.json",
+      "version": "0.3.5-alpha",
+      "format": "Saucepan Playbook.json",
+      "bytes": 6486,
+      "git_blob_sha256": "db332ee262fbdf8ab65885a906e0cdcf99b2e5e2463600c87aebb24e53ad1b2a"
+    },
+    {
+      "pack": "Living Worlds",
+      "path": "books/Living Worlds/Living Worlds V0.3.5-alpha - SillyTavern World Info.json",
+      "version": "0.3.5-alpha",
+      "format": "SillyTavern World Info.json",
+      "bytes": 100953,
+      "git_blob_sha256": "a7cff03708b66b91d3ec4602b9be1ef8606ca077e32341056b4746c726f70282"
+    },
+    {
+      "pack": "Living Worlds",
+      "path": "books/Living Worlds/Living Worlds V0.3.5-alpha - vFlip Lorebook and Script.json",
+      "version": "0.3.5-alpha",
+      "format": "vFlip Lorebook and Script.json",
+      "bytes": 139008,
+      "git_blob_sha256": "1c3e09d0bf444f4cf540e9dea38570304530df6dd9bb4a1f9385778c58aef49d"
+    },
+    {
+      "pack": "Memory & Context",
+      "path": "books/Memory & Context/Memory & Context V0.2.5-alpha - AICharacterCards.json",
+      "version": "0.2.5-alpha",
+      "format": "AICharacterCards.json",
+      "bytes": 40116,
+      "git_blob_sha256": "c7ac2d942da9a737961455f016339e778b8d138d463168c5a556a9f892bae366"
+    },
+    {
+      "pack": "Memory & Context",
+      "path": "books/Memory & Context/Memory & Context V0.2.5-alpha - JanitorAI Lorebook.json",
+      "version": "0.2.5-alpha",
+      "format": "JanitorAI Lorebook.json",
+      "bytes": 41144,
+      "git_blob_sha256": "538ad27d58a3ca7eff0f23602cbc288db63c5bf4778dbb4049add75960290672"
+    },
+    {
+      "pack": "Memory & Context",
+      "path": "books/Memory & Context/Memory & Context V0.2.5-alpha - JanitorAI.js",
+      "version": "0.2.5-alpha",
+      "format": "JanitorAI.js",
+      "bytes": 11097,
+      "git_blob_sha256": "258270694a82e3b11fc500f68db72fb751302bacbc1449ab2a6961a1cdc2bda3"
+    },
+    {
+      "pack": "Memory & Context",
+      "path": "books/Memory & Context/Memory & Context V0.2.5-alpha - Saucepan Lorebook.json",
+      "version": "0.2.5-alpha",
+      "format": "Saucepan Lorebook.json",
+      "bytes": 30648,
+      "git_blob_sha256": "31d93467d0bfb1f90f94b8aebdf817846978db248ade57dca280b0bf67e2dc9b"
+    },
+    {
+      "pack": "Memory & Context",
+      "path": "books/Memory & Context/Memory & Context V0.2.5-alpha - Saucepan Playbook.json",
+      "version": "0.2.5-alpha",
+      "format": "Saucepan Playbook.json",
+      "bytes": 13431,
+      "git_blob_sha256": "ad8b2868ebcada2ad4cf290df1fa2693a48f36d62cd61003d5627a3fb834e97b"
+    },
+    {
+      "pack": "Memory & Context",
+      "path": "books/Memory & Context/Memory & Context V0.2.5-alpha - SillyTavern World Info.json",
+      "version": "0.2.5-alpha",
+      "format": "SillyTavern World Info.json",
+      "bytes": 41585,
+      "git_blob_sha256": "6cf3bbfb1e9943c29435b3c9e1447aa85880f3f5bda1d435b159d642d731c67e"
+    },
+    {
+      "pack": "Memory & Context",
+      "path": "books/Memory & Context/Memory & Context V0.2.5-alpha - vFlip Lorebook and Script.json",
+      "version": "0.2.5-alpha",
+      "format": "vFlip Lorebook and Script.json",
+      "bytes": 63915,
+      "git_blob_sha256": "1f9aa8bc1fa321103b065c451d22557ee999960d4dd53c5f01831b03cd6d0133"
+    },
+    {
+      "pack": "Monster Tamer",
+      "path": "books/Monster Tamer/Monster Tamer V0.2.0-alpha - JanitorAI Lorebook.json",
+      "version": "0.2.0-alpha",
+      "format": "JanitorAI Lorebook.json",
+      "bytes": 75007,
+      "git_blob_sha256": "96a5a126057242a9aa6c3416cf7e0467d7e9c680fa928d06e73caa4f9da134fe"
+    },
+    {
+      "pack": "Monster Tamer",
+      "path": "books/Monster Tamer/Monster Tamer V0.2.0-alpha - Saucepan Lorebook.json",
+      "version": "0.2.0-alpha",
+      "format": "Saucepan Lorebook.json",
+      "bytes": 60773,
+      "git_blob_sha256": "c961a205cb0f7b4412e70d302b496b8566c6d940f70e586c79c8788d18ec5510"
+    },
+    {
+      "pack": "Monster Tamer",
+      "path": "books/Monster Tamer/Monster Tamer V0.2.0-alpha - SillyTavern World Info.json",
+      "version": "0.2.0-alpha",
+      "format": "SillyTavern World Info.json",
+      "bytes": 84573,
+      "git_blob_sha256": "d7dc8726fd0ede1207e414ae79187bdb55242678d1019ab0b8d1df2dc57c2dc4"
+    },
+    {
+      "pack": "Monster Tamer",
+      "path": "books/Monster Tamer/Monster Tamer V0.2.3-alpha - AICharacterCards.json",
+      "version": "0.2.3-alpha",
+      "format": "AICharacterCards.json",
+      "bytes": 109153,
+      "git_blob_sha256": "05167658a6cd6cb0c6536f6a553cfc99f25bbb09776b3f69f46bb258ea82083c"
+    },
+    {
+      "pack": "Monster Tamer",
+      "path": "books/Monster Tamer/Monster Tamer V0.2.5-alpha - JanitorAI.js",
+      "version": "0.2.5-alpha",
+      "format": "JanitorAI.js",
+      "bytes": 59811,
+      "git_blob_sha256": "306a69b5ea002e3da4612fe7025d8977b3298908ad5bdbaec2e84d91ef8185eb"
+    },
+    {
+      "pack": "Monster Tamer",
+      "path": "books/Monster Tamer/Monster Tamer V0.2.5-alpha - Saucepan Playbook.json",
+      "version": "0.2.5-alpha",
+      "format": "Saucepan Playbook.json",
+      "bytes": 43068,
+      "git_blob_sha256": "cdcc0471ff93b575b32c7c99dabfbb786afee68c0ed48ca542742ca41e2d3aa0"
+    },
+    {
+      "pack": "Monster Tamer",
+      "path": "books/Monster Tamer/Monster Tamer V0.2.5-alpha - vFlip Lorebook and Script.json",
+      "version": "0.2.5-alpha",
+      "format": "vFlip Lorebook and Script.json",
+      "bytes": 166988,
+      "git_blob_sha256": "b69842d77c2c82ac5771c9e4e027f3c98293b8efc7abc535126e5c7e984baee2"
+    },
+    {
+      "pack": "Physical Dynamics",
+      "path": "books/Physical Dynamics/Physical Dynamics V0.4.2-alpha - AICharacterCards.json",
+      "version": "0.4.2-alpha",
+      "format": "AICharacterCards.json",
+      "bytes": 57007,
+      "git_blob_sha256": "f51036aa14fb07fb497d4fda33eaa404afcac69188c13bc4dd184cc757966fae"
+    },
+    {
+      "pack": "Physical Dynamics",
+      "path": "books/Physical Dynamics/Physical Dynamics V0.4.2-alpha - JanitorAI Lorebook.json",
+      "version": "0.4.2-alpha",
+      "format": "JanitorAI Lorebook.json",
+      "bytes": 56087,
+      "git_blob_sha256": "32e3d40c00134b8db5d205f4f98f515cab407d84397536b1474cb47dda40411d"
+    },
+    {
+      "pack": "Physical Dynamics",
+      "path": "books/Physical Dynamics/Physical Dynamics V0.4.2-alpha - JanitorAI.js",
+      "version": "0.4.2-alpha",
+      "format": "JanitorAI.js",
+      "bytes": 15812,
+      "git_blob_sha256": "15db85c6ae983e2247ed254d90cc8584cae8fb81a106a01a0c821e51a6c780a2"
+    },
+    {
+      "pack": "Physical Dynamics",
+      "path": "books/Physical Dynamics/Physical Dynamics V0.4.2-alpha - Saucepan Lorebook.json",
+      "version": "0.4.2-alpha",
+      "format": "Saucepan Lorebook.json",
+      "bytes": 39881,
+      "git_blob_sha256": "04cd6a3aef8d73ae27aabd2c5fd768da09394cc17179e5e104e86ba9800ebc4f"
+    },
+    {
+      "pack": "Physical Dynamics",
+      "path": "books/Physical Dynamics/Physical Dynamics V0.4.2-alpha - Saucepan Playbook.json",
+      "version": "0.4.2-alpha",
+      "format": "Saucepan Playbook.json",
+      "bytes": 22873,
+      "git_blob_sha256": "57107ff35d951562ffb9ca8137c356fba36fe08831757e115672415f7b753dc7"
+    },
+    {
+      "pack": "Physical Dynamics",
+      "path": "books/Physical Dynamics/Physical Dynamics V0.4.2-alpha - SillyTavern World Info.json",
+      "version": "0.4.2-alpha",
+      "format": "SillyTavern World Info.json",
+      "bytes": 59716,
+      "git_blob_sha256": "bc899c6f289ca4991fca359ef439699ec0467f5ecf0516aee8d2dbd717975731"
+    },
+    {
+      "pack": "Physical Dynamics",
+      "path": "books/Physical Dynamics/Physical Dynamics V0.4.2-alpha - vFlip Lorebook and Script.json",
+      "version": "0.4.2-alpha",
+      "format": "vFlip Lorebook and Script.json",
+      "bytes": 93982,
+      "git_blob_sha256": "2b501d958591703f9b3e593146b9eea03695c0046c387aef56c7578767165c92"
+    },
+    {
+      "pack": "Power Atlas",
+      "path": "books/Power Atlas/Power Atlas V0.4.0-alpha - AICharacterCards.json",
+      "version": "0.4.0-alpha",
+      "format": "AICharacterCards.json",
+      "bytes": 74305,
+      "git_blob_sha256": "74d60e17ea6360ef9131bca68f283852683360325993bbe08d3957927d12947d"
+    },
+    {
+      "pack": "Power Atlas",
+      "path": "books/Power Atlas/Power Atlas V0.4.0-alpha - JanitorAI Lorebook.json",
+      "version": "0.4.0-alpha",
+      "format": "JanitorAI Lorebook.json",
+      "bytes": 74790,
+      "git_blob_sha256": "00a7c0757c95d5e012660f183912f84d0215768a2ddcece1c45255df3ceab0ca"
+    },
+    {
+      "pack": "Power Atlas",
+      "path": "books/Power Atlas/Power Atlas V0.4.0-alpha - JanitorAI.js",
+      "version": "0.4.0-alpha",
+      "format": "JanitorAI.js",
+      "bytes": 7039,
+      "git_blob_sha256": "15850b12fefb4fa3c2cd62f13ebd4e9e424f63bf243f8f0e82e4688f0a68efb0"
+    },
+    {
+      "pack": "Power Atlas",
+      "path": "books/Power Atlas/Power Atlas V0.4.0-alpha - Saucepan Lorebook.json",
+      "version": "0.4.0-alpha",
+      "format": "Saucepan Lorebook.json",
+      "bytes": 51759,
+      "git_blob_sha256": "adc3e82794f39ac1bf4561b8b618e68d4135f89b31b0c2d1f1a01b1691c9c984"
+    },
+    {
+      "pack": "Power Atlas",
+      "path": "books/Power Atlas/Power Atlas V0.4.0-alpha - Saucepan Playbook.json",
+      "version": "0.4.0-alpha",
+      "format": "Saucepan Playbook.json",
+      "bytes": 9581,
+      "git_blob_sha256": "13600ffd2a3484cd4d848fe3d76c59c281a34126d96ca97e07e157eae3b046d1"
+    },
+    {
+      "pack": "Power Atlas",
+      "path": "books/Power Atlas/Power Atlas V0.4.0-alpha - SillyTavern World Info.json",
+      "version": "0.4.0-alpha",
+      "format": "SillyTavern World Info.json",
+      "bytes": 73207,
+      "git_blob_sha256": "b5778da441e939f0ebeb6b5d6514719986d1afa11b750518ec9e3597cfd4459d"
+    },
+    {
+      "pack": "Power Atlas",
+      "path": "books/Power Atlas/Power Atlas V0.4.0-alpha - vFlip Lorebook and Script.json",
+      "version": "0.4.0-alpha",
+      "format": "vFlip Lorebook and Script.json",
+      "bytes": 105348,
+      "git_blob_sha256": "9e6d14fa71c56412d0e75957ee7a819be8811ea5a654ea99d5fc8ae91f890280"
+    },
+    {
+      "pack": "Roguelike",
+      "path": "books/Roguelike/Roguelike V0.2.0-alpha - JanitorAI Lorebook.json",
+      "version": "0.2.0-alpha",
+      "format": "JanitorAI Lorebook.json",
+      "bytes": 71546,
+      "git_blob_sha256": "cf809887d31f292937c82484810d1bcf256ce3a7a4981a7c579d455bdbe0dd6f"
+    },
+    {
+      "pack": "Roguelike",
+      "path": "books/Roguelike/Roguelike V0.2.0-alpha - Saucepan Lorebook.json",
+      "version": "0.2.0-alpha",
+      "format": "Saucepan Lorebook.json",
+      "bytes": 49466,
+      "git_blob_sha256": "30517b613f609bcdd00ca511da9ea870ffed422daf7773c14d93e4118a6fb2b5"
+    },
+    {
+      "pack": "Roguelike",
+      "path": "books/Roguelike/Roguelike V0.2.0-alpha - SillyTavern World Info.json",
+      "version": "0.2.0-alpha",
+      "format": "SillyTavern World Info.json",
+      "bytes": 85800,
+      "git_blob_sha256": "1cb24d06217635ef7722298496fe04eb82b953db6c18da32eeedd469b62dc4f4"
+    },
+    {
+      "pack": "Roguelike",
+      "path": "books/Roguelike/Roguelike V0.2.2-alpha - AICharacterCards.json",
+      "version": "0.2.2-alpha",
+      "format": "AICharacterCards.json",
+      "bytes": 122165,
+      "git_blob_sha256": "9199a94b4327937ce703edc7be6985f51499e4005774a8487a5064d10183ddc3"
+    },
+    {
+      "pack": "Roguelike",
+      "path": "books/Roguelike/Roguelike V0.2.2-alpha - JanitorAI.js",
+      "version": "0.2.2-alpha",
+      "format": "JanitorAI.js",
+      "bytes": 78352,
+      "git_blob_sha256": "8126f93711958bd5dff15833e333cc36d3d2b5a80c183eaecd472e22546b1f5c"
+    },
+    {
+      "pack": "Roguelike",
+      "path": "books/Roguelike/Roguelike V0.2.2-alpha - Saucepan Playbook.json",
+      "version": "0.2.2-alpha",
+      "format": "Saucepan Playbook.json",
+      "bytes": 61905,
+      "git_blob_sha256": "8e4191993e78d5dc616a1ab36f50f7b527bf889d454d5fd1e83b15ceb0857d53"
+    },
+    {
+      "pack": "Roguelike",
+      "path": "books/Roguelike/Roguelike V0.2.2-alpha - vFlip Lorebook and Script.json",
+      "version": "0.2.2-alpha",
+      "format": "vFlip Lorebook and Script.json",
+      "bytes": 199061,
+      "git_blob_sha256": "f8f939ab300b61d6313023e6b9f8fb8d1e45507e59ed25432d3845af8cdb982d"
+    },
+    {
+      "pack": "Scale Dynamics",
+      "path": "books/Scale Dynamics/Scale Dynamics V0.18.0-alpha - JanitorAI.js",
+      "version": "0.18.0-alpha",
+      "format": "JanitorAI.js",
+      "bytes": 20010,
+      "git_blob_sha256": "1070465ab38580f8089cac75e4808e39d867f8b96e73a49e9b54002677dc1dba"
+    },
+    {
+      "pack": "Scale Dynamics",
+      "path": "books/Scale Dynamics/Scale Dynamics V0.18.11-alpha - AICharacterCards.json",
+      "version": "0.18.11-alpha",
+      "format": "AICharacterCards.json",
+      "bytes": 353361,
+      "git_blob_sha256": "6540398881d592362126fa2bfe41002e00b904142d75d0c0071ec8a06c47c01a"
+    },
+    {
+      "pack": "Scale Dynamics",
+      "path": "books/Scale Dynamics/Scale Dynamics V0.18.11-alpha - JanitorAI Lorebook.json",
+      "version": "0.18.11-alpha",
+      "format": "JanitorAI Lorebook.json",
+      "bytes": 369239,
+      "git_blob_sha256": "1feeaeadbc41e0b75223403ebf081d5920320df6d4448e445e31e35902a36702"
+    },
+    {
+      "pack": "Scale Dynamics",
+      "path": "books/Scale Dynamics/Scale Dynamics V0.18.11-alpha - Saucepan Lorebook.json",
+      "version": "0.18.11-alpha",
+      "format": "Saucepan Lorebook.json",
+      "bytes": 299240,
+      "git_blob_sha256": "1f8f9ee2d5c5bee3e10bba25f97fdf6535493ecaf2670cfb36db695048e5d390"
+    },
+    {
+      "pack": "Scale Dynamics",
+      "path": "books/Scale Dynamics/Scale Dynamics V0.18.11-alpha - SillyTavern World Info.json",
+      "version": "0.18.11-alpha",
+      "format": "SillyTavern World Info.json",
+      "bytes": 363609,
+      "git_blob_sha256": "277eb7cf98757f67d320c2f4f4c118518d7e12b8accf91773635d5ac28eb78b5"
+    },
+    {
+      "pack": "Scale Dynamics",
+      "path": "books/Scale Dynamics/Scale Dynamics V0.18.11-alpha - vFlip Lorebook and Script.json",
+      "version": "0.18.11-alpha",
+      "format": "vFlip Lorebook and Script.json",
+      "bytes": 448421,
+      "git_blob_sha256": "dd30ae97e7c5ddc2261ca36f4b72aacf544964342b7775023d1503b2c99e085d"
+    },
+    {
+      "pack": "Scale Dynamics",
+      "path": "books/Scale Dynamics/Scale Dynamics V0.18.7-alpha - Saucepan Playbook.json",
+      "version": "0.18.7-alpha",
+      "format": "Saucepan Playbook.json",
+      "bytes": 14148,
+      "git_blob_sha256": "0e74bd19ba72e44a47f3c73ade6cecf9264e79401bfa514d93629f88a920a0d9"
+    },
+    {
+      "pack": "Universal Comfort",
+      "path": "books/Universal Comfort/Universal Comfort V0.3.1-alpha - AICharacterCards.json",
+      "version": "0.3.1-alpha",
+      "format": "AICharacterCards.json",
+      "bytes": 49735,
+      "git_blob_sha256": "0c4996a888a9e9adf44685c9a9d32d7a114ae09fbf9af0d0116cd1b08fab8e25"
+    },
+    {
+      "pack": "Universal Comfort",
+      "path": "books/Universal Comfort/Universal Comfort V0.3.1-alpha - JanitorAI Lorebook.json",
+      "version": "0.3.1-alpha",
+      "format": "JanitorAI Lorebook.json",
+      "bytes": 54660,
+      "git_blob_sha256": "eb775e7807421580e0344919e3069759532d745dcb5cda09f17e40f7419251b2"
+    },
+    {
+      "pack": "Universal Comfort",
+      "path": "books/Universal Comfort/Universal Comfort V0.3.1-alpha - Saucepan Lorebook.json",
+      "version": "0.3.1-alpha",
+      "format": "Saucepan Lorebook.json",
+      "bytes": 42214,
+      "git_blob_sha256": "87866b428f0ba3bed9ca46fe4b359114ea9c1cdb0d908cc3529508f89cebe03a"
+    },
+    {
+      "pack": "Universal Comfort",
+      "path": "books/Universal Comfort/Universal Comfort V0.3.1-alpha - SillyTavern World Info.json",
+      "version": "0.3.1-alpha",
+      "format": "SillyTavern World Info.json",
+      "bytes": 49535,
+      "git_blob_sha256": "04d85d70d4c7b5edf5c636b3fd53822043e1f1855b6180f2ce6b643c61d44d45"
+    },
+    {
+      "pack": "Universal Comfort",
+      "path": "books/Universal Comfort/Universal Comfort V0.3.1-alpha - vFlip Lorebook.json",
+      "version": "0.3.1-alpha",
+      "format": "vFlip Lorebook.json",
+      "bytes": 60926,
+      "git_blob_sha256": "66ac74bcfbdb3efb5f7fbcbbfb216d0fd1469c617a3d501146e2a0218db05dce"
+    },
+    {
+      "pack": "Vorebook Encyclopedia",
+      "path": "books/Vorebook Encyclopedia/Vorebook Encyclopedia V0.8.6-alpha - AICharacterCards.json",
+      "version": "0.8.6-alpha",
+      "format": "AICharacterCards.json",
+      "bytes": 28491,
+      "git_blob_sha256": "0d5d485942d74bb671724d9506699a58f312c8d411a1e45e5de1daaa603a693d"
+    },
+    {
+      "pack": "Vorebook Encyclopedia",
+      "path": "books/Vorebook Encyclopedia/Vorebook Encyclopedia V0.8.6-alpha - JanitorAI Lorebook.json",
+      "version": "0.8.6-alpha",
+      "format": "JanitorAI Lorebook.json",
+      "bytes": 19297,
+      "git_blob_sha256": "86e9dc036b1494ea815cb84c7401a4931d8a66bddfb6ecd1d440a62eb8969d77"
+    },
+    {
+      "pack": "Vorebook Encyclopedia",
+      "path": "books/Vorebook Encyclopedia/Vorebook Encyclopedia V0.8.6-alpha - JanitorAI.js",
+      "version": "0.8.6-alpha",
+      "format": "JanitorAI.js",
+      "bytes": 12152,
+      "git_blob_sha256": "8f0a39b9320ff155e39b07920a3acd21d08bc0fdaeb2f577967e7fd9fb217ce2"
+    },
+    {
+      "pack": "Vorebook Encyclopedia",
+      "path": "books/Vorebook Encyclopedia/Vorebook Encyclopedia V0.8.6-alpha - Saucepan Lorebook.json",
+      "version": "0.8.6-alpha",
+      "format": "Saucepan Lorebook.json",
+      "bytes": 13950,
+      "git_blob_sha256": "99580efee5c8cd83647697349de84d53cd504f0407a699ffd113ddedb142cc63"
+    },
+    {
+      "pack": "Vorebook Encyclopedia",
+      "path": "books/Vorebook Encyclopedia/Vorebook Encyclopedia V0.8.6-alpha - Saucepan Playbook.json",
+      "version": "0.8.6-alpha",
+      "format": "Saucepan Playbook.json",
+      "bytes": 18115,
+      "git_blob_sha256": "8c691a8fcea751b5ef1fa015b9faa144a055f8c2b572da2df9c058fac83595e1"
+    },
+    {
+      "pack": "Vorebook Encyclopedia",
+      "path": "books/Vorebook Encyclopedia/Vorebook Encyclopedia V0.8.6-alpha - SillyTavern World Info.json",
+      "version": "0.8.6-alpha",
+      "format": "SillyTavern World Info.json",
+      "bytes": 20601,
+      "git_blob_sha256": "e37a1ab5b69e14618d9e8e61c1836969c17d828e8916d313fc8409a0592d7a21"
+    },
+    {
+      "pack": "Vorebook Encyclopedia",
+      "path": "books/Vorebook Encyclopedia/Vorebook Encyclopedia V0.8.6-alpha - vFlip Lorebook and Script.json",
+      "version": "0.8.6-alpha",
+      "format": "vFlip Lorebook and Script.json",
+      "bytes": 36380,
+      "git_blob_sha256": "3c23b1c4424065918b11b49993ab9a24a8a018c2c6d0f85209a0f5bda142181a"
+    }
+  ]
+}

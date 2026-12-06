@@ -191,6 +191,10 @@ Each specialist normally contains `AGENT.md`, `PROJECT_INSTRUCTIONS.txt`, `READM
 
 The [common contract](docs/RP-AICE_COMMON_CONTRACT%20V%200.34.0.2026.12.01.md) and [platform guidelines register](docs/RP-AICE_GUIDELINES_REGISTER%20V%200.75.16.2026.12.01.md) are shared development references. They are versioned snapshots, not a substitute for checking current platform documentation. Historical release instructions that mention archive packaging describe earlier distribution workflows, not the current public repository format.
 
+## Optional community books
+
+The separate [RP-AICE Community Books](https://github.com/Myrakielmp4/RP-AICE-Community-Books) repository provides reusable native roleplay references and optional mechanics for supported platforms. See the [pinned release reference](docs/COMMUNITY_LIBRARY.md) for the audited snapshot, component versions and limitations. These books are optional, not dependencies of the specialists. Select only relevant resources and verify the actual target format; the suite does not automatically attach them or transfer the separate repository's rights.
+
 ## Public distribution and limitations
 
 This repository publishes the suite, its original templates, tests, and technical references, not the maintainer's personal character roster, personas, worlds, or exported roleplay content. Source references to private materials are evidence notes, not downloadable user content. The public distribution omits private folder links and identifies certain private test sources generically. Earlier Git history may contain former release packages and references from before public distribution.

@@ -60,7 +60,7 @@ World chapter editor (0.6.0): consult `references/WORLD_CHAPTER_EDITOR.md` and `
 
 Script laboratory (0.8.0): `references/SCRIPT_RUNTIME_LAB.md`; `python vfaice.py script-lab` emits two synthetic native probes, `audit-script-trace` checks caller-supplied observations without running uploaded code. No live certification, no paid prerequisite.
 
-Script design and optimization (0.9.0): use `rules/SCRIPT_DESIGN.md` and the optional `audit-script-design` with `templates/requests/script_design.json.example`. Internal worksheet only; review ownership, isolated entries, replay, retention and author-estimated byte budgets. No automatic native generation, runtime claims or foreign conversion.
+Script design and optimization (0.9.0): use `rules/SCRIPT_DESIGN.md` and the optional `audit-script-design` with `templates/requests/script_design.json.example`. Internal worksheet only; review ownership, declared entry-local state, replay, retention and author-estimated byte budgets. Apply the state_scope_review advisory to multiple state-writing entries; verify actual hosted isolation before relying on coexistence. No automatic native generation, runtime claims or foreign conversion. For optional community resources see the pinned release note in `references/COMMUNITY_METHODS_2026-11-27.md`.
 
 Collection maintenance (0.10.0): use `rules/COLLECTION_WORKFLOW.md` and `audit-collection` with `templates/requests/collection.json.example`. Read-only inventory, exact reuse candidates, typed declared identity and local dependencies. Never infer identity from names or remove approved content automatically. Internal worksheet only; no native importer, remote lookup or foreign conversion.
 

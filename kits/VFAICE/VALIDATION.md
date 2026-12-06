@@ -1,3 +1,9 @@
+# V 0.47.5.2026.12.06 — Community composition evidence and state scope
+
+- Focused RED: 8/10 new unit cases pass, 2 fail on the original byte-verified script_design.py. GREEN: 10/10 new and 22/22 existing direct unit cases pass with the exact editor.issue function used as an isolated test adapter. The full editor dependency tree and one CLI integration case were not executed locally; no aggregate kit or hosted validation claimed.
+- Representative composition review: five byte-verified published vFlip exports (Combat, Dating Sim, Monster Tamer, Roguelike and Companion Care). Four declared independent state-writing owners trigger one advisory; one owner plus read-only Companion Care does not. Prior findings and all native source bytes are preserved. The worksheet is a manual architecture annotation, not automatic source analysis or an import test.
+- Public community snapshot: 85203a7c9a86d6fbc285a2db34e5be13d590637291dfebce1b7943b70ac2c384. State isolation, current hosted import, actual token use and live model behavior remain unverified. No new native limits or policy verification.
+
 # V 0.47.4.2026.12.01 — Character handoff conservation
 
 - RED: two failures and one missing-output error reproduced in the focused character workflow suite. GREEN: 29 focused tests passed, including three new regression tests. Full local suite: 1192 tests passed.

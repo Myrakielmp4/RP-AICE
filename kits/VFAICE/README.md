@@ -23,7 +23,7 @@ Apply `skills/INFORMATION_CONSERVATION.md` before and after every optimization, 
 
 Current 0.7.0 evidence supersedes older unknown-format statements: see `references/EXPORTS_2026-11-27.md` and `rules/SCRIPT_WORKFLOW.md`. Native exports confirm scriptSource/contentKind, Character Note object, and chapters/ends in one array. Historical runtime assumptions are not normative. No paid voice/music prerequisites.
 
-Version V 0.47.4.2026.12.01 · 2026-11-28 · RP-AICE Suite
+Version V 0.47.5.2026.12.06 · 2026-11-28 · RP-AICE Suite
 
 A natural-language authoring, review, optimization and maintenance toolkit for vFlip. Not an extension, crawler, API client, content bank or runtime. Read AGENT.md, CORE.md and skills/SKILL.md. The optional Python 3 standard-library workbench checks internal editor plans and observed native JSON formats separately. Use `python vfaice.py --help`, `python vfaice.py audit templates/character.json.example`, and `python -m unittest discover -s tests -v`. Use scorecard and context-budget with explicitly supplied evidence; see rules/SCORING.md. Do not copy example placeholder values into a real publication. No foreign adapters: Bridge owns all cross-platform conversions. See references/PLATFORM_BASELINE.md for evidence and gaps.
 
@@ -43,7 +43,7 @@ World chapter editor (0.6.0): consult `references/WORLD_CHAPTER_EDITOR.md` and `
 
 Script laboratory (0.8.0): `references/SCRIPT_RUNTIME_LAB.md`; `python vfaice.py script-lab` emits two synthetic native probes, `audit-script-trace` checks caller-supplied observations without running uploaded code. No live certification, no paid prerequisite.
 
-Script design and optimization (0.9.0): use `rules/SCRIPT_DESIGN.md` and the optional `audit-script-design` with `templates/requests/script_design.json.example`. Internal worksheet only; review ownership, isolated entries, replay, retention and author-estimated byte budgets. No automatic native generation, runtime claims or foreign conversion.
+Script design and optimization (0.9.0): use `rules/SCRIPT_DESIGN.md` and the optional `audit-script-design` with `templates/requests/script_design.json.example`. Internal worksheet only; review ownership, declared entry-local state, replay, retention and author-estimated byte budgets. Apply the state_scope_review advisory to multiple state-writing entries; verify actual hosted isolation before relying on coexistence. No automatic native generation, runtime claims or foreign conversion. For optional community resources see the pinned release note in `references/COMMUNITY_METHODS_2026-11-27.md`.
 
 Collection maintenance (0.10.0): use `rules/COLLECTION_WORKFLOW.md` and `audit-collection` with `templates/requests/collection.json.example`. Read-only inventory, exact reuse candidates, typed declared identity and local dependencies. Never infer identity from names or remove approved content automatically. Internal worksheet only; no native importer, remote lookup or foreign conversion.
 

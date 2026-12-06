@@ -170,9 +170,9 @@
     "manifest_sha256": "1b5502908cb161f485f52458fa02ec726a71430b0b2a79ee183b8785c6f57e4e"
   },
   "VFAICE": {
-    "version": "V 0.47.4.2026.12.01",
-    "members": 251,
-    "manifest_sha256": "ae3fe2cd9fff35f4a93bf7f3a3890485f1e3ab975e0f9116412531f206a1f66d"
+    "version": "V 0.47.5.2026.12.06",
+    "members": 252,
+    "manifest_sha256": "78a8f245926ca9495ee582d36f9f4cc1eb02ab7e28b28942d1176bbd308cb009"
   },
   "WYAICE": {
     "version": "V 0.22.4.2026.12.01",

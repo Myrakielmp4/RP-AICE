@@ -1,3 +1,7 @@
+# V 0.47.5.2026.12.06 — Community composition evidence and state scope
+
+- Synchronize optional community reference with the pinned 101-file release. Add an advisory when independent Script entries own mutable state; distinguish documented entry-local scope from verified hosted behavior. Preserve all native fields, scoring weights, existing state owners and calculators. Ten new focused tests; no new runtime, required dependency, or game engine.
+
 # V 0.47.4.2026.12.01 — Character handoff conservation
 
 - Report unknown alternate-opening metadata and preserve unmapped character fields, controls and opening values separately from copy-ready fields. Keep text/setup order and whitespace; mark manual mapping required. Three regression tests. No native format or scoring change.

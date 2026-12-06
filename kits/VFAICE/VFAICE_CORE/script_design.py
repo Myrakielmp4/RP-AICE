@@ -81,6 +81,14 @@ def audit_script_design(data):
         if ret in ('unbounded','unknown'):add('unbounded_state',path+'.retention','No finite retention established; define compact bounded records or fixed state.')
         if ret=='bounded' and (type(row.get('max_records')) is not int or row['max_records']<=0):add('missing_state_bound',path+'.max_records','Supply positive record bound; also measure serialized bytes.')
         if ident not in used_states:add('unused_state',path,'No declared read or write; review necessity.','info')
+    # The native template describes entry-local state, but hosted coexistence is not proven.
+    stateful_entries=set()
+    for ident,(row,_) in states.items():
+        owner=mechanics.get(row['owner'])
+        if owner and ident in owner[0]['writes'] and owner[0]['entry'] in entries:
+            stateful_entries.add(owner[0]['entry'])
+    if len(stateful_entries)>1:
+        add('state_scope_review','entries','Multiple independent state-writing entries: the native template describes entry-local state, but verify actual coexistence, persistence and isolation before relying on it. Do not merge unrelated mechanics or assume shared-state access.')
     for ident,(_,path) in entries.items():
         if ident not in used_entries:add('unused_entry',path,'No declared mechanics for entry.','info')
     totals={k:sum(v) if all(x is not None for x in v) else None for k,v in estimates.items()}
