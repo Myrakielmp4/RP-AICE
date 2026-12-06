@@ -6,7 +6,7 @@
 
 RP-AICE is for creators of roleplay characters, bots, personas, worlds, scenarios, lorebooks, and native mechanics. It works with a compatible language model as an editorial assistant, not as a roleplay platform, model, game engine, or hosted API. Each specialist contains the instructions, platform references, templates, skills and optional validation tools needed for its target platform.
 
-The suite itself is free to use, modify and redistribute under the [MIT License](LICENSE), subject to third-party rights. The model or roleplay service you choose may have its own costs, terms and content restrictions.
+The suite itself is free to use, modify and redistribute under the [GNU General Public License v3.0](LICENSE), subject to third-party rights. The model or roleplay service you choose may have its own costs, terms and content restrictions.
 
 ## What it can do
 
@@ -172,7 +172,7 @@ These platforms do **not** have an active specialist in this release. Their incl
 ```text
 RP-AICE/
   README.md                 Public manual
-  LICENSE                   MIT license
+  LICENSE                   GNU GPL v3.0
   AGENTS.md                 Development scope and instructions
   assets/                   Suite branding
   docs/                     Common contract and platform reference register
@@ -203,4 +203,8 @@ Read [AGENTS.md](AGENTS.md) before changing a specialist. Preserve the native fo
 
 ## License and credits
 
-Copyright (c) 2026 Myrakiel (Myrakielmp4). Original RP-AICE Suite material is released under the [MIT License](LICENSE). Third-party platform names, trademarks, documentation excerpts, specifications, and independently licensed components remain subject to their respective rights and licenses; references do not imply affiliation or endorsement. The license does not grant rights to third-party or user-provided content. Respect applicable platform terms and the rights of original creators.
+Copyright (c) 2026 Myrakiel (Myrakielmp4). Original RP-AICE Suite material in this distribution is licensed under the [GNU General Public License, version 3](LICENSE) (SPDX: `GPL-3.0-only`). You may use, study, modify and redistribute the suite, including commercially, in accordance with the GPL. When conveying covered modified versions, comply with the GPL's corresponding source, notice and licensing requirements. If redistributing an individual specialist, include the root license and applicable notices with it.
+
+Merely using RP-AICE does not place your independently created characters, personas, worlds, lorebooks, or other output under the GPL. Output incorporating protected RP-AICE material remains subject to applicable license terms. Earlier copies distributed under MIT retain the permissions already granted for those copies.
+
+Third-party platform names, trademarks, documentation excerpts, specifications, and independently licensed components remain subject to their respective rights and licenses; references do not imply affiliation or endorsement. The license does not grant rights to third-party or user-provided content. Respect applicable platform terms and the rights of original creators.

@@ -3,6 +3,9 @@ name: RP-AICE kit validation
 on:
   push:
     paths:
+      - 'LICENSE'
+      - 'README.md'
+      - 'AGENTS.md'
       - 'kits/**'
       - 'ci/**'
       - '.github/workflows/rp-aice-kits.yml'
@@ -41,6 +44,12 @@ jobs:
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
       - run: python3 -m unittest discover -s ci -v
       - run: python3 ci/run_kits.py --integrity-only
+      - name: Report possible legacy license notices
+        run: |
+          set +e
+          git grep -I -il -E 'MIT[ -]+licen[cs]e|MIT-licensed|SPDX-License-Identifier:[[:space:]]*MIT|licen[cs]e["]?[[:space:]]*:[[:space:]]*["]?MIT([[:space:]",]|$)' -- . ':!.github/workflows/rp-aice-kits.yml'
+          status=$?
+          if [ "$status" -gt 1 ]; then exit "$status"; fi
   regression:
     if: (github.event_name == 'workflow_dispatch' && (inputs.full_regression || inputs.kits != '')) || (github.event_name == 'push' && (contains(github.event.head_commit.message, '[full-regression]') || contains(github.event.head_commit.message, '[regression:')))
     needs: integrity
