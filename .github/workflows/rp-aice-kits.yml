@@ -82,6 +82,13 @@ jobs:
             IFS=, read -ra names <<< "$selection"
             for name in "${names[@]}"; do args+=(--only "$name"); done
           fi
+          if [[ -z "$selection" || ",$selection," == *,SPAICE,* ]]; then
+            if ! command -v texlua >/dev/null 2>&1; then
+              sudo apt-get update
+              sudo apt-get install -y --no-install-recommends texlive-binaries
+            fi
+            command -v texlua
+          fi
           python3 ci/run_kits.py --workers 2 --timeout 180 "${args[@]}"
       - name: Show diagnostic logs for unsuccessful kits
         if: failure()

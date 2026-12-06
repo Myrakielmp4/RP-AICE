@@ -2,7 +2,7 @@ import hashlib
 import tempfile
 import unittest
 from pathlib import Path
-from run_kits import verify_kit, check_inventory, compare_manifests
+from run_kits import verify_kit, check_inventory, compare_manifests, classify
 
 class DirectoryKitTests(unittest.TestCase):
     def setUp(self):
@@ -58,3 +58,29 @@ class DirectoryKitTests(unittest.TestCase):
 
     def test_compare_classifies_changed_added_removed(self):
         self.assertEqual(compare_manifests({'a':'1','b':'2'}, {'a':'3','c':'4'}), [{'path':'a','before_sha256':'1','after_sha256':'3'}, {'path':'b','before_sha256':'2','after_sha256':None}, {'path':'c','before_sha256':None,'after_sha256':'4'}])
+
+
+class RegressionResultTests(unittest.TestCase):
+    def test_success_without_skips(self):
+        self.assertEqual(classify(0, 'Ran 4 tests in 0.1s\n\nOK\n'), ('passed', 4, 0))
+
+    def test_success_with_reported_skips(self):
+        self.assertEqual(classify(0, 'Ran 608 tests in 1.553s\n\nOK (skipped=1)\n'), ('passed', 608, 1))
+
+    def test_all_skipped_is_incomplete(self):
+        self.assertEqual(classify(0, 'Ran 2 tests in 0.1s\n\nOK (skipped=2)\n'), ('incomplete', 2, 2))
+
+    def test_nonzero_exit_is_failure(self):
+        self.assertEqual(classify(1, 'Ran 1260 tests in 3.048s\n\nFAILED (errors=24, skipped=3)\n'), ('failed', 1260, 3))
+
+    def test_no_tests_is_incomplete(self):
+        self.assertEqual(classify(0, 'Ran 0 tests in 0.0s\n\nOK\n'), ('incomplete', 0, 0))
+
+    def test_missing_summary_is_incomplete(self):
+        self.assertEqual(classify(0, 'Ran 3 tests in 0.1s\n'), ('incomplete', 3, 0))
+
+    def test_expected_failure_not_unqualified_success(self):
+        self.assertEqual(classify(0, 'Ran 3 tests in 0.1s\n\nOK (expected failures=1)\n'), ('incomplete', 3, 0))
+
+    def test_skipped_count_cannot_exceed_total(self):
+        self.assertEqual(classify(0, 'Ran 2 tests in 0.1s\n\nOK (skipped=3)\n'), ('incomplete', 2, 3))

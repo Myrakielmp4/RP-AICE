@@ -76,10 +76,19 @@ def compare_manifests(before, after):
 def classify(code, output):
     counts = re.findall(r'^Ran (\d+) tests? in [0-9.]+s\s*$', output, re.M)
     count = int(counts[-1]) if counts else 0
-    return ('failed' if code else 'passed' if count and re.search(r'^OK\s*$', output, re.M) else 'incomplete'), count
+    final = output.strip().splitlines()[-1] if output.strip() else ''
+    summary = re.fullmatch(r'(OK|FAILED)(?: \(([^()]+)\))?', final)
+    details = summary.group(2) or '' if summary else ''
+    skipped_match = re.search(r'(?:^|, )skipped=(\d+)(?:, |$)', details)
+    skipped = int(skipped_match.group(1)) if skipped_match else 0
+    if code:
+        return 'failed', count, skipped
+    if summary and summary.group(1) == 'OK' and count > skipped and (not details or re.fullmatch(r'skipped=\d+', details)):
+        return 'passed', count, skipped
+    return 'incomplete', count, skipped
 
 def run_one(folder, name, pin, timeout, logs, integrity_only):
-    row = {'kit': name, 'version': pin['version'], 'status': 'error', 'tests': 0, 'members': 0}
+    row = {'kit': name, 'version': pin['version'], 'status': 'error', 'tests': 0, 'skipped': 0, 'members': 0}
     log = logs / (name + '.log')
     try:
         root = folder / name
@@ -94,9 +103,11 @@ def run_one(folder, name, pin, timeout, logs, integrity_only):
         with tempfile.TemporaryDirectory(prefix='rp-aice-kit-') as d:
             work = Path(d) / name
             shutil.copytree(root, work)
-            result = subprocess.run([sys.executable, '-m', 'unittest', 'discover', '-s', test_dir, '-q'], cwd=work, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, encoding='utf-8', errors='replace', timeout=timeout)
+            result = subprocess.run([sys.executable, '-m', 'unittest', 'discover', '-s', test_dir, '-v'], cwd=work, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, encoding='utf-8', errors='replace', timeout=timeout)
             log.write_text(result.stdout, encoding='utf-8')
-            row['status'], row['tests'] = classify(result.returncode, result.stdout)
+            row['status'], row['tests'], row['skipped'] = classify(result.returncode, result.stdout)
+            if row['skipped']:
+                row['skip_details'] = [line for line in result.stdout.splitlines() if re.search(r" \.\.\. skipped ", line)]
     except subprocess.TimeoutExpired as e:
         raw = e.stdout or b''
         log.write_text(raw.decode('utf-8', 'replace') if isinstance(raw, bytes) else raw, encoding='utf-8')
