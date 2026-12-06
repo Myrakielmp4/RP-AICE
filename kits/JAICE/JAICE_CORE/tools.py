@@ -55,7 +55,7 @@ COMMANDS={
  'bot_profile':('Inventory and expert review of bot-card fields',{'path':'str'}),
  'janitor_review':('Review JanitorAI openers, fields, scripts, memory and publishing conditions',{'path':'str','scripts':'list[str]?','simulate':'bool?','canon_contract':'str?','lorebooks':'list[str]?'}),
  'canon_matrix':('Compare explicitly sourced canon facts against bot fields and static script strings',{'bot':'str','contract':'str','scripts':'list[str]?'}),
- 'resource_overlap':('Compare repeated substantial text across bot fields and explicitly supplied lorebooks and static script writes',{'bot':'str','scripts':'list[str]?','lorebooks':'list[str]?'}),
+ 'resource_overlap':('Compare substantial repeated text and original source volumes across bot fields, supplied native/legacy lorebooks and simple script literals',{'bot':'str','scripts':'list[str]?','lorebooks':'list[str]?'}),
  'opening_matrix':('Compare first-message variants for repetitions without judging the story',{'bot':'str'}),
  'memory_trace':('Trace URE capsules, authored scenario text and token budgets across simulated turns',{'paths':'list[str]','messages':'list[str]','scenario':'str?','persist':'bool?','budget_bytes':'int?'}),
  'tag_catalog':('List official tags and content ratings separate from the ten character tags',{}),

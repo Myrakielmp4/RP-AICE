@@ -20,7 +20,7 @@ Read the complete P0 section in `skills/INFORMATION_CONSERVATION.md` before opti
 ## Information conservation (mandatory)
 Apply `skills/INFORMATION_CONSERVATION.md` before and after every optimization, conversion, rebuild or substantive revision. Compare the complete baseline and complete destination resources. No unique source information may disappear; a reformulation or relocation must preserve meaning and effective availability. An archive alone is not equivalent to active retention. Unmapped or lost source information blocks replacement; unknowns remain provisional. A lower-level build or score is never sufficient.
 
-Version V 1.26.9.2026.12.06 — managed contextual overlay conservation
+Version V 1.27.0.2026.12.06 — managed contextual overlay conservation
 
 JAICE is an English-first toolkit for a hosting conversational LLM such as ChatGPT or Claude. It creates, reviews, scores, corrects and optimizes Janitor.AI content. No application, user installation, interface, API, mandatory command line or external dependency is required for its use.
 
@@ -137,3 +137,13 @@ Confirmed ES6+ replay now supports orthogonal grid movement, blocked cells, terr
 
 
 Optional community composition: consult `skills/janitor-script-runtime.md` for the pinned public library and exact managed-span cleanup rules. The four lightweight cue templates preserve foreign text and abstain on ambiguous marker-shaped notes. Native persistence, scheduling and token use remain unverified.
+
+## Native lore and script context inventory (V 1.27.0.2026.12.06)
+
+For combined context review, `resource_overlap` (also called by `janitor_review`) reads explicitly supplied Janitor native standalone entry arrays and historical wrapped collections without converting them. The native array delivery gate remains authoritative; recognizing an array for analysis is not import approval. Per-book and aggregate `lore_volume` counts original Content Unicode code points and UTF-8 bytes, with a separate count of known text entries. The partition distinguishes explicit enabled/constant, enabled/nonconstant, enabled/constant-unknown, disabled, enablement-unknown and unresolved entries. Missing or conflicting flags are not inactive, and a missing constant flag is not an explicit false. Existing paragraph/key groups remain conservative review candidates (non-disabled, non-explicitly-constant where applicable), not activation results. Separate `source_bytes`, `literal_write_volume` (append vs assignment, including conditional assignments) and per-script `unresolved_script_writes` from lore volume. Simple literals do not measure executed writes, branch frequency or aggregate output. Do not equate script file size, literal sums or original lore characters with context tokens. Review actual dynamic text, owned block cleanup, order, repeated turns and foreign content preservation using the existing controlled trusted-code checks, then record actual prompt/model measurements when available. Unknown coverage is not zero. Keep original resources autonomous; no added runtime dependency or forced consolidation.
+
+```sh
+python jaice.py --workspace CONTENT call resource_overlap '{"bot":"bot.json","lorebooks":["world.json"],"scripts":["world.js"]}'
+```
+
+Optional host-side review, not a native attachment. Use the existing context ledger with independently established tokenizer counts and actual low/typical/worst scenarios. No new import format or mandatory command.

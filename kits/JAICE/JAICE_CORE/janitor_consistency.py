@@ -197,6 +197,10 @@ def resource_overlap(ws, bot, scripts=None, lorebooks=None):
     groups=defaultdict(list); triggers=defaultdict(list); inventory=[]; unreadable=[]
     unresolved_entries=unresolved_writes=unresolved_triggers=0
     skipped_disabled=0
+    volume_keys=('inventory','enabled_constant','enabled_nonconstant','enabled_constant_unknown','disabled','enablement_unknown','unresolved')
+    def empty_volume():
+        return {k:{'entries':0,'known_text_entries':0,'characters':0,'utf8_bytes':0} for k in volume_keys}
+    lore_volume=empty_volume()
     def paths(values,extensions):
         if values is None:return []
         if not isinstance(values,list) or len(values)>48 or any(not isinstance(p,str) for p in values):
@@ -232,20 +236,36 @@ def resource_overlap(ws, bot, scripts=None, lorebooks=None):
     inventory.append({'resource':bot,'kind':'bot','candidate_passages':count})
     def book(obj,resource,file,prefix=''):
         nonlocal unresolved_entries, skipped_disabled, unresolved_triggers
-        if not isinstance(obj,dict) or not isinstance(obj.get('entries'),(dict,list)):
-            raise ValueError('Missing lore entry collection.')
-        entries=obj['entries']; pairs=entries.items() if isinstance(entries,dict) else enumerate(entries)
+        native_array=isinstance(obj,list) and not prefix
+        if native_array:
+            if not obj:raise ValueError('Empty standalone lore entry array.')
+            entries=obj
+        elif isinstance(obj,dict) and isinstance(obj.get('entries'),(dict,list)):
+            entries=obj['entries']
+        else:raise ValueError('Missing lore entry collection.')
+        pairs=entries.items() if isinstance(entries,dict) else enumerate(entries)
         if entries and not any(isinstance(e,dict) and any(k in e for k in ('content','key','keys','keysecondary','secondary_keys')) for e in (entries.values() if isinstance(entries,dict) else entries)):
             raise ValueError('Collection has no recognizable lore entries.')
-        n=0
+        n=0;volume=empty_volume()
         for index,e in pairs:
+            content=e.get('content') if isinstance(e,dict) else None
+            known=isinstance(content,str)
+            invalid_flags=not isinstance(e,dict) or any(k in e and type(e[k]) is not bool for k in ('disable','enabled','constant')) or (type(e.get('disable')) is bool and type(e.get('enabled')) is bool and e['disable']==e['enabled'])
+            if invalid_flags or not known:bucket='unresolved'
+            elif e.get('disable') is True or e.get('enabled') is False:bucket='disabled'
+            elif 'disable' not in e and 'enabled' not in e:bucket='enablement_unknown'
+            elif 'constant' not in e:bucket='enabled_constant_unknown'
+            else:bucket='enabled_constant' if e['constant'] else 'enabled_nonconstant'
+            measures={'entries':1,'known_text_entries':int(known),'characters':len(content) if known else 0,'utf8_bytes':len(content.encode('utf-8')) if known else 0}
+            for k in ('inventory',bucket):
+                for metric,value in measures.items():volume[k][metric]+=value
             if not isinstance(e,dict):unresolved_entries+=1;continue
             if any(k in e and type(e[k]) is not bool for k in ('disable','enabled','constant')) or (type(e.get('disable')) is bool and type(e.get('enabled')) is bool and e['disable']==e['enabled']):
                 unresolved_entries+=1;continue
             if e.get('disable') is True or e.get('enabled') is False:
                 skipped_disabled+=1;continue
             if not isinstance(e.get('content'),str):unresolved_entries+=1;continue
-            field=prefix+'entries['+json.dumps(index,ensure_ascii=False)+'].content'
+            field=prefix+('' if native_array else 'entries')+'['+json.dumps(index,ensure_ascii=False)+'].content'
             n+=add(resource,file,field,'lore_constant' if e.get('constant') is True else 'lore_conditional',e['content'])
             if e.get('constant') is True:continue
             keys=e.get('key',e.get('keys',[]))
@@ -253,7 +273,10 @@ def resource_overlap(ws, bot, scripts=None, lorebooks=None):
                 unresolved_triggers+=1;continue
             for key in sorted({k for k in keys if k.strip()}):
                 triggers[key].append({'resource':resource,'file':file,'field':field,'payload_bytes':len(e['content'].encode('utf-8'))})
-        inventory.append({'resource':resource,'kind':'lorebook','candidate_passages':n,'entries':len(entries)})
+        for k,measures in volume.items():
+            for metric,value in measures.items():lore_volume[k][metric]+=value
+        inventory.append({'resource':resource,'kind':'lorebook','candidate_passages':n,'entries':len(entries),
+                          'entry_shape':'standalone_array' if native_array else 'wrapped_collection','lore_volume':volume})
     if 'character_book' in data and data['character_book'] is not None:
         try:book(data['character_book'],bot+'#character_book',bot,'character_book.')
         except ValueError as exc:unreadable.append({'resource':bot+'#character_book','reason':str(exc)})
@@ -269,6 +292,8 @@ def resource_overlap(ws, bot, scripts=None, lorebooks=None):
         except (ValueError,OSError,UnicodeError) as exc:
             unreadable.append({'resource':path,'reason':str(exc)});continue
         tokens,lex_issues=tokenize(source);aliases=aliases_for(tokens);n=0
+        unresolved_before=unresolved_writes
+        literal_volume={k:{'writes':0,'characters':0,'utf8_bytes':0} for k in ('append','assignment')}
         if lex_issues:
             unreadable.append({'resource':path,'reason':'Lexical errors; static literal coverage unavailable.'});continue
         for i,t in enumerate(tokens):
@@ -290,8 +315,12 @@ def resource_overlap(ws, bot, scripts=None, lorebooks=None):
                 else:raise ValueError('Unresolved JS string escape.')
                 value.encode('utf-8')
             except (ValueError,UnicodeError):unresolved_writes+=1;continue
+            measures=literal_volume['append' if op=='+=' else 'assignment']
+            measures['writes']+=1;measures['characters']+=len(value);measures['utf8_bytes']+=len(value.encode('utf-8'))
             n+=add(path,path,target,'script_append_literal' if op=='+=' else 'script_assignment_literal',value,source.count('\n',0,tokens[j].pos)+1)
-        inventory.append({'resource':path,'kind':'script','candidate_passages':n})
+        inventory.append({'resource':path,'kind':'script','candidate_passages':n,
+                          'source_bytes':len(source.encode('utf-8')),'literal_write_volume':literal_volume,
+                          'unresolved_script_writes':unresolved_writes-unresolved_before})
     result=[];cross_bytes=within_bytes=0
     for passage,locations in groups.items():
         if len(locations)<2:continue
@@ -311,6 +340,7 @@ def resource_overlap(ws, bot, scripts=None, lorebooks=None):
                                'locations_truncated':len(locations)>50,'requires_review':True})
     trigger_groups.sort(key=lambda g:(-g['payload_bytes'],-g['resource_count'],g['key']))
     return {'bot':bot,'resources':inventory,'unreadable_resources':unreadable,'unresolved_entries':unresolved_entries,
+            'lore_volume':lore_volume,'volume_basis':'Content-only Unicode code points and UTF-8 bytes for readable lore collections; known_text_entries counts valid strings only. Source flags, not host defaults; unresolved and unknown buckets are not inactive. Script source bytes and simple literal assignment/append volumes are separate lexical evidence, not actual writes or bounds. Dynamic/indirect writes and unreadable resources remain incomplete. No token count or activation inferred.', 
             'skipped_disabled_entries':skipped_disabled,'unresolved_script_writes':unresolved_writes,
             'group_count':len(result),'cross_resource_groups':sum(g['scope']=='cross_resource' for g in result),
             'cross_resource_repeated_normalized_bytes':cross_bytes,'within_resource_repeated_normalized_bytes':within_bytes,

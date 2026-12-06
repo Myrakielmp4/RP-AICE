@@ -100,9 +100,9 @@
     "manifest_sha256": "07144b0d1c639b095c1abbb699f1248d8f823aa5cb6e03eb9f7f66a60c43ea29"
   },
   "JAICE": {
-    "version": "V 1.26.9.2026.12.06",
+    "version": "V 1.27.0.2026.12.06",
     "members": 309,
-    "manifest_sha256": "4986aa3b10d8e7c2d769c610758235614b7448aa6410099a5b487157a55d18c3"
+    "manifest_sha256": "c266799cf8e6b694b306cbdae57ae2c506009077c9512dec2c13ee3115a4aba4"
   },
   "MOAICE": {
     "version": "V 0.22.4.2026.12.01",

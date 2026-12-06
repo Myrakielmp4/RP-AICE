@@ -1,3 +1,7 @@
+## V 1.27.0.2026.12.06 — Native-array contextual review
+
+Correct the existing resource_overlap workflow so that Janitor native standalone lorebook arrays are not rejected while wrapped historical sources remain reviewable. Report source-bound original content volumes with explicit unknown and unresolved flags; separate script source size and simple append/assignment literals from dynamic writes. Preserve prior review outputs and native delivery gates, scoring and scripts. No new runtime or mandatory attachments.
+
 ## V 1.26.9.2026.12.06 — Managed contextual overlay conservation
 
 Four lightweight standalone templates now remove only one exact recognized cue at complete boundaries, preserve ambiguous and unknown markers and non-text scenario values, and retain existing triggers, cue text and local size guards. Add focused regression tests and community composition evidence, synchronize CLI version identity, and reference the optional public library. No change to native lorebook schema, memory or advanced templates, scoring, or required dependencies.

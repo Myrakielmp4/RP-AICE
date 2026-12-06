@@ -82,3 +82,68 @@ class ResourceOverlapTests(unittest.TestCase):
         r=self.run_overlap(scripts=['static.js']);g=r['groups'][0]
         location=next(x for x in g['locations'] if x['file']=='static.js');self.assertEqual(location['line'],2)
         self.assertEqual(location['line_basis'],'script_literal')
+
+    def native_entry(self,content=TEXT,**kw):
+        return dict({'category':'general','content':content,'enabled':True,'id':'6a61da2e-e7e0-4b79-95b3-225601e32e31','key':['archive'],'keysRaw':'archive','minMessages':0,'priority':100,'probability':100,'insertion_order':0,'keywordsRaw':''},**kw)
+
+    def test_native_root(self):
+        self.write('a.json',[self.native_entry()])
+        r=self.run_overlap(lorebooks=['a.json'])
+        self.assertFalse(r['unreadable_resources']);self.assertEqual(r['group_count'],1)
+        self.assertTrue(any(x['field']=='[0].content' for x in r['groups'][0]['locations']))
+        self.assertEqual(r['resources'][1]['entry_shape'],'standalone_array')
+
+    def test_mixed_native_wrapped(self):
+        self.write('a.json',[self.native_entry()])
+        self.write('b.json',{'entries':{'7':{'key':['archive'],'content':OTHER,'constant':False}}})
+        r=self.run_overlap(lorebooks=['a.json','b.json'])
+        self.assertEqual(r['cross_resource_trigger_count'],1)
+        self.assertEqual(r['cross_resource_triggers'][0]['entries'],2)
+
+    def test_flag_partition(self):
+        self.write('a.json',[self.native_entry('é',constant=True),self.native_entry('abc',constant=False),self.native_entry('xyz'),self.native_entry('off',enabled=False),self.native_entry('bad',disable=True),self.native_entry(5),{'content':'unknown','key':['archive']}])
+        v=self.run_overlap(lorebooks=['a.json'])['lore_volume']
+        self.assertEqual(v['inventory'],{'entries':7,'known_text_entries':6,'characters':20,'utf8_bytes':21})
+        self.assertEqual(v['enabled_constant']['utf8_bytes'],2)
+        for k in ('enabled_nonconstant','enabled_constant_unknown','disabled','enablement_unknown'):
+            self.assertEqual(v[k]['entries'],1)
+        self.assertEqual(v['unresolved']['entries'],2)
+        self.assertEqual(v['unresolved']['known_text_entries'],1)
+
+    def test_unknown_not_coerced(self):
+        self.write('a.json',[self.native_entry('abc')])
+        v=self.run_overlap(lorebooks=['a.json'])['lore_volume']
+        self.assertEqual(v['enabled_constant_unknown']['entries'],1)
+        self.assertEqual(v['enabled_nonconstant']['entries'],0)
+
+    def test_resource_sum(self):
+        self.write('a.json',[self.native_entry('abc')])
+        self.write('b.json',{'entries':[{'content':'def','enabled':True,'constant':False}]})
+        r=self.run_overlap(lorebooks=['a.json','b.json','./a.json'])
+        self.assertEqual(r['lore_volume']['inventory']['entries'],2)
+        self.assertEqual(r['lore_volume']['inventory']['characters'],6)
+        self.assertEqual([x['lore_volume']['inventory']['characters'] for x in r['resources'] if x['kind']=='lorebook'],[3,3])
+
+    def test_invalid_array_not_lore(self):
+        self.write('a.json',[{'quantity':3}]);self.write('b.json',[])
+        r=self.run_overlap(lorebooks=['a.json','b.json'])
+        self.assertEqual(len(r['unreadable_resources']),2)
+
+    def test_native_review_integration(self):
+        self.write('book.json',[self.native_entry()])
+        r=review_bot(self.ws,'bot.json',lorebooks=['book.json'])['resource_overlap']
+        self.assertEqual(r['group_count'],1);self.assertEqual(r['lore_volume']['inventory']['entries'],1)
+        self.assertFalse(r['unreadable_resources'])
+
+    def test_script_source_and_literal_volumes_separate(self):
+        source='context.character.scenario += "é";\ncontext.character.personality = "abc";\ncontext.character.scenario = next;'
+        self.write('mixed.js',source)
+        self.write('book.json',[self.native_entry('abc')])
+        r=self.run_overlap(scripts=['mixed.js'],lorebooks=['book.json'])
+        script=next(x for x in r['resources'] if x['kind']=='script')
+        self.assertEqual(script['source_bytes'],len(source.encode('utf-8')))
+        self.assertEqual(script['literal_write_volume']['append'],{'writes':1,'characters':1,'utf8_bytes':2})
+        self.assertEqual(script['literal_write_volume']['assignment'],{'writes':1,'characters':3,'utf8_bytes':3})
+        self.assertEqual(script['unresolved_script_writes'],1)
+        self.assertEqual(r['lore_volume']['inventory']['characters'],3)
+        self.assertIsNone(r['token_savings'])
