@@ -22,3 +22,8 @@ The local engine contract is **not the native import schema**. Use it to design,
 
 ## Acceptance
 Check host and actual party separately. Validate state, permissions, condition, expected outputs, private fields and linked access. Test Lua in editor with fixtures, then attach published revision and test real chat/party; do not infer host writes from preview. Review pinned revision migration and linked live sources. Test failed item event, retries, regeneration/rewind and conflicting state edits natively before declaring compatible. Native engine bundle and linked content export remain unverified.
+
+
+## Lore comparison update — V 0.23.0.2026.12.06
+
+The existing local lore review now compares all entry fields, additions/removals, source sequence, book settings, declared costs, selected IDs/order and changed selected positions. Exact body matches are separated from case/whitespace-normalized matches. Source volumes count original characters, UTF-8 bytes and supplied token costs, never a measured native prompt. The cumulative candidate/excluded lists preserve prior behavior: an entry may become ineligible after recursive inclusion of another body. New diagnostics distinguish final eligible unselected from no-longer-eligible candidates; the local algorithm is unchanged. Review linked World/Lorebook access, Character/Chat Lexicon and party-specific knowledge independently. Do not combine source scopes into one literal book as proof of native behavior. See skills/CONTEXT_OPTIMIZATION.md and references/PLATFORM.md.

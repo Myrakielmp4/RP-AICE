@@ -1,3 +1,7 @@
+# V 0.23.0.2026.12.06 — Lore source conservation and recursive context review
+
+- RED: original implementation plus eight synthetic cases, [Actions 47679852174](https://github.com/Myrakielmp4/RP-AICE/actions/runs/47679852174): 616 tests discovered, 1 failure, 6 errors, 1 skipped (existing generated-Lua test; interpreter unavailable). Seven new defects reproduced; the non-mutation control passed. Corrected candidate requires full WYAICE regression before publication. No native Wyvern execution, party save, import, actual prompt assembly or free-entitlement certification.
+
 # V 0.22.4.2026.12.01 — Character Scenario greeting conservation
 
 - Seven targeted regression tests failed on the original (five failures, two errors), then passed. Full local unittest discovery passed 608 tests. The representative two-greeting/two-slot scenario round-trips through build, audit and audit-character with message order and sender intact. Tests cover unknown sender, duplicate slot key, 20-message boundary, mixed formats and legacy review. No actual Wyvern import, runtime, LLM or policy/free-tier certification.

@@ -1,3 +1,7 @@
+# V 0.23.0.2026.12.06 — Lore source conservation and recursive context review
+
+- Compare all entry IDs, fields, order, book settings, declared costs and selected positions separately from selected content, including disabled or untriggered entries. Distinguish exact body equality from case/whitespace-normalized matches. Inventory source body characters, UTF-8 bytes and supplied token costs for disabled, constant and conditional entries; distinguish ever-eligible, selected, eligible-unselected and never-eligible entries, including candidates no longer eligible after recursion. Preserve matching/selection behavior, engine contracts, native editor workflow and scoring. Eight synthetic cases added. Clarify independent Lorebook/Lexicon/World/engine-linked scopes, actual party requirements and linked-content access; no invented native format or new runtime.
+
 # V 0.22.4.2026.12.01 — Character Scenario greeting conservation
 
 - Preserve independent greetings, ordered messages, per-message sender slot and optional linked persona plans in the existing editor worksheet. Validate slot keys, message count and sender references; legacy string lists remain reviewable. Align the manual editor delivery with documented Wyvern fields. No new native format or dependency.

@@ -175,9 +175,9 @@
     "manifest_sha256": "813450aa44d30c16e644e1e901c9a7904ac98155ab9e01d7906ff0d0d4e72b12"
   },
   "WYAICE": {
-    "version": "V 0.22.4.2026.12.01",
+    "version": "V 0.23.0.2026.12.06",
     "members": 149,
-    "manifest_sha256": "b125d3adb8b5d2b566aaabf82b69f9e8820d37865e91fa8c5af0cbd03f8bdfa9"
+    "manifest_sha256": "8d960ed274c06c28fd4efa3eb8fadf6a74444315fd0618c9c5af52ce501a82c8"
   },
   "XAICE": {
     "version": "V 0.21.4.2026.12.02",

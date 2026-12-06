@@ -24,6 +24,15 @@ def match(e,sources,persona):
  sec=list(map(hit,e.get('secondary',[])))
  if not sec:return True
  return {'and_any':any(sec),'and_all':all(sec),'not_any':not any(sec),'not_all':not all(sec)}[e.get('logic','and_any')]
+def body_volume(entries):
+ result={'entries':0,'body_chars':0,'body_utf8_bytes':0,'declared_tokens':0}
+ for e in entries:
+  result['entries']+=1;result['body_chars']+=len(e['content']);result['body_utf8_bytes']+=len(e['content'].encode('utf-8'));result['declared_tokens']+=e['tokens']
+ return result
+
+def source_volume(entries):
+ return {'stored':body_volume(entries),'disabled':body_volume(e for e in entries if not e.get('enabled',True)),'enabled_constant':body_volume(e for e in entries if e.get('enabled',True) and e.get('constant',False)),'enabled_conditional':body_volume(e for e in entries if e.get('enabled',True) and not e.get('constant',False))}
+
 def simulate_lore(book,messages,persona='',context_window=None):
  b=validate_book(book);require(isinstance(messages,list) and len(messages)<=10000,'Invalid history');sources=[text(x) for x in messages[-b['scan_depth']:]];text(persona);budget=b['budget'];
  if not budget:require(type(context_window) is int and 0<context_window<=1000000,'Automatic budget needs context window');budget=context_window//5
@@ -34,16 +43,29 @@ def simulate_lore(book,messages,persona='',context_window=None):
   if fitting is None:break
   selected.append(fitting['id']);used+=fitting['tokens'];trace.append({'id':fitting['id'],'remaining':budget-used,'position':fitting.get('position','after_character')})
   if b['recursive']:sources.append(fitting['content'])
- return {'native_verified':False,'budget':budget,'used':used,'selected':selected,'candidates':[e['id'] for e in es if e['id'] in candidate],'excluded':[e['id'] for e in es if e['id'] in candidate and e['id'] not in selected],'trace':trace,'assumptions':['stable input order at equal priority','select next fitting entry; recalculate after each inclusion','recursive admissions not revoked','literal Unicode word matching; sources scanned separately']}
+ final_eligible={e['id'] for e in eligible};chosen=set(selected)
+ volume=source_volume(es)
+ volume.update(ever_eligible=body_volume(e for e in es if e['id'] in candidate),selected=body_volume(e for e in es if e['id'] in chosen),eligible_unselected=body_volume(e for e in es if e['id'] in candidate-chosen),enabled_never_eligible=body_volume(e for e in es if e.get('enabled',True) and e['id'] not in candidate))
+ return {'context_volume':volume,'no_longer_eligible':[e['id'] for e in es if e['id'] in candidate-chosen-final_eligible],'final_eligible_unselected':[e['id'] for e in es if e['id'] in final_eligible],'native_verified':False,'budget':budget,'used':used,'selected':selected,'candidates':[e['id'] for e in es if e['id'] in candidate],'excluded':[e['id'] for e in es if e['id'] in candidate and e['id'] not in selected],'trace':trace,'assumptions':['stable input order at equal priority','select next fitting entry; recalculate after each inclusion','recursive admissions not revoked','literal Unicode word matching; sources scanned separately']}
 def compare_lore(before,after,messages,persona='',context_window=None):
- a=simulate_lore(before,messages,persona,context_window);b=simulate_lore(after,messages,persona,context_window);x={e['id']:e['content'] for e in before['entries']};y={e['id']:e['content'] for e in after['entries']};return {'before':a,'after':b,'added':sorted(set(b['selected'])-set(a['selected'])),'removed':sorted(set(a['selected'])-set(b['selected'])),'changed_content':sorted(k for k in x.keys()&y.keys() if x[k]!=y[k])}
+ a=simulate_lore(before,messages,persona,context_window);b=simulate_lore(after,messages,persona,context_window)
+ x={e['id']:e for e in before['entries']};y={e['id']:e for e in after['entries']}
+ common=sorted(x.keys()&y.keys())
+ changed={k:sorted(f for f in x[k].keys()|y[k].keys() if f not in x[k] or f not in y[k] or x[k][f]!=y[k][f]) for k in common if x[k]!=y[k]}
+ p={t['id']:t['position'] for t in a['trace']};q={t['id']:t['position'] for t in b['trace']}
+ return {'native_verified':False,'before':a,'after':b,'added':sorted(set(b['selected'])-set(a['selected'])),'removed':sorted(set(a['selected'])-set(b['selected'])),'changed_content':[k for k in common if x[k]['content']!=y[k]['content']],'source_added':sorted(y.keys()-x.keys()),'source_removed':sorted(x.keys()-y.keys()),'source_changed':list(changed),'source_fields_changed':changed,'source_order_changed':list(x)!=list(y),'book_fields_changed':sorted(k for k in before if k!='entries' and before[k]!=after[k]),'cost_changed':[k for k in common if x[k]['tokens']!=y[k]['tokens']],'selection_order_changed':a['selected']!=b['selected'],'placement_changed':any(p[k]!=q[k] for k in p.keys()&q.keys()),'identity':'local entry IDs within one supplied book; reconcile renames and source attachments independently'}
+
 def audit_lore(b):
- b=validate_book(b);seen={};keys={};findings=[]
+ b=validate_book(b);exact={};normalized={};keys={};findings=[]
  for e in b['entries']:
-  norm=' '.join(e['content'].casefold().split());i=e['id']
-  if norm in seen:findings.append({'code':'duplicate_content','entries':[seen[norm],i]})
-  seen[norm]=i
-  for k in set(x.casefold() for x in e['keys']):keys.setdefault(k,[]).append(i)
+  content=e['content'];i=e['id'];norm=' '.join(content.casefold().split())
+  exact.setdefault(content,[]).append(i);normalized.setdefault(norm,[]).append((i,content))
+  for k in sorted(set(x.casefold() for x in e['keys'])):keys.setdefault(k,[]).append(i)
+ for ids in exact.values():
+  if len(ids)>1:findings.append({'code':'duplicate_content','entries':ids})
+ for group in normalized.values():
+  if len({c for _,c in group})>1:findings.append({'code':'normalized_content_match','entries':[i for i,_ in group]})
  for k,ids in keys.items():
   if len(ids)>1:findings.append({'code':'shared_primary_key','key':k,'entries':ids})
- return {'native_verified':False,'findings':findings,'constant_tokens':sum(e['tokens'] for e in b['entries'] if e.get('enabled',True) and e.get('constant',False))}
+ volume=source_volume(b['entries'])
+ return {'native_verified':False,'findings':findings,'constant_tokens':volume['enabled_constant']['declared_tokens'],'volume':volume}

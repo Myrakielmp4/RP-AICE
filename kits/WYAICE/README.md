@@ -1,4 +1,4 @@
-# WYAICE V 0.22.4.2026.12.01 — Wyvern
+# WYAICE V 0.23.0.2026.12.06 — Wyvern
 
 **Final package completeness:** derive an independent checklist from the request, original and native route; compare all required fields, variants, links and assets against the actual delivered files or inline fields. Read back the final ZIP/folder and reviewed bytes where available; missing or unresolved items prevent complete delivery claims. See `skills/INFORMATION_CONSERVATION.md`. Manual equivalent if tools unavailable. No native QA annex.
 
@@ -105,3 +105,7 @@ For mechanics design, correction and regression, apply `skills/MECHANICS_LIFECYC
 For multi-content creation, correction, consolidation or maintenance, apply `skills/UNIVERSE_MAINTENANCE.md` with the existing source-bound graph, revision, context and mechanics skills. The optional `universe_maintenance.py` compares supplied inventories and reports transitive impacts, scoped fact and duplicate candidates, and affected profiles. It never rewrites or merges resources. Inventory character chat, scenario, World, Lorebooks, world/chat Lexicons and StoryEngine attachment contracts by host mode. Review engine prerequisites and affected characters; keep Lua mutation, Handlebars rendering and state ownership separate. Preserve branch and session state, do not assume shared native storage or free engine access. Recheck native formats, current free-only/guidelines and behavior before delivery.
 
 For Character Scenario creation/revision, follow the native greeting and sender mapping in `references/PLATFORM.md` (2026-12-01); preserve each alternative and ordered message. Use the structured local worksheet only when useful; deliver complete editor-ready fields, never a compulsory JSON import.
+
+## Lore source and context review — V 0.23.0.2026.12.06
+
+The existing local book review now distinguishes all source fields and scope-relevant controls from selected context, including dormant entries, recursive eligibility changes and source body volume. Review independent Lexicon/Lorebook/World/StoryEngine-linked resources and real party availability in the native editor. No new runtime or import schema. See `skills/CONTEXT_OPTIMIZATION.md` and `references/STORYENGINE.md`.
