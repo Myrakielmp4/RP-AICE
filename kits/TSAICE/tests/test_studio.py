@@ -116,3 +116,42 @@ class AdditionalTests(unittest.TestCase):
  def test_memo_neutral(self):
   w=s.build_world({'entries':[{'name':'Port','keys':['port'],'content':'A harbor.','enabled':True,'order':10}]});w['entries']['0']['addMemo']=True
   self.assertEqual(s.probe_world({'world':w,'bound':True,'messages':['port'],'match':'substring'})['candidates'],['0'])
+
+
+class ContextConservationTests(unittest.TestCase):
+ def world(self):
+  w=WorldTests();w.setUp();b=w.book
+  b['entries']['0']['content']='é';b['entries']['1']['content']='水'
+  b['entries']['2']=dict(b['entries']['0'],uid=2,content='Unknown',key=['storm'],position=4)
+  return b
+ def test_world_inventory(self):
+  r=s.inspect_world(self.world());v=r['context_inventory']
+  self.assertEqual(v['stored'],{'entries':3,'body_chars':9,'body_utf8_bytes':12})
+  self.assertEqual(v['disabled']['entries'],1);self.assertEqual(v['enabled_indeterminate']['entries'],1);self.assertEqual(v['enabled_literal']['entries'],1)
+ def test_advanced_position_is_indeterminate(self):
+  r=s.probe_world({'world':self.world(),'bound':True,'messages':['port storm'],'match':'substring'})
+  self.assertEqual(r['candidates'],['0']);self.assertEqual(r['indeterminate'],['2'])
+  self.assertEqual(r['context_volume']['candidate_bodies']['entries'],1)
+  self.assertEqual(r['context_volume']['indeterminate']['entries'],1)
+ def test_unbound_inventory(self):
+  r=s.probe_world({'world':self.world(),'bound':False,'messages':['port storm'],'match':'substring'})
+  v=r['context_volume'];self.assertEqual(v['unbound']['entries'],2);self.assertEqual(v['disabled']['entries'],1);self.assertEqual(v['candidate_bodies']['entries'],0)
+ def test_normalized_matches_not_exact_duplicates(self):
+  b=self.world();b['entries']['0']['content']='US';b['entries']['2']['content']='us'
+  r=s.inspect_world(b);self.assertEqual(r['duplicate_content_groups'],[]);self.assertEqual(r['normalized_content_groups'],[['0','2']])
+ def migration(self):
+  m=MigrationTests();m.setUp();a=m.a;p=s.plan_migration(a)
+  return {'request':a,'observed':[{'kind':e['kind'],'name':e['destination'],'sha256':e['sha256']} for e in p['actions']]+a['existing']}
+ def test_definitions_only_not_binding_evidence(self):
+  r=s.reconcile(self.migration());self.assertTrue(r['matches']);self.assertIsNone(r['bindings_match']);self.assertFalse(r['complete_reconciliation'])
+ def test_observed_binding_changes(self):
+  a=self.migration();a['observed_bindings']=[{'card':'Ada 2','world':None,'preset':'Default'}]
+  r=s.reconcile(a);self.assertTrue(r['matches']);self.assertFalse(r['bindings_match']);self.assertFalse(r['complete_reconciliation']);self.assertEqual(r['missing_bindings'],[{'card':'Ada 2','world':'Port','preset':'Default'}])
+ def test_observed_binding_equal(self):
+  a=self.migration();a['observed_bindings']=[{'card':'Ada 2','world':'Port','preset':'Default'}]
+  r=s.reconcile(a);self.assertTrue(r['bindings_match']);self.assertTrue(r['complete_reconciliation']);self.assertFalse(r['native_verified'])
+ def test_preset_partial_budget(self):
+  p=PresetTests();p.setUp();p.a['world_tokens']=0
+  r=s.audit_preset(p.a);self.assertFalse(r['complete_prompt_budget']);self.assertEqual(r['zero_supplied_costs'],['world_tokens'])
+ def test_existing_world_candidate_unchanged(self):
+  w=WorldTests();w.setUp();self.assertEqual(s.build_world({'entries':w.entries}),w.book)

@@ -162,7 +162,7 @@
   "TSAICE": {
     "version": "V 0.23.5.2026.12.02",
     "members": 145,
-    "manifest_sha256": "3129a79765c2b46875307669924b6fc34411b7b0ab6ad9b124a004efd7b3f9f3"
+    "manifest_sha256": "c3ac884d6a5be2a857f4206709a5185368f5945d77d0eabcc96c28765b348f7c"
   },
   "TVAICE": {
     "version": "V 0.23.0.2026.12.06",
