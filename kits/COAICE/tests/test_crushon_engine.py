@@ -80,3 +80,50 @@ class EngineTests(unittest.TestCase):
  def test_observation_review(self):
   from crushon_engine import compare_observed
   w=world();r=compare_observed(w,[{'text':'North Pier','active':['rules/Harbor law'],'model':'Example model','context':'new private chat; chip observed'}]);self.assertEqual(r['turns'][0]['candidate_not_observed'],['locations/North Pier']);self.assertFalse(r['native_verified']);self.assertRaises(ValueError,compare_observed,w,[{'text':'hi','active':['not a note'],'model':'x','context':'x'}])
+
+
+class StandaloneContextTests(unittest.TestCase):
+ def test_explicit_free_fallback_preserves_note_and_source(self):
+  d=char();w=world();snapshot=copy.deepcopy((d,w))
+  r=plan_editor(d,[w],standalone_notes={'rules/Harbor law':'scenario'})
+  self.assertIn(w['notes'][1]['items'][0]['description'],r['editor_fields']['scenario'])
+  self.assertIn(d['sections']['premise'],r['editor_fields']['scenario'])
+  self.assertEqual(r['standalone_note_coverage']['placed'],{'rules/Harbor law':'scenario'})
+  self.assertEqual(r['standalone_note_coverage']['unplaced'],['locations/North Pier'])
+  self.assertEqual(r['world_candidate'],w);self.assertEqual((d,w),snapshot)
+  self.assertFalse(r['free_runtime_verified'])
+ def test_conditional_transfer_reports_loss(self):
+  r=plan_editor(char(),[world()],standalone_notes={'locations/North Pier':'personality'})
+  self.assertIn('Fishing boats dock at North Pier.',r['editor_fields']['personality'])
+  self.assertEqual(r['standalone_note_coverage']['conditional_became_fixed'],['locations/North Pier'])
+  self.assertEqual(r['standalone_note_coverage']['unplaced_always_on'],['rules/Harbor law'])
+ def test_mapping_rejects_public_or_unknown_target(self):
+  for mapping in ({'rules/Harbor law':'introduction'},{'missing':'scenario'},{'rules/Harbor law':True}):
+   with self.assertRaises(ValueError):plan_editor(char(),[world()],standalone_notes=mapping)
+ def test_legacy_reports_essential_review(self):
+  r=plan_editor(char(),[world()])
+  self.assertEqual(r['standalone_note_coverage']['unplaced_always_on'],['rules/Harbor law'])
+  self.assertFalse(r['standalone_note_coverage']['all_source_notes_placed'])
+ def test_private_literal_in_transferred_note_detected(self):
+  w=world();w['notes'][1]['items'][0]['description']='SECRET harbor rule'
+  r=plan_editor(char(),[w],world_visibility='private',definition_visible=True,private_literals=['SECRET'],standalone_notes={'rules/Harbor law':'scenario'})
+  self.assertTrue(any(f['code']=='private_literal_exposed' and 'editor/scenario' in f['locations'] for f in r['findings']))
+ def test_exact_and_normalized_body_matches(self):
+  w=world();w['notes'][0]['items'][0]['description']='US';add(w,'Other','other',desc='us');add(w,'Exact','exact',desc='US')
+  f=audit_world(w)['findings']
+  self.assertEqual([x['locations'] for x in f if x['code']=='duplicate_body'],[['locations/North Pier','locations/Exact']])
+  self.assertEqual([x['locations'] for x in f if x['code']=='normalized_body_match'],[['locations/North Pier','locations/Other','locations/Exact']])
+ def test_candidate_body_volume_and_unknown_selection(self):
+  w=world();w['notes'][0]['items'][0]['description']='é';w['notes'][1]['items'][0]['description']='水'
+  r=simulate(w,'Hello');v=r['context_volume']
+  self.assertEqual(v['stored'],{'notes':2,'body_chars':2,'body_utf8_bytes':5})
+  self.assertEqual(v['candidates']['notes'],1);self.assertIsNone(v['selected']);self.assertEqual(v['untriggered']['notes'],1)
+  r=simulate(w,'North Pier',budget=2,costs={'rules/Harbor law':2,'locations/North Pier':3})
+  self.assertEqual(r['context_volume']['selected']['notes'],1);self.assertEqual(r['context_volume']['dropped']['notes'],1)
+ def test_compare_dormant_fields_and_cost_changes(self):
+  w=world();v=copy.deepcopy(w);v['notes'][0]['items'][0]['priority_level']=5
+  c={'locations/North Pier':3,'rules/Harbor law':2};d=dict(c);d['locations/North Pier']=4
+  r=compare_worlds(w,v,['Hello'],budget=10,before_costs=c,after_costs=d)
+  self.assertEqual(r['changed_fields'],{'locations/North Pier':['priority_level']});self.assertEqual(r['cost_changed'],['locations/North Pier'])
+ def test_no_world_preserves_editor_fields(self):
+  r=plan_editor(char(),[]);self.assertIsNone(r['world_candidate']);self.assertEqual(r['editor_fields']['scenario'],char()['sections']['premise'])
