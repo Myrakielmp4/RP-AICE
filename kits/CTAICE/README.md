@@ -1,4 +1,4 @@
-# CTAICE V 0.23.5.2026.12.01 — Character Tavern
+# CTAICE V 0.24.0.2026.12.06 — Character Tavern
 
 **Final package completeness:** derive an independent checklist from the request, original and native route; compare all required fields, variants, links and assets against the actual delivered files or inline fields. Read back the final ZIP/folder and reviewed bytes where available; missing or unresolved items prevent complete delivery claims. See `skills/INFORMATION_CONSERVATION.md`. Manual equivalent if tools unavailable. No native QA annex.
 
@@ -97,3 +97,7 @@ For mechanics design, correction and regression, apply `skills/MECHANICS_LIFECYC
 
 ## Universe and roster maintenance
 For multi-content creation, correction, consolidation or maintenance, apply `skills/UNIVERSE_MAINTENANCE.md` with the existing source-bound graph, revision, context and mechanics skills. The optional `universe_maintenance.py` compares supplied inventories and reports transitive impacts, scoped fact and duplicate candidates, and affected profiles. It never rewrites or merges resources. Track each character definition, selected alternate opening, lore, writing-style settings and AutoMemory as separate resources. Review source canon before generated memory; old summaries and alternate greetings are not authoritative facts. Maintain per-card projections where shared attachment is unsupported; verify actual available free editor fields and never rewrite historical events. Recheck native formats, current free-only/guidelines and behavior before delivery.
+
+## Character Book and chat context review — V 0.24.0.2026.12.06
+
+The existing bounded card/book authoring route preserves explicit scan depth, reports distinct exact/normalized matches and original body volumes, and accepts Novel Writing Style length. Manual and automatic memory paths are reviewed separately; actual native activation and prompt packing remain unverified. See `references/EDITOR_MODEL.md` and `skills/CONTEXT_OPTIMIZATION.md`. No new runtime or mandatory creator workflow.

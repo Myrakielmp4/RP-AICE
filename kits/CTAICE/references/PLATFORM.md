@@ -1,2 +1,7 @@
 # Character Tavern
 Official import guide: https://character-tavern.com/docs/import-cards (checked 2026-11-28). PNG and JSON V1/V2/V3 accepted according to guide; not CHARX. CTAICE constructs bounded text V2/V3 with optional simple Character Book, not V1 or complete V3. Separate lorebook import documented. See EDITOR_MODEL.md for source-specific behavior, historical limits, and native verification requirements. No native runtime, scripts, chat exports or automated publishing assumed.
+
+
+## 2026-12-06 — Import, Writing Style and memory refresh
+
+Official indexed sources rechecked: https://character-tavern.com/docs/import-cards, https://character-tavern.com/changelog, https://character-tavern.com/changelog?page=3, https://character-tavern.com/changelog?page=5 and https://character-tavern.com/changelog?page=2. The September 10 changelog documents standalone World Info/Character Book import and preservation of scan depth, Enabled and Constant; over-limit imports remain in the editor for correction. The November 5 entry documents CAM default and Legacy Memory; November 6 adds Novel Writing Style length. Custom prompt replacement/preview and Additional Instructions are distinct. Lore keywords are checked against history actually transmitted to the model; exact native depth units, matching, allocation and expansion remain unverified. Import guide excludes chat exports as card imports; chat interchange is separately documented on July 19 (changelog?page=4), but not implemented by CTAICE. No native test or current account entitlement certification.

@@ -20,12 +20,13 @@ def digest(x):return hashlib.sha256(json.dumps(x,ensure_ascii=False,sort_keys=Tr
 def report(**kw):return dict(native_verified=False,**kw)
 
 def build_book(b):
-    mapping(b,{'name','description','entries','extensions'},{'entries'})
+    mapping(b,{'name','description','entries','extensions','scan_depth'},{'entries'})
     require(b.get('extensions',{})=={},'Opaque book extensions not supported')
     require(isinstance(b['entries'],list) and len(b['entries'])<=4096,'Invalid entries or local 4096 limit')
     out={'extensions':{},'entries':[]};ids=set()
     for k in ('name','description'):
         if k in b:out[k]=text(b[k],k,True)
+    if 'scan_depth' in b:out['scan_depth']=integer(b['scan_depth'],'scan_depth')
     for e in b['entries']:
         mapping(e,{'id','name','keys','content','enabled','insertion_order','extensions','constant','case_sensitive','use_regex','position'},{'id','name','keys','content','enabled','insertion_order'})
         require(e.get('extensions',{})=={} and e.get('use_regex',False) is False,'Unsupported regex or extensions')
@@ -63,9 +64,23 @@ def read_card(c):
     validate({'spec':'chara_card_v2','spec_version':'2.0','data':d});q['fields']=d
     return build_card(q)
 
+def body_volume(values):
+    rows=list(values)
+    return {'entries':len(rows),'body_chars':sum(len(v) for v in rows),'body_utf8_bytes':sum(len(v.encode('utf-8')) for v in rows)}
+
+def lore_inventory(b):
+    rows=b['entries']
+    return {'stored':body_volume(e['content'] for e in rows),'disabled':body_volume(e['content'] for e in rows if not e['enabled']),'enabled_constant':body_volume(e['content'] for e in rows if e['enabled'] and e.get('constant',False)),'enabled_conditional':body_volume(e['content'] for e in rows if e['enabled'] and not e.get('constant',False)),'scope':'Original body lengths, not actual token costs or native activation.'}
+
+def normalized_extra_count(values):
+    variants={}
+    for v in values:variants.setdefault(v.strip().casefold(),set()).add(v)
+    return sum(len(v)-1 for v in variants.values())
+
 def audit_card(c):
     d=read_card(c)['data'];openings=[d['first_mes']]+d['alternate_greetings']+d.get('group_only_greetings',[]);warnings=[]
-    if len(set(s.strip().casefold() for s in openings))!=len(openings):warnings.append('duplicate_openings')
+    if len(set(openings))!=len(openings):warnings.append('duplicate_openings')
+    if normalized_extra_count(openings):warnings.append('normalized_opening_match')
     if any(re.search(r'\{\{user\}\}\s+(?:said|says|felt|feels|decided|decides|walked|walks)\b',s,re.I) for s in openings):warnings.append('possible_player_agency_violation')
     if len(d['name'].strip())<3:warnings.append('name_below_documented_minimum')
     if len(d['description'])>40000:warnings.append('definition_exceeds_documented_2025_limit')
@@ -73,8 +88,8 @@ def audit_card(c):
     if len(d['alternate_greetings'])>100:warnings.append('alternate_count_exceeds_documented_2025_limit')
     if d.get('group_only_greetings'):warnings.append('group_opening_import_preservation_unverified')
     if len(set(t.casefold() for t in d['tags']))!=len(d['tags']):warnings.append('duplicate_tags')
-    b=d.get('character_book',{'entries':[]});keys=Counter(k.casefold() for e in b['entries'] if e['enabled'] for k in e['keys']);dupes=Counter(e['content'].strip().casefold() for e in b['entries'])
-    return report(valid=True,warnings=warnings,fields={k:len(v) for k,v in d.items() if isinstance(v,str)},opening_count=len(openings),lore_entries=len(b['entries']),shared_keys=sorted(k for k,n in keys.items() if n>1),duplicate_content_count=sum(n-1 for n in dupes.values()),source_sha256=digest(c))
+    b=d.get('character_book',{'entries':[]});keys=Counter(k.casefold() for e in b['entries'] if e['enabled'] for k in e['keys']);dupes=Counter(e['content'] for e in b['entries'])
+    return report(valid=True,warnings=warnings,fields={k:len(v) for k,v in d.items() if isinstance(v,str)},opening_count=len(openings),lore_entries=len(b['entries']),shared_keys=sorted(k for k,n in keys.items() if n>1),duplicate_content_count=sum(n-1 for n in dupes.values()),normalized_content_match_count=normalized_extra_count(e['content'] for e in b['entries']),lore_inventory=lore_inventory(b),declared_scan_depth=b.get('scan_depth'),opening_inventory={'primary':body_volume([d['first_mes']]),'alternate':body_volume(d['alternate_greetings']),'group_only':body_volume(d.get('group_only_greetings',[]))},source_sha256=digest(c))
 
 def plan_import(q):
     mapping(q,{'card','container','existing_fields','legacy_checkbox'},{'card','container'});c=read_card(q['card']);d=c['data'];kind=q['container'];require(kind in ('json','png'),'Only JSON or PNG card supported')
@@ -125,7 +140,9 @@ def lore_probe(q):
             if mode=='whole-word':pattern=r'(?<!\w)'+pattern+r'(?!\w)'
             if any(re.search(pattern,s,0 if e.get('case_sensitive') else re.I) for s in h[start:]):hits.append(k)
         if hits or e.get('constant'):candidates.append(uid);matches[str(uid)]=hits
-    return report(candidates=candidates,disabled=disabled,matched_keys=matches,sent_message_count=len(h)-start,matching_hypothesis=mode,scope='Candidate probe only; actual activation and ordering unknown')
+    candidate_ids=set(candidates);volume=lore_inventory(b)
+    volume.update(candidate_bodies=body_volume(e['content'] for e in b['entries'] if e['id'] in candidate_ids),enabled_unmatched=body_volume(e['content'] for e in b['entries'] if e['enabled'] and e['id'] not in candidate_ids))
+    return report(candidates=candidates,disabled=disabled,matched_keys=matches,sent_message_count=len(h)-start,matching_hypothesis=mode,declared_scan_depth=b.get('scan_depth'),context_volume=volume,scope='Candidate probe only; uses the supplied transmitted history suffix, not an inferred native scan-depth window. Actual activation and ordering unknown.')
 
 def compare_observed(q):
     mapping(q,{'expected','observed'},{'expected','observed'})
@@ -137,17 +154,18 @@ def context_budget(q):
     mapping(q,{'capacity','fixed','reserve','confirmed','possible'},{'capacity','fixed','reserve','confirmed','possible'});cap,fixed,reserve=[integer(q[k],k) for k in ('capacity','fixed','reserve')];a,b=q['confirmed'],q['possible'];require(isinstance(a,dict) and isinstance(b,dict) and not set(a)&set(b),'Overlapping or invalid cost maps')
     for d in (a,b):
         for k,v in d.items():text(k,'cost ID');integer(v,'cost')
-    high=cap-fixed-reserve-sum(a.values());low=high-sum(b.values());return report(history_min=max(0,low),history_max=max(0,high),worst_overflow=max(0,-low),certain_overflow=max(0,-high),scope='Measured costs supplied; no native allocator claim')
+    high=cap-fixed-reserve-sum(a.values());low=high-sum(b.values());return report(history_min=max(0,low),history_max=max(0,high),worst_overflow=max(0,-low),certain_overflow=max(0,-high),zero_cost_confirmed=[k for k,v in a.items() if v==0],zero_cost_possible=[k for k,v in b.items() if v==0],complete_prompt_budget=False,scope='Supplied costs only; verify whether zero costs are measured or missing. No native allocator claim')
 
 def reconcile_import(q):
     mapping(q,{'request','source_sha256','observed'},{'request','source_sha256','observed'});p=plan_import(q['request']);require(q['source_sha256']==p['source_sha256'],'Source fingerprint mismatch; replan');o=q['observed'];require(isinstance(o,dict),'Expected observed editor field map');a=p['editor_fields'];missing=sorted(set(a)-set(o));extra=sorted(set(o)-set(a));changed=sorted(k for k in set(a)&set(o) if a[k]!=o[k]);return report(same=not(missing or extra or changed),content_ready=p['content_ready'] and not(missing or extra or changed),content_blockers=p['content_blockers']+(['editor_field_mismatch'] if missing or extra or changed else []),unmapped_legacy_fields=p['unmapped_legacy_fields'],unmapped_model_fields=p['unmapped_model_fields'],missing_fields=missing,unexpected_fields=extra,changed_fields=changed,source_sha256=p['source_sha256'],scope='Compare manually captured normalized field map, not raw native export; same describes only the mapped fields, not complete content conservation; extra fields require review')
 
 def audit_chat_settings(q):
     mapping(q,{'auto_memory','custom_main_prompt','difficulty','story_drive','response_length','manual_summary','memory_snippet'},{'auto_memory','difficulty','story_drive'});require(type(q['auto_memory']) is bool,'Expected boolean auto_memory');require(q['difficulty'] in ('Forgiving','Fair','Harsh','Nightmare'),'Unknown documented difficulty');require(q['story_drive'] in ('You lead','Living world'),'Unknown documented story drive');w=[]
-    if 'response_length' in q:require(q['response_length'] in ('Short','Medium','Long'),'Unknown documented writing style length')
+    if 'response_length' in q:require(q['response_length'] in ('Short','Medium','Long','Novel'),'Unknown documented writing style length')
     if 'custom_main_prompt' in q:
         p=text(q['custom_main_prompt'],'custom_main_prompt',True)
         if q['auto_memory'] and '{{summary}}' not in p:w.append('cam_summary_macro_missing')
+        if not q['auto_memory'] and isinstance(q.get('manual_summary'),str) and q['manual_summary'].strip() and '{{summary}}' not in p:w.append('manual_summary_macro_missing')
         if p.count('{{summary}}')>1:w.append('summary_macro_repeated')
     for k in ('manual_summary','memory_snippet'):
         if k in q:text(q[k],k,True)

@@ -50,9 +50,9 @@
     "manifest_sha256": "77242b10878acbf07d21f52ac52e3aa9249e9201e421fcfd9e0f57bde8cfd5f4"
   },
   "CTAICE": {
-    "version": "V 0.23.5.2026.12.01",
+    "version": "V 0.24.0.2026.12.06",
     "members": 143,
-    "manifest_sha256": "fc24830127efd390dfbadd5ff6403abe0c607abee2bda754f40b2852f4ca4d48"
+    "manifest_sha256": "dcf4a952af2a7bdb95a2e459d4291ac29d0575b9eebcb68dd5eb8eb931bf8e5a"
   },
   "CTLAICE": {
     "version": "V 0.23.5.2026.12.02",

@@ -1,3 +1,7 @@
+# V 0.24.0.2026.12.06 — Character Book conservation and current writing/memory settings
+
+- Preserve optional standard Character Book scan_depth in the bounded V2/V3 builder, reader and import plan, including explicit zero; reject invalid types without inventing a native limit. Existing books without it remain unchanged. Candidate probes keep their explicit transmitted-history window and report declared depth separately. Accept documented Novel Writing Style length; flag a custom main prompt lacking the summary placeholder when an explicit Legacy Memory summary is used, as an editorial warning only. Distinguish exact body/opening duplicates from normalized-only matches. Inventory disabled, enabled constant/conditional, candidate and unmatched body volumes and independent openings. Qualify zero supplied context costs and never certify full prompt fit. Nine synthetic regression cases; no new dependencies or files.
+
 # V 0.23.5.2026.12.01 — Native editor content conservation
 
 - Import planning and readback explicitly flag unmapped legacy and model-relevant fields and blank core Definition. Preserve original fields; no silent merging. Block local publication readiness for blank Definition. Manual workflow aligned; native formats and scoring unchanged.

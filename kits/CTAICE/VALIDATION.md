@@ -1,3 +1,7 @@
+# V 0.24.0.2026.12.06 — Character Book conservation and current writing/memory settings
+
+- RED: original implementation plus nine synthetic cases, [Actions 47683803927](https://github.com/Myrakielmp4/RP-AICE/actions/runs/47683803927): 620 discovered, 2 failures, 6 errors, zero skipped; eight new gaps reproduced, compatibility control and 611 prior tests passed. Corrected candidate requires full CTAICE regression before publication. No native import, runtime activation, model conversation, prompt rendering, free-entitlement or full policy certification.
+
 # V 0.23.5.2026.12.01 — Native editor content conservation
 
 - Five initial RED tests (four missing diagnostics and one false-ready publication); sixth test checks unmapped system prompt, nickname and group openings. All six pass after fix; full local unittest discovery: 611 passing tests. Import documentation and legacy-field changelog checked 2026-12-01. No native import, LLM conversation, full policy or free entitlement verification.
