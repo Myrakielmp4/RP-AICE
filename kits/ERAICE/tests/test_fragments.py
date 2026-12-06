@@ -67,4 +67,50 @@ class CardTests(unittest.TestCase):
   c=create(dict(name='Ada',description='Archivist.',first_mes='Bell rings.'));c.update(spec='chara_card_v3',spec_version='3.0');c['data']['group_only_greetings']=['All arrive.'];r=plan_card(c);self.assertEqual(r['group_openings'],['All arrive.']);self.assertEqual(r['opening_variants'],['Bell rings.'])
  def test_null_book_reject(self):
   c=create(dict(name='Ada',description='Archivist.',first_mes='Bell rings.'));c['data']['character_book']=None;self.assertRaises(ValueError,plan_card,c)
+
+
+class TimelineContextReview(unittest.TestCase):
+ def test_branch_retains_future_fragments_and_flags_reference(self):
+  s=story();s['fragments'][1]['refs']=['pr-ijkl'];snapshot=copy.deepcopy(s)
+  r=plan_branch(dict(story=s,timeline='alt',selections={'1':'pr-efgh'},keep_through=1))
+  self.assertEqual(r['story']['fragments'],snapshot['fragments']);self.assertEqual(s,snapshot)
+  self.assertEqual(r['detached_chain_fragments'],['pr-ijkl']);self.assertEqual(r['switched_variants'],[{'slot':1,'before':'pr-abcd','after':'pr-efgh'}])
+  self.assertIn({'source':'gl-abcd','target':'pr-ijkl','target_status':'detached_prose'},r['reference_risks'])
+  self.assertTrue(r['continuity_review_required']);self.assertIn('librarian',r['review_surfaces'])
+ def test_detached_marker_preserved_and_flagged(self):
+  s=story();s['fragments'][2]['refs']=['mk-abcd']
+  r=plan_branch(dict(story=s,timeline='empty',selections={},keep_through=-1))
+  self.assertEqual(r['detached_chain_fragments'],['mk-abcd','pr-abcd','pr-efgh','pr-ijkl'])
+  self.assertIn({'source':'kn-abcd','target':'mk-abcd','target_status':'detached_marker'},r['reference_risks'])
+ def test_timeline_name_bound(self):
+  self.assertRaises(ValueError,plan_branch,dict(story=story(),timeline='😀'*51,selections={},keep_through=2))
+ def test_reference_to_inactive_variant_not_automatic_context(self):
+  s=story();s['fragments'][2]['refs']=['pr-efgh']
+  a=audit_story(s)
+  self.assertIn({'source':'kn-abcd','target':'pr-efgh','target_status':'inactive_variant'},a['reference_risks'])
+  self.assertEqual(a['active_prose'],['pr-abcd','pr-ijkl'])
+ def test_inventory_partitions_body_volumes(self):
+  s=story();s['fragments'][2]['content']='é';s['fragments'][0]['archived']=True
+  v=audit_story(s)['context_inventory']
+  self.assertEqual(v['stored']['fragments'],7);self.assertEqual(v['archived']['fragments'],1)
+  self.assertEqual(v['sticky']['fragments'],1);self.assertEqual(v['retrievable_nonsticky'],{'fragments':1,'body_chars':1,'body_utf8_bytes':2})
+  self.assertEqual(v['active_prose']['fragments'],2);self.assertEqual(v['inactive_variants']['fragments'],1);self.assertEqual(v['markers']['fragments'],1)
+ def test_source_controls_and_timeline_changes_visible(self):
+  s=story();t=copy.deepcopy(s);t['timeline']='alt';t['name']='Revised';t['fragments'][0]['version']=2;t['fragments'][0]['tags']=['cast'];t['fragments'].reverse()
+  r=compare_stories(s,t)
+  self.assertEqual(r['changed_fields'],{'ch-abcd':['tags','version']});self.assertTrue(r['source_order_changed'])
+  self.assertTrue(r['timeline_changed']);self.assertTrue(r['name_changed']);self.assertEqual(r['before_active'],r['after_active'])
+ def test_version_regression_visible(self):
+  s=story();s['fragments'][0]['version']=3;t=copy.deepcopy(s);t['fragments'][0]['version']=2
+  self.assertEqual(compare_stories(s,t)['version_regressed'],['ch-abcd'])
+ def test_budget_distinguishes_unretrieved_context_and_archived_ref(self):
+  s=story();s['fragments'][0]['archived']=True;s['fragments'][1]['refs']=['pr-efgh']
+  r=context_budget(dict(story=s,capacity=100,reserve=10,fixed=20,costs={'gl-abcd':10,'pr-abcd':10,'pr-ijkl':10,'kn-abcd':10},retrieved=['kn-abcd']))
+  self.assertEqual(r['used'],60);self.assertFalse(r['complete_prompt_budget'])
+  self.assertEqual(r['unretrieved_refs'],['ch-abcd','pr-efgh'])
+  self.assertEqual(r['unretrieved_ref_status'],{'ch-abcd':'archived','pr-efgh':'inactive_variant'})
+  self.assertEqual(r['context_volume']['included']['fragments'],4)
+ def test_bundle_conservation(self):
+  source=bundle(fragment(),fragment('Map','knowledge','Map facts'),fragment('Chapter','marker',''))
+  snapshot=copy.deepcopy(source);r=build_bundle(source);self.assertEqual(r['fragments'],snapshot['fragments']);self.assertEqual(source,snapshot)
 if __name__=='__main__':unittest.main()
