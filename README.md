@@ -167,6 +167,12 @@ These platforms do **not** have an active specialist in this release. Their incl
 | RedLine | Next update / research pending — registered for future specialist development; no published kit. |
 | Backyard | Historical migration research only; closure was recorded in the source register but has not been reverified. No active specialist; a future update is conditional on availability. |
 
+## Suite-wide validation status (2026-12-06)
+
+The completed contextual audit covers STAICE, ACCAICE, JAICE, VFAICE, SPAICE and Bridge only. See [the dated results](docs/COMMUNITY_LIBRARY.md#context-scope-review-cycle--final-local-regression-evidence-2026-12-06) for their 6,241 successful local regression tests. All 37 active kits passed integrity checks; the remaining 31 platform specialists require their own functional and content-production review. Integrity and regression success do not establish native import, runtime behavior, model quality or current platform entitlement.
+
+Development proceeds across every active specialist, using its actual supported content routes and evidence. Shared modules can be improved together when their contracts and original bytes agree; native fields, retrieval, mechanics, scoring and editorial requirements stay platform-specific. A full regression provides a starting baseline, not a substitute for individual production review. No automatic version bumps or new runtime solely to mark progress.
+
 ## Repository structure
 
 ```text
