@@ -67,3 +67,5 @@ For content reviews and before/after optimization, apply `rules/EVIDENCE_REVIEW.
 
 ## Source-bound canon record
 `python tool.py canon-review templates/canon-review.request.json` checks an explicitly supplied editorial record. It reports source/destination hashes, quoted evidence, coverage and unresolved placements. It does not evaluate meaning, verify source authenticity or native execution, or change content. The creator does not need to run it; use the manual equivalent.
+
+Literal context review: audit-bundle distinguishes exact and trimmed-only duplicate candidates; simulate-lore inventories original body volume per source and activation category. compare-lore reports declared source scope/order, module additions/removals/object changes/order, and changed settings independently of injection changes. No native runtime, token or memory evidence is inferred; review identity changes and preserve originals. These commands remain optional.

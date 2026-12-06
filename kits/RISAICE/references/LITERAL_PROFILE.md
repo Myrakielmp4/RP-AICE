@@ -15,3 +15,10 @@ Unsupported: regex, folders/child entries, decorators, CBS/macros, probabilities
 
 ## 2026-12-01 — Bounded module audit
 For the bounded lore-only Risu JSON module profile, require the explicit risuModule discriminator, string description and explicit lorebook list; report missing or invalid fields for manual review instead of treating absent lore as empty. Internal module objects may differ; this is not a native runtime requirement. Source: https://raw.githubusercontent.com/kwaroran/Risuai/main/src/ts/process/modules.ts (retrieved source snapshot; JSON import checks the discriminator and regenerates IDs; installed runtime untested).
+
+
+## 2026-12-06 — Context comparison scope
+
+The official [Lorebook wiki](https://github.com/kwaroran/RisuAI/wiki/Lorebook) (last edited 2023-07-17) and current [project repository overview](https://github.com/risuai/RisuAI) were reviewed via search results on 2026-12-06: they support keyword-activated lore and insertion-order review. The [CBS source listing](https://github.com/kwaroran/Risuai/blob/main/src/ts/cbs.ts) and [module API declarations](https://github.com/kwaroran/Risuai/blob/main/src/ts/plugins/apiV3/risuai.d.ts) identify separate advanced surfaces; these excerpts do not establish complete current runtime semantics. No changes to the earlier bounded simulation algorithm or native schemas are made on that basis. Reverify an installed version and complete native prompt where relevant.
+
+The existing compare-lore report now distinguishes entry changes, source moves/order, module object changes/order and changed settings from injection changes. Empty supplied modules remain visible. Exact duplicate bodies differ from distinct outer-whitespace-normalized matches. The simulator additionally reports source and aggregate body character/UTF-8 byte inventories, including budget-excluded and untriggered entries. No actual tokenization or dynamic memory/script output is inferred. The unique-label restriction is local; reconcile ambiguous labels or regenerated module IDs manually rather than renaming original sources automatically.

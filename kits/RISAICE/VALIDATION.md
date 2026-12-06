@@ -1,3 +1,7 @@
+# V 0.24.0.2026.12.06 — Literal lore context and module conservation review
+
+- RED: original implementation plus eight synthetic cases on review/risaice-context-20261206, [Actions 47677753988](https://github.com/Myrakielmp4/RP-AICE/actions/runs/47677753988): 608 tests discovered, 1 failure, 5 errors, 0 skipped. The two conservation/non-mutation controls and 600 existing tests passed. Corrected candidate requires a successful full RISAICE regression before publication. Local CI only; no native import, hosted LLM, memory engine, script execution or current policy/free-entitlement validation.
+
 # V 0.23.5.2026.12.01 — Source revision conservation
 
 - Complete local unittest discovery: 600 tests passed. Seven new same-format revision cases (four RED, all GREEN). Five new module audit cases (four RED, all GREEN). Local guard preserves nonblank essential source fields; unchanged linked lore, extensions and independent greetings checked. Incomplete drafts can be repaired. Native import, live LLM behavior and free entitlement not verified.

@@ -24,6 +24,20 @@ def prepare(req):
  costs=req['costs'];require(isinstance(costs,dict) and set(costs)==set(names) and all(integer(v,0,10000000) for v in costs.values()),'Provide measured token costs for every entry')
  return entries
 
+def body_volume(entries):
+ result={'entries':0,'body_chars':0,'body_utf8_bytes':0}
+ for e in entries:
+  body=e['content'];result['entries']+=1;result['body_chars']+=len(body);result['body_utf8_bytes']+=len(body.encode('utf-8'))
+ return result
+
+def context_volume(req,entries,active,selected,excluded):
+ candidates={e['comment'] for e in active};chosen=set(selected);over=set(excluded)
+ def breakdown(es):
+  return {'stored':body_volume(es),'always_active':body_volume(e for e in es if e['alwaysActive']),'conditional':body_volume(e for e in es if not e['alwaysActive']),'candidate_bodies':body_volume(e for e in es if e['comment'] in candidates),'selected_bodies':body_volume(e for e in es if e['comment'] in chosen),'budget_excluded_bodies':body_volume(e for e in es if e['comment'] in over),'untriggered_bodies':body_volume(e for e in es if e['comment'] not in candidates)}
+ grouped={s:[] for s in ['character','chat']+['module:'+m['id'] for m in req['modules']]}
+ for source,e in entries:grouped[source].append(e)
+ return {**breakdown([e for _,e in entries]),'sources':[{'source':source,**breakdown(es)} for source,es in grouped.items()],'note':'Original body characters and UTF-8 bytes only. Costs are supplied externally; no actual prompt assembly, macro expansion, script output or memory measurement.'}
+
 def simulate(req):
  entries=prepare(req);full=req['full_word'];costs=req['costs'];depth=req['scan_depth']
  def clean(text):return norm(re.sub(r'\{\{(?:\/\/|comment:)(.+?)\}\}','',text.lower()),full)
@@ -56,12 +70,12 @@ def simulate(req):
   name=e['comment'];c=costs[name]
   if used+c<=req['token_budget']:selected.append(name);used+=c
   else:excluded.append(name)
- return {'native_verified':False,'profile':'literal-source-model','candidates':[e['comment'] for e in active],'injected':list(reversed(selected)),'excluded':excluded,'used_tokens':used,'trace':trace,'assumptions':['Source snapshot, not live runtime; locale-sensitive lowercasing approximated by Python lower.','Token costs supplied externally; no CBS or decorators.','Equal insertion orders follow stable activation order before final reversal.']}
+ return {'context_volume':context_volume(req,entries,active,selected,excluded),'native_verified':False,'profile':'literal-source-model','candidates':[e['comment'] for e in active],'injected':list(reversed(selected)),'excluded':excluded,'used_tokens':used,'trace':trace,'assumptions':['Source snapshot, not live runtime; locale-sensitive lowercasing approximated by Python lower.','Token costs supplied externally; no CBS or decorators.','Equal insertion orders follow stable activation order before final reversal.']}
 
 def audit_bundle(req):
- entries=prepare(req);groups=defaultdict(set);contents=defaultdict(list);findings=[]
+ entries=prepare(req);groups=defaultdict(set);contents=defaultdict(list);trimmed=defaultdict(list);findings=[]
  for _,e in entries:
-  n=e['comment'];contents[e['content'].strip()].append(n)
+  n=e['comment'];body=e['content'];contents[body].append(n);trimmed[body.strip()].append((n,body))
   for k in keys(e['key'])+keys(e['secondkey']):
    groups[norm(k,req['full_word'])].add(n)
    if len(k)<3:findings.append({'code':'short-key','entries':[n],'key':k})
@@ -69,14 +83,19 @@ def audit_bundle(req):
   if len(names)>1:findings.append({'code':'shared-key','entries':sorted(names),'key':k})
  for names in contents.values():
   if len(names)>1:findings.append({'code':'duplicate-content','entries':names})
+ for rows in trimmed.values():
+  if len({body for _,body in rows})>1:findings.append({'code':'normalized-content-match','entries':[name for name,_ in rows]})
  r=simulate(req)
  if r['excluded']:findings.append({'code':'budget-exclusion','entries':r['excluded']})
  return {'native_verified':False,'findings':findings,'simulation':r,'review_required':['Canon and relevance of shared keys','Character agency and semantic contradictions','Script permissions and native activation tests']}
 
 def compare(before,after):
- a={e['comment']:e for _,e in prepare(before)};b={e['comment']:e for _,e in prepare(after)};x=simulate(before);y=simulate(after)
- common=a.keys()&b.keys()
- return {'native_verified':False,'added':sorted(b.keys()-a.keys()),'removed':sorted(a.keys()-b.keys()),'content_changed':sorted(k for k in common if a[k]['content']!=b[k]['content']),'entry_changed':sorted(k for k in common if a[k]!=b[k]),'injection_added':sorted(set(y['injected'])-set(x['injected'])),'injection_removed':sorted(set(x['injected'])-set(y['injected'])),'injection_order_changed':x['injected']!=y['injected'],'before':x,'after':y}
+ old=prepare(before);new=prepare(after);x=simulate(before);y=simulate(after)
+ a={e['comment']:e for _,e in old};b={e['comment']:e for _,e in new}
+ sa={e['comment']:source for source,e in old};sb={e['comment']:source for source,e in new}
+ ma={m['id']:m for m in before['modules']};mb={m['id']:m for m in after['modules']}
+ common=a.keys()&b.keys();moves=[{'entry':k,'before':sa[k],'after':sb[k]} for k in sorted(common) if sa[k]!=sb[k]]
+ return {'native_verified':False,'added':sorted(b.keys()-a.keys()),'removed':sorted(a.keys()-b.keys()),'content_changed':sorted(k for k in common if a[k]['content']!=b[k]['content']),'entry_changed':sorted(k for k in common if a[k]!=b[k]),'source_changed':[m['entry'] for m in moves],'source_moves':moves,'source_order_changed':list(sa.items())!=list(sb.items()),'modules_added':sorted(mb.keys()-ma.keys()),'modules_removed':sorted(ma.keys()-mb.keys()),'modules_changed':sorted(k for k in ma.keys()&mb.keys() if ma[k]!=mb[k]),'module_order_changed':list(ma)!=list(mb),'changed_settings':sorted(k for k in before if k not in ('character','chat','modules') and before[k]!=after[k]),'injection_added':sorted(set(y['injected'])-set(x['injected'])),'injection_removed':sorted(set(x['injected'])-set(y['injected'])),'injection_order_changed':x['injected']!=y['injected'],'before':x,'after':y,'identity_note':'Unique comment labels and supplied module IDs are local comparison keys, not stable native identity. Renames, reimports and changed IDs require source reconciliation. Source and module order flags compare entire sequences, including additions/removals.'}
 
 def audit_character(card):
  bounded(card);d=validate(card)['data'];findings=[]

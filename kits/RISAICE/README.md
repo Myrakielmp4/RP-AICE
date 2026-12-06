@@ -1,4 +1,4 @@
-# RISAICE V 0.23.5.2026.12.01 — RisuAI
+# RISAICE V 0.24.0.2026.12.06 — RisuAI
 
 **Final package completeness:** derive an independent checklist from the request, original and native route; compare all required fields, variants, links and assets against the actual delivered files or inline fields. Read back the final ZIP/folder and reviewed bytes where available; missing or unresolved items prevent complete delivery claims. See `skills/INFORMATION_CONSERVATION.md`. Manual equivalent if tools unavailable. No native QA annex.
 
@@ -97,3 +97,7 @@ For mechanics design, correction and regression, apply `skills/MECHANICS_LIFECYC
 
 ## Universe and roster maintenance
 For multi-content creation, correction, consolidation or maintenance, apply `skills/UNIVERSE_MAINTENANCE.md` with the existing source-bound graph, revision, context and mechanics skills. The optional `universe_maintenance.py` compares supplied inventories and reports transitive impacts, scoped fact and duplicate candidates, and affected profiles. It never rewrites or merges resources. Inventory character cards, independent and embedded lore, modules, scripts, regex, presets and Realm public copy separately. Review both before/after active module sets and transformed prompt slices; preserve source code and opaque extensions without execution, and branch-specific memory. Verify actual dependencies and free backend before sharing a module. Recheck native formats, current free-only/guidelines and behavior before delivery.
+
+## Literal lore context review — V 0.24.0.2026.12.06
+
+The existing native literal lore/module tools now distinguish source and module changes from selection changes, and inventory original body volumes by resource and activation category. Preserve original sources and unsupported dynamic features; review exact duplicates and normalized matches separately. See `skills/CONTEXT_OPTIMIZATION.md` and `references/LITERAL_PROFILE.md` for limits and manual equivalents.
