@@ -70,9 +70,9 @@
     "manifest_sha256": "1cfbda20173e39a618f699c766d6c3017bfb564cf99f39e2e64cc890dd611753"
   },
   "CVLAICE": {
-    "version": "V 0.22.5.2026.12.02",
+    "version": "V 0.23.0.2026.12.06",
     "members": 131,
-    "manifest_sha256": "67a01affb6b7d779a83df3faf09903b21e4ee32a37cfacc77c0e7e700bdc7781"
+    "manifest_sha256": "4a83727bda07a04ba7801cbc6116b56394b3a3d2121e3534fd0d9acf5064d440"
   },
   "DGAICE": {
     "version": "V 0.23.0.2026.12.06",

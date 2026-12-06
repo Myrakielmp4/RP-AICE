@@ -1,3 +1,7 @@
+# V 0.23.0.2026.12.06 — Embedded lore and shared-book conservation
+
+- Extend the existing bounded V2 candidate with optional CharacterVault physical_description and a nonempty bare V2 Character Book. Preserve book fields, entry controls, opaque book/entry extensions and ordering. Standalone bare V2 JSON import candidate and same-format linked-book snapshot comparison reuse existing interchange preflight. Flag absent or divergent embedded books without editing either source; distinguish exported content from nonportable links. Separate appearance and declared lore body inventories from the legacy core estimate; compare optional field additions/removals. No vault backup, V3 conversion, synchronization engine, native runtime or publishing tool.
+
 # V 0.22.5.2026.12.02 — Preserve populated character core during text revision
 
 - Align routine same-format text revision with the existing authoring completeness profile without preventing partial draft repairs. Preserve source features and legacy mirrors. No change to native formats or scoring.

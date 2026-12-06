@@ -1,4 +1,4 @@
-# CVLAICE V 0.22.5.2026.12.02 — CharacterVault
+# CVLAICE V 0.23.0.2026.12.06 — CharacterVault
 
 **Final package completeness:** derive an independent checklist from the request, original and native route; compare all required fields, variants, links and assets against the actual delivered files or inline fields. Read back the final ZIP/folder and reviewed bytes where available; missing or unresolved items prevent complete delivery claims. See `skills/INFORMATION_CONSERVATION.md`. Manual equivalent if tools unavailable. No native QA annex.
 
@@ -100,3 +100,7 @@ For mechanics design, correction and regression, apply `skills/MECHANICS_LIFECYC
 For multi-content creation, correction, consolidation or maintenance, apply `skills/UNIVERSE_MAINTENANCE.md` with the existing source-bound graph, revision, context and mechanics skills. The optional `universe_maintenance.py` compares supplied inventories and reports transitive impacts, scoped fact and duplicate candidates, and affected profiles. It never rewrites or merges resources. Track library originals, portable card formats, images/metadata, revisions, collections and downstream destination exports; retain exact native bytes and distinct source/target identities. Do not replace archival originals on canon correction or treat an archive as active prompt. Review destination candidates and supplied readbacks separately; context profiles remain hypothetical/incomplete, with no assumed executing chat. Recheck native formats, current free-only/guidelines and behavior before delivery.
 
 Same-format Tavern revision: retain a populated name and primary greeting, and at least one populated Description/Personality field when the source has a character core. Redistribution between Description and Personality is allowed; incomplete sources may be repaired progressively but are not complete deliveries. Preserve all unchanged fields, embedded books, greetings, extensions and compatible legacy mirrors. Intentional removal of a populated core field set or primary opening requires a separate explicit editorial decision and destination review, not a routine text revision. This is a conservative kit authoring safeguard, not a universal native import requirement.
+
+## Embedded and shared lore — V 0.23.0.2026.12.06
+
+The existing bounded V2 builder accepts optional physical_description and character_book; optional build-lorebook emits a bare V2 book and review-link compares supplied library/card snapshots without modifying them. Preserve all supported controls and opaque book extensions. No V3 builder, native sync, backup export or downstream activation guarantee. See the current platform, production example and context optimization references. The conversational workflow does not require these commands.

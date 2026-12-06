@@ -1,7 +1,7 @@
 import argparse,json,sys
 from pathlib import Path
 from trace_audit import audit_trace,compare_traces,read_long_trace,read_long_comparison
-from native import strict_load,validate,create
+from native import strict_load,validate,create,build_lorebook,book_inventory,review_link
 from review_metrics import scorecard
 from evidence_review import checklist,evidence_review
 from canon_review import review_canon
@@ -11,7 +11,7 @@ PLATFORM_REVIEW=['Review visibility and creator rights before sharing or exporti
 def run():
  p=argparse.ArgumentParser(description=PLATFORM+' offline authoring; not a native runtime')
  s=p.add_subparsers(dest='cmd',required=True);s.add_parser('version');s.add_parser('review-checklist').add_argument('kind')
- for name in ('trace-audit','trace-compare','trace-long','trace-long-compare','audit','build','scorecard','compare','canon-review','evidence-review'):
+ for name in ('trace-audit','trace-compare','trace-long','trace-long-compare','audit','build','scorecard','compare','canon-review','evidence-review','build-lorebook','review-link'):
   q=s.add_parser(name);q.add_argument('input',type=Path);q.add_argument('--output',type=Path)
   if name=='compare':q.add_argument('other',type=Path)
  a=p.parse_args()
@@ -27,11 +27,15 @@ def run():
    if a.cmd=='trace-audit':r=audit_trace(data)
    elif a.cmd=='trace-compare':r=compare_traces(data)
    elif a.cmd=='build':r=create(data)
+   elif a.cmd=='build-lorebook':r=build_lorebook(data)
+   elif a.cmd=='review-link':r=review_link(data)
    elif a.cmd=='audit':
     c=validate(data);d=c['data'];fields={k:len(v) for k,v in d.items() if isinstance(v,str)}
-    r={'valid':True,'platform':PLATFORM,'native_verified':False,'scope':'bounded text-only V2 structure; no semantic score','characters':fields,'openings':1+len(d['alternate_greetings']),'estimated_core_tokens':(sum(fields[k] for k in ('description','personality','scenario','system_prompt','post_history_instructions','mes_example'))+3)//4,'platform_review':PLATFORM_REVIEW,'review_required':['canon and agency','prompt placement and macro binding','publication and warnings','runtime context and import']}
+    r={'valid':True,'platform':PLATFORM,'native_verified':False,'scope':'bounded V2 card structure; no semantic score','characters':fields,'openings':1+len(d['alternate_greetings']),'estimated_core_tokens':(sum(fields[k] for k in ('description','personality','scenario','system_prompt','post_history_instructions','mes_example'))+3)//4,'platform_review':PLATFORM_REVIEW,'review_required':['canon and agency','prompt placement and macro binding','publication and warnings','runtime context and import']}
+    r['embedded_book']=book_inventory(d['character_book']) if 'character_book' in d else None
+    r['appearance_chars']=len(d['physical_description']) if 'physical_description' in d else None
    elif a.cmd=='compare':
-    x=validate(data)['data'];y=validate(strict_load(a.other.read_text(encoding='utf-8-sig')))['data'];r={'same':x==y,'changed_fields':sorted(k for k in x if x[k]!=y[k]),'native_verified':False}
+    x=validate(data)['data'];y=validate(strict_load(a.other.read_text(encoding='utf-8-sig')))['data'];r={'same':x==y,'changed_fields':sorted(k for k in x.keys()|y.keys() if k not in x or k not in y or x[k]!=y[k]),'native_verified':False}
    elif a.cmd=='evidence-review':r=evidence_review(**data)
    elif a.cmd=='canon-review':r=review_canon(data)
    else:r=scorecard(**data)

@@ -1,3 +1,7 @@
+# V 0.23.0.2026.12.06 — Embedded lore and shared-book conservation
+
+- RED: [Actions 47686815933](https://github.com/Myrakielmp4/RP-AICE/actions/runs/47686815933), 586 tests, 1 failure, 8 errors, zero skipped; nine new regressions exposed missing native candidate and comparison routes, all 577 existing tests passed. Corrected candidate requires full regression before publication. Source: official CharacterVault 1.11.0 indexed documentation, checked 2026-12-06. Direct import/export page retrieval failed but indexed excerpts and related guides were available. No actual vault import, synchronization, image encoding, downstream generation or provider entitlement test.
+
 # V 0.22.5.2026.12.02 — Same-format text revision
 
 - Three reproduced regression failures before correction, five added cases including two controls; 47 focused tests and 577 full local tests passed. No native import, model run or current policy/free-plan certification.
