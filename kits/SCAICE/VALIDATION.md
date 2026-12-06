@@ -1,6 +1,6 @@
 # V 0.23.0.2026.12.06 — Standalone character lore allocation and context review
 
-- RED: [Actions 47692844183](https://github.com/Myrakielmp4/RP-AICE/actions/runs/47692844183), 610 discovered, 2 failures, 6 errors, zero skipped; eight new gaps reproduced, invalid-input control and 601 prior tests passed. Corrected candidate requires full SCAICE regression before publication. Official indexed context, lore, import, visibility and Memory Manager excerpts rechecked 2026-12-06; direct lore/context/visibility fetch failed, so older attachment documentation remains a conservative baseline, not a refreshed live entitlement. No native editor, attachment, runtime, model, tokenizer or account test.
+- RED: [Actions 47692844183](https://github.com/Myrakielmp4/RP-AICE/actions/runs/47692844183), 610 discovered, 2 failures, 6 errors, zero skipped; eight new gaps reproduced, invalid-input control and 601 prior tests passed. GREEN: corrected candidate [Actions 47693079684](https://github.com/Myrakielmp4/RP-AICE/actions/runs/47693079684) passed all 610 tests, zero skipped; integrity passed for all 37 kits. The publication commit records these results. Official indexed context, lore, import, visibility and Memory Manager excerpts rechecked 2026-12-06; direct lore/context/visibility fetch failed, so older attachment documentation remains a conservative baseline, not a refreshed live entitlement. No native editor, attachment, runtime, model, tokenizer or account test.
 
 # V 0.22.4.2026.12.01 — Native character field transfer
 
