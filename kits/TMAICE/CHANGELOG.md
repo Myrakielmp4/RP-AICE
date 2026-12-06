@@ -1,3 +1,7 @@
+# V 0.25.0.2026.12.06 — Scene knowledge conservation and context budget qualification
+
+- Compare cast and player selection, perspectives, source IDs, changed resources and ordering independently of pin observations. Distinguish exact body duplicates from normalized-only matches, and report different declared audiences. Inventory pinned/unpinned context and tracked-state attachment methods, body characters/UTF-8 bytes and supplied token costs. Qualify mandatory budget fit when zero costs are unmeasured, distinguish uncertain pins from other unbudgeted context/state, and never certify full prompt fit. Preserve V2 construction/import planning, local pin policy and all existing condition and attachment algorithms. Eight synthetic cases. Clarify Standard vs Character Perspectives, knowledge effort, shared-world continuity and native observation; no native serializer or new engine.
+
 # V 0.24.5.2026.12.02 — Preserve populated character core during text revision
 
 - Align routine same-format text revision with the existing authoring completeness profile without preventing partial draft repairs. Preserve source features and legacy mirrors. No change to native formats or scoring.

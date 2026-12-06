@@ -1,3 +1,7 @@
+# V 0.25.0.2026.12.06 — Scene knowledge conservation and context budget qualification
+
+- RED: original implementation plus eight synthetic cases, [Actions 47680908415](https://github.com/Myrakielmp4/RP-AICE/actions/runs/47680908415): 604 discovered, 1 failure, 6 errors, zero skipped; seven new defects reproduced, source non-mutation control and 596 prior tests passed. Corrected candidate requires full TMAICE regression before publication. No native scene import, actual agent/model execution, real prompt measurement, or free-entitlement certification.
+
 # V 0.24.5.2026.12.02 — Same-format text revision
 
 - Three reproduced regression failures before correction, five added cases including two controls; 47 focused tests and 596 full local tests passed. No native import, model run or current policy/free-plan certification.

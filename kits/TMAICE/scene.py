@@ -149,17 +149,34 @@ def scene_index(s):
         integer(t['tokens'])
     return chars,entries,pins,tracked
 
+def entry_volume(entries):
+    rows=list(entries)
+    return {'entries':len(rows),'body_chars':sum(len(e['text']) for e in rows),'body_utf8_bytes':sum(len(e['text'].encode('utf-8')) for e in rows),'declared_tokens':sum(e['tokens'] for e in rows),'unmeasured_tokens':[e['id'] for e in rows if e['tokens']==0]}
+
+def tracked_volume(states):
+    rows=list(states)
+    return {'entries':len(rows),'declared_tokens':sum(t['tokens'] for t in rows),'unmeasured_tokens':[t['id'] for t in rows if t['tokens']==0]}
+
 def audit_scene(s):
-    chars,entries,pins,tracked=scene_index(s);findings=[];seen={}
+    chars,entries,pins,tracked=scene_index(s);findings=[];exact={};normalized={}
     for k,e in entries.items():
-        normalized=' '.join(e['text'].casefold().split())
-        if normalized in seen:findings.append({'code':'duplicate_context','entries':[seen[normalized],k]})
-        else:seen[normalized]=k
-        if e['known_by'] is not None and not s['perspectives']:findings.append({'code':'restricted_without_perspectives','entry':k})
+        exact.setdefault(e['text'],[]).append(k)
+        normalized.setdefault(' '.join(e['text'].casefold().split()),[]).append(k)
+        if e['known_by'] is not None and not s['perspectives']:findings.append({'code':'restricted_without_perspectives','entry':k,'detail':'Local audience policy is not native verification; Standard also has explicit knowledge controls.'})
         if e['tokens']==0:findings.append({'code':'unmeasured_tokens','entry':k})
+    def audience_key(k):
+        a=entries[k]['known_by']
+        return None if a is None else tuple(sorted(a))
+    for ids in exact.values():
+        if len(ids)>1:findings.append({'code':'duplicate_context','entries':ids,'different_audiences':len({audience_key(k) for k in ids})>1})
+    for ids in normalized.values():
+        if len({entries[k]['text'] for k in ids})>1:findings.append({'code':'normalized_context_match','entries':ids,'different_audiences':len({audience_key(k) for k in ids})>1})
     for k,p in pins.items():
         if p['mode']=='prompt':findings.append({'code':'ai_condition_requires_observation','entry':k})
-    return {'schema':'rp-aice.talemate.scene-audit/v1','findings':findings,'counts':{'characters':len(chars),'entries':len(entries),'pins':len(pins),'tracked_states':len(tracked)},'native_verified':False,'semantic_review_required':True}
+    for k,t in tracked.items():
+        if t['tokens']==0:findings.append({'code':'unmeasured_tracked_tokens','state':k})
+    inventory={'entries':{'stored':entry_volume(entries.values()),'pinned':entry_volume(e for k,e in entries.items() if k in pins),'unpinned':entry_volume(e for k,e in entries.items() if k not in pins)},'tracked_states':{'stored':tracked_volume(tracked.values()),'by_method':{m:tracked_volume(t for t in tracked.values() if t['method']==m) for m in ('passive','sequential','conversation','all')}}}
+    return {'schema':'rp-aice.talemate.scene-audit/v1','findings':findings,'context_inventory':inventory,'counts':{'characters':len(chars),'entries':len(entries),'pins':len(pins),'tracked_states':len(tracked)},'native_verified':False,'semantic_review_required':True}
 
 MISSING=object()
 def lookup(state,path):
@@ -226,12 +243,15 @@ def test_pins(s,cases):
     return {'passed':all(x['passed'] for x in results),'cases':results,'native_verified':False}
 
 def compare_pins(before,after,cases):
-    _,a,ap,at=scene_index(before);_,b,bp,bt=scene_index(after)
+    ac,a,ap,at=scene_index(before);bc,b,bp,bt=scene_index(after)
     changed=[]
     for i,c in enumerate(items(cases)):
         x,y=case_eval(before,c),case_eval(after,c)
         if x!=y:changed.append({'index':i,'before':x,'after':y})
-    return {'changed_entries':sorted(k for k in a.keys()|b.keys() if a.get(k)!=b.get(k)),'changed_pins':sorted(k for k in ap.keys()|bp.keys() if ap.get(k)!=bp.get(k)),'changed_tracked_states':sorted(k for k in at.keys()|bt.keys() if at.get(k)!=bt.get(k)),'changed_cases':changed,'native_verified':False}
+    pairs={'characters':(ac,bc),'entries':(a,b),'pins':(ap,bp),'tracked_states':(at,bt)}
+    source_changes={name:{'added':sorted(y.keys()-x.keys()),'removed':sorted(x.keys()-y.keys()),'modified':sorted(k for k in x.keys()&y.keys() if not equal(x[k],y[k]))} for name,(x,y) in pairs.items()}
+    all_changed={name:sorted(v['added']+v['removed']+v['modified']) for name,v in source_changes.items()}
+    return {'changed_characters':all_changed['characters'],'changed_entries':all_changed['entries'],'changed_pins':all_changed['pins'],'changed_tracked_states':all_changed['tracked_states'],'source_changes':source_changes,'source_order_changed':[name for name,(x,y) in pairs.items() if list(x)!=list(y)],'player_changed':next(k for k,c in ac.items() if c['player'])!=next(k for k,c in bc.items() if c['player']),'perspectives_changed':before['perspectives']!=after['perspectives'],'changed_cases':changed,'native_verified':False,'scope':'Local source IDs and explicit case results; reconcile renamed IDs, shared-world links and native save data separately.'}
 
 def context_budget(s,r):
     fields(r,('state','audience','capacity','fixed','response','reserve','task'),('prompt_results',));_,entries,_,tracked=scene_index(s)
@@ -246,7 +266,11 @@ def context_budget(s,r):
     uncertain=set(result['unknown'])
     if not s['perspectives']:uncertain.update(result['excluded_by_audience'])
     else:uncertain={k for k in uncertain if entries[k]['known_by'] is None or r['audience'] in entries[k]['known_by']}
-    return {'remaining':remaining,'remaining_if_unknown_active':remaining-sum(entries[k]['tokens'] for k in uncertain),'audience_status':result['audience_status'],'pin_tokens':pins,'tracked_tokens':cost,'active_pins':result['visible_active'],'unknown_pins':result['unknown'],'unbudgeted_tracked_states':[t['id'] for t in tracked.values() if t not in states],'over_budget':remaining<0,'scope':'character-scoped mandatory allocation; semantic retrieval and actual prompt packing not simulated','native_verified':False}
+    unmeasured_pins=[k for k in result['visible_active'] if entries[k]['tokens']==0]
+    unmeasured_states=[t['id'] for t in states if t['tokens']==0]
+    complete=not (unmeasured_pins or unmeasured_states)
+    uncertain_cost=sum(entries[k]['tokens'] for k in uncertain)
+    return {'mandatory_costs_complete':complete,'mandatory_fit':False if remaining<0 else (True if complete else None),'complete_prompt_budget':False,'unmeasured_active_pins':unmeasured_pins,'unmeasured_attached_states':unmeasured_states,'uncertain_pin_tokens':uncertain_cost,'unmeasured_uncertain_pins':sorted(k for k in uncertain if entries[k]['tokens']==0),'unbudgeted_context_entries':[k for k in entries if k not in result['visible_active'] and k not in uncertain],'remaining':remaining,'remaining_if_unknown_active':remaining-uncertain_cost,'audience_status':result['audience_status'],'pin_tokens':pins,'tracked_tokens':cost,'active_pins':result['visible_active'],'unknown_pins':result['unknown'],'unbudgeted_tracked_states':[t['id'] for t in tracked.values() if t not in states],'over_budget':remaining<0,'scope':'character-scoped mandatory allocation; semantic retrieval and actual prompt packing not simulated','native_verified':False}
 
 def compare_observed(s,r):
     fields(r,('state','audience','observed'),('prompt_results',));_,entries,_,_=scene_index(s);observed=set(unique(r['observed']))
