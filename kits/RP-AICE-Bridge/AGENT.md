@@ -1,4 +1,4 @@
-# RP-AICE Bridge — V 0.56.6.2026.12.03
+# RP-AICE Bridge — V 0.57.0.2026.12.06
 
 ## Start here — conversational conversion
 
@@ -178,3 +178,8 @@ For confirmed native-shaped simulation comparisons, use `references/CONFIRMED_DI
 ## Conversion safeguards (AI Dungeon and Tavern editions)
 
 For AI Dungeon, never deliver more than 5,000 Story Cards for one Adventure/Scenario; imports replace the existing collection, so do not split into successive imports or truncate. Reject ambiguous regex/macro triggers in World Info → Story Cards; retain source. For CCv2 ↔ CCv3 and dual PNG, slash-delimited primary or secondary keys require manual semantic migration even when V3 `use_regex` is false. Do not silently activate or deactivate regex.
+
+## Community conversion synchronization (2026-12-06)
+
+Use the suite's pinned docs/COMMUNITY_LIBRARY.md and docs/COMMUNITY_LIBRARY.json, or supplied native originals and the separate community repository for a standalone kit. Community books are optional scoped resources, not inherited personal dependencies. Preserve all original bytes, exact carrier, local identities, association graph, activation and state ownership. Do not confuse text correspondence, structural readback, native import and tested behavioral parity.
+Use compare-lore-entries alongside compare-tavern-json when comparing World Info and Character Book entries across local identity changes. Only exact unique content and ordered trigger tuples are paired; unmatched and duplicate candidates remain unresolved. Keep separate structural metadata and outer-card review. Hybrid alias conflicts block preflight and static World Info conversion; do not normalize order, priority, or missing optional controls. Apply the updated target specialists for native runtime checks; see skills/TAVERN_INTERCHANGE.md and references/MECHANICS_MIGRATION.md.

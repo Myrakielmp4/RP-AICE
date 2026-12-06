@@ -32,6 +32,22 @@ def _load(raw):
         return x
     except (UnicodeError,RecursionError,OverflowError,TypeError) as e:raise ValueError('Invalid JSON') from e
 
+def world_alias_checks(e):
+    """Observed hybrid aliases only; no inferred defaults or order equivalence."""
+    mirrors=[];errors=[]
+    for alias,original in (('id','uid'),('keys','key'),('secondary_keys','keysecondary'),('enabled','disable')):
+        if alias not in e:continue
+        value=e[alias]
+        if alias in ('keys','secondary_keys'):
+            valid=type(value) is list and all(type(k) is str for k in value)
+        else:valid=type(value) is (int if alias=='id' else bool)
+        if not valid:errors.append((alias,'invalid hybrid alias type'))
+        if original not in e:continue
+        mirrors.append(alias)
+        expected=not e[original] if alias=='enabled' and type(e[original]) is bool else e[original]
+        if not _same(value,expected):errors.append((alias,'hybrid alias conflicts with '+original))
+    return mirrors,errors
+
 def inspect_json(raw):
     x=_load(raw);errors=[];risks=set();mirrors=[];count=0
     def error(path,msg):errors.append({'path':path,'reason':msg})
@@ -70,6 +86,11 @@ def inspect_json(raw):
             if world:
                 typed(e,'uid',int,ep,True);typed(e,'order',int,ep,True);typed(e,'position',int,ep,True)
                 if 'uid' in e and (type(e['uid']) is not int or str(e['uid'])!=i):error(ep,'UID/key mismatch')
+                aliases,conflicts=world_alias_checks(e)
+                mirrors.extend(_ptr(ep,k) for k in aliases)
+                for k,reason in conflicts:error(_ptr(ep,k),reason)
+                for k in ('keys','secondary_keys'):
+                    if k in e:keys(e,k,ep)
             else:
                 typed(e,'enabled',bool,ep,True);typed(e,'extensions',dict,ep,True)
                 if type(e.get('insertion_order')) not in (int,float):error(_ptr(ep,'insertion_order'),'expected numeric insertion order')
@@ -140,6 +161,46 @@ def compare_readback(before,after):
         elif not _same(a,b):changes.append({'path':p,'kind':'changed'})
     walk(a,b,'')
     return {'equal_data':not changes,'equal_bytes':before==after,'changes':changes,'native_verified':False,'semantic_equivalence':False}
+
+def compare_lore_entries(before,after):
+    """Exact unique content/key correspondence; no native or semantic parity claim."""
+    def inventory(raw):
+        report=inspect_json(raw)
+        if report['errors']:raise ValueError('Lore correspondence requires error-free source preflight')
+        x=_load(raw);fmt=report['format'];prefix=''
+        if fmt in ('ccv2','ccv3'):
+            if 'character_book' not in x['data']:raise ValueError('Card has no embedded Character Book')
+            x=x['data']['character_book'];prefix='/data/character_book'
+        elif fmt=='lorebook-v3':x=x['data'];prefix='/data'
+        elif fmt not in ('st-world-info','character-book-unspecified'):raise ValueError('Unsupported lore correspondence format')
+        world=fmt=='st-world-info';groups={}
+        rows=x['entries'].items() if world else enumerate(x['entries'])
+        for i,e in rows:
+            # Missing optional secondary arrays are equivalent only for matching;
+            # their actual presence is retained by the structural row comparison.
+            key=_dump([e['content'],e['key' if world else 'keys'],e.get('keysecondary' if world else 'secondary_keys',[])])
+            groups.setdefault(key,[]).append((_ptr(prefix+'/entries',i),e.get('uid' if world else 'id'),e))
+        metadata={k:v for k,v in x.items() if k!='entries'}
+        return report,groups,metadata
+    a,aa,am=inventory(before);b,bb,bm=inventory(after)
+    matches=[];ambiguous=[];source_unmatched=[];target_unmatched=[]
+    for key in sorted(aa.keys()|bb.keys()):
+        left=aa.get(key,[]);right=bb.get(key,[])
+        if not left:target_unmatched.extend(p for p,_,_ in right)
+        elif not right:source_unmatched.extend(p for p,_,_ in left)
+        elif len(left)!=1 or len(right)!=1:
+            ambiguous.append({'identity_sha256':_hash(key),'source_paths':[p for p,_,_ in left],'target_paths':[p for p,_,_ in right]})
+        else:
+            sp,si,se=left[0];tp,ti,te=right[0]
+            matches.append({'identity_sha256':_hash(key),'source_path':sp,'source_id':si,'target_path':tp,'target_id':ti,
+                            'changes':compare_readback(_dump(se),_dump(te))['changes']})
+    return {'source_format':a['format'],'target_format':b['format'],'source_sha256':a['raw_sha256'],'target_sha256':b['raw_sha256'],
+            'matches':matches,'ambiguous':ambiguous,'source_unmatched':sorted(source_unmatched),'target_unmatched':sorted(target_unmatched),
+            'counts':{'matched':len(matches),'source_unmatched':len(source_unmatched),'target_unmatched':len(target_unmatched),
+                      'source_ambiguous':sum(len(g['source_paths']) for g in ambiguous),'target_ambiguous':sum(len(g['target_paths']) for g in ambiguous)},
+            'book_metadata_changes':compare_readback(_dump(am),_dump(bm))['changes'],
+            'scope':'Exact content and ordered primary/secondary keys; unique groups only; row-relative changes and book metadata, not outer card or runtime equivalence. Unmatched is not proof of loss.',
+            'native_verified':False,'semantic_equivalence':False}
 
 def _plan_reuse(r,destination,today,evidence):
     issues=[]

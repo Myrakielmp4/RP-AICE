@@ -4,6 +4,7 @@ ST extensions are not a portable lorebook runtime. No evaluation of triggers.
 from copy import deepcopy
 from .reverse import digest, encoded
 from .card_versions import _book, validate_version
+from tavern_interchange import world_alias_checks
 
 MAX_BYTES = 8 * 1024 * 1024
 MAX_ENTRIES = 4096
@@ -346,7 +347,10 @@ def static_lore_source(source, source_format=None):
         label_field=title if title in e else 'comment' if 'comment' in e else None
         label=e[label_field] if label_field else ''
         require(type(label) is str, path+'/'+title, 'expected entry title')
-        if kind=='sillytavern_world_info':require(keys in e,path+'/'+keys,'missing trigger keys')
+        if kind=='sillytavern_world_info':
+            require(keys in e,path+'/'+keys,'missing trigger keys')
+            _,conflicts=world_alias_checks(e)
+            for alias,reason in conflicts:require(False,path+'/'+alias,reason)
         raw=e.get(keys,[]) if keys else []
         require(type(raw) is list and all(type(k) is str for k in raw), path, 'malformed trigger keys')
         for k in ('disable','enabled','use_regex','useRegex'):

@@ -1,3 +1,7 @@
+# V 0.57.0.2026.12.06 — Community conversion correspondence and hybrid safety
+
+- The original module and 42-test interchange module matched the checked-in SHA-256 digests. Eleven inherited ACCAICE alias regression methods reproduced 13 failed assertions/subtests on the original Bridge; all eleven passed after the correction. The new 13-method correspondence/helper module was unavailable on the original (missing API); all 13 passed after implementation. Total 66/66 targeted local tests, including all 42 original interchange methods. The two test files and changed module matched the locally executed SHA-256 digests. Added separate CLI and static-source integration cases to the existing test modules; these require the complete kit and were not run in the isolated local harness. No actual hosted import, runtime equivalence, complete policy/free verification or automatic mechanical port. Prior community corpus observations are retained as source evidence rather than claimed as a new full native test.
+
 # V 0.56.6.2026.12.03 — Personal rule inheritance audit
 
 - RED: 11 of 12 new tests failed on the previous implementation. GREEN: 48 context placement + inheritance tests; all 1,141 local tests passed. No live editor, runtime migration, or semantic certification. The prior manifest entries were checked against the input archive before versioning.

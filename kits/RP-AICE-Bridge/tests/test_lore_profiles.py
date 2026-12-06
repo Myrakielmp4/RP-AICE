@@ -119,3 +119,16 @@ class LoreProfiles(unittest.TestCase):
             a=run('plan-lore-profile',f);self.assertEqual(a.returncode,0,a.stdout+a.stderr)
             a=run('build-lore-profile',f,'--output',o);self.assertEqual(a.returncode,0,a.stdout+a.stderr);self.assertEqual(json.loads(o.read_text())['entries'][0]['id'],7)
             self.assertNotEqual(run('build-lore-profile',f,'--output',o).returncode,0)
+
+
+class CommunityStaticRouteTests(unittest.TestCase):
+    def test_hybrid_conflict_blocks_static_source_and_conversion(self):
+        from bridge_core.lore_profiles import static_lore_source
+        from bridge_core.conversion import convert
+        w=world();e=w['entries']['7'];e.update(id=7,keys=['café'],secondary_keys=['night','rain'],enabled=True)
+        self.assertEqual(len(static_lore_source(w)[4]),2)
+        for field,value in [('id',8),('keys',['other']),('secondary_keys',[]),('enabled',False)]:
+            with self.subTest(field=field):
+                bad=copy.deepcopy(w);bad['entries']['7'][field]=value
+                with self.assertRaises(ValueError):static_lore_source(bad)
+                with self.assertRaises(ValueError):convert(bad,name='Harbor')

@@ -1,3 +1,7 @@
+# V 0.57.0.2026.12.06 — Community conversion correspondence and hybrid safety
+
+Use the pinned [community inventory](../../docs/COMMUNITY_LIBRARY.md) to select optional native sources. The new local command `python bridge.py compare-lore-entries source.json --after target.json --output report.json` pairs unique exact entry text and ordered primary/secondary trigger arrays independently of local identifiers, reports source and target paths, row-relative structural changes, book metadata changes, unmatched entries and ambiguous duplicate groups. It does not replace exact `compare-tavern-json` readback, outer-card review, native validation or behavioral migration review. Hybrid alias conflicts now block both preflight and static World Info source extraction. No normalization of priority/order, automatic script translation or community publication. See skills/TAVERN_INTERCHANGE.md.
+
 # V 0.56.6.2026.12.03 — Personal rule inheritance audit
 
 Optional source-bound inheritance review in context_placement.py: propose a single placement, detect inherited conflicts and duplicate owners, and block promotion without complete universe coverage. Community source packages are not inputs to personal inheritance. The tool does not move files, activate rules, or claim native readiness. See skills/CONTEXT_PLACEMENT.md.

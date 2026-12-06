@@ -1,3 +1,9 @@
+# V 0.57.0.2026.12.06 — Community conversion correspondence and hybrid safety
+
+- Add exact one-to-one lore entry correspondence by content and ordered trigger arrays, with independent row and book metadata changes, unmatched entries, duplicate ambiguity and raw source fingerprints. Add a CLI route without changing exact JSON readback.
+- Reuse the observed hybrid alias checks in Tavern preflight and static World Info extraction; reject conflicting aliases rather than silently choose one. Keep strict native conversion, priority/order, optional metadata and original source data unchanged.
+- Synchronize community source and cross-platform mechanics review guidance. No new native script translator, automatic import, publication, or runtime dependency.
+
 # V 0.56.6.2026.12.03 — Personal rule inheritance audit
 
 - Bind the optional inheritance plan to context-placement receipts. Require source-bound rule IDs and a personal tree, block whole-community dependencies and overlapping inheritance, recommend the highest verified applicable ancestor, and require complete personal coverage before recommending a generic promotion. No effect on existing requests without the new optional field. Add 12 targeted regressions.

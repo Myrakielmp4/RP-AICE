@@ -6,7 +6,7 @@ from bridge_core.migration_behavior import read_review as read_behavior_review
 from bridge_core.context_migration import read_review as read_context_review
 from bridge_core.mechanics_migration import read_review as read_mechanics_review
 from bridge_core.universe_sync import read_review as read_universe_sync
-from tavern_interchange import inspect_json as tavern_inspect, compare_readback as tavern_compare, plan_reuse_many as tavern_plan, MAX_BYTES as TAVERN_MAX
+from tavern_interchange import inspect_json as tavern_inspect, compare_readback as tavern_compare, compare_lore_entries as tavern_lore_compare, plan_reuse_many as tavern_plan, MAX_BYTES as TAVERN_MAX
 from bridge_core.character_agent import plan_agent, build_agent
 from bridge_core.risu_lore import plan_risu, build_risu
 from bridge_core.scylla import plan_scylla, build_scylla
@@ -71,9 +71,9 @@ def main():
         q=sub.add_parser(cmd);q.add_argument('input',type=Path);q.add_argument('--output',type=Path,required=cmd in ('build-charx','extract-charx-asset'))
         if cmd in ('plan-charx','build-charx'):q.add_argument('--assets-dir',type=Path,required=True)
         if cmd=='extract-charx-asset':q.add_argument('--asset',required=True)
-    for cmd in ('inspect-tavern-json','compare-tavern-json','plan-tavern-reuse'):
+    for cmd in ('inspect-tavern-json','compare-tavern-json','compare-lore-entries','plan-tavern-reuse'):
         q=sub.add_parser(cmd);q.add_argument('input',type=Path);q.add_argument('--output',type=Path)
-        if cmd=='compare-tavern-json':q.add_argument('--after',type=Path,required=True)
+        if cmd in ('compare-tavern-json','compare-lore-entries'):q.add_argument('--after',type=Path,required=True)
         if cmd=='plan-tavern-reuse':q.add_argument('--evidence',type=Path,required=True);q.add_argument('--today',required=True)
     for cmd in ('audit-shared-resources','compare-shared-resources','plan-shared-lore','plan-shared-export','build-shared-export','plan-lore-stack','build-lore-stack','audit-stack-readback'):
         q=sub.add_parser(cmd);q.add_argument('input',type=Path)
@@ -109,12 +109,12 @@ def main():
                     raise
             if a.output:
                 with a.output.open('xb') as f:f.write(encoded(result))
-        elif a.command in ('inspect-tavern-json','compare-tavern-json','plan-tavern-reuse'):
+        elif a.command in ('inspect-tavern-json','compare-tavern-json','compare-lore-entries','plan-tavern-reuse'):
             with a.input.open('rb') as f:raw=f.read(TAVERN_MAX+1)
             if a.command=='inspect-tavern-json':result=tavern_inspect(raw)
-            elif a.command=='compare-tavern-json':
+            elif a.command in ('compare-tavern-json','compare-lore-entries'):
                 with a.after.open('rb') as f:after=f.read(TAVERN_MAX+1)
-                result=tavern_compare(raw,after)
+                result=(tavern_compare if a.command=='compare-tavern-json' else tavern_lore_compare)(raw,after)
             else:result=tavern_plan(raw,a.today,bounded_json(a.evidence,TAVERN_MAX))
             if a.output:
                 with a.output.open('xb') as f:f.write(encoded(result))

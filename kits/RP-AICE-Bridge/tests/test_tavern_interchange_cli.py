@@ -15,3 +15,15 @@ class TestTavernCLI(unittest.TestCase):
     def test_no_overwrite(self):
         with tempfile.TemporaryDirectory() as d:
             p=Path(d)/'book.json';p.write_text('{"entries":{}}');r=self.run_cli('inspect-tavern-json',p,'--output',p);self.assertNotEqual(r.returncode,0);self.assertEqual(p.read_text(),'{"entries":{}}')
+
+    def test_lore_correspondence_cli(self):
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d)/'before.json';q=Path(d)/'after.json';out=Path(d)/'report.json'
+            row={'uid':1,'key':['dock'],'content':'Dock','disable':False,'order':10,'position':1}
+            p.write_text(json.dumps({'entries':{'1':row}}));q.write_text(json.dumps({'entries':{'7':dict(row,uid=7)}}))
+            r=self.run_cli('compare-lore-entries',p,'--after',q,'--output',out)
+            self.assertEqual(r.returncode,0,r.stdout+r.stderr)
+            report=json.loads(out.read_text());self.assertEqual(report['counts']['matched'],1)
+            self.assertEqual(report['matches'][0]['target_id'],7)
+            self.assertFalse(report['native_verified'])
+            self.assertNotEqual(self.run_cli('compare-lore-entries',p,'--after',q,'--output',out).returncode,0)
