@@ -1,3 +1,7 @@
+# V 0.23.0.2026.12.06 — Standalone ChatterUI lorebooks and import conservation
+
+- Add bounded standalone lorebook authoring in the existing native module and CLI: preserve explicit book scan depth, budget, recursion and supported entry controls; fill only documented import defaults. Refuse unsupported metadata instead of stripping it. Audit intended disabled entries, automatic book activation, exact versus normalized body matches and original body sizes. Reconcile supplied complete native export records, including database enable versus import enabled, active status, order/positions and all supported fields. Keep text-only V2 card route unchanged; embedded books are not supported by the inspected card parser. Document source-level retrieval, global active books, Author Notes and linked model/voice settings. Nine regression cases. No native runtime, new application or mandatory creator tool.
+
 # V 0.22.5.2026.12.02 — Preserve populated character core during text revision
 
 - Align routine same-format text revision with the existing authoring completeness profile without preventing partial draft repairs. Preserve source features and legacy mirrors. No change to native formats or scoring.

@@ -19,3 +19,35 @@ Example: Visitor: "Is the engine fine?" Neris: "I haven't seen Iona's report. I 
 Optional manual lore: East Lantern advisory / Amber indicates caution, not departure clearance. Do not attach if redundant. Core survives without lore and TTS. Review a small budget by reducing repeated dialogue examples before removing agency or knowledge boundaries. Public notes: A quiet lookout and a weatherbound harbor. Portrait: illustrated adult lookout in a slate-blue coat.
 
 Review using existing scorecard: compare actual fields and source baseline, check actor knowledge, unchanged initial state, player agency and optional-resource absence. Record unknown free budget, rights, rendering and native behavior separately. Manual draft, not import or observed native behavior.
+
+
+## Optional native lorebook candidate for the existing Greywater Coast example
+
+When shared retrieval is explicitly requested, the established advisory fact may be delivered as a separate ChatterUI JSON import, not embedded inside the CCv2 card:
+
+```json
+{
+  "name": "Greywater Coast",
+  "description": "Reusable harbor knowledge.",
+  "scan_depth": 1,
+  "token_budget": 128,
+  "recursive_scanning": false,
+  "entries": [
+    {
+      "name": "East Lantern advisory",
+      "keys": ["East Lantern Station", "amber advisory"],
+      "content": "Amber indicates caution, not departure clearance.",
+      "enabled": true,
+      "case_sensitive": false,
+      "constant": false,
+      "selective": false,
+      "secondary_keys": [],
+      "insertion_order": 100,
+      "priority": 100,
+      "comment": ""
+    }
+  ]
+}
+```
+
+The budget is an illustrative creator-selected value, not measured capacity. Preserve the character's essential knowledge boundary independently. Import separately, verify active book and entry flags, test a recent matching/nonmatching message, inspect actual prompt and compare the native export to the candidate. A disabled entry in another source requires explicit post-import verification and correction. A new chat with an unrelated character must not inherit harbor context merely because the book is globally active. Do not import this optional lore for a character who does not use it. No actual app run is asserted.
