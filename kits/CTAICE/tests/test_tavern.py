@@ -127,3 +127,58 @@ class ImportConservationTests(unittest.TestCase):
         p=plan_import({'card':c,'container':'json','legacy_checkbox':True})
         self.assertFalse(p['content_ready']);self.assertEqual(p['unmapped_model_fields'],['system_prompt','nickname','group_only_greetings'])
         self.assertIn('model_fields_require_manual_review',p['content_blockers'])
+
+
+class ContextReviewTests(unittest.TestCase):
+    def test_scan_depth_preserved_across_card_versions_and_import(self):
+        from copy import deepcopy
+        from tavern import read_card
+        b=book();b['scan_depth']=4;b['entries'][1]['constant']=True
+        snapshot=deepcopy(b)
+        for version in ('2.0','3.0'):
+            c=build_card({'fields':card()['data'],'version':version,'book':b})
+            self.assertEqual(read_card(c),c)
+            placed=plan_import({'card':c,'container':'json'})['editor_fields']['lorebook']
+            self.assertEqual(placed['scan_depth'],4)
+            self.assertFalse(placed['entries'][1]['enabled'])
+            self.assertTrue(placed['entries'][1]['constant'])
+        self.assertEqual(b,snapshot)
+    def test_depth_zero_preserved_invalid_rejected(self):
+        b=book();b['scan_depth']=0;self.assertEqual(build_book(b)['scan_depth'],0)
+        for invalid in (-1,True,'4'):
+            b['scan_depth']=invalid
+            with self.assertRaises(ValueError):build_book(b)
+    def test_novel_writing_style_length(self):
+        from tavern import audit_chat_settings
+        r=audit_chat_settings({'auto_memory':True,'difficulty':'Fair','story_drive':'Living world','response_length':'Novel'})
+        self.assertFalse(r['native_verified'])
+    def test_manual_summary_missing_custom_macro(self):
+        from tavern import audit_chat_settings
+        r=audit_chat_settings({'auto_memory':False,'difficulty':'Fair','story_drive':'You lead','custom_main_prompt':'{{char}}','manual_summary':'Ada met Sam.'})
+        self.assertIn('manual_summary_macro_missing',r['warnings'])
+    def test_exact_and_normalized_body_and_opening_matches(self):
+        b=book();b['entries'][0]['content']='US';b['entries'][1]['content']='us'
+        c=build_card({'fields':card()['data'],'book':b});c['data']['first_mes']='US';c['data']['alternate_greetings']=['us']
+        r=audit_card(c)
+        self.assertEqual(r['duplicate_content_count'],0);self.assertEqual(r['normalized_content_match_count'],1)
+        self.assertNotIn('duplicate_openings',r['warnings']);self.assertIn('normalized_opening_match',r['warnings'])
+    def test_stored_disabled_and_candidate_volumes(self):
+        b=book();b['entries'][0]['content']='é';b['entries'][1]['content']='水';b['entries'][0]['constant']=True
+        c=build_card({'fields':card()['data'],'book':b});v=audit_card(c)['lore_inventory']
+        self.assertEqual(v['stored'],{'entries':2,'body_chars':2,'body_utf8_bytes':5})
+        self.assertEqual(v['disabled']['entries'],1);self.assertEqual(v['enabled_constant']['entries'],1)
+        self.assertEqual(v['enabled_conditional']['entries'],0)
+        r=lore_probe({'book':b,'history':['quiet'],'sent_from':0})
+        self.assertEqual(r['context_volume']['candidate_bodies']['entries'],1)
+        self.assertEqual(r['context_volume']['disabled']['entries'],1)
+    def test_probe_depth_is_preserved_not_assumed_native(self):
+        b=book();b['scan_depth']=1
+        r=lore_probe({'book':b,'history':['port','quiet'],'sent_from':0})
+        self.assertEqual(r['candidates'],[1]);self.assertEqual(r['declared_scan_depth'],1)
+        self.assertEqual(r['sent_message_count'],2);self.assertEqual(r['context_volume']['enabled_unmatched']['entries'],0)
+    def test_budget_zero_costs_are_qualified(self):
+        r=context_budget({'capacity':1000,'fixed':200,'reserve':100,'confirmed':{'a':0},'possible':{'b':0}})
+        self.assertEqual(r['history_max'],700);self.assertEqual(r['zero_cost_confirmed'],['a']);self.assertEqual(r['zero_cost_possible'],['b'])
+        self.assertFalse(r['complete_prompt_budget'])
+    def test_existing_book_no_new_fields(self):
+        self.assertEqual(build_book(book()),book())
