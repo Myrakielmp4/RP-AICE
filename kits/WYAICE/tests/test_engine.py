@@ -78,3 +78,54 @@ args={amount=1}; assert(not pcall(command) and energy==0)
  def test_templates(self):
   import json, pathlib
   p=pathlib.Path(__file__).resolve().parents[1]/'templates';read=lambda name:json.loads((p/name).read_text());validate_engine(read('engine.design.json'));self.assertTrue(simulate(**read('engine.simulate.json'))['passed']);migration(**read('engine.migration.json'));compile_command(**read('engine.compile.json'));simulate_lore(**read('lore.simulate.json'));compare_lore(**read('lore.compare.json'))
+
+
+class LoreContextReview(unittest.TestCase):
+ def test_dormant_control_revision_and_settings(self):
+  a=book([entry('a',['port']),entry('b',['hill'],enabled=False,secondary=['king'],logic='and_any')]);b=copy.deepcopy(a)
+  b['entries'][1].update(enabled=True,logic='not_all',priority=3,position='in_chat')
+  b['scan_depth']=3;b['recursive']=True
+  r=compare_lore(a,b,['port'])
+  self.assertEqual(r['added'],[]);self.assertEqual(r['removed'],[])
+  self.assertEqual(r['source_changed'],['b'])
+  self.assertEqual(r['source_fields_changed'],{'b':['enabled','logic','position','priority']})
+  self.assertEqual(r['book_fields_changed'],['recursive','scan_depth'])
+ def test_untriggered_source_removal_and_addition(self):
+  a=book([entry('a',['port']),entry('b',['hill'])]);b=book([entry('a',['port']),entry('c',['gate'])])
+  r=compare_lore(a,b,['port'])
+  self.assertEqual(r['added'],[]);self.assertEqual(r['removed'],[])
+  self.assertEqual(r['source_added'],['c']);self.assertEqual(r['source_removed'],['b'])
+ def test_order_and_cost_change_separate_from_body(self):
+  a=book([entry('a',['port']),entry('b',['port'])]);b=copy.deepcopy(a);b['entries'].reverse();b['entries'][0]['tokens']=15
+  r=compare_lore(a,b,['port'])
+  self.assertTrue(r['source_order_changed']);self.assertEqual(r['cost_changed'],['b'])
+  self.assertEqual(r['changed_content'],[]);self.assertTrue(r['selection_order_changed'])
+  self.assertEqual(r['removed'],['a'])
+ def test_exact_and_normalized_matches(self):
+  from lore import audit_lore
+  b=book([entry('a',['a'],content='US'),entry('b',['b'],content='us'),entry('c',['c'],content='US')])
+  findings=audit_lore(b)['findings']
+  self.assertEqual([x['entries'] for x in findings if x['code']=='duplicate_content'],[['a','c']])
+  self.assertEqual([x['entries'] for x in findings if x['code']=='normalized_content_match'],[['a','b','c']])
+ def test_disabled_and_constant_inventory(self):
+  from lore import audit_lore
+  b=book([entry('a',[],constant=True,content='é'),entry('b',[],enabled=False,constant=True,content='水'),entry('c',['hill'],content='Gate')])
+  v=audit_lore(b)['volume']
+  self.assertEqual(v['stored'],{'entries':3,'body_chars':6,'body_utf8_bytes':9,'declared_tokens':30})
+  self.assertEqual(v['disabled']['entries'],1);self.assertEqual(v['enabled_constant']['entries'],1);self.assertEqual(v['enabled_conditional']['entries'],1)
+ def test_recursive_candidate_volume_and_negative_condition(self):
+  b=book([entry('a',['port'],content='king',priority=0),entry('b',['port'],secondary=['king'],logic='not_any',priority=1),entry('c',['king'],priority=2),entry('d',['hill']),entry('e',[],enabled=False,constant=True)],recursive=True)
+  r=simulate_lore(b,['port']);v=r['context_volume']
+  self.assertEqual(r['selected'],['a','c']);self.assertEqual(r['excluded'],['b'])
+  self.assertEqual(v['ever_eligible']['entries'],3);self.assertEqual(v['selected']['entries'],2)
+  self.assertEqual(v['eligible_unselected']['entries'],1);self.assertEqual(v['enabled_never_eligible']['entries'],1)
+  self.assertEqual(v['disabled']['entries'],1);self.assertEqual(v['selected']['declared_tokens'],r['used'])
+  self.assertEqual(r['no_longer_eligible'],['b'])
+ def test_position_change_visible_even_if_same_selection(self):
+  a=book([entry('a',['port'],position='before_character')]);b=copy.deepcopy(a);b['entries'][0]['position']='in_chat'
+  r=compare_lore(a,b,['port'])
+  self.assertFalse(r['selection_order_changed']);self.assertTrue(r['placement_changed'])
+  self.assertEqual(r['source_fields_changed'],{'a':['position']})
+ def test_complete_source_roundtrip_and_nonmutation(self):
+  a=book([entry('a',['port'],secondary=['king'],logic='not_any',scan_persona=True),entry('b',[],enabled=False,constant=True)]);b=copy.deepcopy(a);snapshot=copy.deepcopy((a,b))
+  compare_lore(a,b,['port'],persona='king');self.assertEqual((a,b),snapshot)
