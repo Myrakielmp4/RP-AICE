@@ -47,7 +47,7 @@
   "CSAICE": {
     "version": "V 0.21.5.2026.12.02",
     "members": 133,
-    "manifest_sha256": "77242b10878acbf07d21f52ac52e3aa9249e9201e421fcfd9e0f57bde8cfd5f4"
+    "manifest_sha256": "ba9976f9b50b06a465c24c56c73fd3a112d3e44d7cb239c1f4665a49ec41d1e2"
   },
   "CTAICE": {
     "version": "V 0.24.0.2026.12.06",

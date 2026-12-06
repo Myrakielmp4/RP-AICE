@@ -31,3 +31,39 @@ class DraftTests(unittest.TestCase):
  def test_platform_specific_field(self):
   d=self.drafts()[0];field='formatting';d['sections'][field]=42
   with self.assertRaises(ValueError):validate_draft(d)
+
+
+class CharSnapEditorTests(unittest.TestCase):
+ def request(self):
+  d=new_draft('charsnap','character',{'title':'Harbor','character_name':'Neris','description':'Lookout.','personality':'Calm.','premise':'Ferry moored.','openings':['Go.','Stay.'],'examples':['{{char}}: Not yet.'],'publication':'Public blurb','visibility':'private'})
+  books={k:{'name':k,'entries':[{'name':'Seal','triggers':['seal'],'description':'Weather only.','type':'Item'}]} for k in ('a','b','c','d','e')}
+  return {'draft':d,'selected_opening':1,'books':books,'creator_books':['a','b','c'],'player_book':'d'}
+ def test_field_and_opening_conservation(self):
+  from native import plan_charsnap
+  q=self.request();before=copy.deepcopy(q);r=plan_charsnap(q);f=r['editor_fields']
+  self.assertEqual(f['name'],'Neris');self.assertEqual(f['description'],'Lookout.');self.assertEqual(f['personality'],'Calm.');self.assertEqual(f['scenario'],'Ferry moored.');self.assertEqual(f['first_message'],'Stay.');self.assertEqual(r['alternative_openings'],['Go.']);self.assertEqual(f['creator_memo'],'Public blurb');self.assertEqual(q,before);self.assertFalse(r['native_verified'])
+ def test_separate_association_scopes(self):
+  from native import plan_charsnap
+  r=plan_charsnap(self.request());self.assertEqual(r['creator_books'],['a','b','c']);self.assertEqual(r['player_book'],'d');self.assertEqual(r['unassigned_books'],['e']);self.assertEqual(r['context_inventory']['creator']['entries'],3);self.assertEqual(r['context_inventory']['optional_player']['entries'],1);self.assertIsNone(r['context_inventory']['selected'])
+ def test_bad_associations(self):
+  from native import plan_charsnap
+  for patch in ({'creator_books':['a','b','c','d']},{'creator_books':['a','a']},{'player_book':'a'},{'player_book':'unknown'}):
+   q=self.request();q.update(patch)
+   with self.assertRaises(ValueError):plan_charsnap(q)
+ def test_lore_limits_no_truncation(self):
+  from native import plan_charsnap
+  q=self.request();q['books']['a']['entries'][0]['description']='😀'*751;q['books']['e']['entries']*=201
+  r=plan_charsnap(q);self.assertIn('a/0:description_length',r['delivery_blockers']);self.assertNotIn('e:entry_count',r['delivery_blockers']);self.assertIn('e:entry_count',r['source_findings']);self.assertEqual(r['source_books'],q['books'])
+ def test_condition_is_not_active(self):
+  from native import plan_charsnap
+  q=self.request();q['books']['a']['entries'][0]['trigger_condition']='Only at dawn.'
+  r=plan_charsnap(q);self.assertIn('a/0:trigger_condition_unverified',r['delivery_blockers']);self.assertEqual(r['source_books']['a']['entries'][0]['trigger_condition'],'Only at dawn.')
+ def test_private_and_example_format_review(self):
+  from native import plan_charsnap
+  q=self.request();q['draft']['sections']['examples']=['Visitor: Hi.'];q['private_markers']=['Weather only.']
+  r=plan_charsnap(q);self.assertIn('example_format_review',r['review_required']);self.assertIn('books/a/0/description',r['private_marker_fields']);self.assertFalse(r['complete_prompt_budget'])
+ def test_cli_and_legacy(self):
+  q=self.request()
+  with tempfile.TemporaryDirectory() as t:
+   f=Path(t)/'request.json';f.write_text(json.dumps(q));r=subprocess.run([sys.executable,str(ROOT/'tool.py'),'plan-charsnap',str(f)],capture_output=True,text=True);self.assertEqual(r.returncode,0,r.stdout+r.stderr);self.assertEqual(json.loads(r.stdout)['player_book'],'d')
+  self.assertEqual(validate_draft(q['draft']),q['draft'])
