@@ -103,3 +103,53 @@ class WorldMetadataTests(unittest.TestCase):
  def test_malformed_source_metadata_refused(self):
   b=book(entry());b['description']={'private':'text'}
   with self.assertRaises(ValueError):inspect_world(b)
+
+
+class SourceScopeReview(unittest.TestCase):
+ def linked(self):
+  link='https://chub.ai/lorebooks/a/b';prior=book(entry(),entry('Gate'))
+  old=imported(entry(),entry('Gate'),link=link);old['source_sha256']=inspect_world(prior)['source_sha256']
+  return {'existing':old,'incoming':book(entry(text='New port.'),entry('Gate')),'source_link':link,'previous_source':prior}
+ def test_conflicting_local_edit_retained(self):
+  q=self.linked();q['existing']['entries'][0]['text']='Locally revised port.'
+  snapshot=deepcopy(q);r=plan_update(q)
+  self.assertEqual(r['action'],'review_required');self.assertEqual(r['entries'][0]['text'],'Locally revised port.')
+  self.assertEqual(r['replacement_review'][0]['status'],'local_edit_conflict')
+  self.assertEqual(r['replacement_review'][0]['incoming']['text'],'New port.');self.assertEqual(q,snapshot)
+ def test_unchanged_upstream_local_edit_not_discarded(self):
+  q=self.linked();q['existing']['entries'][1]['text']='Local gate.'
+  r=plan_update(q);self.assertEqual(r['entries'][1]['text'],'Local gate.')
+  self.assertEqual(r['replacement_review'][1]['status'],'local_edit_preserved')
+  self.assertEqual(r['action'],'review_required')
+ def test_verified_baseline_clean_replacement(self):
+  q=self.linked();r=plan_update(q)
+  self.assertEqual(r['action'],'update_world');self.assertEqual(r['entries'][0]['text'],'New port.')
+  self.assertEqual(r['replacement_review'][0]['status'],'matches_previous_source')
+  self.assertTrue(r['previous_source_verified']);self.assertFalse(r['native_apply_ready'])
+ def test_wrong_previous_source_rejected(self):
+  q=self.linked();q['previous_source']=book(entry(text='Wrong.'))
+  with self.assertRaisesRegex(ValueError,'fingerprint'):plan_update(q)
+ def test_legacy_replacement_explicitly_unverified(self):
+  q=self.linked();del q['previous_source'];r=plan_update(q)
+  self.assertFalse(r['previous_source_verified']);self.assertTrue(r['replacement_review_required'])
+  self.assertEqual(r['replacement_review'][0]['status'],'no_verified_baseline')
+  self.assertEqual(r['replacement_review'][0]['existing']['text'],entry()['text'])
+ def test_world_inventory_and_secondary_hint_loss(self):
+  b=book(entry(text='é'),entry('Gate',text='水'));b['entries']['0']['constant']=True;b['entries']['1']['disable']=True
+  b['entries']['0']['keysecondary']=['dock']
+  r=inspect_world(b);v=r['context_inventory']
+  self.assertEqual(v['stored'],{'entries':2,'body_chars':2,'body_utf8_bytes':5})
+  self.assertEqual(v['enabled_pinned']['entries'],1);self.assertEqual(v['disabled']['entries'],1)
+  self.assertEqual(r['secondary_hint_conversions'],['Port'])
+ def test_duplicate_scopes_not_based_on_first_occurrence(self):
+  books=[{'id':i,'book':book(entry('Port',text='Same.'))} for i in ('a','b','c')]
+  r=audit_bundle({'worlds':books,'characters':[{'id':'one','world_ids':['a']},{'id':'two','world_ids':['b','c']}]})
+  g=r['duplicate_groups'][0];self.assertEqual(g['coattached_characters'],['two'])
+  self.assertEqual(r['character_context']['two']['stored']['entries'],2)
+  self.assertEqual(r['character_context']['one']['stored']['entries'],1)
+ def test_reconcile_field_changes(self):
+  a=entry();b=deepcopy(a);b.update(enabled=False,pinned=True)
+  r=reconcile({'expected':[a],'observed':[b]})
+  self.assertEqual(r['changed_fields'],{'Port':['enabled','pinned']})
+ def test_original_world_transport_unchanged(self):
+  b=book(entry());self.assertEqual(inspect_world(b)['entries'],[entry()])
