@@ -52,3 +52,22 @@ class LoreEngineTests(unittest.TestCase):
   d=new_draft('spicychat','character',{'title':'Ada','description':'Archivist','openings':['{{user}} decides to leave.']});self.assertIn('agency-review',{x['code'] for x in review_character(d)['findings']})
   b=book(*[(str(i),['keyword'+str(i)],'text') for i in range(600)])
   with self.assertRaises(ValueError):simulate(request(b,['x'*100000]))
+
+
+class LoreContextReviewTests(unittest.TestCase):
+ def test_exact_and_normalized_body_diagnostics(self):
+  b=book(('A',['port'],'US'),('B',['gate'],'us'),('C',['storm'],'US'))
+  r=audit_lore(b);self.assertEqual([x['entries'] for x in r['findings'] if x['code']=='duplicate-content'],[[0,2]])
+  self.assertEqual([x['entries'] for x in r['findings'] if x['code']=='normalized-content-match'],[[0,1,2]])
+ def test_openings_and_fixed_scope_distinction(self):
+  d=new_draft('spicychat','character',{'title':'Ada','description':'US','openings':['Go.','go.']})
+  r=audit_bundle({'character':d,'lorebooks':[book(('A',['x'],'us'))],'visibility':'private','selected_opening':0})
+  codes={x['code'] for x in r['findings']};self.assertNotIn('duplicate-opening',codes);self.assertIn('normalized-opening-match',codes);self.assertNotIn('core-lore-duplicate',codes);self.assertIn('core-lore-normalized-match',codes)
+ def test_inventory_and_selection_unknown(self):
+  b=book(('A',['port'],'é'),('B',['gate'],'水'))
+  r=simulate(request(b,['port']));self.assertEqual(r['context_inventory']['stored'],{'entries':2,'body_chars':2,'body_utf8_bytes':5,'body_utf16_units':2})
+  v=r['turns'][0]['context_volume'];self.assertEqual(v['candidates']['entries'],1);self.assertEqual(v['untriggered']['entries'],1);self.assertIsNone(v['selected']);self.assertIsNone(v['omitted'])
+ def test_budget_inventory_and_zero_cost(self):
+  b=book(('A',['port'],'é'),('B',['port'],'水'))
+  r=simulate(request(b,['port'],budget_tokens=2,entry_tokens=[0,3]));v=r['turns'][0]['context_volume']
+  self.assertEqual(v['selected']['entries'],1);self.assertEqual(v['omitted']['entries'],1);self.assertEqual(r['zero_cost_entries'],[0]);self.assertFalse(r['complete_prompt_budget'])

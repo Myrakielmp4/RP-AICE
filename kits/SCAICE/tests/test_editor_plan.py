@@ -34,3 +34,32 @@ class EditorPlanTests(unittest.TestCase):
   r=plan_editor_bundle(dict(character=self.draft(),visibility='unlisted',selected_opening=0));self.assertFalse(r['blocking']);self.assertEqual(r['visibility'],'unlisted')
  def test_unlisted_visibility_with_lore_blocks_attachment(self):
   b=new_draft('spicychat','lorebook',{'title':'World','activation_plan':'Test','entries':[{'name':'Port','keywords':['port'],'content':'A harbor.'}]});r=plan_editor_bundle(dict(character=self.draft(),lorebooks=[b],visibility='unlisted',selected_opening=0));self.assertTrue(r['blocking']);self.assertIn('visibility',{f['code'] for f in r['findings']})
+
+
+class StandaloneLoreTests(unittest.TestCase):
+ def request(self):
+  d=EditorPlanTests().draft();b=new_draft('spicychat','lorebook',{'title':'World','activation_plan':'Test','entries':[{'name':'Port','keywords':['port'],'content':'A harbor.'},{'name':'Gate','keywords':['gate'],'content':'Gate locked.'}]})
+  return dict(character=d,lorebooks=[b],visibility='public',selected_opening=0,standalone_notes={'0/0':'scenario'})
+ def test_public_standalone_conservation(self):
+  from copy import deepcopy
+  q=self.request();before=deepcopy(q);r=plan_editor_bundle(q)
+  self.assertFalse(r['blocking']);self.assertEqual(r['attachment_count'],0);self.assertEqual(r['source_book_count'],1)
+  self.assertEqual(r['editor_fields']['scenario'],'At the port.\n\nPort:\nA harbor.')
+  self.assertEqual(r['standalone_note_coverage']['placed'],{'0/0':'scenario'})
+  self.assertEqual(r['standalone_note_coverage']['unplaced'],['0/1'])
+  self.assertEqual(r['standalone_note_coverage']['conditional_became_fixed'],['0/0'])
+  self.assertEqual(r['lorebook_worksheets'],[]);self.assertEqual(r['standalone_source_books'],q['lorebooks'])
+  self.assertEqual(q,before);self.assertFalse(r['native_verified'])
+ def test_limit_checked_after_placement(self):
+  q=self.request();q['character']['sections']['description']='a'*4990;q['character']['sections']['personality']='';q['standalone_notes']={'0/0':'personality'}
+  r=plan_editor_bundle(q);self.assertTrue(r['blocking']);self.assertIsNone(r['editor_fields']);self.assertIn('personality-length',{f['code'] for f in r['findings']});self.assertEqual(r['standalone_source_books'],q['lorebooks'])
+ def test_invalid_source_or_destination_rejected(self):
+  for m in ({'0/9':'scenario'},{'0/0':'title'},{'0/0':True},None):
+   q=self.request();q['standalone_notes']=m
+   with self.assertRaises(ValueError):plan_editor_bundle(q)
+ def test_unsupported_local_trigger_does_not_block_source_only(self):
+  q=self.request();q['lorebooks'][0]['sections']['entries'][1]['keywords']=['a*b'];r=plan_editor_bundle(q)
+  self.assertFalse(r['blocking']);self.assertIn('unsupported-key',{f['code'] for f in r['findings']})
+ def test_multiple_source_books_not_multiple_attachments(self):
+  q=self.request();q['lorebooks']*=2;q['standalone_notes']={'1/1':'personality'};r=plan_editor_bundle(q)
+  self.assertFalse(r['blocking']);self.assertIn('Gate:\nGate locked.',r['editor_fields']['personality']);self.assertEqual(r['attachment_count'],0);self.assertEqual(r['source_book_count'],2)
