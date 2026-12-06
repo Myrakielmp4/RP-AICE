@@ -27,3 +27,39 @@ class EditorPlanTests(unittest.TestCase):
         p=plan();p['lorebooks'][0]['chapters'][0]['condition']={'op':'not_contains','variable':'mode','value':'ambient'};self.assertTrue(preview_gates(p,{'mode':'active'})['availability']['world/event'])
     def test_not_native(self): self.assertFalse(audit_editor_plan(plan())['native_verified'])
     def test_bad_input(self):self.assertFalse(audit_editor_plan([])['ready'])
+
+class PhaseTests(unittest.TestCase):
+    def message(self, source='generated'):
+        return {'op':'message','source':source,'comparison':'contains','value':'confirmed'}
+
+    def rule(self, condition):
+        return {'id':'record','kind':'logic','condition':condition,'actions':[{'op':'set','variable':'flag','value':True}]}
+
+    def assert_blocked(self, p, code):
+        r=audit_editor_plan(p)
+        self.assertFalse(r['ready'])
+        self.assertIn(code,{f['code'] for f in r['findings'] if f['severity']=='blocking'})
+
+    def test_generated_before(self):
+        p=plan();p['rules']['before']=[self.rule(self.message())]
+        self.assert_blocked(p,'PHASE_INPUT')
+
+    def test_generated_nested_before(self):
+        p=plan();p['rules']['before']=[self.rule({'op':'all','conditions':[{'op':'always'},{'op':'any','conditions':[self.message()]}]})]
+        self.assert_blocked(p,'PHASE_INPUT')
+
+    def test_generated_fallback_before(self):
+        p=plan();p['rules']['before']=[{'id':'judge','kind':'llm','condition':{'op':'always'},'prompt':'Review.','may_update':['flag'],'fallback':{'condition':self.message(),'actions':[]}}]
+        self.assert_blocked(p,'PHASE_INPUT')
+
+    def test_generated_after(self):
+        p=plan();p['rules']['after']=[self.rule(self.message())]
+        self.assertTrue(audit_editor_plan(p)['ready'])
+
+    def test_previous_companion_before(self):
+        p=plan();p['rules']['before']=[self.rule(self.message('previous_companion'))]
+        self.assertTrue(audit_editor_plan(p)['ready'])
+
+    def test_unknown_phase(self):
+        p=plan();p['rules']['during']=[self.rule(self.message())]
+        self.assert_blocked(p,'RULE_PHASE_UNKNOWN')

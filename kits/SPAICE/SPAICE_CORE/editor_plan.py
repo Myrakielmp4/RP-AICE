@@ -29,7 +29,7 @@ def audit_editor_plan(p):
     def ref(x,path):
         if isinstance(x,str) and x in specs:return specs[x]
         add('VARIABLE_REF',path,'Unknown variable');return None
-    def cond(c,path,gate=False,depth=0):
+    def cond(c,path,gate=False,depth=0,phase=None):
         if depth>32:add('CONDITION_DEPTH',path,'Local nesting limit 32');return
         if not obj(c,path):return
         op=c.get('op')
@@ -37,7 +37,7 @@ def audit_editor_plan(p):
         if op in ('all','any'):
             children=seq(c.get('conditions'),path+'.conditions')
             if not children:add('EMPTY_GROUP',path,'Empty groups have uncertain semantics')
-            for i,x in enumerate(children):cond(x,f'{path}.{i}',gate,depth+1)
+            for i,x in enumerate(children):cond(x,f'{path}.{i}',gate,depth+1,phase)
         elif isinstance(op,str) and op in OPS:
             s=ref(c.get('variable'),path+'.variable');v=c.get('value')
             if s is None:return
@@ -47,6 +47,7 @@ def audit_editor_plan(p):
             if not number(c.get('percent')) or not 0<=c['percent']<=100:add('CHANCE',path,'Expected 0–100 percent')
         elif op=='message' and not gate:
             if c.get('source') not in ('user','previous_companion','generated','scan'):add('MESSAGE_SOURCE',path,'Unknown message source')
+            if phase=='before' and c.get('source')=='generated':add('PHASE_INPUT',path+'.source','Current generated response is not available before generation under the reported phase contract')
             if c.get('comparison') not in ('contains','regex'):add('MESSAGE_COMPARISON',path,'Unsupported editor-plan comparison')
             string(c.get('value'),path+'.value')
         else:add('CONDITION_OP',path,'Unsupported editor-plan condition; gate preview supports only state conditions')
@@ -80,6 +81,7 @@ def audit_editor_plan(p):
         if 'integer' in v and type(v['integer']) is not bool:add('SHAPE',path+'.integer','Expected boolean')
     rules=p.get('rules');total=llm=scripts=0;ids=set()
     if obj(rules,'rules'):
+        if set(rules)-{'before','after'}:add('RULE_PHASE_UNKNOWN','rules','Unexpected editor-plan phase; only before and after are supported')
         for phase in ('before','after'):
             rr=seq(rules.get(phase),'rules.'+phase);total+=len(rr)
             for i,r in enumerate(rr):
@@ -89,7 +91,7 @@ def audit_editor_plan(p):
                 if string(rid,path+'.id'):
                     if rid in ids:add('DUPLICATE',path,'Duplicate rule ID')
                     ids.add(rid)
-                c=r.get('condition');cond(c,path+'.condition');kind=r.get('kind');writes=set()
+                c=r.get('condition');cond(c,path+'.condition',phase=phase);kind=r.get('kind');writes=set()
                 if kind=='logic':
                     for j,a in enumerate(seq(r.get('actions'),path+'.actions')):
                         v=action(a,f'{path}.actions[{j}]')
@@ -102,7 +104,7 @@ def audit_editor_plan(p):
                     if kind=='llm':
                         fb=r.get('fallback')
                         if obj(fb,path+'.fallback'):
-                            cond(fb.get('condition'),path+'.fallback.condition')
+                            cond(fb.get('condition'),path+'.fallback.condition',phase=phase)
                             for j,a in enumerate(seq(fb.get('actions'),path+'.fallback.actions')):
                                 v=action(a,f'{path}.fallback.actions[{j}]')
                                 if v is not None and v not in writes:add('FALLBACK_SCOPE',path,'Fallback writes outside planned LLM update scope (SPAICE design rule)')

@@ -1,4 +1,4 @@
-# SPAICE — Saucepan AI Content Enhancer · V 0.77.5.2026.12.01
+# SPAICE — Saucepan AI Content Enhancer · V 0.77.6.2026.12.06
 
 ## Start here — conversational workflow
 
@@ -177,3 +177,8 @@ Use `skills/DYNAMIC_STATE.md` and optional `dynamic_state.py` for recurring stat
 
 
 For optional systemic confirmed-event simulations, follow `skills/SYSTEMIC_STATE.md`. Reuse the existing lifecycle and verified native routes. Internal reference model only; no automatic native writes or required creator files.
+
+## Community Playbook synchronization (2026-12-06)
+
+For optional community resources, use the [suite's pinned community reference](../../docs/COMMUNITY_LIBRARY.md) and its machine-readable inventory in the repository; never assume that a book is installed, required, or readable by another Playbook. When working from a standalone kit without the suite docs, consult the separate Community Books repository or the supplied native sources. Treat phase and storage behavior as reported until tested in the editor.
+An editor plan must not depend on the current generated response in `before`, including nested conditions and LLM fallbacks; record confirmed response consequences in `after`. Reject unknown phase keys rather than silently dropping their rules. These are local design checks, not a native execution guarantee.

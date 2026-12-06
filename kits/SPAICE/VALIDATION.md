@@ -1,3 +1,7 @@
+# V 0.77.6.2026.12.06 — Community Playbook phase safety
+
+- Six targeted cases added. Four reproduced failures before the fix; all 17 editor-plan tests passed afterward (11 original plus six new). Original module and test source matched the checked-in SHA-256 manifest; tests used an isolated Python harness with the original LIMITS and number helper, not the full kit. The two revised code files matched the locally tested SHA-256 digests before commit. Inspected all 13 public Saucepan Playbook structures: one phase-1 run_code each, 3–15 variables per Playbook, no default lorebook attachments. No full-suite, native import, hosted Luau execution, persistence or semantic retrieval verification. No manually dispatched Actions regression.
+
 # V 0.77.5.2026.12.01 — Companion and Lorebook creation conservation
 
 - Nine additional builder regression cases; six defects reproduced in two RED runs. All 21 builder tests and 1,260 full-suite local unittest tests passed. Representative lighthouse Companion and harbor Lorebook fixtures: conflicting descriptions, unsupported attachment fields, supplied/mixed/conflicting chapter IDs, unknown chapter data, alternate starters and optional flags. No native import, runtime, real LLM or policy/free-tier certification. Official guideline pages returned no readable text on 2026-12-01; policy freshness remains unverified.

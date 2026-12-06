@@ -1,3 +1,7 @@
+## V 0.77.6.2026.12.06 — Community Playbook phase safety
+
+- Reject current-generated-response conditions in before-phase editor plans, including nested groups and LLM fallbacks; reject unrecognized phases rather than dropping rules. Synchronize optional community book references and request lifecycle guidance. No change to native exports, scoring, or runtime engines.
+
 ## V 0.77.5.2026.12.01 — Companion and Lorebook creation conservation
 
 - Prevent silent loss or overwrite of reviewed fields in the existing native candidate builder. Reject unsupported fields and unresolved attachments explicitly; reconcile duplicate draft/metadata values. Keep supplied chapter IDs and generate only absent ones. Preserve existing optional companion flags and all starters. No native schema expansion, score changes or new tool. Nine added regression cases.
