@@ -43,3 +43,47 @@ class DraftTests(unittest.TestCase):
    with tempfile.TemporaryDirectory() as t:
     f=Path(t)/'draft.json';f.write_text(json.dumps(d));r=subprocess.run([sys.executable,str(ROOT/'tool.py'),'audit',str(f)],capture_output=True,text=True);self.assertEqual(r.returncode,0,r.stdout+r.stderr);report=json.loads(r.stdout)
    self.assertEqual(report['studio_mapping_pending'],[]);self.assertFalse(report['native_verified'])
+
+
+class StudioTransferTests(unittest.TestCase):
+ def source(self):
+  return new_draft('animegf','character',{'title':'The Harbor Relay','character_name':'Iona','description':'Mechanic.','personality':'Cautious.','premise':'Ferry moored.','lore':'Amber advisory.','openings':['Go.','Stay.'],'examples':['Visitor: Ready?\\nIona: Not yet.'],'visibility':'private','tagline':'Harbor story','tags':['harbor']},{'creator_notes':'Private notes','system_prompt':'Preserve agency.'})
+ def test_combined_core_and_independent_openings(self):
+  from native import plan_studio
+  d=self.source();old=copy.deepcopy(d);r=plan_studio({'draft':d,'selected_opening':1})
+  f=r['editor_fields'];self.assertEqual(f['name'],'Iona');self.assertEqual(f['title'],'The Harbor Relay')
+  self.assertEqual(f['description'],'Mechanic.\n\nCautious.');self.assertEqual(f['greeting'],'Stay.');self.assertEqual(f['alternate_greetings'],['Go.']);self.assertEqual(f['visibility'],'Private');self.assertEqual(r['unplaced_sections'],['premise']);self.assertEqual(r['review_only'],d['review_only']);self.assertEqual(d,old)
+ def test_explicit_placement_no_lost_text(self):
+  from native import plan_studio
+  d=self.source();r=plan_studio({'draft':d,'selected_opening':0,'placements':{'premise':'lore','review_only/system_prompt':'description'}})
+  self.assertEqual(r['editor_fields']['lore'],'Amber advisory.\n\nFerry moored.');self.assertEqual(r['editor_fields']['description'],'Mechanic.\n\nCautious.\n\nPreserve agency.')
+  self.assertEqual(r['unplaced_sections'],[]);self.assertEqual(r['unplaced_review_only'],['creator_notes']);self.assertFalse(r['native_verified'])
+ def test_missing_identity_not_filled_by_title(self):
+  from native import plan_studio
+  d=self.source();del d['sections']['character_name'];r=plan_studio({'draft':d,'selected_opening':0})
+  self.assertEqual(r['editor_fields']['name'],'');self.assertIn('character_name',r['delivery_blockers'])
+ def test_placements_not_allowed_to_publish_private_metadata(self):
+  from native import plan_studio
+  for mapping in ({'review_only/creator_notes':'description'},{'premise':'tagline'},{'openings':'lore'},{'unknown':'description'}):
+   with self.assertRaises(ValueError):plan_studio({'draft':self.source(),'selected_opening':0,'placements':mapping})
+ def test_counter_per_opening_and_public_metadata_excluded(self):
+  from native import plan_studio
+  d=self.source();r=plan_studio({'draft':d,'selected_opening':1})
+  inv=r['context_inventory'];self.assertEqual(inv['permanent']['body_chars'],len('Iona')+len('Mechanic.\n\nCautious.'))
+  self.assertEqual(inv['opening_totals'][1]['body_chars']-inv['opening_totals'][0]['body_chars'],2)
+  self.assertEqual(inv['opening_totals'][1]['body_chars'],inv['permanent']['body_chars']+len('Stay.')+len(d['sections']['lore'])+sum(map(len,d['sections']['examples'])))
+  self.assertFalse(r['complete_prompt_budget']);self.assertIsNone(r['native_free_fit'])
+ def test_examples_are_not_native_structured_exchanges(self):
+  from native import plan_studio
+  d=self.source();r=plan_studio({'draft':d,'selected_opening':0})
+  self.assertEqual(r['editor_fields']['message_examples'],d['sections']['examples']);self.assertIn('structured_examples_review',r['review_required'])
+ def test_public_marker_in_combined_fields(self):
+  from native import plan_studio
+  d=self.source();d['sections']['visibility']='Unlisted';r=plan_studio({'draft':d,'selected_opening':0,'private_markers':['Mechanic.\n\nCautious.']})
+  self.assertIn('description',r['private_marker_fields']);self.assertTrue(r['publication_blocked_by_markers'])
+ def test_cli_plan_and_existing_worksheet(self):
+  d=self.source()
+  with tempfile.TemporaryDirectory() as t:
+   f=Path(t)/'request.json';f.write_text(json.dumps({'draft':d,'selected_opening':0}));r=subprocess.run([sys.executable,str(ROOT/'tool.py'),'plan-studio',str(f)],capture_output=True,text=True)
+   self.assertEqual(r.returncode,0,r.stdout+r.stderr);self.assertEqual(json.loads(r.stdout)['editor_fields']['name'],'Iona')
+  self.assertEqual(validate_draft(d),d)

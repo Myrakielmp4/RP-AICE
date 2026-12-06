@@ -22,7 +22,7 @@
   "ANAICE": {
     "version": "V 0.21.5.2026.12.02",
     "members": 132,
-    "manifest_sha256": "f66597d5661f7969e2397b10de4e6d715c8cc323ef0cd01fb938c9ee81d059bd"
+    "manifest_sha256": "4a8c22dbd6320a7a11d6d3dd88473d49037671724ec47855bd5acf123bcca00f"
   },
   "CAGAICE": {
     "version": "V 0.23.0.2026.12.06",
