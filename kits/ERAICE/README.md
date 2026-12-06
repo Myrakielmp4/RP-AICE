@@ -1,4 +1,4 @@
-# ERAICE V 0.22.4.2026.12.02 — Errata
+# ERAICE V 0.23.0.2026.12.06 — Errata
 
 **Final package completeness:** derive an independent checklist from the request, original and native route; compare all required fields, variants, links and assets against the actual delivered files or inline fields. Read back the final ZIP/folder and reviewed bytes where available; missing or unresolved items prevent complete delivery claims. See `skills/INFORMATION_CONSERVATION.md`. Manual equivalent if tools unavailable. No native QA annex.
 
@@ -101,3 +101,7 @@ For mechanics design, correction and regression, apply `skills/MECHANICS_LIFECYC
 
 ## Universe and roster maintenance
 For multi-content creation, correction, consolidation or maintenance, apply `skills/UNIVERSE_MAINTENANCE.md` with the existing source-bound graph, revision, context and mechanics skills. The optional `universe_maintenance.py` compares supplied inventories and reports transitive impacts, scoped fact and duplicate candidates, and affected profiles. It never rewrites or merges resources. Inventory character, knowledge, guideline and prose fragments with exact branch, POV and sticky settings. Review affected knowledge fragments, dependent character fragments and independent projections. Preserve historical prose and selected chain, never treat alternate openings as consecutive events or assume native import of an editorial chain. Recheck native formats, current free-only/guidelines and behavior before delivery.
+
+## Timeline continuity and context review — V 0.23.0.2026.12.06
+
+The existing fragment audit, branch plan and comparison now identify off-chain reference risks, detached markers/prose, variant switches, source field/order/version changes and inherited data requiring reconciliation. The local budget distinguishes stored and included body volumes and does not certify full prompt fit. See `references/FRAGMENT_MODEL.md` and `skills/CONTEXT_OPTIMIZATION.md`. Native text-bundle and card delivery remain unchanged.

@@ -80,9 +80,9 @@
     "manifest_sha256": "e0889d2aef7333fb7c28789131eacad0adbe846b066f11f568f55e7730caf10c"
   },
   "ERAICE": {
-    "version": "V 0.22.4.2026.12.02",
+    "version": "V 0.23.0.2026.12.06",
     "members": 142,
-    "manifest_sha256": "dfcfa2381b33572694ab040322fc3b5ac5e6d62f4a8b36ce798f1693090fffca"
+    "manifest_sha256": "e9568bc9af218100bfa283c8d6fec19300f98f6d464299cb57db789dfd1b7038"
   },
   "FLAICE": {
     "version": "V 0.22.4.2026.12.02",

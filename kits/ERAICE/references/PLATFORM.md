@@ -12,3 +12,8 @@ Evidence: documentation/source or indexed documentation; no native import or mod
 - Review character, knowledge, guideline and prose fragment allocation and sticky placement.
 - Treat independent opening variants as branches, not chronological events.
 - Check generated fragment names, selected import items and the prose-chain order.
+
+
+## 2026-12-06 — Fragment and timeline evidence refresh
+
+Read the upstream [Fragments & Prose Chain](https://github.com/tealios/errata/blob/master/docs/fragments-and-prose-chain.md) and [Timelines](https://github.com/tealios/errata/blob/master/docs/timelines.md) documentation via repository file access; web index confirms the same pages. Native fragment type rendering, sticky placement, selected prose variations and structural markers are documented. The timeline guide documents branch-directory copying before optional chain truncation, independent librarian/chat/config data after branching, shared story metadata and a 100-character timeline name limit. The bounded worksheet uses conservative UTF-16 name units and does not model native metadata/history/attachments, actual compaction, tool retrieval or librarian reconciliation. A direct reference is not proof of automatic retrieval. Native importer/execution and current free-entitlement remain unverified.

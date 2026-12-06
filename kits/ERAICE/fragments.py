@@ -85,6 +85,10 @@ def audit_bundle(obj):
     if any(f['type'] in {'prose','marker'} for f in obj['fragments']):warnings.append('Bundle does not specify prose chain order or variants; set and verify separately.')
     return {'valid':True,'native_verified':False,'sha256':digest(obj),'count':len(obj['fragments']),'warnings':warnings}
 
+def body_volume(rows):
+    rows=list(rows)
+    return {'fragments':len(rows),'body_chars':sum(len(f['content']) for f in rows),'body_utf8_bytes':sum(len(f['content'].encode('utf-8')) for f in rows)}
+
 def audit_story(story):
     bounded(story);exact(story,{'schema','name','timeline','fragments','chain'},'editorial story')
     require(story['schema']=='eraice.story/v1','Expected editorial story schema')
@@ -114,11 +118,28 @@ def audit_story(story):
         else:
             active.append(slot['selected']);inactive.extend(v for v in variants if v!=slot['selected'])
     sticky=[f['id'] for f in rows if f['sticky'] and not f['archived']]
-    return {'valid':True,'native_verified':False,'sha256':digest(story),'active_prose':active,'inactive_variants':inactive,'markers':markers,'sticky':sticky,'detached_prose':[f['id'] for f in rows if f['type']=='prose' and not f['archived'] and f['id'] not in used],'warnings':warnings}
+    status={}
+    active_ids=set(active);inactive_ids=set(inactive);marker_ids=set(markers);sticky_ids=set(sticky)
+    for f in rows:
+        k=f['id']
+        if f['archived']:s='archived'
+        elif k in active_ids:s='active_prose'
+        elif k in inactive_ids:s='inactive_variant'
+        elif k in marker_ids:s='markers'
+        elif f['type']=='prose':s='detached_prose'
+        elif f['type']=='marker':s='detached_marker'
+        elif k in sticky_ids:s='sticky'
+        else:s='retrievable_nonsticky'
+        status[k]=s
+    excluded={'archived','inactive_variant','detached_prose','detached_marker'}
+    risks=[{'source':f['id'],'target':r,'target_status':status[r]} for f in rows if status[f['id']] not in excluded for r in f['refs'] if status[r] in excluded]
+    groups={'archived':'archived','sticky':'sticky','retrievable_nonsticky':'retrievable_nonsticky','active_prose':'active_prose','inactive_variants':'inactive_variant','detached_prose':'detached_prose','markers':'markers','detached_markers':'detached_marker'}
+    inventory={'stored':body_volume(rows),**{label:body_volume(f for f in rows if status[f['id']]==state) for label,state in groups.items()}}
+    return {'valid':True,'native_verified':False,'sha256':digest(story),'active_prose':active,'inactive_variants':inactive,'markers':markers,'sticky':sticky,'detached_prose':[f['id'] for f in rows if status[f['id']]=='detached_prose'],'detached_markers':[f['id'] for f in rows if status[f['id']]=='detached_marker'],'fragment_status':status,'context_inventory':inventory,'reference_risks':risks,'warnings':warnings}
 
 def plan_branch(req):
     exact(req,{'story','timeline','selections','keep_through'},'branch request');base=req['story'];a=audit_story(base)
-    timeline=text(req['timeline'],'timeline',nonblank=True);require(timeline!=base['timeline'],'New timeline name required')
+    timeline=text(req['timeline'],'timeline',100,True);require(timeline!=base['timeline'],'New timeline name required')
     end=req['keep_through'];require(type(end) is int and -1<=end<len(base['chain']),'Invalid last retained slot')
     out=deepcopy(base);out['timeline']=timeline;out['chain']=out['chain'][:end+1]
     require(type(req['selections']) is dict,'Selections must be an object')
@@ -126,11 +147,16 @@ def plan_branch(req):
         require(type(k) is str and re.fullmatch(r'0|[1-9][0-9]{0,5}',k) and int(k)<=end,'Selection outside retained chain')
         slot=out['chain'][int(k)];require(v in slot['variants'],'Selection outside slot');slot['selected']=v
     b=audit_story(out)
-    return {'native_verified':False,'source_sha256':a['sha256'],'candidate_sha256':b['sha256'],'story':out,'detached_prose':b['detached_prose'],'warnings':['Local copy; verify timeline name uniqueness in the real project. No deletion or native mutation.']}
+    detached=[v for slot in base['chain'][end+1:] for v in slot['variants']]
+    switched=[{'slot':i,'before':old['selected'],'after':new['selected']} for i,(old,new) in enumerate(zip(base['chain'],out['chain'])) if old['selected']!=new['selected']]
+    review=['fragments','prose_chain','librarian','generation_logs','character_chat','block_and_agent_config','shared_story_metadata']
+    return {'native_verified':False,'source_sha256':a['sha256'],'candidate_sha256':b['sha256'],'story':out,'detached_prose':b['detached_prose'],'detached_chain_fragments':detached,'switched_variants':switched,'reference_risks':b['reference_risks'],'continuity_review_required':bool(detached or switched or b['reference_risks']),'review_surfaces':review,'warnings':['Local copy; verify timeline name uniqueness in the real project. No deletion or native mutation.','Native forks copy branch content and librarian/chat/config data before truncating prose; reconcile inherited facts and summaries against the chosen branch.']}
 
 def compare_stories(before,after):
     a=audit_story(before);b=audit_story(after);x={f['id']:f for f in before['fragments']};y={f['id']:f for f in after['fragments']}
-    common=set(x)&set(y);changed=sorted(k for k in common if x[k]!=y[k]);return {'native_verified':False,'before_sha256':a['sha256'],'after_sha256':b['sha256'],'added':sorted(set(y)-set(x)),'removed':sorted(set(x)-set(y)),'changed':changed,'same_version_changed':[k for k in changed if x[k]['version']==y[k]['version']],'chain_changed':before['chain']!=after['chain'],'before_active':a['active_prose'],'after_active':b['active_prose']}
+    common=set(x)&set(y);changed=sorted(k for k in common if x[k]!=y[k])
+    fields_changed={k:sorted(field for field in x[k] if x[k][field]!=y[k][field]) for k in changed}
+    return {'native_verified':False,'before_sha256':a['sha256'],'after_sha256':b['sha256'],'added':sorted(set(y)-set(x)),'removed':sorted(set(x)-set(y)),'changed':changed,'changed_fields':fields_changed,'same_version_changed':[k for k in changed if x[k]['version']==y[k]['version']],'version_regressed':sorted(k for k in common if y[k]['version']<x[k]['version']),'source_order_changed':list(x)!=list(y),'timeline_changed':before['timeline']!=after['timeline'],'name_changed':before['name']!=after['name'],'chain_changed':before['chain']!=after['chain'],'before_active':a['active_prose'],'after_active':b['active_prose'],'before_reference_risks':a['reference_risks'],'after_reference_risks':b['reference_risks'],'identity':'local fragment ID in supplied worksheets; native timeline ancestry and version history require separate review'}
 
 def context_budget(req):
     exact(req,{'story','capacity','reserve','fixed','costs','retrieved'},'context request');s=req['story'];a=audit_story(s);index={f['id']:f for f in s['fragments']}
@@ -145,7 +171,8 @@ def context_budget(req):
         if used+costs[k]>cap:break
         used+=costs[k];kept.append(k)
     kept.reverse();included=mandatory+kept;refs=sorted({r for k in included for r in index[k]['refs']}-set(included))
-    return {'native_verified':False,'policy':'local contiguous recent prose suffix; explicit retrieval; no automatic summarization','used':used,'remaining':max(0,cap-used),'overflow':max(0,used-cap),'prose':kept,'excluded_prose':[k for k in prose if k not in kept],'included':included,'unretrieved_refs':refs,'system':[k for k in mandatory if index[k]['placement']=='system'],'user':[k for k in mandatory if index[k]['placement']=='user']}
+    context_volume={'included':body_volume(index[k] for k in included),'mandatory':body_volume(index[k] for k in mandatory),'retained_prose':body_volume(index[k] for k in kept),'excluded_prose':body_volume(index[k] for k in prose if k not in kept),'unretrieved_nonsticky':body_volume(f for f in s['fragments'] if a['fragment_status'][f['id']]=='retrievable_nonsticky' and f['id'] not in included)}
+    return {'complete_prompt_budget':False,'context_volume':context_volume,'unretrieved_ref_status':{k:a['fragment_status'][k] for k in refs},'native_verified':False,'policy':'local contiguous recent prose suffix; explicit retrieval; no automatic summarization','used':used,'remaining':max(0,cap-used),'overflow':max(0,used-cap),'prose':kept,'excluded_prose':[k for k in prose if k not in kept],'included':included,'unretrieved_refs':refs,'system':[k for k in mandatory if index[k]['placement']=='system'],'user':[k for k in mandatory if index[k]['placement']=='user']}
 
 def plan_card(card):
     """Native import preflight only. Not a foreign converter or generated bundle."""

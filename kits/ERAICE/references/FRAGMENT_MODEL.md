@@ -78,3 +78,8 @@ compactor, agent tool retrieval, hierarchical summary or prewriter.
    agent configuration, model and token usage. Reconcile observations.
 6. Compare versions and independent timeline worksheets before replacing canon.
 No executable script blocks, plugins or API writes are performed by ERAICE.
+
+
+## Timeline and context review — V 0.23.0.2026.12.06
+
+The existing `audit-story` reports body volumes by mutually exclusive fragment status and references from potentially active sources to archived or off-chain targets. `plan-branch` validates new names against a conservative 100 UTF-16 unit limit and reports detached chain IDs (including markers), switched variants, inherited review surfaces and continuity review needs. All fragments remain unchanged. Actual native forks copy branch data before optional chain truncation, so review inherited librarian analyses, logs, character chat and prompt/agent configuration as well as shared story metadata. No automatic cleanup or semantic inference. `compare-stories` reports changed fields, version regression, source order, story and timeline name changes and before/after reference risks; a lower version across divergent timelines is a review signal only. `context-budget` retains prior token arithmetic and contiguous suffix selection while identifying included/excluded body volumes and unretrieved reference status. complete_prompt_budget remains false; no native packing or semantic retrieval claim. See `skills/CONTEXT_OPTIMIZATION.md`.

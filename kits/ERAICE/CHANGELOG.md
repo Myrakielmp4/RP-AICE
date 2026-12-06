@@ -1,3 +1,7 @@
+# V 0.23.0.2026.12.06 — Timeline continuity and fragment context review
+
+- Inventory fragment bodies by archived, sticky, non-sticky retrievable, selected prose, inactive variation, detached prose, active marker and detached marker status. Flag references from potentially active sources to archived or off-chain fragments without deleting or automatically retrieving them. Branch plans report detached chain IDs, changed selections, review surfaces and continuity review needs; bound new timeline names conservatively to 100 UTF-16 units. Compare all changed fragment fields, order, version regressions, story/timeline names and branch reference risks. Qualify context estimates with body volumes and unretrieved-reference status; keep the existing token arithmetic and prose-suffix policy. Preserve native text-bundle/card contracts and full source fragments. Nine synthetic cases. No new runtime or native timeline serializer.
+
 # V 0.22.4.2026.12.02 — Character revision conservation
 
 - Prevent accidental removal of populated name, main greeting and complete character core across Tavern V1/V2/V3. Preserve existing incomplete drafts, field redistribution, legacy mirrors and all other data. Align conversational workflow with the local helper; no change to native formats or scoring.

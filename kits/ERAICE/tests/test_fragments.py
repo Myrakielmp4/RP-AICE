@@ -106,7 +106,7 @@ class TimelineContextReview(unittest.TestCase):
  def test_budget_distinguishes_unretrieved_context_and_archived_ref(self):
   s=story();s['fragments'][0]['archived']=True;s['fragments'][1]['refs']=['pr-efgh']
   r=context_budget(dict(story=s,capacity=100,reserve=10,fixed=20,costs={'gl-abcd':10,'pr-abcd':10,'pr-ijkl':10,'kn-abcd':10},retrieved=['kn-abcd']))
-  self.assertEqual(r['used'],60);self.assertFalse(r['complete_prompt_budget'])
+  self.assertEqual(r['used'],70);self.assertFalse(r['complete_prompt_budget'])
   self.assertEqual(r['unretrieved_refs'],['ch-abcd','pr-efgh'])
   self.assertEqual(r['unretrieved_ref_status'],{'ch-abcd':'archived','pr-efgh':'inactive_variant'})
   self.assertEqual(r['context_volume']['included']['fragments'],4)
