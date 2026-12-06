@@ -1,17 +1,17 @@
 import argparse,json,sys
 from pathlib import Path
 from trace_audit import audit_trace,compare_traces,read_long_trace,read_long_comparison
-from native import strict_load,validate,create
+from native import strict_load,validate,create,build_tai_card,audit_tai_source
 from review_metrics import scorecard
 from evidence_review import checklist,evidence_review
 from canon_review import review_canon
-VERSION='0.22.4.2026.12.02'
+VERSION='0.23.0.2026.12.06'
 PLATFORM='TavernAI'
 PLATFORM_REVIEW=['Record legacy v1 or TavernAI 2 edition and exact version.', 'Review room roles, story mode, prompt placement and model context independently.', 'Compare retained fields after import; do not claim TAI pack or lorebook compatibility.']
 def run():
  p=argparse.ArgumentParser(description=PLATFORM+' offline authoring; not a native runtime')
  s=p.add_subparsers(dest='cmd',required=True);s.add_parser('version');q=s.add_parser('review-checklist');q.add_argument('kind')
- for name in ('trace-audit','trace-compare','trace-long','trace-long-compare','audit','build','scorecard','compare','canon-review','evidence-review'):
+ for name in ('trace-audit','trace-compare','trace-long','trace-long-compare','audit','build','scorecard','compare','canon-review','evidence-review','build-tai-card','audit-tai-source'):
   q=s.add_parser(name);q.add_argument('input',type=Path);q.add_argument('--output',type=Path)
   if name=='compare':q.add_argument('other',type=Path)
  a=p.parse_args()
@@ -28,6 +28,8 @@ def run():
    if a.cmd=='trace-audit':r=audit_trace(data)
    elif a.cmd=='trace-compare':r=compare_traces(data)
    elif a.cmd=='build':r=create(data)
+   elif a.cmd=='build-tai-card':r=build_tai_card(data)
+   elif a.cmd=='audit-tai-source':r=audit_tai_source(data)
    elif a.cmd=='audit':
     c=validate(data);d=c['data'];fields={k:len(v) for k,v in d.items() if isinstance(v,str)}
     r={'valid':True,'platform':PLATFORM,'native_verified':False,'scope':'bounded text-only V2 structure; no semantic score','characters':fields,'openings':1+len(d['alternate_greetings']),'estimated_core_tokens':(sum(fields[k] for k in ('description','personality','scenario','system_prompt','post_history_instructions','mes_example'))+3)//4,'platform_review':PLATFORM_REVIEW,'review_required':['canon and agency','prompt placement and macro binding','publication and warnings','runtime context and import']}

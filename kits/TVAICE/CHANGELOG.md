@@ -1,3 +1,7 @@
+# V 0.23.0.2026.12.06 — TavernAI 2 native text card packs
+
+- Add bounded TAI Pack 1.0 text-card authoring using the official format specification published with TavernAI 2.5.2. Emit a card with its Prompt Manager set and enabled/disabled relative prompt items, explicit optional literal keyword Insert rules, and independent single-message Chat Presets with package-local references and AI/U/Ctx assignments. Preserve supplied text, metadata, prompt order and activation controls. Distinguish original prompt volumes, inactive/conditional items and alternative openings. Reject unsupported fields, scripts, replacement rules, attachments and complex pack structures in this new-authoring profile instead of dropping them. No automatic legacy conversion or native runtime. Keep existing CCv2 build/audit/compare and scorecard unchanged.
+
 # V 0.22.4.2026.12.02 — Card revision conservation
 
 - Align same-format textual revisions with the existing authoring profile: protect populated identity, primary opening and combined character definition. Preserve incomplete drafts, field redistribution, lore and opaque metadata. No changes to native schemas or scores.

@@ -1,4 +1,4 @@
-# TVAICE V 0.22.4.2026.12.02 — TavernAI
+# TVAICE V 0.23.0.2026.12.06 — TavernAI
 
 **Final package completeness:** derive an independent checklist from the request, original and native route; compare all required fields, variants, links and assets against the actual delivered files or inline fields. Read back the final ZIP/folder and reviewed bytes where available; missing or unresolved items prevent complete delivery claims. See `skills/INFORMATION_CONSERVATION.md`. Manual equivalent if tools unavailable. No native QA annex.
 
@@ -103,3 +103,7 @@ For mechanics design, correction and regression, apply `skills/MECHANICS_LIFECYC
 
 ## Universe and roster maintenance
 For multi-content creation, correction, consolidation or maintenance, apply `skills/UNIVERSE_MAINTENANCE.md` with the existing source-bound graph, revision, context and mechanics skills. The optional `universe_maintenance.py` compares supplied inventories and reports transitive impacts, scoped fact and duplicate candidates, and affected profiles. It never rewrites or merges resources. Separate TavernAI editions, character cards, room participants, World Info and Memory Scroll where supported. Track explicit associations and maintain source and target editions separately. Review dependent rooms and independent card projections after canon corrections; do not infer native room import, global World Info scope or speaker presence. Preserve selected openings, history and actual backend evidence. Recheck native formats, current free-only/guidelines and behavior before delivery.
+
+## TavernAI 2 native text card packs — V 0.23.0.2026.12.06
+
+The official TAI Pack 1.0 specification now supports a bounded card authoring route. Optional `build-tai-card` creates a `.tai.json` with a card Prompt Manager, literal conditional Insert items and independent Chat Presets; `audit-tai-source` reviews source volumes and context gates. Existing V2 commands are unchanged. Complex packs, assets and foreign conversions require separate review. See `references/PLATFORM.md` and `references/PRODUCTION_EXAMPLE.md`. No native runtime, required CLI or paid service.
