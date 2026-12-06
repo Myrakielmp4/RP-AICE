@@ -76,3 +76,67 @@ class ModuleAuditProfile(unittest.TestCase):
  def test_valid_literal_module_remains_usable(self):
   m=self.valid_module();original=copy.deepcopy(m)
   r=audit_module(m);self.assertTrue(r['ready_for_literal_simulation']);self.assertEqual(m,original);self.assertFalse(r['native_verified'])
+
+
+class LoreContextReview(unittest.TestCase):
+ def module(self, ident, *entries):
+  return build_module({'name':ident,'id':ident,'description':'Shared lore','lorebook':book(*entries)})
+ def test_moving_identical_entry_to_chat_is_visible(self):
+  before=req(entry('A','port','The harbor is closed.'))
+  after=copy.deepcopy(before);after['chat']['data']=after['character']['data'];after['character']['data']=[]
+  report=compare(before,after)
+  self.assertEqual(report['entry_changed'],[])
+  self.assertEqual(report['source_changed'],['A'])
+  self.assertEqual(report['source_moves'],[{'entry':'A','before':'character','after':'chat'}])
+  self.assertFalse(report['injection_order_changed'])
+ def test_source_order_and_settings_are_reported(self):
+  before=req(entry('A','port'),entry('B','mountain'))
+  after=copy.deepcopy(before);after['character']['data'].reverse();after['scan_depth']=3
+  result=compare(before,after)
+  self.assertTrue(result['source_order_changed'])
+  self.assertEqual(result['changed_settings'],['scan_depth'])
+  self.assertFalse(result['injection_order_changed'])
+ def test_empty_module_add_remove_and_metadata_change(self):
+  before=req(entry('A','port'),modules=[self.module('old'),self.module('kept')])
+  after=copy.deepcopy(before);after['modules'][1]['description']='Different source';after['modules']=[after['modules'][1],self.module('new')]
+  result=compare(before,after)
+  self.assertEqual(result['modules_added'],['new'])
+  self.assertEqual(result['modules_removed'],['old'])
+  self.assertEqual(result['modules_changed'],['kept'])
+  self.assertFalse(result['injection_order_changed'])
+ def test_reordered_empty_modules_reported(self):
+  before=req(modules=[self.module('a'),self.module('b')])
+  after=copy.deepcopy(before);after['modules'].reverse()
+  self.assertTrue(compare(before,after)['module_order_changed'])
+ def test_exact_and_trimmed_matches_are_distinct(self):
+  r=req(entry('A','port','US'),entry('B','port',' US '),entry('C','port','US'))
+  findings=audit_bundle(r)['findings']
+  self.assertIn({'code':'duplicate-content','entries':['A','C']},findings)
+  self.assertIn({'code':'normalized-content-match','entries':['A','B','C']},findings)
+  self.assertNotIn({'code':'duplicate-content','entries':['A','B','C']},findings)
+ def test_volume_by_resource_and_activation(self):
+  a=entry('A','port','é');b=entry('B','mountain','Silent');c=entry('C','port','水');d=entry('D','port','Known');d['alwaysActive']=True
+  r=req(a,b,chat=book(c),modules=[self.module('library',d),self.module('empty')],token_budget=2,costs={'A':1,'B':1,'C':1,'D':1})
+  out=simulate(r);v=out['context_volume']
+  self.assertEqual(v['stored'],{'entries':4,'body_chars':13,'body_utf8_bytes':16})
+  self.assertEqual(v['always_active'],{'entries':1,'body_chars':5,'body_utf8_bytes':5})
+  self.assertEqual(v['conditional']['entries'],3)
+  self.assertEqual(v['candidate_bodies']['entries'],3)
+  self.assertEqual(v['selected_bodies'],{'entries':2,'body_chars':2,'body_utf8_bytes':5})
+  self.assertEqual(v['budget_excluded_bodies']['entries'],1)
+  self.assertEqual(v['untriggered_bodies']['entries'],1)
+  self.assertEqual([x['source'] for x in v['sources']],['character','chat','module:library','module:empty'])
+  self.assertEqual(v['sources'][-1]['stored']['entries'],0)
+  self.assertEqual(out['used_tokens'],2)
+  self.assertEqual(out['injected'],['C','A'])
+ def test_source_comparison_keeps_inactive_entries(self):
+  before=req(entry('A','port'),entry('B','mountain'))
+  after=copy.deepcopy(before);after['character']['data'].pop();after['costs'].pop('B')
+  report=compare(before,after)
+  self.assertEqual(report['removed'],['B'])
+  self.assertEqual(report['injection_removed'],[])
+ def test_comparison_does_not_mutate_sources(self):
+  before=req(entry('A','port'),modules=[self.module('empty')]);after=copy.deepcopy(before)
+  after['modules'][0]['description']='New'
+  snapshot=copy.deepcopy((before,after))
+  compare(before,after);self.assertEqual((before,after),snapshot)
