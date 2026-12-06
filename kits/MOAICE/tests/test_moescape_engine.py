@@ -100,4 +100,45 @@ class EditorConservationTests(unittest.TestCase):
  def test_private_text_in_title_fallback_blocks_transfer(self):
   b=bundle(memory_box='PRIVATE MEMORY');b['character']['sections']['character_name']='';b['character']['sections']['title']='PRIVATE MEMORY'
   self.assertTrue(audit_bundle(b)['blocking'])
+
+
+class ContextScopeReviewTests(unittest.TestCase):
+ def test_disabled_oversize_is_review_not_blocker(self):
+  from moescape_engine import audit_lore
+  b=book('old',['port'],'a'*4097,enabled=False);r=audit_lore([b])
+  self.assertFalse(r['blocking']);self.assertEqual(r['findings'][0]['severity'],'moderate')
+  self.assertTrue(audit_lore([dict(b,enabled=True)])['blocking'])
+ def test_exact_and_normalized_body_groups(self):
+  from moescape_engine import audit_lore
+  r=audit_lore([book('a',['port'],'US'),book('b',['gate'],'us'),book('c',['storm'],'US')])
+  self.assertEqual([f['entries'] for f in r['findings'] if f['code']=='duplicate-content'],[['a:0','c:0']])
+  self.assertEqual([f['entries'] for f in r['findings'] if f['code']=='normalized-content-match'],[['a:0','b:0','c:0']])
+ def test_candidate_inventory_and_ambiguous_selection(self):
+  r=simulate({'lorebooks':[book('a',['port'],'é'),book('b',['port'],'水'),book('c',['gate'],'Other',enabled=False)],'messages':[{'role':'user','text':'port'}]})
+  self.assertEqual(r['context_inventory']['stored'],{'entries':3,'body_chars':7,'body_utf8_bytes':10})
+  self.assertEqual(r['context_inventory']['disabled']['entries'],1)
+  self.assertEqual(r['turns'][0]['context_volume']['candidates']['entries'],2)
+  self.assertIsNone(r['turns'][0]['context_volume']['selected'])
+ def test_dormant_source_and_book_controls_reported(self):
+  a={'lorebooks':[book('a',['port']),book('b',['gate'],enabled=False)],'messages':[{'role':'user','text':'Silence'}]}
+  b=copy.deepcopy(a);b['lorebooks'][1]['draft']['sections']['entries'][0]['keywords']=['bridge'];b['lorebooks'][0]['scan_depth']=3;b['lorebooks'].reverse()
+  r=compare_retrieval({'before':a,'after':b})
+  self.assertTrue(r['passed']);self.assertEqual(r['entry_fields_changed'],{'b:0':['keywords']});self.assertEqual(r['book_fields_changed'],{'a':['scan_depth']});self.assertTrue(r['book_order_changed'])
+ def test_private_literal_in_combined_personality(self):
+  q=bundle(memory_box='Secret personal note');s=q['character']['sections'];s['description']='Secret personal';s['personality']='note'
+  r=audit_bundle(q);self.assertTrue(r['blocking']);self.assertIn('editor/personality',[f.get('location') for f in r['findings']])
+ def test_private_literal_in_lore_metadata(self):
+  q=bundle(memory_box='Secret personal note');q['lorebooks'][0]['draft']['sections']['entries'][0]['keywords']=['Secret personal note']
+  self.assertTrue(audit_bundle(q)['blocking'])
+ def test_separate_recommended_preset_and_private_settings(self):
+  d=new_draft('moescape','preset',{'title':'Recommended','purpose':'Consistent scene','test_cases':['Repeat opening']})
+  q=bundle(preset=d,memory_box='Private memory text');q['recommended_preset']=copy.deepcopy(d);q['recommended_preset']['sections']['title']='Creator recommendation'
+  old=copy.deepcopy(q);r=plan_editor_bundle(q)
+  self.assertEqual(r['recommended_preset'],q['recommended_preset']);self.assertEqual(r['private_chat_settings']['preset'],d);self.assertEqual(q,old)
+ def test_private_text_in_recommended_preset(self):
+  q=bundle(memory_box='Private memory text');q['recommended_preset']=new_draft('moescape','preset',{'title':'Recommended','purpose':'Private memory text','test_cases':['Repeat opening']})
+  self.assertTrue(audit_bundle(q)['blocking'])
+ def test_existing_private_plan_conserved(self):
+  q=bundle();r=plan_editor_bundle(q);self.assertEqual(r['lorebook_settings'],q['lorebooks']);self.assertEqual(r['character_fields']['personality'],'Archivist\n\nCurious and direct')
+
 if __name__=='__main__':unittest.main()

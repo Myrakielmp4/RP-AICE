@@ -107,7 +107,7 @@
   "MOAICE": {
     "version": "V 0.22.4.2026.12.01",
     "members": 144,
-    "manifest_sha256": "89ba2de6eee73def38491428a32300513124d3e96a20e36f34b8f9dac297d44f"
+    "manifest_sha256": "b9d5dd3325154a03d934af20438d8f7770a6192494868383444f6aea08f43360"
   },
   "MUAICE": {
     "version": "V 0.21.4.2026.12.02",
