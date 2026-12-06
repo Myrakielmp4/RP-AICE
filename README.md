@@ -203,8 +203,10 @@ Read [AGENTS.md](AGENTS.md) before changing a specialist. Preserve the native fo
 
 ## License and credits
 
-Copyright (c) 2026 Myrakiel (Myrakielmp4). Original RP-AICE Suite material in this distribution is licensed under the [GNU General Public License, version 3](LICENSE) (SPDX: `GPL-3.0-only`). You may use, study, modify and redistribute the suite, including commercially, in accordance with the GPL. When conveying covered modified versions, comply with the GPL's corresponding source, notice and licensing requirements. If redistributing an individual specialist, include the root license and applicable notices with it.
+Copyright (c) 2026 Myrakiel (Myrakielmp4). The copyright holder has expressly selected the [GNU General Public License, version 3](LICENSE) (SPDX: `GPL-3.0-only`) as the license for the original RP-AICE Suite material. You may use, study, modify and redistribute the suite, including commercially, in accordance with the GPL. When conveying covered modified versions, comply with the GPL's corresponding source, notice and licensing requirements. If redistributing an individual specialist, include the root license and applicable notices with it.
 
-Merely using RP-AICE does not place your independently created characters, personas, worlds, lorebooks, or other output under the GPL. Output incorporating protected RP-AICE material remains subject to applicable license terms. Earlier copies distributed under MIT retain the permissions already granted for those copies.
+Merely using RP-AICE does not place your independently created characters, personas, worlds, lorebooks, or other output under the GPL. Output incorporating protected RP-AICE material remains subject to applicable license terms.
+
+**License clarification (2026-12-06):** An MIT license notice was mistakenly introduced during the GitHub migration without the copyright holder's approval. It has been replaced by the GPL v3 selected by the copyright holder. The former notice does not reflect the intended licensing of RP-AICE.
 
 Third-party platform names, trademarks, documentation excerpts, specifications, and independently licensed components remain subject to their respective rights and licenses; references do not imply affiliation or endorsement. The license does not grant rights to third-party or user-provided content. Respect applicable platform terms and the rights of original creators.
