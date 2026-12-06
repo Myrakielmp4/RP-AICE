@@ -1,6 +1,6 @@
 # V 0.23.0.2026.12.06 — Story Card source coverage and memory continuity
 
-- RED: original implementation plus nine synthetic cases, [Actions 47683194983](https://github.com/Myrakielmp4/RP-AICE/actions/runs/47683194983): 607 discovered, 3 failures, 5 errors, zero skipped; eight new gaps reproduced, legacy plan conservation and 598 prior tests passed. Corrected candidate requires full FLAICE regression before publication. No native editor, observed retrieval, memory generation, branch copying, current free-entitlement or full policy certification.
+- RED: original implementation plus nine synthetic cases, [Actions 47683194983](https://github.com/Myrakielmp4/RP-AICE/actions/runs/47683194983): 607 discovered, 3 failures, 5 errors, zero skipped; eight new gaps reproduced, legacy plan conservation and 598 prior tests passed. GREEN: corrected candidate [Actions 47683393301](https://github.com/Myrakielmp4/RP-AICE/actions/runs/47683393301) passed all 607 tests, zero skipped; integrity passed for all 37 kits. The publication commit records these results. No native editor, observed retrieval, memory generation, branch copying, current free-entitlement or full policy certification.
 
 # V 0.22.4.2026.12.02 — Native content delivery correction
 
