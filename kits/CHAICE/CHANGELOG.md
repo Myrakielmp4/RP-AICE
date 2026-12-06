@@ -1,3 +1,7 @@
+# V 0.24.0.2026.12.06 — Character Book context and conservation review
+
+- Report all positional source additions/removals independently of local activation, book metadata/scope and order changes, and changed simulation settings. Distinguish exact duplicate bodies from distinct normalized matches. Separate stored, disabled, constant, conditional, out-of-scope, candidate and selected body volumes, per book and cumulatively where applicable. Preserve native formats, selected-entry reporting, existing matching, probability, priority, recursion and budget algorithms, scoring and Stage state helpers. No new required dependencies or deliverables.
+
 # V 0.23.5.2026.12.01 — CHUB CCv2 revision completeness
 
 - Prevent text revisions from erasing name, first message or the entire description/personality core. Preserve unrelated incomplete drafts, opaque fields, embedded books and equal legacy mirrors. No new native field or dependency.

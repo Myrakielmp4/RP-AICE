@@ -1,3 +1,7 @@
+# V 0.24.0.2026.12.06 — Character Book context and conservation review
+
+- RED: original implementation plus eight synthetic regression/control cases on branch review/chaice-context-20261206, [Actions 47677228860](https://github.com/Myrakielmp4/RP-AICE/actions/runs/47677228860): 616 tests discovered, 1 failure, 6 errors, 0 skipped. The new non-mutation control and 608 existing tests passed. Corrected candidate requires a successful full CHAICE regression before main publication. These tests are local Python checks in CI, not a CHUB import or live model test. No policy/free entitlement certification.
+
 # V 0.23.5.2026.12.01 — CHUB CCv2 revision completeness
 
 - RED: three failures reproduced in the existing interchange tests (blank name, opening, core). GREEN: all 48 focused tests passed, including six added cases; full suite 608 passed. Representative card retains its book, opaque extensions and mirror while moving core text between fields. Current character-creation guide search excerpt confirms required initial message; direct page fetch unavailable. Core guard aligns with local authoring profile, not a claimed native schema change. No native import, live LLM, full policy or free-plan validation.

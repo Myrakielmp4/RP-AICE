@@ -70,3 +70,5 @@ For creation QA, review, optimization and maintenance, apply `rules/EVIDENCE_REV
 
 ## Source-bound canon record
 `python tool.py canon-review templates/canon-review.request.json` checks an explicitly supplied editorial record. It reports source/destination hashes, quoted evidence, coverage and unresolved placements. It does not evaluate meaning, verify source authenticity or native execution, or change content. The creator does not need to run it; use the manual equivalent.
+
+Character Book context comparison: the existing compare-lore report separates positional source additions/removals from selected-entry changes and reports book metadata/order and simulation settings. The existing lore audit separates exact from normalized-only duplicates; simulation and audit report original body character/UTF-8 byte inventories, never native token measurements or Stage outputs. See skills/CONTEXT_OPTIMIZATION.md. These reports remain internal and optional.

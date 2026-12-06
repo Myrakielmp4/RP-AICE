@@ -1,4 +1,4 @@
-# CHAICE V 0.23.5.2026.12.01 — CHUB
+# CHAICE V 0.24.0.2026.12.06 — CHUB
 
 **Final package completeness:** derive an independent checklist from the request, original and native route; compare all required fields, variants, links and assets against the actual delivered files or inline fields. Read back the final ZIP/folder and reviewed bytes where available; missing or unresolved items prevent complete delivery claims. See `skills/INFORMATION_CONSERVATION.md`. Manual equivalent if tools unavailable. No native QA annex.
 
@@ -97,3 +97,7 @@ For mechanics design, correction and regression, apply `skills/MECHANICS_LIFECYC
 
 ## Universe and roster maintenance
 For multi-content creation, correction, consolidation or maintenance, apply `skills/UNIVERSE_MAINTENANCE.md` with the existing source-bound graph, revision, context and mechanics skills. The optional `universe_maintenance.py` compares supplied inventories and reports transitive impacts, scoped fact and duplicate candidates, and affected profiles. It never rewrites or merges resources. Maintain independent Character, Persona and Chat Books with explicit owner/association and separate Stage source and state contracts. Review cards, greetings and Stage prerequisites after a lore correction; preserve CCv2/edition fields and private book scope. Do not treat Stage state as durable world canon or infer shared attachment/SDK/free access. Recheck native formats, current free-only/guidelines and behavior before delivery.
+
+## Character Book context review — V 0.24.0.2026.12.06
+
+Use the existing lore audit, simulation and comparison tools to separate stored content from eligible, candidate and selected content. Source changes are reported even when no activation changes. Exact duplicates and normalized matches are distinguished; neither is an instruction to delete content. Preserve independent Stage contracts and all existing native controls. See `skills/CONTEXT_OPTIMIZATION.md` for evidence limits and manual equivalents.

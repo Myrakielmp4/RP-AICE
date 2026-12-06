@@ -30,9 +30,9 @@
     "manifest_sha256": "99955b69f8eba2b47a45be8aa055e5c58f06d5a548a6f34af4f447dfa1e14489"
   },
   "CHAICE": {
-    "version": "V 0.23.5.2026.12.01",
+    "version": "V 0.24.0.2026.12.06",
     "members": 145,
-    "manifest_sha256": "2a74bf7752bf1a53bd11f9e7894150448ab16118caf339f573619c373818e461"
+    "manifest_sha256": "587f1fb83671e14129c3d6e593fb24e2d60a6ab5fb29e45aeb95f0c940855166"
   },
   "CLAICE": {
     "version": "V 0.20.4.2026.12.02",

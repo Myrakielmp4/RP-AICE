@@ -60,14 +60,23 @@ def card_with_book(card):
 def embed(r):
  obj(r,{'card','book'},{'card','book'});c=validate(r['card']);c['data']['character_book']=build_book(r['book']);return c
 
+def body_volume(entries):
+ result={'entries':0,'body_chars':0,'body_utf8_bytes':0}
+ for e in entries:
+  body=e['content'];result['entries']+=1;result['body_chars']+=len(body);result['body_utf8_bytes']+=len(body.encode('utf-8'))
+ return result
+
+def book_volume(entries):
+ return {'stored':body_volume(entries),'disabled':body_volume(e for e in entries if not e['enabled']),'enabled_constant':body_volume(e for e in entries if e['enabled'] and e.get('constant',False)),'enabled_conditional':body_volume(e for e in entries if e['enabled'] and not e.get('constant',False))}
+
 def audit_book(b):
- b=build_book(b);keys={};contents={};alerts=[]
+ b=build_book(b);keys={};contents={};normalized={};alerts=[]
  for i,e in enumerate(b['entries']):
   for k in e['keys']:keys.setdefault(k.casefold(),set()).add(i)
-  contents.setdefault(e['content'].strip().casefold(),[]).append(i)
+  body=e['content'];contents.setdefault(body,[]).append(i);normalized.setdefault(body.strip().casefold(),[]).append(i)
   if e.get('constant') and e['enabled']:alerts.append({'index':i,'issue':'permanent budget cost'})
   if any(len(k)<3 for k in e['keys']):alerts.append({'index':i,'issue':'short trigger; review false positives'})
- return {'entries':len(b['entries']),'collisions':{k:sorted(v) for k,v in keys.items() if len(v)>1},'duplicate_content':[v for v in contents.values() if len(v)>1],'alerts':alerts,'native_verified':False}
+ return {'entries':len(b['entries']),'collisions':{k:sorted(v) for k,v in keys.items() if len(v)>1},'duplicate_content':[v for v in contents.values() if len(v)>1],'normalized_content_matches':[v for v in normalized.values() if len({b['entries'][i]['content'] for i in v})>1],'alerts':alerts,'volume':book_volume(b['entries']),'native_verified':False,'review':'Source inventory includes disabled entries. Exact or normalized matches do not establish redundant facts, controls, or safe removal.'}
 
 def simulate(r):
  r=json_data(r);required={'books','messages','use_v2','chat_settings','costs','controls','draws','responding','player','default_scan_depth','default_token_budget','priority_policy','recursion_policy'};obj(r,required,required)
@@ -76,12 +85,14 @@ def simulate(r):
  for k in ('scan_depth','token_budget'):
   if k in settings:integer(settings[k])
  if 'recursive_scanning' in settings:boolean(settings['recursive_scanning'])
- need(type(r['books']) is list and len(r['books'])<=64,'Invalid book list');ids=set();rows=[];excluded=[];effective=[];all_keys=set()
+ need(type(r['books']) is list and len(r['books'])<=64,'Invalid book list');ids=set();rows=[];excluded=[];effective=[];all_keys=set();inventory=[];stored=[];outside=[]
  for b in r['books']:
   obj(b,{'id','scope','owner','book'},{'id','scope','book'});bid=text(b['id'],True);need(':' not in bid and bid not in ids,'Invalid or duplicate book id');ids.add(bid);scope=b['scope'];need(scope in ('chat','character','persona'),'Unknown scope');owner=b.get('owner');
   if scope!='chat':text(owner,True)
   book=build_book(b['book']);all_keys.update(f'{bid}:{i}' for i in range(len(book['entries'])))
-  if (scope=='character' and (not r['use_v2'] or owner!=r['responding'])) or (scope=='persona' and owner!=r['player']):excluded.append(bid);continue
+  out_of_scope=(scope=='character' and (not r['use_v2'] or owner!=r['responding'])) or (scope=='persona' and owner!=r['player'])
+  stored.extend(book['entries']);inventory.append({'id':bid,'scope':scope,'owner':owner,'in_scope':not out_of_scope,'volume':book_volume(book['entries'])})
+  if out_of_scope:excluded.append(bid);outside.extend(book['entries']);continue
   d=settings.get('scan_depth',book.get('scan_depth',depth));cap=settings.get('token_budget',book.get('token_budget',budget));recursive=settings.get('recursive_scanning',book.get('recursive_scanning',False));effective.append({'id':bid,'scan_depth':d,'token_budget':cap,'recursive':recursive})
   for i,e in enumerate(book['entries']):rows.append({'key':f'{bid}:{i}','book':bid,'entry':e,'depth':d,'cap':cap,'recursive':recursive})
  need(len(rows)<=2048,'Local aggregate entry bound exceeded')
@@ -121,11 +132,17 @@ def simulate(r):
   if not new:break
   passes.append([x['key'] for x in new]);candidates.update((x['key'],x) for x in new)
  selected,used=choose();selected.sort(key=lambda x:x['entry']['insertion_order']);selected_keys=[x['key'] for x in selected]
- return {'candidate':list(candidates),'selected':selected_keys,'excluded_scope':excluded,'budget_excluded':[k for k in candidates if k not in selected_keys],'probability_failed':sorted(failed),'passes':passes,'used':used,'budget':global_cap,'effective':effective,'native_verified':False,'model':'literal Unicode whole word; monotonic passes; skip non-fitting; explicit priority/recursion; aggregate default cap and book caps; ties source order'}
+ volume={'stored':body_volume(stored),'out_of_scope':body_volume(outside),'disabled_in_scope':body_volume(x['entry'] for x in rows if not x['entry']['enabled']),'enabled_in_scope':body_volume(x['entry'] for x in rows if x['entry']['enabled']),'candidate_bodies':body_volume(x['entry'] for x in candidates.values()),'selected_bodies':body_volume(x['entry'] for x in selected),'books':inventory,'note':'Original body code points and UTF-8 bytes only. No macro expansion, rendering overhead, Stage output, or actual native token measurement.'}
+ return {'context_volume':volume,'candidate':list(candidates),'selected':selected_keys,'excluded_scope':excluded,'budget_excluded':[k for k in candidates if k not in selected_keys],'probability_failed':sorted(failed),'passes':passes,'used':used,'budget':global_cap,'effective':effective,'native_verified':False,'model':'literal Unicode whole word; monotonic passes; skip non-fitting; explicit priority/recursion; aggregate default cap and book caps; ties source order'}
 def compare(r):
- obj(r,{'before','after'},{'before','after'});a=simulate(r['before']);b=simulate(r['after']);
+ obj(r,{'before','after'},{'before','after'});before,after=r['before'],r['after'];a=simulate(before);b=simulate(after)
  def indexed(req):return {f"{book['id']}:{i}":e for book in req['books'] for i,e in enumerate(book['book']['entries'])}
- x=indexed(r['before']);y=indexed(r['after']);changed=sorted(k for k in x.keys()&y.keys() if x[k]!=y[k]);return {'changed_entries':changed,'added':[k for k in b['selected'] if k not in a['selected']],'removed':[k for k in a['selected'] if k not in b['selected']],'order_changed':a['selected']!=b['selected'],'before':a,'after':b,'native_verified':False}
+ def metadata(req):
+  return {book['id']:{**{k:v for k,v in book.items() if k!='book'},'book':{k:v for k,v in book['book'].items() if k!='entries'}} for book in req['books']}
+ x,y=indexed(before),indexed(after);m,n=metadata(before),metadata(after)
+ changed=sorted(k for k in x.keys()&y.keys() if x[k]!=y[k])
+ return {'changed_entries':changed,'source_added':sorted(y.keys()-x.keys()),'source_removed':sorted(x.keys()-y.keys()),'books_added':sorted(n.keys()-m.keys()),'books_removed':sorted(m.keys()-n.keys()),'changed_books':sorted(k for k in m.keys()&n.keys() if m[k]!=n[k]),'book_order_changed':list(m)!=list(n),'changed_settings':sorted(k for k in before.keys()|after.keys() if k!='books' and before.get(k)!=after.get(k)),'added':[k for k in b['selected'] if k not in a['selected']],'removed':[k for k in a['selected'] if k not in b['selected']],'order_changed':a['selected']!=b['selected'],'before':a,'after':b,'native_verified':False,'source_identity_note':'Source differences use book ID and array position, not stable semantic identity. Reorders and ID changes require content/control reconciliation. Selection changes alone never establish source conservation.'}
+
 def prompt_plan(r):
  obj(r,{'card','use_v2','user_system','user_post','format'},{'card','use_v2','user_system','user_post','format'});c=card_with_book(r['card'])['data'];v=boolean(r['use_v2']);system=text(r['user_system']);post=text(r['user_post']);need(r['format'] in ('normal','agnai'),'Unsupported prompt format')
  def resolve(original,custom):return custom.replace('{{original}}',original) if v and custom else original
