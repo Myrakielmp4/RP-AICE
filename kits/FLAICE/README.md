@@ -1,4 +1,4 @@
-# FLAICE V 0.22.4.2026.12.02 — FictionLab
+# FLAICE V 0.23.0.2026.12.06 — FictionLab
 
 **Final package completeness:** derive an independent checklist from the request, original and native route; compare all required fields, variants, links and assets against the actual delivered files or inline fields. Read back the final ZIP/folder and reviewed bytes where available; missing or unresolved items prevent complete delivery claims. See `skills/INFORMATION_CONSERVATION.md`. Manual equivalent if tools unavailable. No native QA annex.
 
@@ -102,3 +102,7 @@ For mechanics design, correction and regression, apply `skills/MECHANICS_LIFECYC
 For multi-content creation, correction, consolidation or maintenance, apply `skills/UNIVERSE_MAINTENANCE.md` with the existing source-bound graph, revision, context and mechanics skills. The optional `universe_maintenance.py` compares supplied inventories and reports transitive impacts, scoped fact and duplicate candidates, and affected profiles. It never rewrites or merges resources. Inventory scenarios, characters, Story Cards and Memory Cards by branch and origin. Review actual trigger scope and imported/copied entries; do not treat generated recaps as authoritative canon or propagate historical events across alternative openings. Recheck dependent scenarios and stale authored projections; keep essential behavior independent of unverified or paid memory features. Preserve original histories. Recheck native formats, current free-only/guidelines and behavior before delivery.
 
 Check explicitly supplied private markers in all scenario openings. A match in the selected, player-visible opening blocks editor placement; a match in an unselected opening is a review finding and the complete unplaced text remains preserved privately. Do not equate this narrow scan with confidentiality. See https://fictionlab.gitbook.io/fictionlab/getting-started/chatting-page (consulted 2026-12-02).
+
+## Story Card and memory continuity review — V 0.23.0.2026.12.06
+
+The existing editorial plan supports explicit exact source-to-card mapping and flags unmapped lore while retaining the original. Audit distinguishes exact/normalized matches and source volumes; memory review identifies overlapping provenance and branch-specific removed evidence. Partial retrieval observations remain qualified. See `references/DEEP_WORKFLOW.md` and `skills/CONTEXT_OPTIMIZATION.md`. No native import format or runtime added.

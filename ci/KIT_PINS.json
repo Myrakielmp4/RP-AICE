@@ -85,9 +85,9 @@
     "manifest_sha256": "a6f7de2d3a75ebb316f029c2e421b83a103b3463e46d6d8978d1d67ec7f5edd0"
   },
   "FLAICE": {
-    "version": "V 0.22.4.2026.12.02",
+    "version": "V 0.23.0.2026.12.06",
     "members": 137,
-    "manifest_sha256": "5b6b0debde0ee9a9686c931f715336c1c412da44e9a3840123ed3f32efcdc5d7"
+    "manifest_sha256": "afa8eb353b6dc5904b9131d06b44d9a3ce26d5bf575b9507a6c7ac7e7680fcc1"
   },
   "HAICE": {
     "version": "V 0.22.4.2026.12.02",

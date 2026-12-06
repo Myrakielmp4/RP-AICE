@@ -1,3 +1,7 @@
+# V 0.23.0.2026.12.06 — Story Card source coverage and memory continuity
+
+- Explicit optional one-to-one source-index/card-ID mapping checks exact unstructured lore conservation and reports unmapped source entries without silently dropping them. Distinguish exact body/opening/fixed-context duplicates from normalized-only matches. Inventory source text volumes by declared pinned/unpinned cards, selected/alternative openings, fixed candidates, demonstrations and separate chat fields. Report incomplete expectation coverage in supplied retrieval observations without changing the existing pass rule. Identify overlapping Memory Card source messages, missing IDs and branch-specific removed provenance separately from pre-existing missing evidence. Preserve source, native editor workflow, private metadata safeguards, existing arithmetic and memory status checks. Nine synthetic regression cases; no new dependencies or files.
+
 # V 0.22.4.2026.12.02 — Native content delivery correction
 
 - Check explicitly supplied private markers in all scenario openings. A match in the selected, player-visible opening blocks editor placement; a match in an unselected opening is a review finding and the complete unplaced text remains preserved privately. Do not equate this narrow scan with confidentiality. See https://fictionlab.gitbook.io/fictionlab/getting-started/chatting-page (consulted 2026-12-02).

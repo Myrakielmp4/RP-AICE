@@ -25,3 +25,10 @@ The dedicated Story Cards & Memory Cards guide could not be retrieved. No retrie
 
 ## Bridge
 Use 0.26.0-alpha `plan-editor-draft` / `build-editor-draft` for reviewed V2 -> FictionLab editorial draft. Retain original source, review metadata and alternative openings. Wrap the resulting draft in the local project request; do not change the Bridge contract or reinterpret unknown fields. No conversions are implemented inside FLAICE.
+
+
+## Story Card coverage and memory continuity — V 0.23.0.2026.12.06
+
+The existing project request accepts optional story_card_sources (list of {source_index, card_id}). A zero-based index identifies a draft sections.story_cards entry; a local ID identifies a structured candidate. One-to-one mapping requires exact content; unknown targets, duplicate sources/targets and mismatches are rejected. Audit and plan-editor report mapped and unmapped sources; legacy unplaced.story_cards_text still preserves all source text, including mapped entries, and must not be copied as an additional injection. Resolve unmapped source material and other unplaced content before final editor delivery. No native field or import format inferred.
+
+Audit distinguishes exact and normalized-only body matches and inventories source volumes by declared card pin, selected opening, alternatives, fixed candidates, examples and chat-only fields. These are not actual prompt sizes. compare-observed reports unasserted card IDs and unasserted observations; complete_expectation_coverage is independent of pass/fail and native verification. audit-memory reports present/missing provenance, overlapping source messages present in the supplied history, uncovered history IDs and summary/history body volumes. Overlap does not prove duplicate semantic content. plan-branch reports removed history IDs and per-card retained, removed-by-branch and pre-existing missing provenance. Existing source status and retained/review candidate rules are unchanged. Reconcile all cards with the chosen transcript, including unchanged hashes, before reuse. No native copy behavior asserted. See skills/CONTEXT_OPTIMIZATION.md.

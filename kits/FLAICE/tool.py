@@ -8,7 +8,7 @@ from evidence_review import checklist,evidence_review
 from canon_review import review_canon
 TARGET='fictionlab'
 PLATFORM='FictionLab'
-VERSION='0.22.4.2026.12.02'
+VERSION='0.23.0.2026.12.06'
 from fictionlab import audit_project,plan_editor,audit_memory,plan_branch,plan_memory_command,compare_observed,context_budget
 DEEP={'audit-project':audit_project,'plan-editor':plan_editor,'audit-memory':audit_memory,'plan-branch':plan_branch,'plan-memory-command':plan_memory_command,'compare-observed':compare_observed,'context-budget':context_budget}
 def own(d):
