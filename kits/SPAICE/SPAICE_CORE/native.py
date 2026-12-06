@@ -136,6 +136,7 @@ def audit(d, tag_inventory=None):
 
 def split_chunks(s):
     # Approximation to announced chapter/blank-line/divider splitting, not semantic retrieval.
+    s=s.replace('\r\n','\n').replace('\r','\n')
     return [x.strip() for x in re.split(r'\n[ \t]*\n|(?m:^\s*---\s*$)',s) if x.strip()]
 
 def report(k,findings,unknown,metrics):

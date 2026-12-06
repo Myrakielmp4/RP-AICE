@@ -49,3 +49,7 @@ Use community guide V.2 for reported limits (15 variables, 15 rules, 3 LLM rules
 
 ## Experimental completion (0.7.0-alpha)
 See PLAYBOOK_EXPERIMENTS.md for separate speculative shapes. New checks flag additional book/chapter fields and nonempty templates as unobserved; ordinary builder blocks them pending evidence. Observed null templates remain valid.
+
+## Stored source context inventory (2026-12-06)
+
+For structurally reviewable native Playbooks, `inspect` includes context_inventory with known phase_1/phase_2 run_code and expression source UTF-8 bytes, explicit status visibility and text defaults, template source sizes and absent/null/declared distinctions. Unknown rule/action/phase forms remain separately identified; their cost is not included in known source totals. No inventory is emitted for a structurally blocked definition. Hidden status is not proof of hidden model context; empty template or zero phase code is not proof of zero injections. Text defaults are not live state. Compare actual assembled prompt and returned/observed data separately across before/after generation, preserving existing gate and ownership checks. Keep scopes independent; do not infer cross-Playbook sharing, order, native execution or token limits. No paid calls, new runtime or mandatory attachments.

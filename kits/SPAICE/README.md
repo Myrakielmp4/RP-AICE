@@ -20,7 +20,7 @@ Read the complete P0 section in `skills/INFORMATION_CONSERVATION.md` before opti
 ## Information conservation (mandatory)
 Apply `skills/INFORMATION_CONSERVATION.md` before and after every optimization, conversion, rebuild or substantive revision. Compare the complete baseline and complete destination resources. No unique source information may disappear; a reformulation or relocation must preserve meaning and effective availability. An archive alone is not equivalent to active retention. Unmapped or lost source information blocks replacement; unknowns remain provisional. A lower-level build or score is never sufficient.
 
-**V 0.77.7.2026.12.06 · 2026-11-28 · RP-AICE Suite**
+**V 0.78.0.2026.12.06 · 2026-11-28 · RP-AICE Suite**
 
 ![SPAICE cookbook emblem](assets/SPAICE.png)
 
@@ -228,3 +228,9 @@ The 2026-12-06 inspection of the public collection found 15 Saucepan lorebooks a
 ## V 0.77.7.2026.12.06 — Phase diagnostics and regression alignment
 
 The editor-plan audit remains the authoritative blocking phase gate. A before-phase condition reading the current generated response, including a nested condition or LLM fallback, is an invalid plan, not an unmodeled simulation step. Reject it before any state update, supplied outcome or gate preview. `plan-dependencies` returns the blocking `PHASE_SOURCE` diagnostic (underlying audit code `PHASE_INPUT`) with the source path and rule ID when available; it does not invent a dependency inventory for an invalid plan. Previous companion messages and after-phase generated responses are distinct valid sources under the reported contract. Neither this audit nor local replay establishes native runtime behavior.
+
+## V 0.78.0.2026.12.06 — Lore and Playbook contextual review
+
+For selected-scope contextual review, `lore-inventory` reports each supplied book's exact original chapter body characters/UTF-8 bytes separately from approximate normalized chunks and title+newline+chunk+newline proxy bytes. Available/unavailable chunks and proxy bytes partition the examined inventory; raw books assume all supplied chapters are available for this local comparison, not actual attachment, and editor plans use the supplied conceptual gate state. `lore-preview` labels that basis and leaves actual injected tokens unknown. Normalize CRLF/CR only in the shared approximate splitter, not in source exports. `lore-test` honors a top-level state for all cases without a case-specific state; an explicit case state (including {}) replaces it, not merges it, and each case starts independently from declared defaults plus that state's overrides. Invalid baseline state is rejected even when cases replace it; raw books cannot accept state. Keep lexical ranking, whole-chunk selection, duplicate handling and the byte budget as local diagnostic conventions, never native semantic retrieval or secrecy evidence.
+
+For structurally reviewable native Playbooks, `inspect` includes context_inventory with known phase_1/phase_2 run_code and expression source UTF-8 bytes, explicit status visibility and text defaults, template source sizes and absent/null/declared distinctions. Unknown rule/action/phase forms remain separately identified; their cost is not included in known source totals. No inventory is emitted for a structurally blocked definition. Hidden status is not proof of hidden model context; empty template or zero phase code is not proof of zero injections. Text defaults are not live state. Compare actual assembled prompt and returned/observed data separately across before/after generation, preserving existing gate and ownership checks. Keep scopes independent; do not infer cross-Playbook sharing, order, native execution or token limits. No paid calls, new runtime or mandatory attachments.
