@@ -80,3 +80,53 @@ class BundleDeliveryTests(unittest.TestCase):
   c=char();c['sections']['examples']=['Ada: Welcome.'];
   for modes in ([],['always','always'],['unknown'], 'always'):
    with self.assertRaises(ValueError):plan_bundle({'character':c,'example_modes':modes})
+
+
+class KeywordContextReview(unittest.TestCase):
+ def test_dormant_source_revision_and_metadata_visible(self):
+  before=book(2);after=copy.deepcopy(before);after['sections']['entries'][1].update(keywords=['mountain'],content='The summit is sacred.')
+  after['sections']['activation_plan']='Different allocation'
+  result=compare_lore(before,after,[{'previous':'','current':'quiet'}])
+  self.assertTrue(result['changed']);self.assertFalse(result['activation_changed'])
+  self.assertEqual(result['source_changed'],['1']);self.assertEqual(result['source_fields_changed'],{'1':['content','keywords']})
+  self.assertEqual(result['book_fields_changed'],['activation_plan'])
+ def test_source_inventory_without_cases(self):
+  before=book(2);after=copy.deepcopy(before);after['sections']['entries'].pop(0);after['sections']['entries'].append({'name':'new','keywords':['hill'],'content':'Hill'})
+  r=compare_lore(before,after,[])
+  self.assertEqual(r['source_added'],['new']);self.assertEqual(r['source_removed'],['0']);self.assertTrue(r['changed'])
+  self.assertFalse(r['activation_changed']);self.assertTrue(r['source_order_changed'])
+ def test_exact_vs_normalized_content(self):
+  b=book(3)
+  for e,v in zip(b['sections']['entries'],['US','us','US']):e['content']=v
+  findings=audit_lore(b)['findings']
+  self.assertEqual([x['detail'] for x in findings if x['code']=='duplicate-content'],[[0,2]])
+  self.assertEqual([x['detail'] for x in findings if x['code']=='normalized-content-match'],[[0,1,2]])
+ def test_context_volume_includes_excluded_and_untriggered_bodies(self):
+  b=book(12)
+  for e in b['sections']['entries']:e['content']='é'
+  b['sections']['entries'][0]['content']='😀';b['sections']['entries'][-1]['keywords']=['hill']
+  r=simulate(b,'','port');v=r['context_volume']
+  self.assertEqual(v['stored'],{'entries':12,'body_chars':12,'body_utf8_bytes':26,'body_utf16_units':13})
+  self.assertEqual(v['selected_bodies'],{'entries':10,'body_chars':10,'body_utf8_bytes':22,'body_utf16_units':11})
+  self.assertEqual(v['candidate_bodies']['entries'],11);self.assertEqual(v['cap_excluded_bodies']['entries'],1);self.assertEqual(v['untriggered_bodies']['entries'],1)
+ def test_legacy_book_binding_requires_explicit_episode_selection(self):
+  request={'character':char(),'lorebook':book(),'variables':[var()],'episodes':[{'initial':{'Trust':0}},{'initial':{'Trust':5}}],'reviewed':True}
+  result=plan_bundle(request)
+  self.assertFalse(result['ready']);self.assertEqual([f['code'] for f in result['findings']].count('unmapped-keyword-book'),2)
+  self.assertEqual(result['source'],request)
+ def test_two_independent_episode_books_and_shortcuts_preserved(self):
+  second=book();second['sections']['title']='Mountain';second['sections']['entries'][0].update(keywords=['hill'],content='A sacred summit.')
+  request={'character':char(),'variables':[var()],'keyword_books':{'port':{'title':'Archive','lorebook':book(),'shortcuts':[{'name':'Recap','content':'Recap known facts.'}]},'hill':{'title':'Mountain','lorebook':second}},'episodes':[{'initial':{'Trust':0},'keyword_book':'port'},{'initial':{'Trust':5},'keyword_book':'hill'}],'reviewed':True}
+  snapshot=copy.deepcopy(request);r=plan_bundle(request)
+  self.assertTrue(r['ready']);self.assertEqual([e['keyword_book'] for e in r['episodes']],['port','hill'])
+  self.assertEqual(r['keyword_books']['hill']['lorebook'],second);self.assertEqual(r['keyword_books']['port']['shortcuts'][0]['content'],'Recap known facts.')
+  self.assertEqual(request,snapshot);self.assertEqual(r['source'],snapshot)
+ def test_explicit_no_book_and_default_binding(self):
+  request={'character':char(),'variables':[var()],'lorebook':book(),'episodes':[{'initial':{'Trust':0},'keyword_book':'default'},{'initial':{'Trust':5},'keyword_book':None}],'reviewed':True}
+  r=plan_bundle(request);self.assertTrue(r['ready']);self.assertEqual([e['keyword_book'] for e in r['episodes']],['default',None]);self.assertEqual(r['keyword_books']['default']['lorebook'],book())
+ def test_unknown_binding_rejected(self):
+  request={'character':char(),'variables':[var()],'lorebook':book(),'episodes':[{'initial':{'Trust':0},'keyword_book':'missing'},{'initial':{'Trust':5},'keyword_book':None}]}
+  self.assertRaises(ValueError,plan_bundle,request)
+ def test_existing_unbound_content_not_mutated(self):
+  before=book(2);after=copy.deepcopy(before);snapshot=copy.deepcopy((before,after))
+  compare_lore(before,after,[{'previous':'','current':'port'}]);self.assertEqual((before,after),snapshot)
