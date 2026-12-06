@@ -41,3 +41,43 @@ class ResourceTests(unittest.TestCase):
   with self.assertRaises(ValueError):create_card({'name':'A','description':'B','first_mes':'C'},'v2',[])
  def test_duplicate_greeting_count(self):
   c=card();c['data']['alternate_greetings']=[c['data']['first_mes']];self.assertEqual(audit_card(c)['opening_count'],2)
+
+
+class ContextReview(unittest.TestCase):
+ def test_chat_specific_book_does_not_change_launcher(self):
+  b=bundle();original=copy.deepcopy(b)
+  case={'launcher':'one','messages':['harbor'],'window':1,'expected':['card:mara:1','card:mara:2','book:harbor:1','book:harbor:2'],'chat_lorebooks':['harbor']}
+  r=simulate_case(b,case);self.assertTrue(r['pass']);self.assertEqual(r['context_inventory']['chat_scope'],'supplied');self.assertEqual(r['context_inventory']['book_bindings']['harbor'],['chat'])
+  self.assertEqual(b,original);self.assertEqual(launcher_plan(b,'one')['launcher_books'],[])
+ def test_unsupplied_chat_scope_is_unknown_not_empty(self):
+  b=bundle();r=simulate_case(b,{'launcher':'one','messages':['quiet'],'window':1,'expected':['card:mara:2']})
+  self.assertEqual(r['context_inventory']['chat_scope'],'unknown')
+  self.assertEqual(audit_bundle(b)['context_inventory']['one']['chat_scope'],'unknown')
+ def test_duplicate_book_binding_explicit_but_counted_once_locally(self):
+  b=bundle();b['global_lorebooks']=['harbor','harbor'];b['launchers'][0]['lorebooks']=['harbor']
+  r=audit_bundle(b);ctx=r['context_inventory']['one'];self.assertEqual(ctx['book_bindings']['harbor'],['global','global','launcher'])
+  self.assertEqual(ctx['lore_volume']['stored']['entries'],4);self.assertIn('REPEATED_BOOK_BINDING',[f['code'] for f in r['findings']])
+ def test_exact_and_normalized_body_diagnostics_distinct(self):
+  b=bundle();b['global_lorebooks']=['harbor']
+  b['lorebooks']['harbor']['entries'][0]['content']='The bell  is bronze.'
+  b['lorebooks']['harbor']['entries'][1]['content']='A different fact.'
+  codes=[f['code'] for f in audit_bundle(b)['findings']]
+  self.assertIn('NORMALIZED_LORE_MATCH',codes);self.assertNotIn('DUPLICATE_INJECTION',codes)
+ def test_invalid_greeting_or_persona_blocks_context_inventory(self):
+  for patch in [{'greeting':8},{'persona':'missing'},{'memories':['missing']}]:
+   b=bundle();b['launchers'][0].update(patch);r=audit_bundle(b)
+   self.assertFalse(r['ready']);self.assertNotIn('one',r['context_inventory'])
+ def test_selected_greeting_and_body_volumes(self):
+  b=bundle();b['cards']['mara']['data']['alternate_greetings']=['É'];b['cards']['mara']['data']['character_book']['entries'][0]['content']='水';b['cards']['mara']['data']['character_book']['entries'][1]['content']='é'
+  r=simulate_case(b,{'launcher':'one','messages':['quiet'],'window':1,'expected':['card:mara:2'],'chat_lorebooks':[]})
+  ctx=r['context_inventory'];self.assertEqual(ctx['opening_chars'],1);self.assertEqual(ctx['opening_utf8_bytes'],2)
+  self.assertEqual(ctx['lore_volume']['stored'],{'entries':2,'body_chars':2,'body_utf8_bytes':5})
+  self.assertEqual(ctx['lore_volume']['constant'],{'entries':1,'body_chars':1,'body_utf8_bytes':2})
+  self.assertEqual(ctx['lore_volume']['conditional'],{'entries':1,'body_chars':1,'body_utf8_bytes':3})
+  self.assertEqual(ctx['lore_volume']['active'],{'entries':1,'body_chars':1,'body_utf8_bytes':2})
+  self.assertEqual(ctx['lore_volume']['inactive'],{'entries':1,'body_chars':1,'body_utf8_bytes':3})
+  self.assertEqual(ctx['memory_tokens'],'unknown');self.assertEqual(ctx['native_prompt_overhead'],'unknown')
+ def test_chat_book_unknown_fails_closed(self):
+  with self.assertRaises(ValueError):simulate_case(bundle(),{'launcher':'one','messages':['quiet'],'window':1,'expected':['card:mara:2'],'chat_lorebooks':['missing']})
+ def test_local_simulation_old_case_still_valid(self):
+  self.assertTrue(simulate_case(bundle(),{'launcher':'one','messages':['quiet'],'window':1,'expected':['card:mara:2']})['pass'])
