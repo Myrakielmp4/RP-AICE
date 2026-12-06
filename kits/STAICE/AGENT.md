@@ -107,3 +107,8 @@ Use `skills/DYNAMIC_STATE.md` and optional `dynamic_state.py` for recurring stat
 
 
 For optional systemic confirmed-event simulations, follow `skills/SYSTEMIC_STATE.md`. Reuse the existing lifecycle and verified native routes. Internal reference model only; no automatic native writes or required creator files.
+
+## Community World Info synchronization (2026-12-06)
+
+Select optional native World Info resources through the suite's pinned `docs/COMMUNITY_LIBRARY.md` and `docs/COMMUNITY_LIBRARY.json` (or supplied source files and the separate community repository for a standalone kit). Verify actual target settings and needed associations; no mandatory community dependency. Keep shared lore standalone unless an embedded copy is necessary. A literal candidate is not an injected entry. Do not promise deterministic parity with foreign scripts: native STscript/Quick Reply integrations require explicit implementation, ownership, configuration and runtime validation; a lore-only fallback is narrative, not executable.
+The local preview accepts exact `useRegex: false` as compatibility metadata for plain keys only; slash-delimited keys, macros, non-false values and unknown controls remain undetermined. Preserve source metadata and retain existing strict conversion guards.

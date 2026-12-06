@@ -131,7 +131,11 @@ def preview(w,messages,*,scan_depth,case_sensitive=False,whole_words=False):
     for e in _world(w).values():
         if e.get('disable'):continue
         uid=e['uid'];keys=e['key']+e.get('keysecondary',[])
-        unsupported=any(_special(k) for k in keys) or any(e.get(k) for k in ('vectorized','group','sticky','cooldown','delayUntilRecursion','triggers','automationId','characterFilterNames','characterFilterTags','characterFilterExclude','characterFilter','matchPersonaDescription','matchCharacterDescription','matchCharacterPersonality','matchCharacterDepthPrompt','matchScenario','matchCreatorNotes')) or (e.get('useProbability',True) and e.get('probability',100)!=100) or re.search(r'(?m)^\s*@@',e['content']) or bool(set(e)-set(BASE)-set(EXT)-{'uid','disable','addMemo','extensions'}) or bool(e.get('extensions'))
+        # Some community exports carry inert legacy metadata. Only exact False is
+        # admitted for literal preview; slash-delimited keys still need runtime review.
+        extra=set(e)-set(BASE)-set(EXT)-{'uid','disable','addMemo','extensions'}
+        if e.get('useRegex') is False:extra.discard('useRegex')
+        unsupported=any(_special(k) for k in keys) or any(e.get(k) for k in ('vectorized','group','sticky','cooldown','delayUntilRecursion','triggers','automationId','characterFilterNames','characterFilterTags','characterFilterExclude','characterFilter','matchPersonaDescription','matchCharacterDescription','matchCharacterPersonality','matchCharacterDepthPrompt','matchScenario','matchCreatorNotes')) or (e.get('useProbability',True) and e.get('probability',100)!=100) or re.search(r'(?m)^\s*@@',e['content']) or bool(extra) or bool(e.get('extensions'))
         if unsupported:unknown.append({'uid':uid,'reason':'Requires runtime settings/state or unsupported trigger syntax'});continue
         if len(messages)<(e.get('delay') or 0):continue
         d=e.get('scanDepth');d=scan_depth if d is None else d

@@ -145,9 +145,9 @@
     "manifest_sha256": "ec61dd6ea7a7c91e26f30476a6d89ea968dbd0e3904098019b86e9aed46ec1cc"
   },
   "STAICE": {
-    "version": "V 0.42.5.2026.12.01",
+    "version": "V 0.42.6.2026.12.06",
     "members": 214,
-    "manifest_sha256": "27f84d7fee6c010743291ccbb35847532d707ad61760dd056c0352d2676737e1"
+    "manifest_sha256": "0ae37117f74e7dc6eb2d7b7b7ea9431f4fa91a45e4534f77c4238ed681e786ee"
   },
   "TIAICE": {
     "version": "V 0.21.4.2026.12.01",

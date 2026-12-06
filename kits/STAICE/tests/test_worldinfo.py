@@ -79,3 +79,33 @@ class WorldInfo(unittest.TestCase):
    source,out=Path(d)/'card.json',Path(d)/'world.json';source.write_text(json.dumps(x))
    p=subprocess.run([sys.executable,'staice.py','extract-world',str(source),str(out)],capture_output=True)
    self.assertEqual(p.returncode,0,p.stderr);row=json.loads(out.read_text())['entries']['9'];self.assertEqual((row['key'],row['keysecondary'],row['content'],row['position'],row['depth'],row['selective'],row['disable']),(['city'],['gate'],'Gate lore',4,3,True,False))
+
+class CommunityPreview(unittest.TestCase):
+ def test_literal_legacy_flag(self):
+  w=world([{'key':['harbor gate'],'content':'A gate.','useRegex':False}]);old=copy.deepcopy(w)
+  r=preview(w,['The harbor gate opens.'],scan_depth=1)
+  self.assertEqual(r['candidates'],[0]);self.assertEqual(r['undetermined'],[]);self.assertEqual(w,old)
+ def test_legacy_flag_no_match(self):
+  w=world([{'key':['harbor gate'],'content':'A gate.','useRegex':False}]);r=preview(w,['The market opens.'],scan_depth=1)
+  self.assertEqual(r['candidates'],[]);self.assertEqual(r['undetermined'],[])
+ def test_legacy_constant(self):
+  w=world([{'constant':True,'content':'A rule.','useRegex':False}]);r=preview(w,[],scan_depth=0)
+  self.assertEqual(r['candidates'],[0]);self.assertEqual(r['undetermined'],[])
+ def test_legacy_secondary_conditions(self):
+  w=world([{'key':['x'],'keysecondary':['a','b'],'selective':True,'selectiveLogic':i,'content':'text','useRegex':False} for i in range(4)])
+  for msg,expected in [('x a',[0,1]),('x a b',[0,3]),('x',[1,2]),('none',[])]:
+   with self.subTest(msg=msg):
+    r=preview(w,[msg],scan_depth=1);self.assertEqual(r['candidates'],expected);self.assertEqual(r['undetermined'],[])
+ def test_non_false_flag_stays_unknown(self):
+  w=world([{'key':['x'],'content':'text','useRegex':v} for v in (True,0,'false',None)])
+  r=preview(w,['x'],scan_depth=1);self.assertEqual(r['candidates'],[]);self.assertEqual([x['uid'] for x in r['undetermined']],[0,1,2,3])
+ def test_special_keys_stay_unknown(self):
+  w=world([{'key':[k],'content':'text','useRegex':False} for k in ('/x/i','{{user}}',' ')])
+  r=preview(w,['x'],scan_depth=1);self.assertEqual(r['candidates'],[]);self.assertEqual([x['uid'] for x in r['undetermined']],[0,1,2])
+ def test_other_unknown_controls_stay_unknown(self):
+  w=world([{'key':['x'],'content':'text','useRegex':False,**extra} for extra in ({'futureField':False},{'probability':40},{'group':'places'},{'extensions':{'custom':1}},{'delayUntilRecursion':True})])
+  r=preview(w,['x'],scan_depth=1);self.assertEqual(r['candidates'],[]);self.assertEqual([x['uid'] for x in r['undetermined']],list(range(5)))
+ def test_conversion_still_requires_metadata_reconciliation(self):
+  w=world([{'key':['x'],'content':'text','useRegex':False}]);old=copy.deepcopy(w)
+  with self.assertRaises(ValueError):embed_book(w,'Example')
+  self.assertEqual(w,old)

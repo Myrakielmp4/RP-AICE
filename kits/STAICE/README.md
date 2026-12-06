@@ -20,7 +20,7 @@ Read the complete P0 section in `skills/INFORMATION_CONSERVATION.md` before opti
 ## Information conservation (mandatory)
 Apply `skills/INFORMATION_CONSERVATION.md` before and after every optimization, conversion, rebuild or substantive revision. Compare the complete baseline and complete destination resources. No unique source information may disappear; a reformulation or relocation must preserve meaning and effective availability. An archive alone is not equivalent to active retention. Unmapped or lost source information blocks replacement; unknowns remain provisional. A lower-level build or score is never sufficient.
 
-**V 0.42.5.2026.12.01 · 2026-11-28 · RP-AICE Suite**
+**V 0.42.6.2026.12.06 · 2026-11-28 · RP-AICE Suite**
 
 LLM-hosted authoring, review, scoring, optimization, native-format compatibility and maintenance toolkit for SillyTavern. Attach this ZIP to a conversational AI project, use PROJECT_INSTRUCTIONS.txt and read AGENT.md/CORE.md. English content by default; reply in the user's language. Start with `QUICKSTART.md` for the short P0 workflow. Optional Python 3.10+ standard-library tooling is for the host, not a required installation. STAICE is neither a SillyTavern extension nor an RP engine; it contains no deployed universe, character or gameplay pack. Templates are optional and fictional placeholders only.
 
@@ -151,3 +151,7 @@ Optional `confirmed_transition.build` prepares guarded manual STscript checkpoin
 
 
 **Narrative-first:** see `skills/MECHANICS_CODE_COMMON.md` for the mandatory context-protection gate; advanced simulation is opt-in, not the default bot workflow.
+
+## Optional community World Info resources
+
+See the [pinned community library](../../docs/COMMUNITY_LIBRARY.md) and its [inventory](../../docs/COMMUNITY_LIBRARY.json). The inspected snapshot contains 15 SillyTavern World Info books with 1,003 entries, five constant entries and no secondary-key lists. All entries exclude recursive activation and prevent further recursion. Six books include root-level scan/budget/recursion metadata; verify actual application settings instead of assuming those fields set runtime budgets. 585 entries carry `useRegex: false`; local literal preview now tolerates this exact flag without changing the source or treating it as a native regex switch. Other unsupported controls remain undetermined. The collection has narrative World Info projections, not equivalent deterministic STscript implementations. Select relevant books; avoid duplicate embedding and measure actual injection in the target runtime.

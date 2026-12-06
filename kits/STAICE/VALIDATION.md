@@ -1,3 +1,7 @@
+## V 0.42.6.2026.12.06 — Community World Info preview compatibility
+
+- Inspected all 15 pinned public SillyTavern World Info files (1,003 entries). A separate metadata-predicate comparison identified 585 undetermined entries before the change and zero after it; this is not a full Python replay of those books or a hosted injection measurement. Eight synthetic tests added, four test methods failed before correction (seven failed assertions/subtests); all eight passed afterward. Nineteen existing non-CLI World Info tests passed, 27/27 targeted tests total. The original native.py, worldinfo.py and test_worldinfo.py matched the repository SHA-256 manifest; the revised module and tests matched the actual locally tested SHA-256 digests. Three existing CLI tests and the rest of the kit suite were not run in the isolated local harness. No native import, installed ST execution, actual token measurement or hosted LLM validation; no manually dispatched Actions regression.
+
 ## V 0.42.5.2026.12.01 — Native migration safety
 
 - Seven new local cases: six failed on baseline, one valid V3 extraction control passed. All seven passed after correction; full suite 981/981. Current web snapshots of official SillyTavern World Info documentation, release-branch code and CCv3 specification inspected; no installed runtime, provider entitlement, import or cross-LLM test.

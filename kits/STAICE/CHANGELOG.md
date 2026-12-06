@@ -1,3 +1,7 @@
+## V 0.42.6.2026.12.06 — Community World Info preview compatibility
+
+- Restore first-pass literal preview coverage for exact useRegex=false compatibility metadata, retaining strict regex/unknown-control and native conversion safeguards. Synchronize optional community references, activation, budget and native mechanics guidance. No change to native formats, scoring or community exports.
+
 ## V 0.42.5.2026.12.01 — Native card/lorebook migration safety
 
 - Refuse ambiguous literal slash keys on V3→V2 migration and dual PNG projection; explicit loss acceptance preserves source trigger metadata and disables affected entries. Validate card envelope before lorebook extraction and reject unsupported V3 regex flags/decorators. Update conversational native migration instructions. No native schemas, scoring or templates changed.
