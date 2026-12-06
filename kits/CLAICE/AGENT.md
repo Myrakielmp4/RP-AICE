@@ -1,4 +1,4 @@
-# CLAICE agent — V 0.20.4.2026.12.02
+# CLAICE agent — V 0.21.0.2026.12.06
 
 ## Start here — conversational workflow
 
@@ -99,3 +99,6 @@ For mechanics design, correction and regression, apply `skills/MECHANICS_LIFECYC
 For multi-content creation, correction, consolidation or maintenance, apply `skills/UNIVERSE_MAINTENANCE.md` with the existing source-bound graph, revision, context and mechanics skills. The optional `universe_maintenance.py` compares supplied inventories and reports transitive impacts, scoped fact and duplicate candidates, and affected profiles. It never rewrites or merges resources. Inventory manual scene prompts, participants, character prompts, player personas and independent first messages. Keep shared setting reference authoring-side and maintain synchronized essential facts in supported text fields. Verify participant selection and actual free limits; no native import, script or shared lorebook asserted. Preserve player agency and separate character voice. Recheck native formats, current free-only/guidelines and behavior before delivery.
 
 The publisher listing also documents a narrator for atmosphere and scenes. Treat narrator use as optional: distinguish narrator prose from configured AI-character participants and the player persona. The maximum remains four configured AI characters; whether the narrator occupies one of those slots, its controls and free availability are unverified. For a four-character scene with a narrator requested, retain the whole cast and narrator material, but leave narrator placement pending actual editor confirmation. Never silently remove a character, assume a fifth AI slot or require premium access. A narrator may describe observable environment and NPC actions, not decide the player’s actions or thoughts.
+
+## Current Clank World production route
+Use references/PLATFORM.md and templates/CONTENT_WORKSHEET.md for separate character, scene and optional manual web lore fields. Apply the expanded production example, distinguish narrator and persona from configured actors, and preserve the original cast and controls. Treat Stories separately and verify free mode. Do not require extensions, native import, paid Aura or invented runtime.

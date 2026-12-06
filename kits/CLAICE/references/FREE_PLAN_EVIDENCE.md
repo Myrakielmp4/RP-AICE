@@ -16,3 +16,8 @@ Update working evidence at each use, not archive silently.
 ## 2026-11-28 supplementary check — PARTIAL
 Publisher App Store/Google Play listings announce free chat and daily Aura, premium ClankPass extras including voice-to-text and Moments. Exact free messages, costs, group entitlement and context remain unknown. No paid currency, random collectibles or premium interactions required. https://apps.apple.com/us/app/clank-world/id6759280064 https://play.google.com/store/apps/details?id=com.world.clank
 No free fit or native execution certified. Confirm actual free entitlement and counters before release.
+
+
+## 2026-12-06 — Partial current publisher evidence
+
+The [official changelog](https://www.clank.world/changelog) dated November 19 reports variable daily limits of approximately 60–120 messages in selected regions including France and Belgium, applied November 5, plus restrictions on new users/invites and potential peak-time throttling elsewhere. The November 20 entry says Best remains free; Superb has five free daily messages before Paid Aura. December 4 introduces Stories and permits ClankPass monthly Aura rewards there; this is not evidence that Stories are free to create or play. These are dated usage reports, not a guaranteed account quota or token ceiling. Do not depend on Superb, Stories, Aura spending, premium voice or other premium features. Use Best or the actual available free chat mode, confirm current account access, group size, narrator and web lore availability, and retain an independently usable text candidate when attachments are unavailable. Free full-context fit, native lore activation and exact current regional/account limits are unverified. Indexed changelog content available; direct retrieval failed.

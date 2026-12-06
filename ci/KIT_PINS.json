@@ -35,9 +35,9 @@
     "manifest_sha256": "66f218ce73967a990e982a424cd3e7d87f4f85e3f0b21664e9ba0f83c9bc9a57"
   },
   "CLAICE": {
-    "version": "V 0.20.4.2026.12.02",
+    "version": "V 0.21.0.2026.12.06",
     "members": 111,
-    "manifest_sha256": "bde19f354906580dc3464a1a34713eacea544b4587243a250eaa176e6f49f4a2"
+    "manifest_sha256": "fbaff4ed29127a11ae227ce8064f28cfc7641b8535a3c7bce625a985c4208038"
   },
   "COAICE": {
     "version": "V 0.23.0.2026.12.06",

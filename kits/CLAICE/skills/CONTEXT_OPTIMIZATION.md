@@ -19,3 +19,12 @@ Make a small internal matrix: resource / owner / target / activation / lifetime 
 
 
 For placement and before/after optimization, consult `skills/CONTEXT_PLACEMENT.md`. Do not infer preserved behavior from a smaller arithmetic result.
+
+
+## Clank World — separate cast, optional lore and session context (2026-12-06)
+
+Build one owner/audience map for every source fact and rule. Character Prompt contains durable identity and actor-specific knowledge limits. Scene Prompt contains shared starting circumstances and event-based rules; only established events may change live state. One independent opening is used in each editorial context case. Dialogue examples illustrate possible reactions, not past events. Narrator contributes external description without a player decision; narrator slot behavior is unverified. Public About is not model context. Avoid copying the entire shared scene into every group member; retain intentional essential standalone copies in independently usable variants, and synchronize them when canon changes.
+
+When web lore is requested, the corroborated manual entry profile is Title, Keywords, Content, with association and activation unverified. Keep all original activation metadata, disabled rows and unrelated facts separate; use optional lore for supplemental stable information only until the actual native behavior is observed. Do not equate retrieval candidates with selected or visible prompt text. A no-lore alternative is a separate reviewed source allocation, not an automatic merge of all entries into fixed text. Keep an exact inventory of stored and intended attached body text; measure fixed card and scene fields, each selected opening, examples, persona, actual retrieved lore, history and response separately where evidence allows. Report code points and UTF-8 bytes separately from measured model tokens, without assuming joint injection. No active native budget is known.
+
+Test a quiet turn, intended and incidental terms, overlapping facts, expired history, actor disagreement, a persona switch and each independent opening. Preserve event provenance and the previous confirmed state when facts are uncertain. Compare actual saved editor fields and actual associations, not an external backup alone. If a cast reduction changes a participant's role or access to information, report it as an adaptation, not equivalent preservation. Full source and all original participants remain intact. Distinguish ordinary free mode from new Stories and paid-Aura models; exact entitlement unknown.

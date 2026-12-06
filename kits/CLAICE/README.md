@@ -1,4 +1,4 @@
-# CLAICE V 0.20.4.2026.12.02 — Clank World
+# CLAICE V 0.21.0.2026.12.06 — Clank World
 
 **Final package completeness:** derive an independent checklist from the request, original and native route; compare all required fields, variants, links and assets against the actual delivered files or inline fields. Read back the final ZIP/folder and reviewed bytes where available; missing or unresolved items prevent complete delivery claims. See `skills/INFORMATION_CONSERVATION.md`. Manual equivalent if tools unavailable. No native QA annex.
 
@@ -85,3 +85,7 @@ For mechanics design, correction and regression, apply `skills/MECHANICS_LIFECYC
 
 ## Universe and roster maintenance
 For multi-content creation, correction, consolidation or maintenance, apply `skills/UNIVERSE_MAINTENANCE.md` with the existing source-bound graph, revision, context and mechanics skills. The optional `universe_maintenance.py` compares supplied inventories and reports transitive impacts, scoped fact and duplicate candidates, and affected profiles. It never rewrites or merges resources. Inventory manual scene prompts, participants, character prompts, player personas and independent first messages. Keep shared setting reference authoring-side and maintain synchronized essential facts in supported text fields. Verify participant selection and actual free limits; no native import, script or shared lorebook asserted. Preserve player agency and separate character voice. Recheck native formats, current free-only/guidelines and behavior before delivery.
+
+## Manual web lore and ensemble delivery — V 0.21.0.2026.12.06
+
+Expanded copy-ready character and shared-scene example, optional manual web lore entry profile, cast/knowledge allocation, and independent reduced-roster adaptation with explicit participation loss. Publisher changelog refresh distinguishes free ordinary chat, limited Superb trials and new Stories. Lore editor evidence remains community/third-party, not a native schema. See references/PLATFORM.md and references/PRODUCTION_EXAMPLE.md. No new executable, mandatory extension or paid dependency.

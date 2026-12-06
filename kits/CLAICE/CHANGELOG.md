@@ -1,3 +1,8 @@
+# V 0.21.0.2026.12.06 — Web lore and ensemble production review
+
+- Add a manual optional web lorebook entry route on corroborated community and independent editor evidence; preserve disabled/advanced source controls and verify actual association and save. Distinguish official current Best/Superb/Stories and variable regional quota evidence from unknown account/context limits.
+- Expand the prior Harbor Relay example into complete distinct character prompts, shared scene, independent openings, speaker-specific examples, optional lore and separately labelled reduced-roster adaptation. Add explicit context and knowledge allocation, source coverage and editorial walkthrough. Update operational template, skills, handoff and instructions. No code change, native schema, required extension or paid dependency.
+
 # V 0.20.4.2026.12.02 — Native content delivery correction
 
 - Manual scene creation: distinguish optional narrator from AI cast and player persona; keep the entire source if narrator slot accounting is unknown. Updated manual template and representative scene.
