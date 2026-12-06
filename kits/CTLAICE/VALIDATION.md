@@ -1,6 +1,6 @@
 # V 0.24.0.2026.12.06 — Source-aware linked world revisions and attachment scope
 
-- RED: original implementation plus nine synthetic cases, [Actions 47684904166](https://github.com/Myrakielmp4/RP-AICE/actions/runs/47684904166): 627 discovered, 3 failures, 5 errors, zero skipped; eight new gaps reproduced, compatibility control and 618 prior tests passed. Corrected candidate requires full CTLAICE regression before publication. No native world import/update, semantic retrieval, LLM conversation or current account entitlement certification.
+- RED: original implementation plus nine synthetic cases, [Actions 47684904166](https://github.com/Myrakielmp4/RP-AICE/actions/runs/47684904166): 627 discovered, 3 failures, 5 errors, zero skipped; eight new gaps reproduced, compatibility control and 618 prior tests passed. GREEN: corrected candidate [Actions 47685098029](https://github.com/Myrakielmp4/RP-AICE/actions/runs/47685098029) passed all 627 tests, zero skipped; integrity passed for all 37 kits. The publication commit records these results. No native world import/update, semantic retrieval, LLM conversation or current account entitlement certification.
 
 # V 0.23.5.2026.12.02 — Character revision conservation
 
