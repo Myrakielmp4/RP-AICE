@@ -148,3 +148,28 @@ def preview(w,messages,*,scan_depth,case_sensitive=False,whole_words=False):
         s=[matches(k) for k in e.get('keysecondary',[])]
         if not e.get('selective') or not s or [any(s),not all(s),not any(s),all(s)][e.get('selectiveLogic',0)]:candidates.append(uid)
     return {'coverage':'first-pass literal candidates only; no recursion, budget, name prefixes, prompt assembly or group selection; Python word boundary approximation','candidates':candidates,'undetermined':unknown}
+
+def preview_stack(books,messages,*,scan_depth,case_sensitive=False,whole_words=False):
+    """Count original content in independent first-pass previews, never assemble a prompt."""
+    if type(books) is not dict or not 1<=len(books)<=128 or any(type(k) is not str or not k.strip() for k in books):
+        raise ValueError('Expected 1–128 explicitly named World Info sources (local review bound)')
+    categories=('inventory','candidate','undetermined','not_selected','disabled','enabled_constant','constant_candidate')
+    def empty():return {k:{'entries':0,'characters':0,'utf8_bytes':0} for k in categories}
+    totals=empty();reports=[]
+    for name,w in books.items():
+        r=preview(w,messages,scan_depth=scan_depth,case_sensitive=case_sensitive,whole_words=whole_words)
+        candidates=set(r['candidates']);unknown={x['uid'] for x in r['undetermined']};volume=empty()
+        for e in w['entries'].values():
+            uid=e['uid'];disabled=e.get('disable',False);content=e['content']
+            counts={'entries':1,'characters':len(content),'utf8_bytes':len(content.encode('utf-8'))}
+            bucket='disabled' if disabled else 'candidate' if uid in candidates else 'undetermined' if uid in unknown else 'not_selected'
+            groups=['inventory',bucket]
+            if not disabled and e.get('constant'):
+                groups.append('enabled_constant')
+                if uid in candidates:groups.append('constant_candidate')
+            for k in groups:
+                for metric,value in counts.items():volume[k][metric]+=value;totals[k][metric]+=value
+        reports.append({'book':name,**r,'volume':volume})
+    return {'coverage':'Independent first-pass literal previews; content-only Unicode code points and UTF-8 bytes, not actual prompt size or token counts. Constant categories overlap the main partition. No deduplication, shared budget, ordering, recursion, runtime settings or assembly inferred. Not-selected is local to these explicit inputs.',
+            'settings':{'scan_depth':scan_depth,'case_sensitive':case_sensitive,'whole_words':whole_words},
+            'books':reports,'totals':totals,'token_count':None,'native_verified':False}

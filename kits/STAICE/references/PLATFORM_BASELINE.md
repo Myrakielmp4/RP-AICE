@@ -23,3 +23,7 @@ See AUTOMATION_COMPATIBILITY.md for Quick Reply V2 source evidence and the limit
 
 ## 0.8.0-alpha — Prompt configuration update
 See PROMPT_COMPATIBILITY.md for the documented split between API families, native Chat Completion preset subset and declared-count budget. No actual backend or installed target verified.
+
+## World Info context review — 2026-12-06
+
+Rechecked https://docs.sillytavern.app/usage/core-concepts/worldinfo/ : titles and trigger metadata are not inserted as entry content; activation depends on actual configured scan and selection settings, and budget may prevent otherwise eligible entries from appearing. Constant and order-based selection must not be reconstructed from a sum of text lengths. Match-whole-words is documented for single-word keys; the local Python preview remains an approximation, not the native implementation. `preview-world --volume` and repeated `--also-world` count original candidate/undetermined content with explicitly named independent sources, not combined native injection, macro expansion, formatting or tokenizer output. No live editor or installed backend verified.

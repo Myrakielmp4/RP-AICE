@@ -54,3 +54,22 @@ For the 15 SillyTavern/AICharacterCards pairs, all 1,003 exact content and order
 Bridge V 0.57.0.2026.12.06 passed its full local-regression suite in GitHub Actions (1,167 tests, zero skipped), and all 37 kit inventories were verified in [the same run](https://github.com/Myrakielmp4/RP-AICE/actions/runs/47663468309). These are development tests, not hosted LLM or native-platform tests. See each kit's VALIDATION.md for the scope of its own evidence. The latest actual platform settings, policy/free entitlement, deployment, attachment, runtime equivalence and corpus reconstruction limitations still require independent review.
 
 The follow-up five-specialist regression (run 47664810285) passed ACCAICE (588), JAICE (966), STAICE (989) and VFAICE (1,202) without skips; SPAICE ran 1,266 tests with two errors and zero skips. V 0.77.7.2026.12.06 addresses these two regressions while retaining the blocking phase contract. The [corrective regression](https://github.com/Myrakielmp4/RP-AICE/actions/runs/47665948253) passed all 1,272 SPAICE tests, with zero skipped, and all 37 kit inventories passed integrity verification. Across the six synchronized specialists, 6,184 tests passed in the corresponding complete kit regressions, with no skipped tests. This is not a full regression of the other 31 kits or a native runtime certification.
+
+## Static context-scope review — SillyTavern, 2026-12-06
+
+All 15 pinned World Info files (1,003 enabled entries) contain 910,753 Unicode code points and 911,851 UTF-8 bytes of Content text, excluding titles, keys and other metadata. There are 4,837 distinct exact primary-key strings, 23 shared across packs, and no identical complete content strings. Five constant entries in Vorebook Encyclopedia total 4,495 characters; retain its applicable boundary rules whenever that resource is relevant. This audit does not authorize removal of protective guidance or importing all packs.
+
+Separate JavaScript replay of the literal preview predicate on the actual source JSON used a one-message scan, case-insensitive, whole-word settings, entry-local overrides and no native budget or recursion. The same input was compared across deliberately selected scopes and all 15 packs. All source file byte sizes matched the pinned tree. Candidate volumes are original Unicode character counts, not measured injection, actual tokenizer counts or tested gameplay. No entries were undetermined under these local predicates; other actual host settings remain unknown.
+
+| Synthetic message (exact input) | Selected packs | Selected candidates (entries / characters) | All packs (entries / characters) |
+| --- | --- | ---: | ---: |
+| No messages | Living Species | 0 / 0 | 5 / 4,495 |
+| The naturalist studies the region's carrying capacity and food web. | Living Species + Living Worlds | 2 / 1,025 | 8 / 6,086 |
+| The explorer checks the carrying capacity before packing supplies. | Roguelike | 1 / 566 | 7 / 5,750 |
+| The guard explains the enemy formation and combat objective. | Combat | 3 / 4,292 | 10 / 9,837 |
+| The guard explains the enemy formation and combat objective. | Combat + Roguelike | 5 / 5,342 | 10 / 9,837 |
+| The ranger asks about animal welfare before creature recruitment. | Companion Care + Living Species + Monster Tamer | 5 / 4,445 | 10 / 8,940 |
+
+These are counterfactual attachment-scope comparisons, not validated recommendations for every bot. Ecological and inventory carrying capacity legitimately share a phrase; generic combat and dungeon-specific tactical context can coexist when both are necessary. Select according to the actual scenario and applicability graph rather than indiscriminate key deletion. Actual native context measurements remain outstanding.
+
+STAICE V 0.43.0.2026.12.06 extends the existing preview with optional per-book and aggregate candidate, undetermined, not-selected, disabled and constant-subset content volumes. It retains separate local identities and preserves original books. Full regression requested by the release commit; see its Actions results independently. No community resource changes or new mandatory dependencies.

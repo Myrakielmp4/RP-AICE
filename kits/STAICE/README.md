@@ -20,7 +20,7 @@ Read the complete P0 section in `skills/INFORMATION_CONSERVATION.md` before opti
 ## Information conservation (mandatory)
 Apply `skills/INFORMATION_CONSERVATION.md` before and after every optimization, conversion, rebuild or substantive revision. Compare the complete baseline and complete destination resources. No unique source information may disappear; a reformulation or relocation must preserve meaning and effective availability. An archive alone is not equivalent to active retention. Unmapped or lost source information blocks replacement; unknowns remain provisional. A lower-level build or score is never sufficient.
 
-**V 0.42.6.2026.12.06 · 2026-11-28 · RP-AICE Suite**
+**V 0.43.0.2026.12.06 · 2026-11-28 · RP-AICE Suite**
 
 LLM-hosted authoring, review, scoring, optimization, native-format compatibility and maintenance toolkit for SillyTavern. Attach this ZIP to a conversational AI project, use PROJECT_INSTRUCTIONS.txt and read AGENT.md/CORE.md. English content by default; reply in the user's language. Start with `QUICKSTART.md` for the short P0 workflow. Optional Python 3.10+ standard-library tooling is for the host, not a required installation. STAICE is neither a SillyTavern extension nor an RP engine; it contains no deployed universe, character or gameplay pack. Templates are optional and fictional placeholders only.
 
@@ -43,7 +43,7 @@ From the STAICE directory: `python staice.py --help`.
 - `embed-world WORLD.json BOOK.json --name NAME [--portable]` — output a character_book object (not a complete card); default preserves mapped SillyTavern extension controls; portable mode refuses advanced behavior.
 - `extract-world CARD_OR_BOOK.json WORLD.json` — convert a supported embedded book to native World Info. Warnings on stderr; unknown/unmapped data blocks conversion.
 - `audit-world WORLD.json` — duplicate content, shared keys, possible recursion cycles and configuration hazards.
-- `preview-world WORLD.json MESSAGES.json --scan-depth N [--case-sensitive] [--whole-words]` — first-pass literal matching preview, with undetermined entries; not an actual activation engine.
+- `preview-world WORLD.json MESSAGES.json --scan-depth N [--case-sensitive] [--whole-words] [--volume] [--also-world OTHER.json ...]` — first-pass literal matching preview, with undetermined entries; optional per-book and aggregate original content volumes. Repeat `--also-world` for the explicitly selected stack. No actual activation engine or token counter.
 - `build-qr REQUEST.json OUT.json [--allow-auto]` — native Quick Reply V2 from `{name, rows}`; manual by default.
 - `audit-qr SET.json` — structure and automation hazards; `audit-script SCRIPT.txt` — limited static command classification.
 - `audit-automation REQUEST.json` — `{sets, worlds}` arrays of supplied QR and standalone WI objects; dependency and duplicate automation audit.
@@ -155,3 +155,13 @@ Optional `confirmed_transition.build` prepares guarded manual STscript checkpoin
 ## Optional community World Info resources
 
 See the [pinned community library](../../docs/COMMUNITY_LIBRARY.md) and its [inventory](../../docs/COMMUNITY_LIBRARY.json). The inspected snapshot contains 15 SillyTavern World Info books with 1,003 entries, five constant entries and no secondary-key lists. All entries exclude recursive activation and prevent further recursion. Six books include root-level scan/budget/recursion metadata; verify actual application settings instead of assuming those fields set runtime budgets. 585 entries carry `useRegex: false`; local literal preview now tolerates this exact flag without changing the source or treating it as a native regex switch. Other unsupported controls remain undetermined. The collection has narrative World Info projections, not equivalent deterministic STscript implementations. Select relevant books; avoid duplicate embedding and measure actual injection in the target runtime.
+
+## Multi-book contextual review (V 0.43.0.2026.12.06)
+
+For contextual optimization of several World Info books, compare the actual selected resources on identical representative messages with explicit scan depth, case and whole-word settings. Use the existing first-pass preview independently per source; optional `preview-world ... --volume` and repeated `--also-world FILE.json` add original content counts and preserve each book's local UID namespace. Candidate, undetermined, not-selected and disabled volumes partition the source inventory; enabled-constant and constant-candidate volumes are overlapping subsets. Report characters and UTF-8 bytes, never estimated tokens as measured injection. Do not silently deduplicate equal UID or text across books, choose a budget, or treat unsupported controls as inactive. Select only applicable books, retain all relevant safety and canon rules, and review overlapping triggers in context. The same words can refer to distinct domains (e.g. ecological carrying capacity vs inventory capacity); scope before rewriting. Actual global/character/chat/persona bindings, budget selection, recursion, prompt assembly, tokenization and response reserve require separate evidence and the context ledger. A lower candidate volume is not proof of equivalent roleplay behavior.
+
+```sh
+python staice.py preview-world species.json messages.json --scan-depth 1 --whole-words --volume --also-world worlds.json
+```
+
+Compare the identical message file and matching settings against a larger selected scope. The helper is optional host-side QA, not an export or a required attachment.

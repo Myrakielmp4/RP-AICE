@@ -5,7 +5,7 @@ from STAICE_CORE import __version__
 from STAICE_CORE.native import load_json,inspect,card,world,migrate_v1
 from STAICE_CORE.pngcard import embed,extract
 from STAICE_CORE.cards import card_v3,convert,opening_matrix
-from STAICE_CORE.worldinfo import embed_book,extract_book,audit_world,preview
+from STAICE_CORE.worldinfo import embed_book,extract_book,audit_world,preview,preview_stack
 from STAICE_CORE.review_metrics import scorecard,context_budget
 from STAICE_CORE.evidence_review import checklist,evidence_review
 from STAICE_CORE.narrative_semantics import detect_player_agency
@@ -43,7 +43,10 @@ def main():
         if name=='evidence-review':p.add_argument('--previous')
         if name=='compare-native':p.add_argument('after')
         if name=='embed-world':p.add_argument('--name',required=True);p.add_argument('--portable',action='store_true')
-        if name=='preview-world':p.add_argument('messages');p.add_argument('--scan-depth',type=int,required=True);p.add_argument('--case-sensitive',action='store_true');p.add_argument('--whole-words',action='store_true')
+        if name=='preview-world':
+            p.add_argument('messages');p.add_argument('--scan-depth',type=int,required=True);p.add_argument('--case-sensitive',action='store_true');p.add_argument('--whole-words',action='store_true')
+            p.add_argument('--volume',action='store_true',help='Include original content character and UTF-8 byte counts')
+            p.add_argument('--also-world',action='append',default=[],help='Explicit additional World Info source; repeat to compare attached scope')
     q=a.parse_args();c=q.cmd
     try:
         if c=='review-checklist':output(checklist(q.source))
@@ -104,7 +107,17 @@ def main():
                 output(r['book' if c=='embed-world' else 'world'],q.output)
                 for warning in r['warnings']:print(warning,file=sys.stderr)
             if c=='audit-world':output(audit_world(o))
-            if c=='preview-world':output(preview(o,read(q.messages),scan_depth=q.scan_depth,case_sensitive=q.case_sensitive,whole_words=q.whole_words))
+            if c=='preview-world':
+                messages=read(q.messages)
+                settings=dict(scan_depth=q.scan_depth,case_sensitive=q.case_sensitive,whole_words=q.whole_words)
+                if q.volume or q.also_world:
+                    paths=[q.source,*q.also_world]
+                    if len(paths)>128 or len({Path(p).resolve() for p in paths})!=len(paths):
+                        raise ValueError('Expected at most 128 distinct source paths; review duplicate attachments explicitly')
+                    books={q.source:o}
+                    books.update({p:read(p) for p in q.also_world})
+                    output(preview_stack(books,messages,**settings))
+                else:output(preview(o,messages,**settings))
             if c=='migrate-v1':output(migrate_v1(o),q.output)
             if c=='opening-matrix':output(opening_matrix(o))
             if c=='agency':

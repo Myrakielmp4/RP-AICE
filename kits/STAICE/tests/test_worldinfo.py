@@ -109,3 +109,56 @@ class CommunityPreview(unittest.TestCase):
   w=world([{'key':['x'],'content':'text','useRegex':False}]);old=copy.deepcopy(w)
   with self.assertRaises(ValueError):embed_book(w,'Example')
   self.assertEqual(w,old)
+
+class StackPreview(unittest.TestCase):
+ def volume(self,books,messages,**options):
+  from STAICE_CORE.worldinfo import preview_stack
+  return preview_stack(books,messages,scan_depth=options.pop('scan_depth',1),**options)
+ def test_local_uid_namespaces_and_duplicate_text_are_not_deduplicated(self):
+  a=world([{'key':['gate'],'content':'Café'}]);b=copy.deepcopy(a)
+  r=self.volume({'first':a,'second':b},['gate'])
+  self.assertEqual([(x['book'],x['candidates']) for x in r['books']],[('first',[0]),('second',[0])])
+  self.assertEqual(r['totals']['candidate'],{'entries':2,'characters':8,'utf8_bytes':10})
+  self.assertFalse(r['native_verified']);self.assertIsNone(r['token_count'])
+ def test_partition_and_constant_subset(self):
+  w=world([{'key':['gate'],'content':'abc'},{'constant':True,'content':'é'},{'key':['other'],'content':'none'},{'key':['gate'],'content':'xyz','disable':True},{'key':['gate'],'content':'unknown','probability':40},{'constant':True,'content':'maybe','futureField':True}])
+  r=self.volume({'book':w},['gate']);v=r['totals']
+  self.assertEqual(v['candidate'],{'entries':2,'characters':4,'utf8_bytes':5})
+  self.assertEqual(v['constant_candidate'],{'entries':1,'characters':1,'utf8_bytes':2})
+  self.assertEqual(v['undetermined'],{'entries':2,'characters':12,'utf8_bytes':12})
+  self.assertEqual(v['not_selected'],{'entries':1,'characters':4,'utf8_bytes':4})
+  self.assertEqual(v['disabled'],{'entries':1,'characters':3,'utf8_bytes':3})
+  self.assertEqual(v['enabled_constant'],{'entries':2,'characters':6,'utf8_bytes':7})
+  self.assertEqual(v['inventory'],{'entries':6,'characters':23,'utf8_bytes':24})
+ def test_per_book_volume_matches_total(self):
+  a=world([{'key':['gate'],'content':'north'}]);b=world([{'key':['gate'],'content':'south!'}])
+  r=self.volume({'a':a,'b':b},['gate'])
+  self.assertEqual(r['books'][0]['volume']['candidate']['characters'],5)
+  self.assertEqual(r['books'][1]['volume']['candidate']['characters'],6)
+  self.assertEqual(r['totals']['candidate']['characters'],11)
+ def test_scan_settings_and_no_mutation(self):
+  w=world([{'key':['Gate'],'content':'entry'},{'constant':True,'content':'always','useRegex':False}]);books={'one':w};old=copy.deepcopy(books)
+  r=self.volume(books,['Gate','gate'],case_sensitive=True,scan_depth=1)
+  self.assertEqual(r['books'][0]['candidates'],[1]);self.assertEqual(books,old)
+  r=self.volume(books,['Gate','gate'],case_sensitive=True,scan_depth=2)
+  self.assertEqual(r['books'][0]['candidates'],[0,1]);self.assertEqual(books,old)
+ def test_unknown_not_counted_as_candidate(self):
+  w=world([{'key':['/gate/i'],'content':'regex'},{'key':['gate'],'content':'group','group':'a'}])
+  r=self.volume({'one':w},['gate']);self.assertEqual(r['totals']['candidate']['entries'],0);self.assertEqual(r['totals']['undetermined']['characters'],10)
+ def test_empty_depth_constant_only(self):
+  w=world([{'key':['gate'],'content':'entry'},{'constant':True,'content':'always'}]);r=self.volume({'one':w},['gate'],scan_depth=0)
+  self.assertEqual(r['books'][0]['candidates'],[1]);self.assertEqual(r['totals']['constant_candidate']['characters'],6)
+ def test_invalid_stack_refused(self):
+  for books in ({},[],{' ':world([])},{1:world([])},{'bad':{}},{str(i):world([]) for i in range(129)}):
+   with self.subTest(books=type(books).__name__,size=len(books)),self.assertRaises(ValueError):self.volume(books,['gate'])
+ def test_legacy_preview_result_unchanged(self):
+  w=world([{'key':['gate'],'content':'a'}]);r=preview(w,['gate'],scan_depth=1)
+  self.assertEqual(set(r),{'coverage','candidates','undetermined'});self.assertEqual(r['candidates'],[0])
+ def test_cli_stack_and_legacy(self):
+  with tempfile.TemporaryDirectory() as d:
+   a,b,m=[Path(d)/x for x in ('a.json','b.json','messages.json')];a.write_text(json.dumps(world([{'key':['gate'],'content':'abc'}])));b.write_text(json.dumps(world([{'key':['gate'],'content':'de'}])));m.write_text(json.dumps(['gate']))
+   args=[sys.executable,'staice.py','preview-world',str(a),str(m),'--scan-depth','1']
+   r=subprocess.run(args,capture_output=True,text=True);self.assertEqual(r.returncode,0,r.stderr);self.assertEqual(json.loads(r.stdout)['candidates'],[0])
+   r=subprocess.run(args+['--volume'],capture_output=True,text=True);self.assertEqual(r.returncode,0,r.stderr);self.assertEqual(json.loads(r.stdout)['totals']['candidate']['characters'],3)
+   r=subprocess.run(args+['--also-world',str(b)],capture_output=True,text=True);self.assertEqual(r.returncode,0,r.stderr);self.assertEqual(json.loads(r.stdout)['totals']['candidate']['characters'],5)
+   r=subprocess.run(args+['--also-world',str(a)],capture_output=True,text=True);self.assertEqual(r.returncode,2,r.stderr)

@@ -1,3 +1,7 @@
+## V 0.43.0.2026.12.06 — Multi-book World Info contextual volume
+
+- Extend the existing literal preview with optional selected-source volume comparison, per-book UID identity, exact Unicode character and UTF-8 byte counts, separate undetermined/disabled/not-selected buckets and constant subsets. Preserve the existing single-book result when no new option is used. No new runtime or export format; no automatic removal or token-fit certification.
+
 ## V 0.42.6.2026.12.06 — Community World Info preview compatibility
 
 - Restore first-pass literal preview coverage for exact useRegex=false compatibility metadata, retaining strict regex/unknown-control and native conversion safeguards. Synchronize optional community references, activation, budget and native mechanics guidance. No change to native formats, scoring or community exports.
