@@ -18,3 +18,6 @@ Do not deliver the form unless requested; fill only relevant fields and output t
 - Public hook, tags, content warnings, role/premise, credits and requested visual identity. Use only supported format. Do not publish private instructions or notes by default.
 ## Deliverable
 - Complete native fields/resources as requested. Verify canon, contradictions, autonomy, actual native syntax and limits. Optional semantic score/report; no compulsory annex.
+
+## RinChat optional internal placement review
+Record source revision and carrier, intended native editor route, actual readback field, prompt config/provider, persona, selected branch/opening and independent alternatives, active lore scope and activation options, temporary note, memory strategy, scene and budget. For game content specify ruleset/GM style/sheet, state owner, observed transition and recovery. For requested extensions specify verified API version, manifest/permissions, hook, expected effect and test evidence. Keep private notes and unknown fields in the original; no native serialization guessed. Return actual requested content, not this worksheet.

@@ -1,3 +1,7 @@
+# V 0.22.0.2026.12.06 — Native route and context scope review
+
+- Seven new regression cases reproduce missing scope inventory and CLI output on the prior code ([RED CI](https://github.com/Myrakielmp4/RP-AICE/actions/runs/47705917558)); 580 pre-existing tests passed. Candidate cases check scoped character/byte counts, alternatives, duplicates, preservation, total coverage, unknown native limits, rejection of foreign extensions and CLI compatibility. GREEN results must be checked on the candidate commit. Current indexed official guides consulted 2026-12-06; native editor, AICC import/export, Game Mode, extension sandbox and live provider not executed.
+
 # V 0.21.4.2026.12.01 — Source revision conservation
 
 - Complete local unittest discovery: 580 tests passed. Seven new same-format revision cases (four RED, all GREEN). Local guard preserves nonblank essential source fields; unchanged linked lore, extensions and independent greetings checked. Incomplete drafts can be repaired. Native import, live LLM behavior and free entitlement not verified.

@@ -1,3 +1,8 @@
+# V 0.22.0.2026.12.06 — Native route and context scope review
+
+- Add a non-mutating stored-text inventory to the bounded V2 audit; separate permanent candidates, examples, independent openings and metadata, character/byte counts and duplicate candidates. Keep the legacy estimate with explicit scope; no native context claims.
+- Refresh AICC editor, lore/memory, Game Mode, macro/regex and sandboxed extension authoring/review routes using documented capabilities. Preserve source, existing contracts and optional local tools; no new native serializer, extension dependency or paid feature.
+
 # V 0.21.4.2026.12.01 — Source revision conservation
 
 - During same-format Tavern source revision, preserve an existing nonblank name, primary greeting and character core (Description or Personality). A core may move between Description and Personality; compare meaning against the source before delivery. An incomplete draft may receive unrelated edits or be repaired, but this does not certify publication readiness. Keep alternate greetings, embedded lore and opaque extensions unchanged unless the creator explicitly requests a separate reviewed change. These safeguards are editorial, not native format requirements. Apply in conversation without Python. The current official guide describes V1/V2/V3 imports into AICC, but the existing local authoring builder remains the bounded V2 profile. Do not equate imported V2 with AICC or assume all features survive.

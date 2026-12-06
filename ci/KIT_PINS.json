@@ -115,9 +115,9 @@
     "manifest_sha256": "f4e234041370fb8e142b9f1d58c6694656a94fbf6ecf242f27d478ff5f09603e"
   },
   "RICAICE": {
-    "version": "V 0.21.4.2026.12.01",
+    "version": "V 0.22.0.2026.12.06",
     "members": 130,
-    "manifest_sha256": "c1a28560a890f92435aa6c5d7a53582cd864fa8499d135780be36c12de38f423"
+    "manifest_sha256": "5e774027396ab5723ec8c16427a58493e5bef0399e0d2b6ab6eaa3f0d1bbc456"
   },
   "RISAICE": {
     "version": "V 0.24.0.2026.12.06",

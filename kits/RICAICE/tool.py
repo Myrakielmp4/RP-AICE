@@ -1,7 +1,7 @@
 import argparse,json,sys
 from pathlib import Path
 from trace_audit import audit_trace,compare_traces,read_long_trace,read_long_comparison
-from native import strict_load,validate,create
+from native import strict_load,validate,create,context_inventory
 from evidence_review import checklist, evidence_review
 from canon_review import review_canon
 from review_metrics import scorecard
@@ -31,7 +31,7 @@ def run():
    elif a.cmd=='build':r=create(data)
    elif a.cmd=='audit':
     c=validate(data);d=c['data'];fields={k:len(v) for k,v in d.items() if isinstance(v,str)}
-    r={'valid':True,'platform':PLATFORM,'native_verified':False,'scope':'bounded text-only V2 structure; no semantic score','characters':fields,'openings':1+len(d['alternate_greetings']),'estimated_core_tokens':(sum(fields[k] for k in ('description','personality','scenario','system_prompt','post_history_instructions','mes_example'))+3)//4,'review_required':['canon and agency','prompt placement and macro binding','publication and warnings','runtime context and import']}
+    r={'valid':True,'platform':PLATFORM,'native_verified':False,'scope':'bounded text-only V2 structure; no semantic score','characters':fields,'openings':1+len(d['alternate_greetings']),'estimated_core_tokens':(sum(fields[k] for k in ('description','personality','scenario','system_prompt','post_history_instructions','mes_example'))+3)//4,'context_inventory':context_inventory(c),'estimated_core_tokens_scope':'legacy characters/4 heuristic including examples; not native context','review_required':['canon and agency','prompt placement and macro binding','publication and warnings','runtime context and import']}
    elif a.cmd=='compare':
     x=validate(data)['data'];y=validate(strict_load(a.other.read_text(encoding='utf-8-sig')))['data'];r={'same':x==y,'changed_fields':sorted(k for k in x if x[k]!=y[k]),'native_verified':False}
    else:r=scorecard(**data)

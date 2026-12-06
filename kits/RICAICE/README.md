@@ -1,4 +1,4 @@
-# RICAICE V 0.21.4.2026.12.01 — RinChat
+# RICAICE V 0.22.0.2026.12.06 — RinChat
 
 **Final package completeness:** derive an independent checklist from the request, original and native route; compare all required fields, variants, links and assets against the actual delivered files or inline fields. Read back the final ZIP/folder and reviewed bytes where available; missing or unresolved items prevent complete delivery claims. See `skills/INFORMATION_CONSERVATION.md`. Manual equivalent if tools unavailable. No native QA annex.
 
@@ -103,3 +103,6 @@ For mechanics design, correction and regression, apply `skills/MECHANICS_LIFECYC
 
 ## Universe and roster maintenance
 For multi-content creation, correction, consolidation or maintenance, apply `skills/UNIVERSE_MAINTENANCE.md` with the existing source-bound graph, revision, context and mechanics skills. The optional `universe_maintenance.py` compares supplied inventories and reports transitive impacts, scoped fact and duplicate candidates, and affected profiles. It never rewrites or merges resources. Inventory original V2, native AICC readbacks, adventure scenarios, personas and lore by explicit identity. Keep unknown AICC extensions and branch history intact; do not infer actual activation from portable import. Review dependent adventure projections and confirm native editor limits and free backend independently. Recheck native formats, current free-only/guidelines and behavior before delivery.
+
+## RinChat current native authoring and context review (2026-12-06)
+Use `references/PLATFORM.md`, `skills/PLATFORM_OPTIMIZATION.md` and `skills/CONTEXT_OPTIMIZATION.md` for the documented AICC editor, memory and lore scopes, Game Mode and extension review. The local builder remains bounded V2, not an AICC serializer; preserve full source cards, linked books and opaque fields separately and use native editor/readback for richer content. Inspect actual provider, generation/prompt config and session budget before declaring fit. Keep ordinary roleplay free of unnecessary game controls or executable extensions. For requested native extensions use official manifest/API/permission and testing contracts; do not claim installed, signed or runtime-tested support. Optional `python tool.py audit card.json` now includes a stored-text inventory; the legacy token heuristic is not native context. Manual equivalent remains sufficient.
