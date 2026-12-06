@@ -1,6 +1,6 @@
 # V 0.23.0.2026.12.06 — Timeline continuity and fragment context review
 
-- RED: original implementation plus nine synthetic cases, [Actions 47681592170](https://github.com/Myrakielmp4/RP-AICE/actions/runs/47681592170): 626 discovered, 2 failures, 6 errors, zero skipped. Seven implementation gaps reproduced; one new budget test had an incorrect expected total (60 rather than 70), corrected without changing the existing arithmetic. Native-shaped bundle conservation and 617 earlier tests passed. Corrected candidate requires full ERAICE regression before publication. No native Errata import, actual branching, librarian execution, model run or free-entitlement certification.
+- RED: original implementation plus nine synthetic cases, [Actions 47681592170](https://github.com/Myrakielmp4/RP-AICE/actions/runs/47681592170): 626 discovered, 2 failures, 6 errors, zero skipped. Seven implementation gaps reproduced; one new budget test had an incorrect expected total (60 rather than 70), corrected without changing the existing arithmetic. Native-shaped bundle conservation and 617 earlier tests passed. GREEN: corrected candidate [Actions 47681758790](https://github.com/Myrakielmp4/RP-AICE/actions/runs/47681758790) passed all 626 tests, zero skipped; integrity passed for all 37 kits. The publication commit records these results. No native Errata import, actual branching, librarian execution, model run or free-entitlement certification.
 
 # V 0.22.4.2026.12.02 — Character revision conservation
 
