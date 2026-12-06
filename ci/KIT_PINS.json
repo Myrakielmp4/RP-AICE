@@ -15,9 +15,9 @@
     "manifest_sha256": "890bb3f310ee01d634833d2e5ea991064b3bd61eabad45e3543bee9675c42aa8"
   },
   "AIRAICE": {
-    "version": "V 0.22.5.2026.12.02",
+    "version": "V 0.23.0.2026.12.06",
     "members": 130,
-    "manifest_sha256": "6d9df28936b0bf414a04dcf3ceefe3eede16604b3671f97684a0cf30506a755c"
+    "manifest_sha256": "ec97f688c7e7a74666cf8378a49aa15985cebcdad58816c4eda1500393299415"
   },
   "ANAICE": {
     "version": "V 0.21.5.2026.12.02",

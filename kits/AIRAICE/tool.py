@@ -1,7 +1,7 @@
 import argparse,json,sys
 from pathlib import Path
 from trace_audit import audit_trace,compare_traces,read_long_trace,read_long_comparison
-from native import strict_load,validate,create
+from native import strict_load,validate,create,plan_persona,audit_import_card
 from review_metrics import scorecard
 from evidence_review import checklist,evidence_review
 from canon_review import review_canon
@@ -11,7 +11,7 @@ PLATFORM_REVIEW=['Review persona prompt compilation, macro expansion and import 
 def run():
  p=argparse.ArgumentParser(description=PLATFORM+' offline authoring; not a native runtime')
  s=p.add_subparsers(dest='cmd',required=True);s.add_parser('version');s.add_parser('review-checklist').add_argument('kind')
- for name in ('trace-audit','trace-compare','trace-long','trace-long-compare','audit','build','scorecard','compare','canon-review','evidence-review'):
+ for name in ('trace-audit','trace-compare','trace-long','trace-long-compare','audit','build','scorecard','compare','canon-review','evidence-review','plan-persona'):
   q=s.add_parser(name);q.add_argument('input',type=Path);q.add_argument('--output',type=Path)
   if name=='compare':q.add_argument('other',type=Path)
  a=p.parse_args()
@@ -30,9 +30,11 @@ def run():
    elif a.cmd=='canon-review':r=review_canon(data)
    elif a.cmd=='evidence-review':r=evidence_review(**data)
    elif a.cmd=='build':r=create(data)
+   elif a.cmd=='plan-persona':r=plan_persona(data)
    elif a.cmd=='audit':
     c=validate(data);d=c['data'];fields={k:len(v) for k,v in d.items() if isinstance(v,str)}
     r={'valid':True,'platform':PLATFORM,'native_verified':False,'scope':'bounded text-only V2 structure; no semantic score','characters':fields,'openings':1+len(d['alternate_greetings']),'estimated_core_tokens':(sum(fields[k] for k in ('description','personality','scenario','system_prompt','post_history_instructions','mes_example'))+3)//4,'platform_review':PLATFORM_REVIEW,'review_required':['canon and agency','prompt placement and macro binding','publication and warnings','runtime context and import']}
+    r['import_inventory']=audit_import_card(c)
    elif a.cmd=='compare':
     x=validate(data)['data'];y=validate(strict_load(a.other.read_text(encoding='utf-8-sig')))['data'];r={'same':x==y,'changed_fields':sorted(k for k in x if x[k]!=y[k]),'native_verified':False}
    else:r=scorecard(**data)

@@ -1,4 +1,4 @@
-# AIRAICE V 0.22.5.2026.12.02 — AI Revival
+# AIRAICE V 0.23.0.2026.12.06 — AI Revival
 
 **Final package completeness:** derive an independent checklist from the request, original and native route; compare all required fields, variants, links and assets against the actual delivered files or inline fields. Read back the final ZIP/folder and reviewed bytes where available; missing or unresolved items prevent complete delivery claims. See `skills/INFORMATION_CONSERVATION.md`. Manual equivalent if tools unavailable. No native QA annex.
 
@@ -102,3 +102,7 @@ For mechanics design, correction and regression, apply `skills/MECHANICS_LIFECYC
 
 ## Universe and roster maintenance
 For multi-content creation, correction, consolidation or maintenance, apply `skills/UNIVERSE_MAINTENANCE.md` with the existing source-bound graph, revision, context and mechanics skills. The optional `universe_maintenance.py` compares supplied inventories and reports transitive impacts, scoped fact and duplicate candidates, and affected profiles. It never rewrites or merges resources. Inventory original portable cards, compiled persona projections, greetings and public Hub metadata separately. Keep essential shared facts in supported persona text; imported lorebooks are not supported by the inherited route. Maintain authoring-side source and synchronized persona projections, not a fictional native book binding. Check actual compilation, truncation and free context before delivery. Recheck native formats, current free-only/guidelines and behavior before delivery.
+
+## Direct persona and free-context review — V 0.23.0.2026.12.06
+
+The current import guide distinguishes 140000 stored compiled characters from the first 4000 sent on Free. Optional `plan-persona` reviews explicit direct editor fields, named critical spans and independent greetings without truncation; card audit separately inventories source compilation fields and macro/placement risks. Legacy bounded V2 transport checks remain unchanged. See `skills/CONTENT_AUTHORING.md` and `references/FREE_PLAN_EVIDENCE.md`. No native compilation or current account-fit guarantee.

@@ -17,3 +17,8 @@ Listing description: A quiet maritime roleplay about evidence, choices and conve
 Tags: harbor, mystery, sliceoflife. No required lore, paid model or saved memory. Compiled preview/context not supplied; count actual expanded prompt before release. Portrait: illustrated adult clerk, brass-lit station.
 
 Review using existing scorecard: compare actual fields and source baseline, check actor knowledge, unchanged initial state, player agency and optional-resource absence. Record unknown free budget, rights, rendering and native behavior separately. Manual draft, not import or observed native behavior.
+
+
+## Direct persona review of the existing Mara example
+
+Use the complete System message, name and both separate greetings above as actual editor fields. The reviewer may annotate essential_spans with exact supplied substrings such as {"agency":"never dictate the visitor's actions, dialogue or feelings.","authorization":"not departure authorization.","initial_state":"Ferry moored at start."}. These are review labels, not additional narrative instructions. Count the whole authored message and verify all these spans in the 4000-unit conservative reference; check actual Studio transmission separately. If a future revision puts the agency rule after a 4000-character prefix, preserve the entire source, report the missing active constraint, and produce a separately reviewed shorter version that retains every unique fact. Never truncate the original or rely on a premium feature or an unimported lorebook. Keep listing copy and private notes separate; verify actual Hub disclosure and rights. No native observation is asserted.

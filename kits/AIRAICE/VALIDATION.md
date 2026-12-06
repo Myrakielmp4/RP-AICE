@@ -1,3 +1,7 @@
+# V 0.23.0.2026.12.06 — Direct persona and free-context window review
+
+- RED: [Actions 47695081321](https://github.com/Myrakielmp4/RP-AICE/actions/runs/47695081321): 595 discovered, 1 failure, 7 errors, zero skipped; eight new gaps reproduced, compatibility control and 586 prior tests passed. Corrected candidate requires full AIRAICE regression before publication. Official indexed import guide crawled today, Persona Hub and FAQ checked 2026-12-06; direct access to plan and changelog pages failed. No native Persona Studio, card import, actual rendered context, provider/tokenizer, model or account entitlement test.
+
 # V 0.22.5.2026.12.02 — Character revision conservation
 
 - Four added tests (three initial failing assertions); 46 focused tests passed. Corrected stale alternate greeting limit instructions. Full local unittest discovery passed 586 tests. Current official import-guide search excerpts reviewed 2026-12-02; full page retrieval unavailable. No native import, cross-LLM or current full-policy/free-entitlement validation. Existing formats, scoring and resources preserved.

@@ -1,3 +1,7 @@
+# V 0.23.0.2026.12.06 — Direct persona and free-context window review
+
+- Correct current documented storage versus free-transmission limits: 140000 stored compiled characters, first 4000 sent on Free, separately from greeting limits and model/token budget. Add optional direct Persona Studio field review without requiring a Tavern card. Preserve the entire supplied prompt and independent openings, check explicit essential spans against a conservative UTF-16 reference prefix, identify absent/out-of-window spans, flag oversized storage/greetings and private-marker fields without truncation. Add source compilation inventory to the existing card audit, distinguishing macro removal, default instruction, relocated post-history text, provenance and unknown actual preview. Retain the shared conservative V2 transport check unchanged. Nine synthetic regression cases; no native compiler, publishing, memory mutation or paid dependency.
+
 # V 0.22.5.2026.12.02 — Character revision conservation
 
 - Preserve populated name, opening and character core in same-format revisions; allow redistribution and incomplete drafts. Preserve opaque extensions and books. Align the authoring guide with the existing ten-alternate-greeting limit in the V2 checker.
