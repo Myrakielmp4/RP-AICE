@@ -1,3 +1,7 @@
+# V 0.23.0.2026.12.06 — Retrieval scope, creator presets and disclosure review
+
+- Keep inactive oversized lore in the source, with a review finding rather than an active delivery blocker. Separate original exact body and opening duplicates from normalized-only matches. Inventory original stored/enabled/disabled bodies by book and candidate/untriggered/oversize/selected bodies by turn without guessing a winner. Compare dormant entry fields, book settings, metadata and source order independently of candidate equivalence. Expand private-text checks to the actual combined editor fields, enabled lore titles/entry names/keywords and a separately supplied creator-recommended preset. Keep user preset, persona and Memory Box private and distinct; no automatic publication or native format invented. Nine new regression cases; matching, candidate arbitration and budget arithmetic unchanged.
+
 # V 0.22.4.2026.12.01 — Character editor conservation
 
 Prevent silent selection between distinct dialogue examples, recover blank character names from titles, and include the actual editor name in private-text checks. No schema, native-limit or scoring change.

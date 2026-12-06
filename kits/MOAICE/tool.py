@@ -10,7 +10,7 @@ from moescape_engine import audit_character,audit_lore,audit_bundle,simulate,con
 EXTRA={'audit-character':audit_character,'audit-lore':audit_lore,'audit-bundle':audit_bundle,'simulate':simulate,'context-budget':context_budget,'plan-editor-bundle':plan_editor_bundle,'group-plan':group_plan,'compare-retrieval':compare_retrieval,'audit-preset':audit_preset}
 TARGET='moescape'
 PLATFORM='Moescape'
-VERSION='0.22.4.2026.12.01'
+VERSION='0.23.0.2026.12.06'
 def own(d):
  d=validate_draft(d)
  if d['target']!=TARGET:raise ValueError('Wrong platform; use Bridge for conversions')

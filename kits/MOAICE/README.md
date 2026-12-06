@@ -1,4 +1,4 @@
-# MOAICE V 0.22.4.2026.12.01 — Moescape
+# MOAICE V 0.23.0.2026.12.06 — Moescape
 
 **Final package completeness:** derive an independent checklist from the request, original and native route; compare all required fields, variants, links and assets against the actual delivered files or inline fields. Read back the final ZIP/folder and reviewed bytes where available; missing or unresolved items prevent complete delivery claims. See `skills/INFORMATION_CONSERVATION.md`. Manual equivalent if tools unavailable. No native QA annex.
 
@@ -101,3 +101,7 @@ For mechanics design, correction and regression, apply `skills/MECHANICS_LIFECYC
 
 ## Universe and roster maintenance
 For multi-content creation, correction, consolidation or maintenance, apply `skills/UNIVERSE_MAINTENANCE.md` with the existing source-bound graph, revision, context and mechanics skills. The optional `universe_maintenance.py` compares supplied inventories and reports transitive impacts, scoped fact and duplicate candidates, and affected profiles. It never rewrites or merges resources. Inventory character, lorebooks, preset and persona projections by owner and explicit association. Keep Memory Box and individual chat histories private and separate from authoritative shared canon; never promote private memory into public lore. Review retrieval competition and each consumer independently; verify actual free backend and activation. Recheck native formats, current free-only/guidelines and behavior before delivery.
+
+## Retrieval scope and creator presets — V 0.23.0.2026.12.06
+
+The existing diagnostics distinguish stored/enabled/disabled and locally candidate bodies, compare dormant source changes, and support a separate recommended_preset in the manual editor plan. Expanded disclosure checks include combined fields and lore metadata. No native schema or arbitration inferred; keep private chat settings outside public deliverables. See `references/RETRIEVAL_MODEL.md` and `skills/CONTEXT_OPTIMIZATION.md`.

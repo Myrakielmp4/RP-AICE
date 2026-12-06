@@ -1,6 +1,7 @@
 """Moescape-specific local diagnostics. No native runtime, network or execution."""
 import re, unicodedata
 from collections import defaultdict
+from copy import deepcopy
 from native import validate_draft
 
 LIMIT=4096
@@ -65,14 +66,27 @@ def pattern(k):
 def finding(code,severity,detail,**kwargs):return dict(code=code,severity=severity,detail=detail,**kwargs)
 def report(fs,**kw):return dict(native_verified=False,blocking=any(f['severity']=='blocker' for f in fs),findings=fs,**kw)
 
+def body_volume(values):
+ rows=list(values)
+ return {'entries':len(rows),'body_chars':sum(len(v) for v in rows),'body_utf8_bytes':sum(len(v.encode('utf-8')) for v in rows)}
+
+def lore_inventory(bs):
+ stored=[];enabled=[];disabled=[];per_book={}
+ for b in bs:
+  rows=[e['content'] for e in b['draft']['sections']['entries']]
+  stored.extend(rows)
+  (enabled if b['enabled'] else disabled).extend(rows)
+  per_book[b['id']]={'stored':body_volume(rows),'enabled':b['enabled'],'scan_depth':b['scan_depth'],'visibility':b['visibility']}
+ return {'stored':body_volume(stored),'enabled':body_volume(enabled),'disabled':body_volume(disabled),'per_book':per_book,'scope':'Original source body sizes, not native prompt costs'}
+
 def audit_lore(bs):
- bs=books(bs);fs=[];keys=defaultdict(set);bodies=defaultdict(list);names=defaultdict(list);sizes={}
+ bs=books(bs);fs=[];keys=defaultdict(set);bodies=defaultdict(list);normalized=defaultdict(list);names=defaultdict(list);sizes={}
  for b in bs:
   for i,e in enumerate(b['draft']['sections']['entries']):
    id=f"{b['id']}:{i}";size=utf16(e['content']);sizes[id]={'codepoints':len(e['content']),'utf16':size}
-   if size>LIMIT:fs.append(finding('entry-fit','blocker','Full entry exceeds conservative retrieval capacity; split only after reviewing meaning',entry=id))
+   if size>LIMIT:fs.append(finding('entry-fit','blocker' if b['enabled'] else 'moderate','Full entry exceeds conservative retrieval capacity; disabled source is not active, review before enabling; never split without reviewing meaning',entry=id))
    if not b['enabled']:continue
-   bodies[body(e['content'])].append(id);names[body(e['name'])].append(id)
+   bodies[e['content']].append(id);normalized[body(e['content'])].append((id,e['content']));names[body(e['name'])].append(id)
    for k in e['keywords']:
     try:keyword(k)
     except ValueError as ex:fs.append(finding('unsupported-key','blocker',str(ex),entry=id,keyword=k));continue
@@ -80,10 +94,12 @@ def audit_lore(bs):
     if id in keys[nk]:fs.append(finding('equivalent-key','minor','Equivalent keys in local model',entry=id,keyword=k))
     keys[nk].add(id)
     if len(nk)<3:fs.append(finding('broad-key','minor','Short key may trigger too often; test actual conversations',entry=id,keyword=k))
- for mapping,code,detail in [(keys,'shared-key','Competing entries may match one key; no native ranking assumed'),(bodies,'duplicate-content','Equivalent normalized lore content'),(names,'duplicate-name','Repeated entry labels; inspect distinct identities')]:
+ for mapping,code,detail in [(keys,'shared-key','Competing entries may match one key; no native ranking assumed'),(bodies,'duplicate-content','Exact original lore body'),(names,'duplicate-name','Repeated entry labels; inspect distinct identities')]:
   for k,ids in mapping.items():
    if len(ids)>1:fs.append(finding(code,'moderate',detail,entries=sorted(ids),**({'keyword':k} if code=='shared-key' else {})))
- return report(fs,book_count=len(bs),entry_sizes=sizes,semantic_review_required=True)
+ for rows in normalized.values():
+  if len({v for _,v in rows})>1:fs.append(finding('normalized-content-match','minor','Distinct original bodies match after normalization; review meaning and intended scope',entries=sorted(i for i,_ in rows)))
+ return report(fs,book_count=len(bs),entry_sizes=sizes,context_inventory=lore_inventory(bs),semantic_review_required=True)
 
 def simulate(req):
  fields(req,('lorebooks','messages'),('character_name','user_name','expected'))
@@ -123,13 +139,15 @@ def simulate(req):
   elif len(candidates)>1:status='ambiguous'
   elif sizes[candidates[0]]>LIMIT:status='oversize_or_uncertain'
   else:status='single_candidate';selected=candidates[0]
-  turns.append(dict(at=at,candidates=candidates,evidence=dict(evidence),selected=selected,selection=status,max_injected_entries=1,oversize_candidates=[i for i in candidates if sizes[i]>LIMIT]))
+  candidate_ids=set(candidates)
+  volume={'candidates':body_volume(entries[i]['content'] for i in candidates),'untriggered':body_volume(e['content'] for i,e in entries.items() if i not in candidate_ids),'selected':body_volume([entries[selected]['content']]) if selected is not None else body_volume([]) if status=='none' else None,'oversize_candidates':body_volume(entries[i]['content'] for i in candidates if sizes[i]>LIMIT)}
+  turns.append(dict(context_volume=volume,at=at,candidates=candidates,evidence=dict(evidence),selected=selected,selection=status,max_injected_entries=1,oversize_candidates=[i for i in candidates if sizes[i]>LIMIT]))
  checks=[]
  for c in array(req.get('expected',[]),1000):
   fields(c,('at','candidates'));at=integer(c['at'],0,len(ms)-1);want=array(c['candidates'])
   if any(not isinstance(i,str) or i not in entries for i in want) or len(set(want))!=len(want):raise ValueError('Expected unique enabled candidate IDs')
   actual=turns[at]['candidates'];checks.append(dict(at=at,expected=sorted(want),actual=actual,passed=sorted(want)==actual))
- return dict(native_verified=False,model='moescape-single-entry-local/v1',assumptions=ASSUMPTIONS,turns=turns,checks=checks,passed=all(c['passed'] for c in checks) if checks else None)
+ return dict(native_verified=False,context_inventory=lore_inventory(bs),model='moescape-single-entry-local/v1',assumptions=ASSUMPTIONS,turns=turns,checks=checks,passed=all(c['passed'] for c in checks) if checks else None)
 
 def context_budget(req):
  fields(req,('context_tokens','output_reserve','overhead_tokens','fixed_tokens','history_tokens','candidate_lore_tokens'))
@@ -149,11 +167,12 @@ def editor_name(s):
  return name if name.strip() else s['title']
 
 def audit_character(d):
- s=own(d,'character')['sections'];fs=[];seen={}
+ s=own(d,'character')['sections'];fs=[];seen={};normalized_seen={}
  for i,t in enumerate(s['openings']):
   n=body(t)
-  if n in seen:fs.append(finding('duplicate-opening','moderate','Repeated alternative opening',openings=[seen[n],i]))
-  seen[n]=i
+  if t in seen:fs.append(finding('duplicate-opening','moderate','Exact repeated alternative opening',openings=[seen[t],i]))
+  elif n in normalized_seen:fs.append(finding('normalized-opening-match','minor','Distinct alternative opening matches after normalization',openings=[normalized_seen[n],i]))
+  seen.setdefault(t,i);normalized_seen.setdefault(n,i)
   if re.search(r'(?:\byou|\{\{user\}\})\s+(?:decide|feel|think|say|walk|nod|agree|accept|choose|realize|want|decided|felt|thought|said|walked|nodded|chose)\b',t,re.I):fs.append(finding('agency-review','minor','Possible player attribution; inspect quotation and context',opening=i))
  legacy=d['review_only'].get('mes_example',''); current='\n'.join(s.get('examples',[]))
  if legacy.strip() and current.strip() and legacy!=current:
@@ -163,25 +182,46 @@ def audit_character(d):
  if not s.get('personality','').strip():fs.append(finding('motives-review','minor','Review motives, behavior and voice in description'))
  return report(fs,semantic_review_required=True,opening_count=len(s['openings']),checks_required=['canon','motives','voice','agency','scene progression','privacy','native context behavior'])
 
+def character_fields(d,index):
+ s=d['sections'];r=d['review_only']
+ return {'name':editor_name(s),'personality':'\n\n'.join(s[k] for k in ('description','personality') if s.get(k)),'scenario':s.get('premise',''),'first_message':s['openings'][index],'example_dialogue':r['mes_example'] if r.get('mes_example','').strip() else '\n'.join(s.get('examples',[])),'public_description':s.get('publication','')}
+
+def text_leaves(value,path):
+ if isinstance(value,str):
+  yield path,value
+ elif isinstance(value,list):
+  for i,v in enumerate(value):yield from text_leaves(v,path+'/'+str(i))
+ elif isinstance(value,dict):
+  for k,v in value.items():yield from text_leaves(v,path+'/'+k)
+
 def audit_bundle(req):
- fields(req,('character','lorebooks','selected_opening','visibility'),('persona','memory_box','preset'))
+ fields(req,('character','lorebooks','selected_opening','visibility'),('persona','memory_box','preset','recommended_preset'))
  d=own(req['character'],'character');s=d['sections'];bs=books(req['lorebooks']);index=integer(req['selected_opening'],0,len(s['openings'])-1);visibility=req['visibility']
  if visibility not in ('private','public','unknown'):raise ValueError('Unknown visibility')
  if 'persona' in req:own(req['persona'],'persona')
  if 'preset' in req:own(req['preset'],'preset')
+ if 'recommended_preset' in req:own(req['recommended_preset'],'preset')
  if 'memory_box' in req:text(req['memory_box'])
- fs=audit_character(d)['findings']+audit_lore(bs)['findings'];fixed={body(s[k]) for k in ('description','personality','premise','instructions') if s.get(k,'').strip()}
+ fs=audit_character(d)['findings']+audit_lore(bs)['findings'];fixed={s[k] for k in ('description','personality','premise','instructions') if s.get(k,'').strip()};normalized_fixed={body(v) for v in fixed}
  for b in bs:
   if b['enabled'] and visibility!='private' and b['visibility']!='public':fs.append(finding('private-lore-review','blocker','Sharing private or unclassified attachment requires explicit visibility review',book=b['id']))
   if b['enabled']:
    for i,e in enumerate(b['draft']['sections']['entries']):
-    if body(e['content']) in fixed:fs.append(finding('core-lore-duplicate','moderate','Exact normalized core/lore duplication',entry=f"{b['id']}:{i}"))
+    if e['content'] in fixed:fs.append(finding('core-lore-duplicate','moderate','Exact original core/lore body match, not proof of duplicate injection',entry=f"{b['id']}:{i}"))
+    elif body(e['content']) in normalized_fixed:fs.append(finding('core-lore-normalized-match','minor','Distinct normalized core/lore match; review meaning',entry=f"{b['id']}:{i}"))
  # Detect exact private text copied into a public field; not a semantic privacy proof.
  private=[req.get('memory_box',''),d['review_only'].get('creator_notes','')]
  if 'persona' in req:private.append(req['persona']['sections']['description'])
  surfaces=[('publication',s.get('publication','')),('character/name',editor_name(s))]+[(f'character/{k}',s.get(k,'')) for k in ('description','personality','premise','instructions')]+[(f"{b['id']}:{i}",e['content']) for b in bs for i,e in enumerate(b['draft']['sections']['entries']) if b['enabled']]
  surfaces.extend((f'character/{k}/{i}',v) for k in ('openings','examples') for i,v in enumerate(s.get(k,[])))
  surfaces.append(('character/mes_example',d['review_only'].get('mes_example','')))
+ surfaces.extend(text_leaves(character_fields(d,index),'editor'))
+ for b in bs:
+  if b['enabled']:
+   ls=b['draft']['sections'];surfaces.append((b['id']+'/title',ls['title']))
+   for i,e in enumerate(ls['entries']):
+    surfaces.extend(text_leaves({'name':e['name'],'keywords':e['keywords']},f"{b['id']}:{i}"))
+ if 'recommended_preset' in req:surfaces.extend(text_leaves(req['recommended_preset']['sections'],'recommended_preset'))
  for t in private:
   if len(body(t))>=8:
    for loc,value in surfaces:
@@ -191,9 +231,9 @@ def audit_bundle(req):
 def plan_editor_bundle(req):
  audit=audit_bundle(req)
  if audit['blocking']:raise ValueError('Blocking findings; run audit-bundle first')
- d=req['character'];s=d['sections'];i=req['selected_opening'];r=d['review_only'];mapped={'name':editor_name(s),'personality':'\n\n'.join(s[k] for k in ('description','personality') if s.get(k)),'scenario':s.get('premise',''),'first_message':s['openings'][i],'example_dialogue':r['mes_example'] if r.get('mes_example','').strip() else '\n'.join(s.get('examples',[])),'public_description':s.get('publication','')}
+ d=req['character'];s=d['sections'];i=req['selected_opening'];r=d['review_only'];mapped=character_fields(d,i)
  private={k:req[k] for k in ('persona','memory_box','preset') if k in req}
- return dict(native_verified=False,format='moescape-manual-editor-plan/v1',character_fields=mapped,visibility=req['visibility'],unselected_openings=[{'index':j,'text':t} for j,t in enumerate(s['openings']) if j!=i],lorebook_settings=req['lorebooks'],private_chat_settings=private,review_only=r,unmapped_sections={k:v for k,v in s.items() if k not in ('title','character_name','description','personality','premise','openings','examples','publication')},source_character=d,findings=audit['findings'],review_required=['Check field mapping and permissions in current editor','Choose whether to use private instructions or preset system prompt; never publish them automatically','Confirm lore and model behavior in fresh chat'])
+ return dict(native_verified=False,format='moescape-manual-editor-plan/v1',character_fields=mapped,visibility=req['visibility'],unselected_openings=[{'index':j,'text':t} for j,t in enumerate(s['openings']) if j!=i],lorebook_settings=req['lorebooks'],private_chat_settings=deepcopy(private),recommended_preset=deepcopy(req.get('recommended_preset')),review_only=r,unmapped_sections={k:v for k,v in s.items() if k not in ('title','character_name','description','personality','premise','openings','examples','publication')},source_character=d,findings=audit['findings'],review_required=['Check field mapping and permissions in current editor','Choose whether to use private instructions or preset system prompt; never publish them automatically. Review separately supplied creator recommendation, including unmapped settings and review-only metadata','Confirm lore and model behavior in fresh chat'])
 
 def group_plan(req):
  fields(req,('characters','main_index'),('messages',));cs=array(req['characters'],3)
@@ -214,7 +254,13 @@ def compare_retrieval(req):
   if added or removed or old['selection']!=new['selection'] or old['oversize_candidates']!=new['oversize_candidates']:changes.append(dict(at=old['at'],added=added,removed=removed,before_selection=old['selection'],after_selection=new['selection'],before_oversize=old['oversize_candidates'],after_oversize=new['oversize_candidates']))
  def indexed(req):return {f"{b['id']}:{i}":e for b in req['lorebooks'] for i,e in enumerate(b['draft']['sections']['entries'])}
  ia,ib=indexed(a),indexed(b);common=ia.keys() & ib.keys()
- return dict(native_verified=False,passed=not changes and x['passed'] is not False and y['passed'] is not False,changes=changes,content_changed=sorted(i for i in common if ia[i]['content']!=ib[i]['content']),name_changed=sorted(i for i in common if ia[i]['name']!=ib[i]['name']),entry_ids_added=sorted(ib.keys()-ia.keys()),entry_ids_removed=sorted(ia.keys()-ib.keys()),before_checks=x['checks'],after_checks=y['checks'],scope='Candidate and full-entry fit regression only; stable book IDs and entry indices required. Does not compare meaning or native ranking.')
+ ba={row['id']:row for row in a['lorebooks']};bb={row['id']:row for row in b['lorebooks']}
+ def meta(row):
+  return {**{k:row[k] for k in ('scan_depth','enabled','visibility')},'sections':{k:v for k,v in row['draft']['sections'].items() if k!='entries'},'review_only':row['draft']['review_only']}
+ def changed_fields(x,y):return sorted(k for k in x.keys()|y.keys() if k not in x or k not in y or x[k]!=y[k])
+ entry_changes={i:changed_fields(ia[i],ib[i]) for i in sorted(common) if ia[i]!=ib[i]}
+ book_changes={i:changed_fields(meta(ba[i]),meta(bb[i])) for i in sorted(ba.keys()&bb.keys()) if meta(ba[i])!=meta(bb[i])}
+ return dict(native_verified=False,passed=not changes and x['passed'] is not False and y['passed'] is not False,changes=changes,entry_fields_changed=entry_changes,book_fields_changed=book_changes,book_ids_added=sorted(bb.keys()-ba.keys()),book_ids_removed=sorted(ba.keys()-bb.keys()),book_order_changed=list(ba)!=list(bb),content_changed=sorted(i for i in common if ia[i]['content']!=ib[i]['content']),name_changed=sorted(i for i in common if ia[i]['name']!=ib[i]['name']),entry_ids_added=sorted(ib.keys()-ia.keys()),entry_ids_removed=sorted(ia.keys()-ib.keys()),before_checks=x['checks'],after_checks=y['checks'],scope='Candidate and full-entry fit regression only; stable book IDs and entry indices required. Does not compare meaning or native ranking.')
 
 def audit_preset(req):
  import math
