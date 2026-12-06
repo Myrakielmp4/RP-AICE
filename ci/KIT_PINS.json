@@ -122,7 +122,7 @@
   "RISAICE": {
     "version": "V 0.24.0.2026.12.06",
     "members": 144,
-    "manifest_sha256": "742ef6621b020c8488a8ec7a446a86d42a729682c13a6a469eb39aee307a8593"
+    "manifest_sha256": "7bb083d32a0c8d3f1d52fe5714b12d28475fd2e33d60b3c666bc4f760b50c7c0"
   },
   "RP-AICE-Bridge": {
     "version": "V 0.58.0.2026.12.06",
