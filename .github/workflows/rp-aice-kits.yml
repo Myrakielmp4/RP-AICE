@@ -12,6 +12,10 @@ on:
         description: Run every specialist's local regression tests
         type: boolean
         default: false
+      kits:
+        description: Comma-separated kit names for targeted regression (optional)
+        type: string
+        default: ''
 
 permissions:
   contents: read
@@ -38,7 +42,7 @@ jobs:
       - run: python3 -m unittest discover -s ci -v
       - run: python3 ci/run_kits.py --integrity-only
   regression:
-    if: (github.event_name == 'workflow_dispatch' && inputs.full_regression) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[full-regression]'))
+    if: (github.event_name == 'workflow_dispatch' && (inputs.full_regression || inputs.kits != '')) || (github.event_name == 'push' && (contains(github.event.head_commit.message, '[full-regression]') || contains(github.event.head_commit.message, '[regression:')))
     needs: integrity
     runs-on: ubuntu-latest
     timeout-minutes: 60
@@ -57,4 +61,43 @@ jobs:
           git fetch --no-tags --depth=1 origin "$GITHUB_SHA"
           git checkout --detach FETCH_HEAD
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-      - run: python3 ci/run_kits.py --workers 2 --timeout 180
+      - name: Run selected regression tests
+        env:
+          REQUESTED_KITS: ${{ inputs.kits }}
+          FULL_REGRESSION: ${{ inputs.full_regression }}
+          HEAD_MESSAGE: ${{ github.event.head_commit.message }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          selection="$REQUESTED_KITS"
+          if [[ "$GITHUB_EVENT_NAME" == push && "$HEAD_MESSAGE" != *"[full-regression]"* ]]; then
+            pattern='\[regression:([A-Za-z0-9,-]+)\]'
+            [[ "$HEAD_MESSAGE" =~ $pattern ]] || exit 1
+            selection="${BASH_REMATCH[1]}"
+          fi
+          if [[ "$FULL_REGRESSION" == true ]]; then selection=""; fi
+          args=()
+          if [[ -n "$selection" ]]; then
+            [[ "$selection" =~ ^[A-Za-z0-9-]+(,[A-Za-z0-9-]+)*$ ]] || exit 1
+            IFS=, read -ra names <<< "$selection"
+            for name in "${names[@]}"; do args+=(--only "$name"); done
+          fi
+          python3 ci/run_kits.py --workers 2 --timeout 180 "${args[@]}"
+      - name: Show diagnostic logs for unsuccessful kits
+        if: failure()
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          report = Path("kit-report")
+          summary = report / "results.json"
+          if summary.is_file():
+              for row in json.loads(summary.read_text(encoding="utf-8")):
+                  if row["status"] != "passed":
+                      print(f"--- {row['kit']}: {row['status']} ---")
+                      log = report / (row["kit"] + ".log")
+                      if log.is_file():
+                          print("\n".join(log.read_text(encoding="utf-8").splitlines()[-120:]))
+                      else:
+                          print(row.get("detail", "No test log produced"))
+          PY
