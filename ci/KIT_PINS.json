@@ -157,7 +157,7 @@
   "TMAICE": {
     "version": "V 0.25.0.2026.12.06",
     "members": 144,
-    "manifest_sha256": "b8c441aea4b9dd51db4f652c24f583ac9e3ecee6c9ddc51133387624fab2eba4"
+    "manifest_sha256": "d1b00e0eceb5cece668f301098b74fcd072d10f20668ae1a88357823038a31c9"
   },
   "TSAICE": {
     "version": "V 0.23.5.2026.12.02",
