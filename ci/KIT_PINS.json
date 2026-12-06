@@ -140,9 +140,9 @@
     "manifest_sha256": "e07180c77f42223cfd719fc526e3712eeb6dcd32797f16c0eb24a687716e1dcc"
   },
   "SPAICE": {
-    "version": "V 0.77.5.2026.12.01",
+    "version": "V 0.77.6.2026.12.06",
     "members": 430,
-    "manifest_sha256": "3df675d95cd6d630e7362d1b29d26342c3d51f84bdb0f769f237a6e701bd2f0b"
+    "manifest_sha256": "ec61dd6ea7a7c91e26f30476a6d89ea968dbd0e3904098019b86e9aed46ec1cc"
   },
   "STAICE": {
     "version": "V 0.42.5.2026.12.01",
