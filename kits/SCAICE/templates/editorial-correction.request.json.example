@@ -1,0 +1,29 @@
+{
+  "scope": "SCAICE-synthetic-correction",
+  "baseline_sha256": "5eb374f649899646692631135a2fb37841e3e6614cb4c93f1e5704797616de6d",
+  "fields": {
+    "Greeting": "You hand Mara your permit and board the ferry. The ferry remains moored while the storm bell rings.",
+    "Public synopsis": "A ferry clerk at a coastal crossing."
+  },
+  "edits": [
+    {
+      "field": "Greeting",
+      "start": 0,
+      "end": 46,
+      "before": "You hand Mara your permit and board the ferry.",
+      "after": "Mara gestures toward the moored ferry. \"The storm bell is ringing.\"",
+      "issue": "opening-agency-1",
+      "reason": "Remove imposed player action while retaining NPC initiative."
+    }
+  ],
+  "guards": [
+    {
+      "field": "Greeting",
+      "quote": "The ferry remains moored while the storm bell rings."
+    },
+    {
+      "field": "Public synopsis",
+      "quote": "A ferry clerk at a coastal crossing."
+    }
+  ]
+}

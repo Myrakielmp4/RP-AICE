@@ -1,0 +1,121 @@
+{
+  "resources": {
+    "primary": {
+      "kind": "scenario",
+      "world": "greywater-synthetic",
+      "branch": "main",
+      "fields": {
+        "Room scene": "Inspector Bram is absent."
+      },
+      "sha256": "d73c59235668dafa8644137d55b81760af162f13310d815ef7c022d7bb97c80c",
+      "requires": [],
+      "tokens": null,
+      "tokenizer": null
+    },
+    "candidate": {
+      "kind": "opening",
+      "world": "greywater-synthetic",
+      "branch": "main",
+      "fields": {
+        "Edda greeting": "Inspector Bram is present."
+      },
+      "sha256": "0e4defb9aefba16f96efa3fa57d42e30889a3b9da3cfc2e3d9f154a5446bd7c0",
+      "requires": [],
+      "tokens": null,
+      "tokenizer": null
+    },
+    "alternate": {
+      "kind": "opening",
+      "world": "greywater-synthetic",
+      "branch": "alternate",
+      "fields": {
+        "Edda greeting": "Inspector Bram is present."
+      },
+      "sha256": "0e4defb9aefba16f96efa3fa57d42e30889a3b9da3cfc2e3d9f154a5446bd7c0",
+      "requires": [],
+      "tokens": null,
+      "tokenizer": null
+    }
+  },
+  "claims": [
+    {
+      "id": "established",
+      "resource": "primary",
+      "field": "Room scene",
+      "quote": "Inspector Bram is absent.",
+      "subject": "Bram",
+      "property": "presence",
+      "epoch": "arrival",
+      "value": "absent",
+      "status": "fact",
+      "role": "primary"
+    },
+    {
+      "id": "projection",
+      "resource": "candidate",
+      "field": "Edda greeting",
+      "quote": "Inspector Bram is present.",
+      "subject": "Bram",
+      "property": "presence",
+      "epoch": "arrival",
+      "value": "present",
+      "status": "fact",
+      "role": "projection"
+    },
+    {
+      "id": "alternate-fact",
+      "resource": "alternate",
+      "field": "Edda greeting",
+      "quote": "Inspector Bram is present.",
+      "subject": "Bram",
+      "property": "presence",
+      "epoch": "arrival",
+      "value": "present",
+      "status": "fact",
+      "role": "primary"
+    }
+  ],
+  "profiles": [
+    {
+      "id": "base",
+      "active": [
+        "primary"
+      ],
+      "active_claims": [
+        "established"
+      ],
+      "complete": false,
+      "tokenizer": null,
+      "limit": null,
+      "overhead": null
+    },
+    {
+      "id": "explicit-review-overlap",
+      "active": [
+        "primary",
+        "candidate"
+      ],
+      "active_claims": [
+        "established",
+        "projection"
+      ],
+      "complete": false,
+      "tokenizer": null,
+      "limit": null,
+      "overhead": null
+    },
+    {
+      "id": "independent-alternate",
+      "active": [
+        "alternate"
+      ],
+      "active_claims": [
+        "alternate-fact"
+      ],
+      "complete": false,
+      "tokenizer": null,
+      "limit": null,
+      "overhead": null
+    }
+  ]
+}

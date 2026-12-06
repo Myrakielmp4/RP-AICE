@@ -1,0 +1,135 @@
+{
+  "cases": [
+    {
+      "request": {
+        "books": [
+          {
+            "id": "iona",
+            "owner": "Iona Vale",
+            "book": {
+              "kind": "memory",
+              "name": "North Sluice reference",
+              "description": "Synthetic character-specific book",
+              "entries": [
+                {
+                  "name": "Inspection procedure",
+                  "entry": "North Sluice: the inspection key allows access to the external seal, not the sealed calibration log. A reading requires an observable gauge.",
+                  "keywords": [
+                    "North Sluice",
+                    "inspection key"
+                  ],
+                  "priority": 20,
+                  "weight": 10,
+                  "enabled": true
+                }
+              ]
+            }
+          }
+        ],
+        "participants": [
+          "Iona Vale",
+          "Rowan"
+        ],
+        "speaker": "Iona Vale",
+        "user": "Player",
+        "history": [
+          "North Sluice"
+        ],
+        "depth": 2,
+        "budget": 100,
+        "costs": {
+          "iona:0": 30
+        }
+      },
+      "expected": [
+        "iona:0"
+      ]
+    },
+    {
+      "request": {
+        "books": [
+          {
+            "id": "iona",
+            "owner": "Iona Vale",
+            "book": {
+              "kind": "memory",
+              "name": "North Sluice reference",
+              "description": "Synthetic character-specific book",
+              "entries": [
+                {
+                  "name": "Inspection procedure",
+                  "entry": "North Sluice: the inspection key allows access to the external seal, not the sealed calibration log. A reading requires an observable gauge.",
+                  "keywords": [
+                    "North Sluice",
+                    "inspection key"
+                  ],
+                  "priority": 20,
+                  "weight": 10,
+                  "enabled": true
+                }
+              ]
+            }
+          }
+        ],
+        "participants": [
+          "Iona Vale",
+          "Rowan"
+        ],
+        "speaker": "Rowan",
+        "user": "Player",
+        "history": [
+          "North Sluice"
+        ],
+        "depth": 2,
+        "budget": 100,
+        "costs": {
+          "iona:0": 30
+        }
+      },
+      "expected": []
+    },
+    {
+      "request": {
+        "books": [
+          {
+            "id": "iona",
+            "owner": "Iona Vale",
+            "book": {
+              "kind": "memory",
+              "name": "North Sluice reference",
+              "description": "Synthetic character-specific book",
+              "entries": [
+                {
+                  "name": "Inspection procedure",
+                  "entry": "North Sluice: the inspection key allows access to the external seal, not the sealed calibration log. A reading requires an observable gauge.",
+                  "keywords": [
+                    "North Sluice",
+                    "inspection key"
+                  ],
+                  "priority": 20,
+                  "weight": 10,
+                  "enabled": true
+                }
+              ]
+            }
+          }
+        ],
+        "participants": [
+          "Iona Vale",
+          "Rowan"
+        ],
+        "speaker": "Iona Vale",
+        "user": "Player",
+        "history": [
+          "A quiet afternoon."
+        ],
+        "depth": 2,
+        "budget": 100,
+        "costs": {
+          "iona:0": 30
+        }
+      },
+      "expected": []
+    }
+  ]
+}

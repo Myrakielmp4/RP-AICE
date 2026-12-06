@@ -1,0 +1,29 @@
+{
+  "scope": "CAGAICE-synthetic-correction",
+  "baseline_sha256": "614e9b28755756517bdfde64b2534a6810361a19f5ed728265fee6238411c7c7",
+  "fields": {
+    "Harbor launcher opening": "You open the sealed chart. Charts are sealed pending inspection.",
+    "Chart Room launcher opening": "Mara opens the chart room."
+  },
+  "edits": [
+    {
+      "field": "Harbor launcher opening",
+      "start": 0,
+      "end": 26,
+      "before": "You open the sealed chart.",
+      "after": "Mara places the public soundings on the counter. \"Can I help with a route?\"",
+      "issue": "opening-agency-1",
+      "reason": "Remove imposed player action while retaining NPC initiative."
+    }
+  ],
+  "guards": [
+    {
+      "field": "Harbor launcher opening",
+      "quote": "Charts are sealed pending inspection."
+    },
+    {
+      "field": "Chart Room launcher opening",
+      "quote": "Mara opens the chart room."
+    }
+  ]
+}

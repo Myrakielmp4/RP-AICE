@@ -1,0 +1,18 @@
+{
+  "domain": "workshop",
+  "budget": 100,
+  "members": [
+    {"id": 1, "name": "Ada", "cost": 20, "max_hp": 10},
+    {"id": 2, "name": "Bram", "cost": 15, "max_hp": 8},
+    {"id": 3, "name": "Cleo", "cost": 25, "max_hp": 12}
+  ],
+  "stations": [
+    {"id": 1, "name": "Workshop", "capacity": 1},
+    {"id": 2, "name": "Survey team", "capacity": 2}
+  ],
+  "equipment": [
+    {"id": 1, "name": "Repair kit A", "cost": 10, "durability": 5, "repair_cost": 3},
+    {"id": 2, "name": "Repair kit B", "cost": 10, "durability": 5, "repair_cost": 3},
+    {"id": 3, "name": "Survey scanner", "cost": 30, "durability": 8, "repair_cost": 6}
+  ]
+}

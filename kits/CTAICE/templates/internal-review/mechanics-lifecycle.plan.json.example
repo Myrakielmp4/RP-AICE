@@ -1,0 +1,127 @@
+{
+  "schema": "rp-aice.mechanics-lifecycle/v1",
+  "scope": {
+    "world": "Greywater Coast (synthetic)",
+    "branch": "selected review branch",
+    "consumer": "CTAICE Core Definition / AutoMemory review"
+  },
+  "artifacts": [
+    {
+      "id": "manual-custody-rule",
+      "text": "Only a confirmed handover changes custody; an automatically generated summary cannot invent or replay a transfer.\nSynthetic editorial design; no native execution or import implied.",
+      "sha256": "0561b49f6d5c884040ca168e80d3480fc4919c228108839abbff347ce8e1c867"
+    }
+  ],
+  "states": [
+    {
+      "id": "review.branch.custody",
+      "owner": "manual-custody-rule",
+      "kind": "enum",
+      "initial": "keeper",
+      "values": [
+        "keeper",
+        "courier"
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "normal-and-recovery",
+      "kind": "normal",
+      "steps": [
+        {
+          "id": "confirm",
+          "operation": "commit",
+          "actor": "manual-custody-rule",
+          "input": "Confirmed event in selected scope",
+          "expected": {
+            "review.branch.custody": "courier"
+          },
+          "event": "confirmed-1"
+        },
+        {
+          "id": "repeat",
+          "operation": "replay",
+          "actor": "manual-custody-rule",
+          "input": "Same accepted event presented again",
+          "expected": {
+            "review.branch.custody": "courier"
+          },
+          "event": "confirmed-1"
+        },
+        {
+          "id": "decline",
+          "operation": "blocked",
+          "actor": "manual-custody-rule",
+          "input": "A different proposed event is not authorized",
+          "expected": {
+            "review.branch.custody": "courier"
+          },
+          "event": "refused-2"
+        },
+        {
+          "id": "checkpoint",
+          "operation": "save",
+          "actor": "manual-custody-rule",
+          "input": "Record manual reference snapshot",
+          "expected": {
+            "review.branch.custody": "courier"
+          },
+          "checkpoint": "review-snapshot"
+        },
+        {
+          "id": "initial",
+          "operation": "reset",
+          "actor": "manual-custody-rule",
+          "input": "Reset independent test to initial values",
+          "expected": {
+            "review.branch.custody": "keeper"
+          }
+        },
+        {
+          "id": "recover",
+          "operation": "restore",
+          "actor": "manual-custody-rule",
+          "input": "Restore reference snapshot in the synthetic review",
+          "expected": {
+            "review.branch.custody": "courier"
+          },
+          "checkpoint": "review-snapshot"
+        }
+      ]
+    },
+    {
+      "id": "branch-guard",
+      "kind": "branch",
+      "steps": [
+        {
+          "id": "freeze",
+          "operation": "branch_freeze",
+          "actor": "manual-custody-rule",
+          "input": "Branch changed; freeze until reconciliation",
+          "expected": {
+            "review.branch.custody": "keeper"
+          }
+        },
+        {
+          "id": "display",
+          "operation": "render",
+          "actor": "manual-custody-rule",
+          "input": "Read state without mutation",
+          "expected": {
+            "review.branch.custody": "keeper"
+          }
+        },
+        {
+          "id": "invalid",
+          "operation": "failure",
+          "actor": "manual-custody-rule",
+          "input": "Malformed input rejected",
+          "expected": {
+            "review.branch.custody": "keeper"
+          }
+        }
+      ]
+    }
+  ]
+}

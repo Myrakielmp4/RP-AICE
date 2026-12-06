@@ -1,0 +1,9 @@
+{
+  "schema": "vfaice.editor-plan/v1",
+  "kind": "post",
+  "fields": {
+    "name": "[Title]",
+    "body": "[Publication copy; do not expose hidden canon.]",
+    "tags": []
+  }
+}

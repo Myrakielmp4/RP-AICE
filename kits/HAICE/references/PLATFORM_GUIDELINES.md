@@ -1,0 +1,7 @@
+# Policy and free evidence — HammerAI
+
+Consulted 2026-11-28. PARTIAL/UNVERIFIED; dates of last successful full policy checks not established. Cached/indexed evidence does not satisfy daily freshness gate.
+
+PARTIAL: https://www.hammerai.com/faq indexed last week describes free cloud models with native sign-up, stronger paid options. Cached full FAQ is 10 months old and differs on login; no current no-account claim. Free context and quotas unresolved. https://www.hammerai.com/content-guidelines and https://www.hammerai.com/community-guidelines cached texts dated 2026-04-07: adults only, fictional characters at least 18, Safe vs Mature, PG-13 primary character portrait, SFW user profile, no real people or photorealistic person/animal images, prohibitions on gore/sexual violence, abuse, hate, private-data disclosure and other listed content; respect permissions and moderation. See full sections 1–5 and community rules, not an exhaustive substitute. https://www.hammerai.com/terms indexed age/provider conditions but opened page lacks usable terms. Provider rules and latest effective policy remain unresolved.
+
+Review current source, exact applicable scope and effective date; inspect text, images, publication, rights, age, privacy and provider policies separately. Apply stricter applicable rule; report gaps without inventing restrictions. Do not equate technical docs with policy. Follow GUIDELINE_FRESHNESS.md.

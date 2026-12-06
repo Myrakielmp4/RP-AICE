@@ -1,0 +1,317 @@
+{
+  "scope": {
+    "world": "w",
+    "branch": "main",
+    "actor": "hero",
+    "epoch": "e"
+  },
+  "initial": {
+    "minute": 0,
+    "resources": {
+      "food": {
+        "value": 10,
+        "capacity": 100,
+        "unit": "point"
+      },
+      "wallet": {
+        "value": 10,
+        "capacity": 100,
+        "unit": "coin"
+      },
+      "merchant": {
+        "value": 0,
+        "capacity": 100,
+        "unit": "coin"
+      },
+      "strength": {
+        "value": 5,
+        "capacity": 100,
+        "unit": "point"
+      },
+      "stock": {
+        "value": 8,
+        "capacity": 100,
+        "unit": "item"
+      },
+      "bag": {
+        "value": 0,
+        "capacity": 100,
+        "unit": "item"
+      },
+      "fatigue": {
+        "value": 0,
+        "capacity": 100,
+        "unit": "point"
+      },
+      "reputation": {
+        "value": 4,
+        "capacity": 10,
+        "unit": "point"
+      },
+      "ore": {
+        "value": 5,
+        "capacity": 100,
+        "unit": "fictional_mass"
+      },
+      "alloy": {
+        "value": 0,
+        "capacity": 100,
+        "unit": "fictional_mass"
+      }
+    },
+    "flags": [],
+    "quests": [],
+    "effects": [],
+    "deadlines": {},
+    "cooldowns": {},
+    "location": "town",
+    "seed": 42
+  },
+  "quests": {
+    "start": [],
+    "end": [
+      "start"
+    ]
+  },
+  "places": [
+    "town"
+  ],
+  "links": [],
+  "effects": {
+    "boost": {
+      "max_stacks": 2,
+      "excludes": []
+    }
+  },
+  "actions": {
+    "go": {
+      "steps": [
+        {
+          "op": "advance",
+          "minutes": 2
+        },
+        {
+          "op": "buy",
+          "market": "shop",
+          "buyer_goods": "bag",
+          "buyer_money": "wallet",
+          "seller_money": "merchant",
+          "quantity": 2
+        },
+        {
+          "op": "react",
+          "id": "forge"
+        },
+        {
+          "op": "civic",
+          "id": "gate"
+        }
+      ],
+      "requires": {
+        "all": [],
+        "any": [],
+        "none": []
+      },
+      "cooldown": 0
+    }
+  },
+  "events": [
+    {
+      "id": "e0",
+      "action": "go",
+      "revision": 0
+    }
+  ],
+  "dynamics": {
+    "recurring": {
+      "hunger": {
+        "first": 2,
+        "interval": 2,
+        "last": 6,
+        "resource": "food",
+        "delta": -3,
+        "policy": "clamp"
+      }
+    },
+    "modifiers": {
+      "boost": {
+        "strength": 2
+      }
+    },
+    "grids": {
+      "town": {
+        "width": 3,
+        "height": 2,
+        "blocked": [
+          [
+            1,
+            1
+          ]
+        ],
+        "terrain": [
+          {
+            "x": 1,
+            "y": 0,
+            "minutes": 2
+          }
+        ]
+      }
+    },
+    "positions": {
+      "town": [
+        0,
+        0
+      ]
+    },
+    "owners": {
+      "wallet": "hero",
+      "merchant": "npc",
+      "stock": "npc",
+      "bag": "hero",
+      "fatigue": "hero",
+      "reputation": "hero",
+      "ore": "npc",
+      "alloy": "npc"
+    },
+    "objectives": {
+      "end": {
+        "success": {
+          "all": [],
+          "any": [
+            "key",
+            "bribe"
+          ],
+          "none": []
+        },
+        "failure": {
+          "all": [
+            "lost"
+          ],
+          "any": [],
+          "none": []
+        }
+      }
+    },
+    "failed": [],
+    "views": {
+      "hero": {
+        "resources": [
+          "wallet",
+          "food"
+        ],
+        "flags": [
+          "key"
+        ],
+        "quests": [
+          "start",
+          "end"
+        ],
+        "effects": [
+          "boost"
+        ],
+        "location": true
+      }
+    }
+  },
+  "systems": {
+    "climate": {
+      "town": [
+        10,
+        20
+      ]
+    },
+    "bodies": {
+      "hero": {
+        "place": "town",
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "velocity": [
+          1,
+          0,
+          0
+        ],
+        "acceleration": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "bounds": {
+      "town": {
+        "size": [
+          5,
+          5,
+          5
+        ],
+        "blocked": [
+          [
+            3,
+            0,
+            0
+          ]
+        ],
+        "gravity": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "needs": {
+      "hero": {
+        "place": "town",
+        "resource": "fatigue",
+        "minimum_temp": 15,
+        "maximum_temp": 25,
+        "normal_delta": 1,
+        "stress_delta": 3
+      }
+    },
+    "markets": {
+      "shop": {
+        "stock": "stock",
+        "base_price": 2,
+        "target": 10,
+        "sensitivity": 1,
+        "minimum": 1,
+        "maximum": 10
+      }
+    },
+    "reactions": {
+      "forge": {
+        "inputs": {
+          "ore": 2
+        },
+        "outputs": {
+          "alloy": 2
+        }
+      }
+    },
+    "civic": {
+      "gate": {
+        "resource": "reputation",
+        "minimum": 4,
+        "requires": {
+          "all": [],
+          "any": [],
+          "none": [
+            "ban"
+          ]
+        }
+      }
+    },
+    "npcs": {
+      "npc": [
+        {
+          "resource": "ore",
+          "minimum": 0,
+          "delta": 1
+        }
+      ]
+    }
+  }
+}

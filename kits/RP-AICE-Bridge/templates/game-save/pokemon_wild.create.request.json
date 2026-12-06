@@ -1,0 +1,187 @@
+{
+  "profile": {
+    "game": "pokemon_wild",
+    "ruleset": "example_v1",
+    "domains": {
+      "journey": {
+        "location_id": {
+          "type": "text",
+          "max_bytes": 64
+        },
+        "elapsed_minutes": {
+          "type": "integer",
+          "min": 0,
+          "max": 1000000
+        },
+        "weather_id": {
+          "type": "text",
+          "max_bytes": 32
+        },
+        "seq": {
+          "type": "integer",
+          "min": 0,
+          "max": 1000000
+        }
+      },
+      "party": {
+        "slot_ids": {
+          "type": "text",
+          "max_bytes": 200
+        },
+        "active_id": {
+          "type": "text",
+          "max_bytes": 64
+        },
+        "seq": {
+          "type": "integer",
+          "min": 0,
+          "max": 1000000
+        }
+      },
+      "creature_slot_1": {
+        "entity_id": {
+          "type": "text",
+          "max_bytes": 64
+        },
+        "species_id": {
+          "type": "text",
+          "max_bytes": 64
+        },
+        "form_id": {
+          "type": "text",
+          "max_bytes": 32
+        },
+        "level": {
+          "type": "integer",
+          "min": 1,
+          "max": 100
+        },
+        "xp": {
+          "type": "integer",
+          "min": 0,
+          "max": 1000000
+        },
+        "hp": {
+          "type": "integer",
+          "min": 0,
+          "max": 99999
+        },
+        "max_hp": {
+          "type": "integer",
+          "min": 1,
+          "max": 99999
+        },
+        "shiny": {
+          "type": "boolean"
+        },
+        "alpha": {
+          "type": "boolean"
+        },
+        "move_ids": {
+          "type": "text",
+          "max_bytes": 200
+        },
+        "ability_id": {
+          "type": "text",
+          "max_bytes": 64
+        },
+        "nature_id": {
+          "type": "text",
+          "max_bytes": 32
+        },
+        "iv_record": {
+          "type": "text",
+          "max_bytes": 200
+        },
+        "ev_record": {
+          "type": "text",
+          "max_bytes": 200
+        },
+        "seq": {
+          "type": "integer",
+          "min": 0,
+          "max": 1000000
+        }
+      },
+      "bond_slot_1": {
+        "entity_id": {
+          "type": "text",
+          "max_bytes": 64
+        },
+        "trust": {
+          "type": "integer",
+          "min": 0,
+          "max": 100
+        },
+        "bond_note": {
+          "type": "text",
+          "max_bytes": 200
+        },
+        "seq": {
+          "type": "integer",
+          "min": 0,
+          "max": 1000000
+        }
+      },
+      "bag": {
+        "item_counts": {
+          "type": "text",
+          "max_bytes": 200
+        },
+        "currency": {
+          "type": "integer",
+          "min": 0,
+          "max": 1000000
+        },
+        "seq": {
+          "type": "integer",
+          "min": 0,
+          "max": 1000000
+        }
+      }
+    }
+  },
+  "state": {
+    "journey": {
+      "location_id": "demo_location",
+      "elapsed_minutes": 0,
+      "weather_id": "unknown",
+      "seq": 0
+    },
+    "party": {
+      "slot_ids": "demo_1",
+      "active_id": "demo_1",
+      "seq": 0
+    },
+    "creature_slot_1": {
+      "entity_id": "demo_1",
+      "species_id": "demo_species",
+      "form_id": "demo_form",
+      "level": 1,
+      "xp": 0,
+      "hp": 10,
+      "max_hp": 10,
+      "shiny": false,
+      "alpha": false,
+      "move_ids": "",
+      "ability_id": "",
+      "nature_id": "",
+      "iv_record": "",
+      "ev_record": "",
+      "seq": 0
+    },
+    "bond_slot_1": {
+      "entity_id": "demo_1",
+      "trust": 0,
+      "bond_note": "",
+      "seq": 0
+    },
+    "bag": {
+      "item_counts": "",
+      "currency": 0,
+      "seq": 0
+    }
+  },
+  "slot": "demo",
+  "checkpoint": "Illustrative non-canon state; replace every value with verified gameplay state."
+}

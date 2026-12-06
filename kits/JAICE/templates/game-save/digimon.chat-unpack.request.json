@@ -1,0 +1,147 @@
+{
+  "profile": {
+    "game": "digimon",
+    "ruleset": "example_v1",
+    "domains": {
+      "journey": {
+        "zone_id": {
+          "type": "text",
+          "max_bytes": 64
+        },
+        "elapsed_minutes": {
+          "type": "integer",
+          "min": 0,
+          "max": 1000000
+        },
+        "seq": {
+          "type": "integer",
+          "min": 0,
+          "max": 1000000
+        }
+      },
+      "partner_slot_1": {
+        "entity_id": {
+          "type": "text",
+          "max_bytes": 64
+        },
+        "species_id": {
+          "type": "text",
+          "max_bytes": 64
+        },
+        "form_id": {
+          "type": "text",
+          "max_bytes": 64
+        },
+        "stage_id": {
+          "type": "text",
+          "max_bytes": 32
+        },
+        "xp": {
+          "type": "integer",
+          "min": 0,
+          "max": 1000000
+        },
+        "hp": {
+          "type": "integer",
+          "min": 0,
+          "max": 99999
+        },
+        "max_hp": {
+          "type": "integer",
+          "min": 1,
+          "max": 99999
+        },
+        "technique_ids": {
+          "type": "text",
+          "max_bytes": 200
+        },
+        "seq": {
+          "type": "integer",
+          "min": 0,
+          "max": 1000000
+        }
+      },
+      "evolution_slot_1": {
+        "entity_id": {
+          "type": "text",
+          "max_bytes": 64
+        },
+        "unlocked_form_ids": {
+          "type": "text",
+          "max_bytes": 200
+        },
+        "current_path_id": {
+          "type": "text",
+          "max_bytes": 64
+        },
+        "temporary_form": {
+          "type": "boolean"
+        },
+        "remaining_minutes": {
+          "type": "integer",
+          "min": 0,
+          "max": 1000000
+        },
+        "seq": {
+          "type": "integer",
+          "min": 0,
+          "max": 1000000
+        }
+      },
+      "bond_slot_1": {
+        "entity_id": {
+          "type": "text",
+          "max_bytes": 64
+        },
+        "trust": {
+          "type": "integer",
+          "min": 0,
+          "max": 100
+        },
+        "seq": {
+          "type": "integer",
+          "min": 0,
+          "max": 1000000
+        }
+      },
+      "inventory": {
+        "item_counts": {
+          "type": "text",
+          "max_bytes": 200
+        },
+        "currency": {
+          "type": "integer",
+          "min": 0,
+          "max": 1000000
+        },
+        "seq": {
+          "type": "integer",
+          "min": 0,
+          "max": 1000000
+        }
+      },
+      "memory": {
+        "facts": {
+          "type": "text",
+          "max_bytes": 200
+        },
+        "open_threads": {
+          "type": "text",
+          "max_bytes": 200
+        }
+      },
+      "session_rules": {
+        "difficulty_id": {
+          "type": "text",
+          "max_bytes": 32
+        },
+        "seed": {
+          "type": "integer",
+          "min": 0,
+          "max": 2147483647
+        }
+      }
+    }
+  },
+  "savestate": "/load\nRPS1|digimon|example_v1|c5a73be730cfea8f709ae3bc2d224dfe14e4289580b0acfcd7edfb457a24e6f3|demo_001\nbond_slot_1|demo_1|0|0|7bdb27bc\nevolution_slot_1||demo_1|0|0|0||fe452ba2\ninventory|0||0|48f62521\njourney|0|0|demo_zone|571f27ff\nmemory|||6f7122f0\npartner_slot_1|demo_1|demo_form|10|10|0|demo_species|demo_stage||0|e8b6397f\nsession_rules|demo|0|322e27ba"
+}

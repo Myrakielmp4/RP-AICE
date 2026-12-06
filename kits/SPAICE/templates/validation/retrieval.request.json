@@ -1,0 +1,4 @@
+{
+  "books": {"harbor": {"content": [{"id":"ferry","title":"Harbor ferry","text":"The ferry departs at noon."},{"id":"smith","title":"Workshop","text":"The smith repairs tools."}]}},
+  "cases": [{"id":"ferry-query","query":"ferry departures","budget_bytes":200,"must_select":["harbor/ferry"],"must_not_select":["harbor/smith"]}]
+}

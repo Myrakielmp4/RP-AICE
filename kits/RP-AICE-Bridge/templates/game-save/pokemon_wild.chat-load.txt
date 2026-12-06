@@ -1,0 +1,9 @@
+/load
+RPS1|pokemon_wild|example_v1|aaa79f2e870d7adc6acc5028cddf835b8413c5855349cbf507ef92aba54d3ce2|demo_001
+bag|0||0|47d32424
+bond_slot_1||demo_1|0|0|9a0b29ff
+creature_slot_1||0|demo_1||demo_form|10||1|10|||0|0|demo_species|0|2a763b06
+journey|0|demo_location|0|unknown|60862eef
+memory|||497524b7
+party|demo_1|0|demo_1|47c02964
+session_rules|demo|0|21862981

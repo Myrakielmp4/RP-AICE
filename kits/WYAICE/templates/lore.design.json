@@ -1,0 +1,26 @@
+{
+  "schema": "wyaice.lore/v1",
+  "entries": [
+    {
+      "id": "archive",
+      "keys": [
+        "archive"
+      ],
+      "content": "The key is silver.",
+      "tokens": 10,
+      "priority": 1
+    },
+    {
+      "id": "key",
+      "keys": [
+        "silver key"
+      ],
+      "content": "The silver key opens the door.",
+      "tokens": 10,
+      "priority": 2
+    }
+  ],
+  "scan_depth": 2,
+  "budget": 20,
+  "recursive": true
+}

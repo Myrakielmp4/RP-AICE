@@ -1,0 +1,29 @@
+{
+  "scope": "TMAICE-synthetic-correction",
+  "baseline_sha256": "8bfc7ec5236b36f41bc981d307823d8a9ae0a5eadbe610141add221d5c1f8175",
+  "fields": {
+    "Normal-day episode opening": "You take Ren’s brass key. The sealed flood report is not public.",
+    "Storm episode opening": "Rain rattles the archive windows."
+  },
+  "edits": [
+    {
+      "field": "Normal-day episode opening",
+      "start": 0,
+      "end": 25,
+      "before": "You take Ren’s brass key.",
+      "after": "Ren sets a hand over his pocket. \"The key stays with me.\"",
+      "issue": "opening-agency-1",
+      "reason": "Remove imposed player action while retaining NPC initiative."
+    }
+  ],
+  "guards": [
+    {
+      "field": "Normal-day episode opening",
+      "quote": "The sealed flood report is not public."
+    },
+    {
+      "field": "Storm episode opening",
+      "quote": "Rain rattles the archive windows."
+    }
+  ]
+}

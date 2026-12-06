@@ -1,0 +1,8 @@
+{
+  "schema": "vfaice.collection/v1",
+  "resources": [
+    {"key": "character-demo", "package": {"schema": "vflip_character_v1", "schema_version": 1, "avatar": {"name": "Synthetic character"}}},
+    {"key": "lore-demo", "platform_id": "synthetic-lore-id", "package": {"schema": "vflip_lorebook_v1", "schema_version": 1, "name": "Synthetic lore", "entries": []}}
+  ],
+  "external": []
+}

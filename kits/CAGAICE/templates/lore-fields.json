@@ -1,0 +1,19 @@
+{
+  "name": "Harbor",
+  "entries": [
+    {
+      "id": 1,
+      "keys": [
+        "harbor"
+      ],
+      "content": "The bell is bronze.",
+      "strategy": "normal"
+    },
+    {
+      "id": 2,
+      "keys": [],
+      "content": "Keep the tides in mind.",
+      "strategy": "constant"
+    }
+  ]
+}

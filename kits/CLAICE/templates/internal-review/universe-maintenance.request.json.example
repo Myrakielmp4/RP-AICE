@@ -1,0 +1,317 @@
+{
+  "schema": "rp-aice.universe-maintenance/v1",
+  "before": {
+    "resources": {
+      "world": {
+        "kind": "world",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Harbor gate — material: oak.",
+          "role_label": "Setting canon"
+        },
+        "sha256": "e8086a848443f6cd70ea5f26a36ed13f8c6e2f2932ce28c108d13785288bbeac",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "book": {
+        "kind": "scenario",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Consult the canonical source before revising this dependency.",
+          "role_label": "manual scene reference"
+        },
+        "sha256": "d1f49f6165feb13e5ceaa9b10bf542c6fc5249f9e7153e28c0f30ed9e22b8604",
+        "requires": [
+          "world"
+        ],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "card": {
+        "kind": "character",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Use the reviewed dependent resource; keep the individual voice.",
+          "role_label": "scene character"
+        },
+        "sha256": "891b5e3a316c9ad34f8112be45b8465ac18909fe84219f07de817325dd7922c6",
+        "requires": [
+          "book"
+        ],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "persona": {
+        "kind": "persona",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Harbor gate — material: oak.",
+          "role_label": "independent persona projection"
+        },
+        "sha256": "33a3ee8be473e90e9806f3298215779d75de00acb596b659e4b9cf4dd07a8e80",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "other": {
+        "kind": "character",
+        "world": "harbor",
+        "branch": "alternate",
+        "fields": {
+          "text": "Harbor gate — material: stone.",
+          "role_label": "Independent alternate branch"
+        },
+        "sha256": "4468de51e1c499396bbb0ed623c0782db9d003cee69abffe9015b011748ad3b7",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      }
+    },
+    "claims": [
+      {
+        "id": "a",
+        "resource": "world",
+        "field": "text",
+        "quote": "Harbor gate — material: oak.",
+        "subject": "Harbor gate",
+        "property": "material",
+        "epoch": "arrival",
+        "value": "oak",
+        "status": "fact",
+        "role": "primary"
+      },
+      {
+        "id": "b",
+        "resource": "persona",
+        "field": "text",
+        "quote": "Harbor gate — material: oak.",
+        "subject": "Harbor gate",
+        "property": "material",
+        "epoch": "arrival",
+        "value": "oak",
+        "status": "fact",
+        "role": "projection"
+      },
+      {
+        "id": "c",
+        "resource": "other",
+        "field": "text",
+        "quote": "Harbor gate — material: stone.",
+        "subject": "Harbor gate",
+        "property": "material",
+        "epoch": "arrival",
+        "value": "stone",
+        "status": "fact",
+        "role": "primary"
+      }
+    ],
+    "profiles": [
+      {
+        "id": "main",
+        "active": [
+          "world",
+          "book",
+          "card"
+        ],
+        "active_claims": [
+          "a"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      },
+      {
+        "id": "independent",
+        "active": [
+          "persona"
+        ],
+        "active_claims": [
+          "b"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      },
+      {
+        "id": "alt",
+        "active": [
+          "other"
+        ],
+        "active_claims": [
+          "c"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      }
+    ]
+  },
+  "after": {
+    "resources": {
+      "world": {
+        "kind": "world",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Harbor gate — material: iron.",
+          "role_label": "Setting canon"
+        },
+        "sha256": "f6ee06060a78f4b986f88920815eaaa032f3643db3654e56696397453f846a87",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "book": {
+        "kind": "scenario",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Consult the canonical source before revising this dependency.",
+          "role_label": "manual scene reference"
+        },
+        "sha256": "d1f49f6165feb13e5ceaa9b10bf542c6fc5249f9e7153e28c0f30ed9e22b8604",
+        "requires": [
+          "world"
+        ],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "card": {
+        "kind": "character",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Use the reviewed dependent resource; keep the individual voice.",
+          "role_label": "scene character"
+        },
+        "sha256": "891b5e3a316c9ad34f8112be45b8465ac18909fe84219f07de817325dd7922c6",
+        "requires": [
+          "book"
+        ],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "persona": {
+        "kind": "persona",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Harbor gate — material: oak.",
+          "role_label": "independent persona projection"
+        },
+        "sha256": "33a3ee8be473e90e9806f3298215779d75de00acb596b659e4b9cf4dd07a8e80",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "other": {
+        "kind": "character",
+        "world": "harbor",
+        "branch": "alternate",
+        "fields": {
+          "text": "Harbor gate — material: stone.",
+          "role_label": "Independent alternate branch"
+        },
+        "sha256": "4468de51e1c499396bbb0ed623c0782db9d003cee69abffe9015b011748ad3b7",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      }
+    },
+    "claims": [
+      {
+        "id": "a",
+        "resource": "world",
+        "field": "text",
+        "quote": "Harbor gate — material: iron.",
+        "subject": "Harbor gate",
+        "property": "material",
+        "epoch": "arrival",
+        "value": "iron",
+        "status": "fact",
+        "role": "primary"
+      },
+      {
+        "id": "b",
+        "resource": "persona",
+        "field": "text",
+        "quote": "Harbor gate — material: oak.",
+        "subject": "Harbor gate",
+        "property": "material",
+        "epoch": "arrival",
+        "value": "oak",
+        "status": "fact",
+        "role": "projection"
+      },
+      {
+        "id": "c",
+        "resource": "other",
+        "field": "text",
+        "quote": "Harbor gate — material: stone.",
+        "subject": "Harbor gate",
+        "property": "material",
+        "epoch": "arrival",
+        "value": "stone",
+        "status": "fact",
+        "role": "primary"
+      }
+    ],
+    "profiles": [
+      {
+        "id": "main",
+        "active": [
+          "world",
+          "book",
+          "card"
+        ],
+        "active_claims": [
+          "a"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      },
+      {
+        "id": "independent",
+        "active": [
+          "persona"
+        ],
+        "active_claims": [
+          "b"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      },
+      {
+        "id": "alt",
+        "active": [
+          "other"
+        ],
+        "active_claims": [
+          "c"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      }
+    ]
+  },
+  "before_sha256": "bdadcfb49d11a682d24c7c998c26b89a0da43e0f328751568d6146eaf8991c88",
+  "after_sha256": "272da9ca9daa28f743504e17fb246b63c81318d7f6a280a8d7b804cf334fa272",
+  "inventory_complete": {
+    "before": false,
+    "after": false
+  }
+}

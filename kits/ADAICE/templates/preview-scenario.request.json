@@ -1,0 +1,22 @@
+{
+  "scenario": {
+    "title": "Archive",
+    "public_description": "Explore a library.",
+    "opening": "The archivist calls ${character.name}.",
+    "ai_instructions": "Preserve player agency.",
+    "plot_essentials": "The archive is closed at night.",
+    "authors_note": "Mystery.",
+    "story_cards": [
+      {
+        "keys": "Lantern Archive,Archivist",
+        "value": "The Lantern Archive stores weather journals.",
+        "title": "Lantern Archive",
+        "type": "location",
+        "useForCharacterCreation": false
+      }
+    ]
+  },
+  "answers": {
+    "character.name": "Ada"
+  }
+}

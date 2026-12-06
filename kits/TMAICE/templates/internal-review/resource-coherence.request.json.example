@@ -1,0 +1,121 @@
+{
+  "resources": {
+    "primary": {
+      "kind": "scenario",
+      "world": "greywater-synthetic",
+      "branch": "main",
+      "fields": {
+        "Normal-day episode state": "The sealed flood report is not public."
+      },
+      "sha256": "ca30d5568ee707f8d25f7f5332a67b9cca41560f5f6d5dd7828386cff58ac866",
+      "requires": [],
+      "tokens": null,
+      "tokenizer": null
+    },
+    "candidate": {
+      "kind": "memory",
+      "world": "greywater-synthetic",
+      "branch": "main",
+      "fields": {
+        "Tracked state candidate": "The sealed flood report is public."
+      },
+      "sha256": "b77b5ebfa9ce107bc3999218bcca0dd77655823050045b2aab28afa513b857d8",
+      "requires": [],
+      "tokens": null,
+      "tokenizer": null
+    },
+    "alternate": {
+      "kind": "memory",
+      "world": "greywater-synthetic",
+      "branch": "alternate",
+      "fields": {
+        "Tracked state candidate": "The sealed flood report is public."
+      },
+      "sha256": "b77b5ebfa9ce107bc3999218bcca0dd77655823050045b2aab28afa513b857d8",
+      "requires": [],
+      "tokens": null,
+      "tokenizer": null
+    }
+  },
+  "claims": [
+    {
+      "id": "established",
+      "resource": "primary",
+      "field": "Normal-day episode state",
+      "quote": "The sealed flood report is not public.",
+      "subject": "flood report",
+      "property": "public visibility",
+      "epoch": "arrival",
+      "value": "private",
+      "status": "fact",
+      "role": "primary"
+    },
+    {
+      "id": "projection",
+      "resource": "candidate",
+      "field": "Tracked state candidate",
+      "quote": "The sealed flood report is public.",
+      "subject": "flood report",
+      "property": "public visibility",
+      "epoch": "arrival",
+      "value": "public",
+      "status": "fact",
+      "role": "projection"
+    },
+    {
+      "id": "alternate-fact",
+      "resource": "alternate",
+      "field": "Tracked state candidate",
+      "quote": "The sealed flood report is public.",
+      "subject": "flood report",
+      "property": "public visibility",
+      "epoch": "arrival",
+      "value": "public",
+      "status": "fact",
+      "role": "primary"
+    }
+  ],
+  "profiles": [
+    {
+      "id": "base",
+      "active": [
+        "primary"
+      ],
+      "active_claims": [
+        "established"
+      ],
+      "complete": false,
+      "tokenizer": null,
+      "limit": null,
+      "overhead": null
+    },
+    {
+      "id": "explicit-review-overlap",
+      "active": [
+        "primary",
+        "candidate"
+      ],
+      "active_claims": [
+        "established",
+        "projection"
+      ],
+      "complete": false,
+      "tokenizer": null,
+      "limit": null,
+      "overhead": null
+    },
+    {
+      "id": "independent-alternate",
+      "active": [
+        "alternate"
+      ],
+      "active_claims": [
+        "alternate-fact"
+      ],
+      "complete": false,
+      "tokenizer": null,
+      "limit": null,
+      "overhead": null
+    }
+  ]
+}

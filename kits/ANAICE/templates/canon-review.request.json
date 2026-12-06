@@ -1,0 +1,29 @@
+{
+  "sources": {
+    "source-r1": "At dusk the observatory opens."
+  },
+  "facts": [
+    {
+      "id": "fact-001",
+      "source": "source-r1",
+      "quote": "At dusk the observatory opens.",
+      "continuity": "greeting.dusk",
+      "audience": "opening B only",
+      "placements": [
+        "greeting.dusk"
+      ]
+    }
+  ],
+  "destinations": {
+    "greeting.dusk": "The observatory opens at dusk."
+  },
+  "observations": [
+    {
+      "fact": "fact-001",
+      "placement": "greeting.dusk",
+      "status": "paraphrased",
+      "quote": "The observatory opens at dusk.",
+      "reason": "The explicitly scoped fact is retained in this synthetic worksheet."
+    }
+  ]
+}

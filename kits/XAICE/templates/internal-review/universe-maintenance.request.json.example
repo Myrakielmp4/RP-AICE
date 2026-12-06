@@ -1,0 +1,317 @@
+{
+  "schema": "rp-aice.universe-maintenance/v1",
+  "before": {
+    "resources": {
+      "world": {
+        "kind": "world",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Harbor archive — access rule: written permit.",
+          "role_label": "Setting canon"
+        },
+        "sha256": "cccf4724f3cc33cda0049f33de0df390ca9f2e757df2231f7d81b542aa4d9a78",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "book": {
+        "kind": "lorebook",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Consult the canonical source before revising this dependency.",
+          "role_label": "advanced definition reference"
+        },
+        "sha256": "8c5d1cc2cdde4bee7ea214dfb66d3f0b033247a66fb61730acaedbbd2969d814",
+        "requires": [
+          "world"
+        ],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "card": {
+        "kind": "character",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Use the reviewed dependent resource; keep the individual voice.",
+          "role_label": "character core"
+        },
+        "sha256": "6b52fd00ba9b7dc376493805cc5aa48b89d3d874ff69193e484767a92da7ed0b",
+        "requires": [
+          "book"
+        ],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "persona": {
+        "kind": "persona",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Harbor archive — access rule: written permit.",
+          "role_label": "independent persona projection"
+        },
+        "sha256": "0a4e99ec4a4bb2de545b9c40b16f9300de63e5ab8e258f783f74d9888c2253d5",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "other": {
+        "kind": "character",
+        "world": "harbor",
+        "branch": "alternate",
+        "fields": {
+          "text": "Harbor archive — access rule: open access.",
+          "role_label": "Independent alternate branch"
+        },
+        "sha256": "9590a5780b64801896eb39307037fde442458d3610caeed7837edcccf53ccacd",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      }
+    },
+    "claims": [
+      {
+        "id": "a",
+        "resource": "world",
+        "field": "text",
+        "quote": "Harbor archive — access rule: written permit.",
+        "subject": "Harbor archive",
+        "property": "access rule",
+        "epoch": "arrival",
+        "value": "written permit",
+        "status": "fact",
+        "role": "primary"
+      },
+      {
+        "id": "b",
+        "resource": "persona",
+        "field": "text",
+        "quote": "Harbor archive — access rule: written permit.",
+        "subject": "Harbor archive",
+        "property": "access rule",
+        "epoch": "arrival",
+        "value": "written permit",
+        "status": "fact",
+        "role": "projection"
+      },
+      {
+        "id": "c",
+        "resource": "other",
+        "field": "text",
+        "quote": "Harbor archive — access rule: open access.",
+        "subject": "Harbor archive",
+        "property": "access rule",
+        "epoch": "arrival",
+        "value": "open access",
+        "status": "fact",
+        "role": "primary"
+      }
+    ],
+    "profiles": [
+      {
+        "id": "main",
+        "active": [
+          "world",
+          "book",
+          "card"
+        ],
+        "active_claims": [
+          "a"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      },
+      {
+        "id": "independent",
+        "active": [
+          "persona"
+        ],
+        "active_claims": [
+          "b"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      },
+      {
+        "id": "alt",
+        "active": [
+          "other"
+        ],
+        "active_claims": [
+          "c"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      }
+    ]
+  },
+  "after": {
+    "resources": {
+      "world": {
+        "kind": "world",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Harbor archive — access rule: council seal.",
+          "role_label": "Setting canon"
+        },
+        "sha256": "3fa7bf1519efe4463d5abe2baa65e14b74e5a5a185367efdf56fe5c1e13c171b",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "book": {
+        "kind": "lorebook",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Consult the canonical source before revising this dependency.",
+          "role_label": "advanced definition reference"
+        },
+        "sha256": "8c5d1cc2cdde4bee7ea214dfb66d3f0b033247a66fb61730acaedbbd2969d814",
+        "requires": [
+          "world"
+        ],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "card": {
+        "kind": "character",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Use the reviewed dependent resource; keep the individual voice.",
+          "role_label": "character core"
+        },
+        "sha256": "6b52fd00ba9b7dc376493805cc5aa48b89d3d874ff69193e484767a92da7ed0b",
+        "requires": [
+          "book"
+        ],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "persona": {
+        "kind": "persona",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Harbor archive — access rule: written permit.",
+          "role_label": "independent persona projection"
+        },
+        "sha256": "0a4e99ec4a4bb2de545b9c40b16f9300de63e5ab8e258f783f74d9888c2253d5",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "other": {
+        "kind": "character",
+        "world": "harbor",
+        "branch": "alternate",
+        "fields": {
+          "text": "Harbor archive — access rule: open access.",
+          "role_label": "Independent alternate branch"
+        },
+        "sha256": "9590a5780b64801896eb39307037fde442458d3610caeed7837edcccf53ccacd",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      }
+    },
+    "claims": [
+      {
+        "id": "a",
+        "resource": "world",
+        "field": "text",
+        "quote": "Harbor archive — access rule: council seal.",
+        "subject": "Harbor archive",
+        "property": "access rule",
+        "epoch": "arrival",
+        "value": "council seal",
+        "status": "fact",
+        "role": "primary"
+      },
+      {
+        "id": "b",
+        "resource": "persona",
+        "field": "text",
+        "quote": "Harbor archive — access rule: written permit.",
+        "subject": "Harbor archive",
+        "property": "access rule",
+        "epoch": "arrival",
+        "value": "written permit",
+        "status": "fact",
+        "role": "projection"
+      },
+      {
+        "id": "c",
+        "resource": "other",
+        "field": "text",
+        "quote": "Harbor archive — access rule: open access.",
+        "subject": "Harbor archive",
+        "property": "access rule",
+        "epoch": "arrival",
+        "value": "open access",
+        "status": "fact",
+        "role": "primary"
+      }
+    ],
+    "profiles": [
+      {
+        "id": "main",
+        "active": [
+          "world",
+          "book",
+          "card"
+        ],
+        "active_claims": [
+          "a"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      },
+      {
+        "id": "independent",
+        "active": [
+          "persona"
+        ],
+        "active_claims": [
+          "b"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      },
+      {
+        "id": "alt",
+        "active": [
+          "other"
+        ],
+        "active_claims": [
+          "c"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      }
+    ]
+  },
+  "before_sha256": "1b4659ff0df565750483ee8a3a0b86a4f9dcf1b316ce99dece3fe06c5cab44d5",
+  "after_sha256": "47e4c60bc50163d996582532464a7310210e635578c725c4e6e5d2e742ef5d93",
+  "inventory_complete": {
+    "before": false,
+    "after": false
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "plan_sha256": "3c8007f888422c235ba8d0ab3bc955001f53e550cf3cf0ecf24187dc909506e4",
+  "basis": "synthetic",
+  "cases": [
+    {
+      "id": "normal-and-recovery",
+      "initial": {
+        "review.chat.gate_open": false
+      },
+      "steps": [
+        {
+          "id": "confirm",
+          "state": {
+            "review.chat.gate_open": true
+          }
+        },
+        {
+          "id": "repeat",
+          "state": {
+            "review.chat.gate_open": true
+          }
+        },
+        {
+          "id": "decline",
+          "state": {
+            "review.chat.gate_open": true
+          }
+        },
+        {
+          "id": "checkpoint",
+          "state": {
+            "review.chat.gate_open": true
+          }
+        },
+        {
+          "id": "initial",
+          "state": {
+            "review.chat.gate_open": false
+          }
+        },
+        {
+          "id": "recover",
+          "state": {
+            "review.chat.gate_open": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "branch-guard",
+      "initial": {
+        "review.chat.gate_open": false
+      },
+      "steps": [
+        {
+          "id": "freeze",
+          "state": {
+            "review.chat.gate_open": false
+          }
+        },
+        {
+          "id": "display",
+          "state": {
+            "review.chat.gate_open": false
+          }
+        },
+        {
+          "id": "invalid",
+          "state": {
+            "review.chat.gate_open": false
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "plan": {
+    "kind": "world",
+    "scope": "synthetic-example-world",
+    "revision": "r1",
+    "features": ["free-exploration", "two-linked-rooms"],
+    "checks": {
+      "compliance.format": {"status": "reviewed", "basis": "editorial", "evidence": "Synthetic worksheet example: reviewer inspected the planned native wrapper only. Other compliance checks remain unknown."},
+      "function.progression": {"status": "not_applicable", "reason": "No chapter or ending progression requested in this synthetic free-exploration example."}
+    },
+    "issues": []
+  }
+}

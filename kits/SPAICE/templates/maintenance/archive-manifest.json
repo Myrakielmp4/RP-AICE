@@ -1,0 +1,15 @@
+{
+  "archives": [
+    "example.zip"
+  ],
+  "members": [
+    "example/companion.json"
+  ],
+  "repair_policy": {
+    "locked_starting_message": false,
+    "tag_map": {
+      "Female": "female"
+    },
+    "temperature_offset_percentage": 0
+  }
+}

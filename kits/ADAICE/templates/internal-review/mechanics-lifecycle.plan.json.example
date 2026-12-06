@@ -1,0 +1,125 @@
+{
+  "schema": "rp-aice.mechanics-lifecycle/v1",
+  "scope": {
+    "world": "Greywater Coast (synthetic)",
+    "branch": "selected review branch",
+    "consumer": "ADAICE Selected scenario leaf / hook review"
+  },
+  "artifacts": [
+    {
+      "id": "hook-contract",
+      "text": "Only a confirmed successful supply expenditure reduces stock by two; mere actionCount increments, failed attempts or output rendering do not spend stock.\nSynthetic editorial design; no native execution or import implied.",
+      "sha256": "ce0c1a52fcc0b8dfe67d061bff077933391b77c80d07c2775358760f90ab81ee"
+    }
+  ],
+  "states": [
+    {
+      "id": "review.leaf.supplies",
+      "owner": "hook-contract",
+      "kind": "int",
+      "initial": 6,
+      "min": 0,
+      "max": 6
+    }
+  ],
+  "cases": [
+    {
+      "id": "normal-and-recovery",
+      "kind": "normal",
+      "steps": [
+        {
+          "id": "confirm",
+          "operation": "commit",
+          "actor": "hook-contract",
+          "input": "Confirmed event in selected scope",
+          "expected": {
+            "review.leaf.supplies": 4
+          },
+          "event": "confirmed-1"
+        },
+        {
+          "id": "repeat",
+          "operation": "replay",
+          "actor": "hook-contract",
+          "input": "Same accepted event presented again",
+          "expected": {
+            "review.leaf.supplies": 4
+          },
+          "event": "confirmed-1"
+        },
+        {
+          "id": "decline",
+          "operation": "blocked",
+          "actor": "hook-contract",
+          "input": "A different proposed event is not authorized",
+          "expected": {
+            "review.leaf.supplies": 4
+          },
+          "event": "refused-2"
+        },
+        {
+          "id": "checkpoint",
+          "operation": "save",
+          "actor": "hook-contract",
+          "input": "Record manual reference snapshot",
+          "expected": {
+            "review.leaf.supplies": 4
+          },
+          "checkpoint": "review-snapshot"
+        },
+        {
+          "id": "initial",
+          "operation": "reset",
+          "actor": "hook-contract",
+          "input": "Reset independent test to initial values",
+          "expected": {
+            "review.leaf.supplies": 6
+          }
+        },
+        {
+          "id": "recover",
+          "operation": "restore",
+          "actor": "hook-contract",
+          "input": "Restore reference snapshot in the synthetic review",
+          "expected": {
+            "review.leaf.supplies": 4
+          },
+          "checkpoint": "review-snapshot"
+        }
+      ]
+    },
+    {
+      "id": "branch-guard",
+      "kind": "branch",
+      "steps": [
+        {
+          "id": "freeze",
+          "operation": "branch_freeze",
+          "actor": "hook-contract",
+          "input": "Branch changed; freeze until reconciliation",
+          "expected": {
+            "review.leaf.supplies": 6
+          }
+        },
+        {
+          "id": "display",
+          "operation": "render",
+          "actor": "hook-contract",
+          "input": "Read state without mutation",
+          "expected": {
+            "review.leaf.supplies": 6
+          }
+        },
+        {
+          "id": "invalid",
+          "operation": "failure",
+          "actor": "hook-contract",
+          "input": "Malformed input rejected",
+          "expected": {
+            "review.leaf.supplies": 6
+          }
+        }
+      ]
+    }
+  ]
+}

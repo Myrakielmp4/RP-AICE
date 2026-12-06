@@ -1,0 +1,20 @@
+{
+  "before": {
+    "schema": "vfaice.editor-plan/v1",
+    "kind": "persona",
+    "fields": {
+      "name": "Example",
+      "appearance": "A blue coat.",
+      "details": "Carries a notebook."
+    }
+  },
+  "after": {
+    "schema": "vfaice.editor-plan/v1",
+    "kind": "persona",
+    "fields": {
+      "name": "Example",
+      "appearance": "A blue coat.",
+      "details": "Carries a small notebook."
+    }
+  }
+}

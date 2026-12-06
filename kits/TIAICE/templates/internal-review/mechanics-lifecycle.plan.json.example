@@ -1,0 +1,123 @@
+{
+  "schema": "rp-aice.mechanics-lifecycle/v1",
+  "scope": {
+    "world": "Greywater Coast (synthetic)",
+    "branch": "selected review branch",
+    "consumer": "TIAICE selected scene / Role Cards"
+  },
+  "artifacts": [
+    {
+      "id": "state-rule",
+      "text": "The designated present courier must confirm delivery. A different role card, narrator description of an intention or an absent actor cannot confirm delivery. The player retains their own choices.\nSynthetic editorial design; no native execution or import implied.",
+      "sha256": "2c32ea1025f43b1ea0ba13be60f7a14e5d1a931307309b687b7118a84b80f430"
+    }
+  ],
+  "states": [
+    {
+      "id": "review.roles.parcel_delivered",
+      "owner": "state-rule",
+      "initial": false,
+      "kind": "bool"
+    }
+  ],
+  "cases": [
+    {
+      "id": "normal-and-recovery",
+      "kind": "normal",
+      "steps": [
+        {
+          "id": "confirm",
+          "operation": "commit",
+          "actor": "state-rule",
+          "input": "The designated present courier must confirm delivery. A different role card, narrator description of an intention or an absent actor cannot confirm delivery. The player retains their own choices.",
+          "expected": {
+            "review.roles.parcel_delivered": true
+          },
+          "event": "confirmed-1"
+        },
+        {
+          "id": "repeat",
+          "operation": "replay",
+          "actor": "state-rule",
+          "input": "Same accepted event presented again",
+          "expected": {
+            "review.roles.parcel_delivered": true
+          },
+          "event": "confirmed-1"
+        },
+        {
+          "id": "decline",
+          "operation": "blocked",
+          "actor": "state-rule",
+          "input": "A different proposed event is not authorized",
+          "expected": {
+            "review.roles.parcel_delivered": true
+          },
+          "event": "refused-2"
+        },
+        {
+          "id": "checkpoint",
+          "operation": "save",
+          "actor": "state-rule",
+          "input": "Record manual reference snapshot",
+          "expected": {
+            "review.roles.parcel_delivered": true
+          },
+          "checkpoint": "review-snapshot"
+        },
+        {
+          "id": "initial",
+          "operation": "reset",
+          "actor": "state-rule",
+          "input": "Reset independent test to initial values",
+          "expected": {
+            "review.roles.parcel_delivered": false
+          }
+        },
+        {
+          "id": "recover",
+          "operation": "restore",
+          "actor": "state-rule",
+          "input": "Restore reference snapshot in the synthetic review",
+          "expected": {
+            "review.roles.parcel_delivered": true
+          },
+          "checkpoint": "review-snapshot"
+        }
+      ]
+    },
+    {
+      "id": "branch-guard",
+      "kind": "branch",
+      "steps": [
+        {
+          "id": "freeze",
+          "operation": "branch_freeze",
+          "actor": "state-rule",
+          "input": "Branch changed; freeze until reconciliation",
+          "expected": {
+            "review.roles.parcel_delivered": false
+          }
+        },
+        {
+          "id": "display",
+          "operation": "render",
+          "actor": "state-rule",
+          "input": "Read state without mutation",
+          "expected": {
+            "review.roles.parcel_delivered": false
+          }
+        },
+        {
+          "id": "invalid",
+          "operation": "failure",
+          "actor": "state-rule",
+          "input": "Malformed input rejected",
+          "expected": {
+            "review.roles.parcel_delivered": false
+          }
+        }
+      ]
+    }
+  ]
+}

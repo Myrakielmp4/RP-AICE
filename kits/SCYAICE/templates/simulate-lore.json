@@ -1,0 +1,57 @@
+{
+  "world": {
+    "entries": {
+      "0": {
+        "uid": 0,
+        "key": [
+          "port"
+        ],
+        "keysecondary": [
+          "ship"
+        ],
+        "selective": true,
+        "selectiveLogic": 0,
+        "content": "The port has a lighthouse.",
+        "order": 20,
+        "position": 0,
+        "sticky": 2,
+        "cooldown": 1,
+        "delay": 1,
+        "probability": 100,
+        "useProbability": true
+      },
+      "1": {
+        "uid": 1,
+        "key": [
+          "lighthouse"
+        ],
+        "content": "The lighthouse guides incoming vessels.",
+        "order": 10,
+        "position": 1
+      }
+    }
+  },
+  "steps": [
+    {
+      "messages": [
+        "A ship approaches the port."
+      ],
+      "rolls": {},
+      "budget": 30
+    },
+    {
+      "messages": [
+        "A ship approaches the port.",
+        "The sky darkens."
+      ],
+      "rolls": {},
+      "budget": 30
+    }
+  ],
+  "costs": {
+    "0": 12,
+    "1": 10
+  },
+  "scan_depth": 1,
+  "recursive": true
+}

@@ -1,0 +1,29 @@
+{
+  "variables": [
+    {
+      "name": "Trust",
+      "min": 0,
+      "max": 10,
+      "increase": "Increase when the player provides verifiable help.",
+      "decrease": "Decrease after a confirmed betrayal.",
+      "bands": [
+        {
+          "min": 0,
+          "max": 4,
+          "content": "Wary."
+        },
+        {
+          "min": 5,
+          "max": 10,
+          "content": "More forthcoming."
+        }
+      ]
+    }
+  ],
+  "before": {
+    "Trust": 4
+  },
+  "after": {
+    "Trust": 5
+  }
+}

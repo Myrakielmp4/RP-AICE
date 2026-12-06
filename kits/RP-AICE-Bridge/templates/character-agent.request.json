@@ -1,0 +1,20 @@
+{
+  "kind": "world_info",
+  "name": "Harbor",
+  "source": {
+    "entries": {
+      "1": {
+        "key": [
+          "harbor"
+        ],
+        "content": "The bell is bronze.",
+        "comment": "Harbor bell"
+      },
+      "2": {
+        "key": [],
+        "constant": true,
+        "content": "Keep the tides in mind."
+      }
+    }
+  }
+}

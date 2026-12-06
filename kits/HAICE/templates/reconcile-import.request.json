@@ -1,0 +1,52 @@
+{
+  "expected": {
+    "name": "Ada",
+    "description": "Archivist of the northern port.",
+    "personality": "",
+    "scenario": "",
+    "first_message": "The archive bell rings.",
+    "alternate_first_messages": [
+      "The door opens."
+    ],
+    "example_dialogue": "",
+    "system_prompt": "Write as {{char}} without controlling {{user}}.",
+    "creator_note": "Explore the northern archive.",
+    "lore": [
+      {
+        "keys": "archive, archivist",
+        "value": "The archive stores old maps."
+      },
+      {
+        "keys": "map",
+        "value": "A map shows coastal routes."
+      }
+    ],
+    "save_location": "local",
+    "rating": "SFW"
+  },
+  "observed": {
+    "name": "Ada",
+    "description": "Archivist of the northern port.",
+    "personality": "",
+    "scenario": "",
+    "first_message": "The archive bell rings.",
+    "alternate_first_messages": [
+      "The door opens."
+    ],
+    "example_dialogue": "",
+    "system_prompt": "Write as {{char}} without controlling {{user}}.",
+    "creator_note": "Explore the northern archive.",
+    "lore": [
+      {
+        "keys": "archive, archivist",
+        "value": "The archive stores old maps."
+      },
+      {
+        "keys": "map",
+        "value": "A map shows coastal routes."
+      }
+    ],
+    "save_location": "local",
+    "rating": "SFW"
+  }
+}

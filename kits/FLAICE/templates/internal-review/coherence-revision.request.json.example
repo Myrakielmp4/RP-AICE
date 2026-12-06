@@ -1,0 +1,19 @@
+{
+  "scope": "FLAICE-synthetic-projection",
+  "baseline_sha256": "6df697a1b79899694c567db5f3af13b09f57cac9d720a32a3fa322cb126ab707",
+  "fields": {
+    "Opening A": "The sealed catalog is in the visitor’s bag."
+  },
+  "edits": [
+    {
+      "field": "Opening A",
+      "start": 0,
+      "end": 43,
+      "before": "The sealed catalog is in the visitor’s bag.",
+      "after": "The sealed catalog remains in Mara’s cabinet.",
+      "issue": "coherence-1",
+      "reason": "Align the candidate with the established fact in this exact branch and epoch."
+    }
+  ],
+  "guards": []
+}

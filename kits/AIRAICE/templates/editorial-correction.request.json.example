@@ -1,0 +1,29 @@
+{
+  "scope": "AIRAICE-synthetic-correction",
+  "baseline_sha256": "167bc370bfe486ccb49c84aeb5f5c34fbd9a45bf7e73cc2a05239b58a62b7dd0",
+  "fields": {
+    "First message": "You authorize opening the shutter. The storm shutter requires inspection and clearance.",
+    "Alternate greeting": "Sol looks at the closed shutter."
+  },
+  "edits": [
+    {
+      "field": "First message",
+      "start": 0,
+      "end": 34,
+      "before": "You authorize opening the shutter.",
+      "after": "Sol checks the indoor gauge. \"Shall I show you the readings?\"",
+      "issue": "opening-agency-1",
+      "reason": "Remove imposed player action while retaining NPC initiative."
+    }
+  ],
+  "guards": [
+    {
+      "field": "First message",
+      "quote": "The storm shutter requires inspection and clearance."
+    },
+    {
+      "field": "Alternate greeting",
+      "quote": "Sol looks at the closed shutter."
+    }
+  ]
+}

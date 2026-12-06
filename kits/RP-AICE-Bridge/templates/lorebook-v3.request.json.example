@@ -1,0 +1,13 @@
+{
+  "source_format": "lorebook-v3",
+  "target_format": "st-world-info",
+  "target_profile": "sillytavern",
+  "source": {
+    "spec": "lorebook_v3",
+    "data": {
+      "name": "Harbor",
+      "extensions": {},
+      "entries": [{"id": 7, "keys": ["port"], "content": "The harbor is tidal.", "enabled": true, "insertion_order": 20, "extensions": {}, "position": "after_char", "use_regex": false}]
+    }
+  }
+}

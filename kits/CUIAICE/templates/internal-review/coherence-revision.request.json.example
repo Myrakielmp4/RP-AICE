@@ -1,0 +1,19 @@
+{
+  "scope": "CUIAICE-synthetic-projection",
+  "baseline_sha256": "4922ef502b3a987dd476bc268f26bcf341da34d9a07c9c76458311e163f7e92d",
+  "fields": {
+    "First message": "The clock has a confirmed broken spring."
+  },
+  "edits": [
+    {
+      "field": "First message",
+      "start": 0,
+      "end": 40,
+      "before": "The clock has a confirmed broken spring.",
+      "after": "The clock’s fault is unknown.",
+      "issue": "coherence-1",
+      "reason": "Align the candidate with the established fact in this exact branch and epoch."
+    }
+  ],
+  "guards": []
+}

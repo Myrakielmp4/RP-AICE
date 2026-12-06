@@ -1,0 +1,29 @@
+{
+  "sources": {
+    "source-r1": "The pier is empty in opening B."
+  },
+  "facts": [
+    {
+      "id": "fact-001",
+      "source": "source-r1",
+      "quote": "The pier is empty in opening B.",
+      "continuity": "greeting.pier",
+      "audience": "shared within opening B",
+      "placements": [
+        "greeting.pier"
+      ]
+    }
+  ],
+  "destinations": {
+    "greeting.pier": "Opening B: the pier stands empty."
+  },
+  "observations": [
+    {
+      "fact": "fact-001",
+      "placement": "greeting.pier",
+      "status": "paraphrased",
+      "quote": "Opening B: the pier stands empty.",
+      "reason": "The explicitly scoped fact is retained in this synthetic worksheet."
+    }
+  ]
+}

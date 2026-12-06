@@ -1,0 +1,121 @@
+{
+  "resources": {
+    "primary": {
+      "kind": "character",
+      "world": "greywater-synthetic",
+      "branch": "main",
+      "fields": {
+        "Studio character lore": "North is closed for inspection."
+      },
+      "sha256": "f641fff785545e8aa8831b6907da966be3131d1a0d616e508a7bc55c6ccae4eb",
+      "requires": [],
+      "tokens": null,
+      "tokenizer": null
+    },
+    "candidate": {
+      "kind": "opening",
+      "world": "greywater-synthetic",
+      "branch": "main",
+      "fields": {
+        "Opening 1": "North is open to passengers."
+      },
+      "sha256": "c01fbc09255c26deb5a302b362d9e1571384b9f651e6bad51954d2c763a8526e",
+      "requires": [],
+      "tokens": null,
+      "tokenizer": null
+    },
+    "alternate": {
+      "kind": "opening",
+      "world": "greywater-synthetic",
+      "branch": "alternate",
+      "fields": {
+        "Opening 1": "North is open to passengers."
+      },
+      "sha256": "c01fbc09255c26deb5a302b362d9e1571384b9f651e6bad51954d2c763a8526e",
+      "requires": [],
+      "tokens": null,
+      "tokenizer": null
+    }
+  },
+  "claims": [
+    {
+      "id": "established",
+      "resource": "primary",
+      "field": "Studio character lore",
+      "quote": "North is closed for inspection.",
+      "subject": "north platform",
+      "property": "access",
+      "epoch": "arrival",
+      "value": "closed",
+      "status": "fact",
+      "role": "primary"
+    },
+    {
+      "id": "projection",
+      "resource": "candidate",
+      "field": "Opening 1",
+      "quote": "North is open to passengers.",
+      "subject": "north platform",
+      "property": "access",
+      "epoch": "arrival",
+      "value": "open",
+      "status": "fact",
+      "role": "projection"
+    },
+    {
+      "id": "alternate-fact",
+      "resource": "alternate",
+      "field": "Opening 1",
+      "quote": "North is open to passengers.",
+      "subject": "north platform",
+      "property": "access",
+      "epoch": "arrival",
+      "value": "open",
+      "status": "fact",
+      "role": "primary"
+    }
+  ],
+  "profiles": [
+    {
+      "id": "base",
+      "active": [
+        "primary"
+      ],
+      "active_claims": [
+        "established"
+      ],
+      "complete": false,
+      "tokenizer": null,
+      "limit": null,
+      "overhead": null
+    },
+    {
+      "id": "explicit-review-overlap",
+      "active": [
+        "primary",
+        "candidate"
+      ],
+      "active_claims": [
+        "established",
+        "projection"
+      ],
+      "complete": false,
+      "tokenizer": null,
+      "limit": null,
+      "overhead": null
+    },
+    {
+      "id": "independent-alternate",
+      "active": [
+        "alternate"
+      ],
+      "active_claims": [
+        "alternate-fact"
+      ],
+      "complete": false,
+      "tokenizer": null,
+      "limit": null,
+      "overhead": null
+    }
+  ]
+}

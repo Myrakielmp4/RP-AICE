@@ -1,0 +1,13 @@
+{
+  "schema": "vfaice.editor-plan/v1",
+  "kind": "script",
+  "fields": {
+    "name": "[Script name]",
+    "source": "[Paste source only after the current runtime contract has been verified.]",
+    "active": "always",
+    "trigger_keys": [],
+    "priority": 3,
+    "probability": 100,
+    "min_messages": 0
+  }
+}

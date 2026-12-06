@@ -1,0 +1,2 @@
+# Scene consequence review contract
+Separate actual events from predictions and hypotheses. Verify action/response causality, evidence, setting, injuries, resources, time, NPC independence, and unresolved outcomes. Check escalation/de-escalation, refusal, delayed consequences, interrupted actions and recovery. Keep the player free to respond; avoid fabricated actions or automatic narrative resolution. Semantic review complements the static diagnostics; observed transcripts are stronger evidence than hypothetical risks.

@@ -1,0 +1,64 @@
+{
+  "id": "continuity",
+  "name": "World Memory and Continuity",
+  "adaptation": "UMWC; behavioral memory and autonomous semantic chunks",
+  "variables": [
+    {
+      "id": "scene_location",
+      "name": "Scene Location",
+      "type": "text",
+      "default": "Unspecified",
+      "hide_from_status": false
+    },
+    {
+      "id": "time_anchor",
+      "name": "Time Anchor",
+      "type": "text",
+      "default": "Unspecified",
+      "hide_from_status": false
+    },
+    {
+      "id": "open_goal",
+      "name": "Unresolved Goal",
+      "type": "text",
+      "default": "Unspecified",
+      "hide_from_status": false
+    },
+    {
+      "id": "fact_anchor",
+      "name": "Attributed Fact",
+      "type": "text",
+      "default": "Unspecified",
+      "hide_from_status": false
+    }
+  ],
+  "chapters": [
+    {
+      "key": "facts",
+      "title": "World — attributed facts and uncertainty",
+      "text": "When a fact, claim, rumor, correction or missing detail matters to the scene, distinguish what happened from what someone said. Preserve speaker, source and uncertainty. The latest explicit correction supersedes a contradicted claim, not unrelated canon. An unspecified anchor is not evidence that the world has reset. Never infer hidden knowledge from presence.",
+      "default_enabled": true
+    },
+    {
+      "key": "space",
+      "title": "World — space and persistent objects",
+      "text": "When a character travels, opens a door, leaves an object or returns to a known location, preserve the established layout, travel time, object ownership and access constraints. If details are missing, keep them unresolved or establish them through the setting. Do not teleport characters to complete a plot beat. An OOC location anchor records a confirmed destination; it does not perform travel.",
+      "default_enabled": true
+    },
+    {
+      "key": "time",
+      "title": "World — time and obligations",
+      "text": "When time, schedules, pending plans or deadlines matter, use established story time. A conversational turn is not a fixed duration. Track unfinished commitments across scene transitions, distinguish deadlines from elapsed time, and resolve only when evidence supports completion.",
+      "default_enabled": true
+    },
+    {
+      "key": "memory",
+      "title": "World — compact memory and correction",
+      "text": "When the fact anchor is relevant, treat it as one attributed note, not a full archive. Keep unresolved commitments and corrections in a separate durable lorebook or chat record. Replace a note only after confirming its replacement; never shorten a retained fact in a way that changes its meaning. Private knowledge does not become public because it is stored.",
+      "default_enabled": true
+    }
+  ],
+  "notes": [
+    "Four text anchors; one fact only, not a database. Use fact_anchor=Speaker: claim or observation; explicitly correct or replace. Keep durable records in lore or history."
+  ]
+}

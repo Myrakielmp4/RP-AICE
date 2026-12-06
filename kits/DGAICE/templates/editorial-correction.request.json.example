@@ -1,0 +1,29 @@
+{
+  "scope": "DGAICE-synthetic-correction",
+  "baseline_sha256": "6f64141af6741d081f414e90b84cb9a779a55222776ffcc4f91295c34300c6b2",
+  "fields": {
+    "Take-Turns opening": "You open the tide gate. The brass gauge is intact.",
+    "Public synopsis": "A closed tide gate and a disagreement at the harbor."
+  },
+  "edits": [
+    {
+      "field": "Take-Turns opening",
+      "start": 0,
+      "end": 23,
+      "before": "You open the tide gate.",
+      "after": "Iona studies the gauge. \"Not until the reading is verified.\"",
+      "issue": "opening-agency-1",
+      "reason": "Remove imposed player action while retaining NPC initiative."
+    }
+  ],
+  "guards": [
+    {
+      "field": "Take-Turns opening",
+      "quote": "The brass gauge is intact."
+    },
+    {
+      "field": "Public synopsis",
+      "quote": "A closed tide gate and a disagreement at the harbor."
+    }
+  ]
+}

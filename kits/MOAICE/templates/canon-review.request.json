@@ -1,0 +1,29 @@
+{
+  "sources": {
+    "source-r1": "Only the ferryman knows the bridge access code."
+  },
+  "facts": [
+    {
+      "id": "fact-001",
+      "source": "source-r1",
+      "quote": "Only the ferryman knows the bridge access code.",
+      "continuity": "book.bridge.secret",
+      "audience": "ferryman only",
+      "placements": [
+        "book.bridge.secret"
+      ]
+    }
+  ],
+  "destinations": {
+    "book.bridge.secret": "The ferryman alone knows the bridge access code."
+  },
+  "observations": [
+    {
+      "fact": "fact-001",
+      "placement": "book.bridge.secret",
+      "status": "paraphrased",
+      "quote": "The ferryman alone knows the bridge access code.",
+      "reason": "The explicitly scoped fact is retained in this synthetic worksheet."
+    }
+  ]
+}

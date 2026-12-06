@@ -1,0 +1,127 @@
+{
+  "schema": "rp-aice.mechanics-lifecycle/v1",
+  "scope": {
+    "world": "Greywater Coast (synthetic)",
+    "branch": "selected review branch",
+    "consumer": "TVAICE Selected room / participant ledger"
+  },
+  "artifacts": [
+    {
+      "id": "manual-room-rule",
+      "text": "A confirmed transfer by the correct actor changes custody; a different speaker or Memory Scroll summary cannot repeat the transfer.\nSynthetic editorial design; no native execution or import implied.",
+      "sha256": "c81029c76eff3987b2e27c64aef120590ee9d2c76db226a03bda7ea0b5563ee4"
+    }
+  ],
+  "states": [
+    {
+      "id": "review.room.custody",
+      "owner": "manual-room-rule",
+      "kind": "enum",
+      "initial": "guard",
+      "values": [
+        "guard",
+        "merchant"
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "normal-and-recovery",
+      "kind": "normal",
+      "steps": [
+        {
+          "id": "confirm",
+          "operation": "commit",
+          "actor": "manual-room-rule",
+          "input": "Confirmed event in selected scope",
+          "expected": {
+            "review.room.custody": "merchant"
+          },
+          "event": "confirmed-1"
+        },
+        {
+          "id": "repeat",
+          "operation": "replay",
+          "actor": "manual-room-rule",
+          "input": "Same accepted event presented again",
+          "expected": {
+            "review.room.custody": "merchant"
+          },
+          "event": "confirmed-1"
+        },
+        {
+          "id": "decline",
+          "operation": "blocked",
+          "actor": "manual-room-rule",
+          "input": "A different proposed event is not authorized",
+          "expected": {
+            "review.room.custody": "merchant"
+          },
+          "event": "refused-2"
+        },
+        {
+          "id": "checkpoint",
+          "operation": "save",
+          "actor": "manual-room-rule",
+          "input": "Record manual reference snapshot",
+          "expected": {
+            "review.room.custody": "merchant"
+          },
+          "checkpoint": "review-snapshot"
+        },
+        {
+          "id": "initial",
+          "operation": "reset",
+          "actor": "manual-room-rule",
+          "input": "Reset independent test to initial values",
+          "expected": {
+            "review.room.custody": "guard"
+          }
+        },
+        {
+          "id": "recover",
+          "operation": "restore",
+          "actor": "manual-room-rule",
+          "input": "Restore reference snapshot in the synthetic review",
+          "expected": {
+            "review.room.custody": "merchant"
+          },
+          "checkpoint": "review-snapshot"
+        }
+      ]
+    },
+    {
+      "id": "branch-guard",
+      "kind": "branch",
+      "steps": [
+        {
+          "id": "freeze",
+          "operation": "branch_freeze",
+          "actor": "manual-room-rule",
+          "input": "Branch changed; freeze until reconciliation",
+          "expected": {
+            "review.room.custody": "guard"
+          }
+        },
+        {
+          "id": "display",
+          "operation": "render",
+          "actor": "manual-room-rule",
+          "input": "Read state without mutation",
+          "expected": {
+            "review.room.custody": "guard"
+          }
+        },
+        {
+          "id": "invalid",
+          "operation": "failure",
+          "actor": "manual-room-rule",
+          "input": "Malformed input rejected",
+          "expected": {
+            "review.room.custody": "guard"
+          }
+        }
+      ]
+    }
+  ]
+}

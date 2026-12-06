@@ -1,0 +1,16 @@
+{
+  "name": "[Name]",
+  "description": "[Identity, appearance, history, relationships, motivations]",
+  "personality": "[Traits, behavior, voice]",
+  "scenario": "[Current scene and stakes]",
+  "first_mes": "*[NPC or external action.]*\n\"[NPC dialogue.]\"",
+  "mes_example": "<START>\n{{char}}: \"[Voice example.]\"",
+  "creator_notes": "[Public synopsis and content warnings]",
+  "system_prompt": "",
+  "post_history_instructions": "",
+  "creator": "",
+  "character_version": "0.1.0",
+  "alternate_greetings": [],
+  "tags": [],
+  "extensions": {}
+}

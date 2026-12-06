@@ -1,0 +1,30 @@
+{
+  "before": [
+    {
+      "keys": "Lantern Archive,Archivist",
+      "value": "The Lantern Archive stores weather journals.",
+      "title": "Lantern Archive",
+      "type": "location",
+      "useForCharacterCreation": false
+    }
+  ],
+  "after": [
+    {
+      "keys": "Lantern Archive,Archivist",
+      "value": "The Lantern Archive stores weather journals.",
+      "title": "Lantern Archive",
+      "type": "location",
+      "useForCharacterCreation": false
+    }
+  ],
+  "actions": [
+    "Archivist"
+  ],
+  "card_budget": 100,
+  "before_costs": [
+    30
+  ],
+  "after_costs": [
+    30
+  ]
+}

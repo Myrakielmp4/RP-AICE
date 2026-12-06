@@ -1,0 +1,8 @@
+/load
+RPS1|meridian_dungeon|example_v1|82c53e9ede308a6c324608b4e6f61bb3fa6f40a7136b466b811621437c5c1dd6|demo_001
+combat|100|100|0|100||a723281f
+exploration|0|1|demo_room|0|demo_room|8ea6308e
+inventory|0|||0|c2a22798
+memory|||b55724eb
+quests||||0|2751261f
+session_rules|demo|0|8fd829b5

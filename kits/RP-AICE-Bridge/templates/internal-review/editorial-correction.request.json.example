@@ -1,0 +1,29 @@
+{
+  "scope": "RP-AICE-Bridge-synthetic",
+  "baseline_sha256": "880c2e226092bbd0d74f49012c623ab0cfba9bc55f5c7f6a11d87c4ec4040c90",
+  "fields": {
+    "Source opening": "You accept the job. The sealed crate remains closed.",
+    "Source character field": "Mara is the harbor captain."
+  },
+  "edits": [
+    {
+      "field": "Source opening",
+      "start": 0,
+      "end": 19,
+      "before": "You accept the job.",
+      "after": "Mara sets the dispatch form on the desk. \"Interested?\"",
+      "issue": "agency-1",
+      "reason": "Leave the decision to the player."
+    }
+  ],
+  "guards": [
+    {
+      "field": "Source opening",
+      "quote": "The sealed crate remains closed."
+    },
+    {
+      "field": "Source character field",
+      "quote": "Mara is the harbor captain."
+    }
+  ]
+}

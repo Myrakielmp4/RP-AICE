@@ -1,0 +1,25 @@
+{
+  "schema": "rp-aice.editor-draft/v1",
+  "target": "wyvern",
+  "kind": "world",
+  "sections": {
+    "title": "[World]",
+    "premise": "[World premise]",
+    "setting": "[Canon]",
+    "start_location": "[Location]",
+    "cast": [
+      "[NPC and goals]"
+    ],
+    "locations": [
+      "[Location and connections]"
+    ],
+    "travel_plan": "[Travel and constraints]",
+    "world_lore": [
+      "[Lore entry and trigger plan]"
+    ],
+    "openings": [
+      "[Opening scene]"
+    ]
+  },
+  "review_only": {}
+}

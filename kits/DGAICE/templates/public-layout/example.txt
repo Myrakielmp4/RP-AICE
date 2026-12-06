@@ -1,0 +1,21 @@
+The Unanswered Signal
+
+A lighthouse sends a message not found in any local log.
+
+Premise
+Greywater Coast, a fictional harbour during a storm.
+
+Your role
+Choose whether to investigate, consult the keeper or wait.
+
+Play style
+Investigation and conversation.
+
+Openings
+At the harbour office or near the lighthouse; select only if the actual scenario supports alternatives.
+
+Content warnings
+Mild suspense.
+
+Credits
+Synthetic RP-AICE example; no external assets.

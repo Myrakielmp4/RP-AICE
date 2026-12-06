@@ -1,0 +1,114 @@
+{
+  "resources": {
+    "canon": {
+      "kind": "world",
+      "world": "greywater",
+      "branch": "main",
+      "fields": {
+        "Scenario": "Mara is the harbor captain."
+      },
+      "sha256": "3fdcab5a7626fe0a358eb4a9b1b2d4f9ba02adb11d2d4dd296e1178826823a30",
+      "requires": [],
+      "tokens": null,
+      "tokenizer": null
+    },
+    "card": {
+      "kind": "character",
+      "world": "greywater",
+      "branch": "main",
+      "fields": {
+        "Character description": "Mara is the harbor captain."
+      },
+      "sha256": "dce16776d770aca13cace8c59792033796e1ee8c59665a147273ef067e600bd2",
+      "requires": [
+        "canon"
+      ],
+      "tokens": null,
+      "tokenizer": null
+    },
+    "lore": {
+      "kind": "lorebook",
+      "world": "greywater",
+      "branch": "main",
+      "fields": {
+        "World Info entry": "Mara is the harbor guard."
+      },
+      "sha256": "0cce361f6ce013f2e9c0ffc177cc10e1a2a84485f7470ec361c28c5c204665bc",
+      "requires": [],
+      "tokens": null,
+      "tokenizer": null
+    }
+  },
+  "claims": [
+    {
+      "id": "primary",
+      "resource": "canon",
+      "field": "Scenario",
+      "quote": "Mara is the harbor captain.",
+      "subject": "Mara",
+      "property": "rank",
+      "epoch": "arrival",
+      "value": "captain",
+      "status": "fact",
+      "role": "primary"
+    },
+    {
+      "id": "card-projection",
+      "resource": "card",
+      "field": "Character description",
+      "quote": "Mara is the harbor captain.",
+      "subject": "Mara",
+      "property": "rank",
+      "epoch": "arrival",
+      "value": "captain",
+      "status": "fact",
+      "role": "required_repeat"
+    },
+    {
+      "id": "lore-projection",
+      "resource": "lore",
+      "field": "World Info entry",
+      "quote": "Mara is the harbor guard.",
+      "subject": "Mara",
+      "property": "rank",
+      "epoch": "arrival",
+      "value": "guard",
+      "status": "fact",
+      "role": "projection"
+    }
+  ],
+  "profiles": [
+    {
+      "id": "base",
+      "active": [
+        "canon",
+        "card"
+      ],
+      "active_claims": [
+        "primary",
+        "card-projection"
+      ],
+      "complete": true,
+      "tokenizer": null,
+      "limit": null,
+      "overhead": null
+    },
+    {
+      "id": "trigger-overlap",
+      "active": [
+        "canon",
+        "card",
+        "lore"
+      ],
+      "active_claims": [
+        "primary",
+        "card-projection",
+        "lore-projection"
+      ],
+      "complete": false,
+      "tokenizer": null,
+      "limit": null,
+      "overhead": null
+    }
+  ]
+}

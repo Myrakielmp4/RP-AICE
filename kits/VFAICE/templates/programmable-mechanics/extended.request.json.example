@@ -1,0 +1,122 @@
+{
+  "recipes": [
+    {
+      "id": "custom_clock",
+      "inputs": {
+        "minute": 1190,
+        "elapsed": 30,
+        "day_minutes": 1200
+      }
+    },
+    {
+      "id": "calendar_year",
+      "inputs": {
+        "day_index": 365,
+        "days_per_month": 30,
+        "months_per_year": 12
+      }
+    },
+    {
+      "id": "calendar_month",
+      "inputs": {
+        "day_index": 359,
+        "days_per_month": 30,
+        "months_per_year": 12
+      }
+    },
+    {
+      "id": "calendar_day",
+      "inputs": {
+        "day_index": 359,
+        "days_per_month": 30
+      }
+    },
+    {
+      "id": "deadline",
+      "inputs": {
+        "now": 125,
+        "due": 120
+      }
+    },
+    {
+      "id": "travel_ceil",
+      "inputs": {
+        "distance": 1501,
+        "speed": 100
+      }
+    },
+    {
+      "id": "grid_distance",
+      "inputs": {
+        "dx": 3,
+        "dy": 4,
+        "dz": 2
+      }
+    },
+    {
+      "id": "scale_area",
+      "inputs": {
+        "area": 200,
+        "factor": 3
+      }
+    },
+    {
+      "id": "scale_volume",
+      "inputs": {
+        "volume": 200,
+        "factor": 3
+      }
+    },
+    {
+      "id": "mass",
+      "inputs": {
+        "volume": 250,
+        "density": 1000
+      }
+    },
+    {
+      "id": "mana",
+      "inputs": {
+        "available": 40,
+        "cost": 15
+      }
+    },
+    {
+      "id": "dice_total",
+      "inputs": {
+        "sides": 6,
+        "first": 4,
+        "second": 5,
+        "modifier": -2
+      }
+    },
+    {
+      "id": "probability",
+      "inputs": {
+        "chance": 2500,
+        "sample": 2500
+      }
+    },
+    {
+      "id": "action_margin",
+      "inputs": {
+        "total": 18,
+        "difficulty": 20
+      }
+    },
+    {
+      "id": "level",
+      "inputs": {
+        "xp": 999,
+        "per_level": 250
+      }
+    },
+    {
+      "id": "quest_remaining",
+      "inputs": {
+        "total": 7,
+        "completed": 3
+      }
+    }
+  ]
+}

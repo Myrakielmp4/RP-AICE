@@ -1,0 +1,30 @@
+{
+  "schema": "rp-aice.editor-draft/v1",
+  "target": "dreamgen",
+  "kind": "scenario",
+  "sections": {
+    "title": "[Scenario]",
+    "mode": "roleplay",
+    "premise": "[Plot and stakes]",
+    "setting": "[World]",
+    "history": "[Established events]",
+    "style": "[POV, pacing and prose]",
+    "cast": [
+      "[Name, identity, motives, voice]"
+    ],
+    "locations": [
+      "[Name and description]"
+    ],
+    "objects": [
+      "[Name and relevance]"
+    ],
+    "openings": [
+      "[First situation]"
+    ],
+    "examples": [
+      "[Voice/style demonstration]"
+    ],
+    "player_role": "[Who the player controls]"
+  },
+  "review_only": {}
+}

@@ -1,0 +1,29 @@
+{
+  "extensions": {},
+  "entries": [
+    {
+      "id": 1,
+      "name": "Port",
+      "keys": [
+        "port",
+        "harbor"
+      ],
+      "content": "The harbor has a ferry station.",
+      "enabled": true,
+      "insertion_order": 100,
+      "extensions": {}
+    },
+    {
+      "id": 2,
+      "name": "Archive",
+      "keys": [
+        "archive"
+      ],
+      "content": "The archive stores coastal maps.",
+      "enabled": false,
+      "insertion_order": 200,
+      "extensions": {}
+    }
+  ],
+  "name": "Harbor"
+}

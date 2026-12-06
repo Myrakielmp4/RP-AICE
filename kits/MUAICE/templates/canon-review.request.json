@@ -1,0 +1,29 @@
+{
+  "sources": {
+    "source-r1": "The mechanic has silver hair."
+  },
+  "facts": [
+    {
+      "id": "fact-001",
+      "source": "source-r1",
+      "quote": "The mechanic has silver hair.",
+      "continuity": "core.appearance",
+      "audience": "shared character identity",
+      "placements": [
+        "core.appearance"
+      ]
+    }
+  ],
+  "destinations": {
+    "core.appearance": "The mechanic’s hair is silver."
+  },
+  "observations": [
+    {
+      "fact": "fact-001",
+      "placement": "core.appearance",
+      "status": "paraphrased",
+      "quote": "The mechanic’s hair is silver.",
+      "reason": "The explicitly scoped fact is retained in this synthetic worksheet."
+    }
+  ]
+}

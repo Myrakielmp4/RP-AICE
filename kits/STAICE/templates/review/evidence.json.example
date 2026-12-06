@@ -1,0 +1,8 @@
+{
+  "kind": "bot",
+  "scope": "replace-with-stable-resource-and-configuration-id",
+  "revision": "replace-with-exact-source-revision",
+  "features": [],
+  "checks": {},
+  "issues": []
+}

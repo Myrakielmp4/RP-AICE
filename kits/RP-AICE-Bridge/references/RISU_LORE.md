@@ -1,0 +1,7 @@
+# RisuAI literal lore route
+
+**P0 override:** `accepted_losses` is a candidate-only diagnostic acknowledgement, not approval of data loss, equivalence, publication or replacement. Apply `skills/INFORMATION_CONSERVATION.md` to the complete original and actual delivered resource set. A retained-only source row cannot satisfy effective retention.
+
+Source: https://raw.githubusercontent.com/kwaroran/Risuai/main/src/ts/process/lorebook.svelte.ts, consulted 2026-11-27 (cached main snapshot). Native standalone JSON has type risu, ver 1, data array. Import appends. RISAICE shares the same literal validation contract. No native certification.
+
+`plan-risu-lore` accepts `source_format` ccv2-book, ccv3-book, or risu-lore and `source`. It returns candidate, canonical source and candidate SHA-256, mapping and exact loss paths. Build with original request plus both hashes, `reviewed:true`, `classification_reviewed:true`, `accepted_losses` exactly all reported paths. Even simple conversion requires acknowledging different runtime matching, priorities, recursion and placement. Book settings are not embedded; configure separately. Disabled entries, independent priority, case-sensitive matching, regex, opaque extensions, ambiguous keys, unsupported macros/decorators are rejected rather than silently altered. Native relay is exact for this subset. See RISAICE 0.2.0-alpha for simulation and module construction. No auto-publication or script execution.

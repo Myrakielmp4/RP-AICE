@@ -1,0 +1,19 @@
+{
+  "plan": {
+    "kind": "resource_set",
+    "scope": "example-resource",
+    "revision": "r1",
+    "features": [
+      "independent-opening",
+      "restricted-knowledge"
+    ],
+    "checks": {
+      "function.scope": {
+        "status": "reviewed",
+        "basis": "editorial",
+        "evidence": "Synthetic example only: Review current speaker personal book and chat book independently, per-character knowledge, hidden events and public/private boundaries; hidden is not security."
+      }
+    },
+    "issues": []
+  }
+}

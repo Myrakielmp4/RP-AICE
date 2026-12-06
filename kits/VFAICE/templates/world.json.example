@@ -1,0 +1,26 @@
+{
+  "schema": "vfaice.editor-plan/v1",
+  "kind": "world",
+  "fields": {
+    "name": "[World name]",
+    "premise": "",
+    "setting": "",
+    "group_scenario": "",
+    "user_role": "",
+    "visitor_persona_locked": false,
+    "cover": "",
+    "soundcloud_url": "",
+    "tags": [],
+    "content_rating": "limited",
+    "animate_locations": false,
+    "characters": [],
+    "cast_settings": {},
+    "rooms": [],
+    "navigation": "free_exploration",
+    "chapters": [],
+    "endings": [],
+    "initial_cast": [],
+    "story_visuals": [],
+    "lorebook_refs": []
+  }
+}

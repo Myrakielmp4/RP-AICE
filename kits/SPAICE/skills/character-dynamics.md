@@ -1,0 +1,7 @@
+# Character dynamics and bias design
+Use when characterization collapses into premature romance, reconciliation, betrayal, redemption, or homogeneous NPCs. Inspired by RoUn (see COMMUNITY_AUTHORING.md), not mandatory for every genre.
+1. Define current want, worldview, feared cost, normal method, contradiction, and what challenges that method. An archetype is a shorthand, not an order to perform its final payoff. Retain canon secrets while separating when they are discoverable.
+2. Express resistance through causal actions (e.g. a proud archivist uses procedure when embarrassed), not generic delay commands. Define credible circumstances that can alter the response; do not impose an outcome or require all routes to be slow burn.
+3. Give interim progress: practical cooperation, access, trust evidenced by actions, new options, or reduced friction. Allow refusal, abandonment, platonic routes and reversals where appropriate. Avoid endless resistance and automatic reward.
+4. Multi-cast: distinguish wants, voice, methods, knowledge, reactions and role in shared relationship. Mutual perceptions may conflict without either being objective truth. Do not force perpetual opposition if established development changes the relationship.
+5. Audit early payoff, excessive stalling, voice convergence, genre hijack, and examples that demonstrate a late-stage outcome as default. Test neutral, kind, hostile, direct reveal request, rejection and repeated earned progress. Preserve actual player agency.

@@ -1,0 +1,317 @@
+{
+  "schema": "rp-aice.universe-maintenance/v1",
+  "before": {
+    "resources": {
+      "world": {
+        "kind": "world",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Harbor market — market day: Monday.",
+          "role_label": "Setting canon"
+        },
+        "sha256": "6ac996382db86a3a633f9d39bd25844f6473e3d3b8608e766b810d881bc1d632",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "book": {
+        "kind": "lorebook",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Consult the canonical source before revising this dependency.",
+          "role_label": "lorebook reference"
+        },
+        "sha256": "ff50e3f1b3ec5c89ea0f6dd7d2c9e2316284662e09c1d723c139c8bb3eebd3ad",
+        "requires": [
+          "world"
+        ],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "card": {
+        "kind": "character",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Use the reviewed dependent resource; keep the individual voice.",
+          "role_label": "group character"
+        },
+        "sha256": "8dee21646fab1a5c6a795689b3f12c227ce5fd85f44fdb3aadcd7ded3f3950e2",
+        "requires": [
+          "book"
+        ],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "persona": {
+        "kind": "character",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Harbor market — market day: Monday.",
+          "role_label": "independent character projection"
+        },
+        "sha256": "c93e7ca07f67978d7a34236a42d62e96569753e160b6776c23396d0c4692b49c",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "other": {
+        "kind": "character",
+        "world": "harbor",
+        "branch": "alternate",
+        "fields": {
+          "text": "Harbor market — market day: Saturday.",
+          "role_label": "Independent alternate branch"
+        },
+        "sha256": "8cf925cce1b80a1d3e4cbe7a6f83ddea600e1e640c83e8f0149ec481e2c3b8a7",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      }
+    },
+    "claims": [
+      {
+        "id": "a",
+        "resource": "world",
+        "field": "text",
+        "quote": "Harbor market — market day: Monday.",
+        "subject": "Harbor market",
+        "property": "market day",
+        "epoch": "arrival",
+        "value": "Monday",
+        "status": "fact",
+        "role": "primary"
+      },
+      {
+        "id": "b",
+        "resource": "persona",
+        "field": "text",
+        "quote": "Harbor market — market day: Monday.",
+        "subject": "Harbor market",
+        "property": "market day",
+        "epoch": "arrival",
+        "value": "Monday",
+        "status": "fact",
+        "role": "projection"
+      },
+      {
+        "id": "c",
+        "resource": "other",
+        "field": "text",
+        "quote": "Harbor market — market day: Saturday.",
+        "subject": "Harbor market",
+        "property": "market day",
+        "epoch": "arrival",
+        "value": "Saturday",
+        "status": "fact",
+        "role": "primary"
+      }
+    ],
+    "profiles": [
+      {
+        "id": "main",
+        "active": [
+          "world",
+          "book",
+          "card"
+        ],
+        "active_claims": [
+          "a"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      },
+      {
+        "id": "independent",
+        "active": [
+          "persona"
+        ],
+        "active_claims": [
+          "b"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      },
+      {
+        "id": "alt",
+        "active": [
+          "other"
+        ],
+        "active_claims": [
+          "c"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      }
+    ]
+  },
+  "after": {
+    "resources": {
+      "world": {
+        "kind": "world",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Harbor market — market day: Thursday.",
+          "role_label": "Setting canon"
+        },
+        "sha256": "f9942849379cb8017d8ff9a53fddd83b5633df1b3dc4fe517055345cf9ccfa46",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "book": {
+        "kind": "lorebook",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Consult the canonical source before revising this dependency.",
+          "role_label": "lorebook reference"
+        },
+        "sha256": "ff50e3f1b3ec5c89ea0f6dd7d2c9e2316284662e09c1d723c139c8bb3eebd3ad",
+        "requires": [
+          "world"
+        ],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "card": {
+        "kind": "character",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Use the reviewed dependent resource; keep the individual voice.",
+          "role_label": "group character"
+        },
+        "sha256": "8dee21646fab1a5c6a795689b3f12c227ce5fd85f44fdb3aadcd7ded3f3950e2",
+        "requires": [
+          "book"
+        ],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "persona": {
+        "kind": "character",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Harbor market — market day: Monday.",
+          "role_label": "independent character projection"
+        },
+        "sha256": "c93e7ca07f67978d7a34236a42d62e96569753e160b6776c23396d0c4692b49c",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "other": {
+        "kind": "character",
+        "world": "harbor",
+        "branch": "alternate",
+        "fields": {
+          "text": "Harbor market — market day: Saturday.",
+          "role_label": "Independent alternate branch"
+        },
+        "sha256": "8cf925cce1b80a1d3e4cbe7a6f83ddea600e1e640c83e8f0149ec481e2c3b8a7",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      }
+    },
+    "claims": [
+      {
+        "id": "a",
+        "resource": "world",
+        "field": "text",
+        "quote": "Harbor market — market day: Thursday.",
+        "subject": "Harbor market",
+        "property": "market day",
+        "epoch": "arrival",
+        "value": "Thursday",
+        "status": "fact",
+        "role": "primary"
+      },
+      {
+        "id": "b",
+        "resource": "persona",
+        "field": "text",
+        "quote": "Harbor market — market day: Monday.",
+        "subject": "Harbor market",
+        "property": "market day",
+        "epoch": "arrival",
+        "value": "Monday",
+        "status": "fact",
+        "role": "projection"
+      },
+      {
+        "id": "c",
+        "resource": "other",
+        "field": "text",
+        "quote": "Harbor market — market day: Saturday.",
+        "subject": "Harbor market",
+        "property": "market day",
+        "epoch": "arrival",
+        "value": "Saturday",
+        "status": "fact",
+        "role": "primary"
+      }
+    ],
+    "profiles": [
+      {
+        "id": "main",
+        "active": [
+          "world",
+          "book",
+          "card"
+        ],
+        "active_claims": [
+          "a"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      },
+      {
+        "id": "independent",
+        "active": [
+          "persona"
+        ],
+        "active_claims": [
+          "b"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      },
+      {
+        "id": "alt",
+        "active": [
+          "other"
+        ],
+        "active_claims": [
+          "c"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      }
+    ]
+  },
+  "before_sha256": "cc70ed6814c7f4e1d6095c55fd43ce99c550212680bc0a6de3f3d1e49cddedf5",
+  "after_sha256": "6d7f925ca20a24feba507792789239a857c815d11652fc472483ae72850f05d1",
+  "inventory_complete": {
+    "before": false,
+    "after": false
+  }
+}

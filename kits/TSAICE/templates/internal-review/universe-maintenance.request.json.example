@@ -1,0 +1,317 @@
+{
+  "schema": "rp-aice.universe-maintenance/v1",
+  "before": {
+    "resources": {
+      "world": {
+        "kind": "world",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "North gate — material: oak.",
+          "role_label": "World canon"
+        },
+        "sha256": "6ac1fe09fafc299431e9b3a344e1e33b84ab591568fb8cf7c208027b533feaad",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "book": {
+        "kind": "lorebook",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Consult the canonical source before revising this dependency.",
+          "role_label": "World Book location"
+        },
+        "sha256": "768e08b00874750f4e090e1e6dc8d66c812e108d8e074571f3dde77454d474a8",
+        "requires": [
+          "world"
+        ],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "card": {
+        "kind": "character",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Use the reviewed dependent resource; keep the individual voice.",
+          "role_label": "bound character"
+        },
+        "sha256": "545a89df26dacf1d8edc4b014edfa10c690eda46a509789bb265070fb60d9a2f",
+        "requires": [
+          "book"
+        ],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "persona": {
+        "kind": "lorebook",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "North gate — material: oak.",
+          "role_label": "independent World Book entry"
+        },
+        "sha256": "247a1569f3acd6d68868ce3de8a029856645d3f98bdee2c83ff20a719ff5dd3b",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "other": {
+        "kind": "character",
+        "world": "harbor",
+        "branch": "alternate",
+        "fields": {
+          "text": "North gate — material: stone.",
+          "role_label": "Independent alternate branch"
+        },
+        "sha256": "7a1e7f16efd61379d59a1f9b9f73c35374007bb08bf7abae8d3cd44ddaf16fad",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      }
+    },
+    "claims": [
+      {
+        "id": "a",
+        "resource": "world",
+        "field": "text",
+        "quote": "North gate — material: oak.",
+        "subject": "North gate",
+        "property": "material",
+        "epoch": "arrival",
+        "value": "oak",
+        "status": "fact",
+        "role": "primary"
+      },
+      {
+        "id": "b",
+        "resource": "persona",
+        "field": "text",
+        "quote": "North gate — material: oak.",
+        "subject": "North gate",
+        "property": "material",
+        "epoch": "arrival",
+        "value": "oak",
+        "status": "fact",
+        "role": "projection"
+      },
+      {
+        "id": "c",
+        "resource": "other",
+        "field": "text",
+        "quote": "North gate — material: stone.",
+        "subject": "North gate",
+        "property": "material",
+        "epoch": "arrival",
+        "value": "stone",
+        "status": "fact",
+        "role": "primary"
+      }
+    ],
+    "profiles": [
+      {
+        "id": "main",
+        "active": [
+          "world",
+          "book",
+          "card"
+        ],
+        "active_claims": [
+          "a"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      },
+      {
+        "id": "independent",
+        "active": [
+          "persona"
+        ],
+        "active_claims": [
+          "b"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      },
+      {
+        "id": "alt",
+        "active": [
+          "other"
+        ],
+        "active_claims": [
+          "c"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      }
+    ]
+  },
+  "after": {
+    "resources": {
+      "world": {
+        "kind": "world",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "North gate — material: iron.",
+          "role_label": "World canon"
+        },
+        "sha256": "8b2feade87b9f1b23041001babff18389e9571a76016b28b2c28827ab5a0e08d",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "book": {
+        "kind": "lorebook",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Consult the canonical source before revising this dependency.",
+          "role_label": "World Book location"
+        },
+        "sha256": "768e08b00874750f4e090e1e6dc8d66c812e108d8e074571f3dde77454d474a8",
+        "requires": [
+          "world"
+        ],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "card": {
+        "kind": "character",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Use the reviewed dependent resource; keep the individual voice.",
+          "role_label": "bound character"
+        },
+        "sha256": "545a89df26dacf1d8edc4b014edfa10c690eda46a509789bb265070fb60d9a2f",
+        "requires": [
+          "book"
+        ],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "persona": {
+        "kind": "lorebook",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "North gate — material: oak.",
+          "role_label": "independent World Book entry"
+        },
+        "sha256": "247a1569f3acd6d68868ce3de8a029856645d3f98bdee2c83ff20a719ff5dd3b",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "other": {
+        "kind": "character",
+        "world": "harbor",
+        "branch": "alternate",
+        "fields": {
+          "text": "North gate — material: stone.",
+          "role_label": "Independent alternate branch"
+        },
+        "sha256": "7a1e7f16efd61379d59a1f9b9f73c35374007bb08bf7abae8d3cd44ddaf16fad",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      }
+    },
+    "claims": [
+      {
+        "id": "a",
+        "resource": "world",
+        "field": "text",
+        "quote": "North gate — material: iron.",
+        "subject": "North gate",
+        "property": "material",
+        "epoch": "arrival",
+        "value": "iron",
+        "status": "fact",
+        "role": "primary"
+      },
+      {
+        "id": "b",
+        "resource": "persona",
+        "field": "text",
+        "quote": "North gate — material: oak.",
+        "subject": "North gate",
+        "property": "material",
+        "epoch": "arrival",
+        "value": "oak",
+        "status": "fact",
+        "role": "projection"
+      },
+      {
+        "id": "c",
+        "resource": "other",
+        "field": "text",
+        "quote": "North gate — material: stone.",
+        "subject": "North gate",
+        "property": "material",
+        "epoch": "arrival",
+        "value": "stone",
+        "status": "fact",
+        "role": "primary"
+      }
+    ],
+    "profiles": [
+      {
+        "id": "main",
+        "active": [
+          "world",
+          "book",
+          "card"
+        ],
+        "active_claims": [
+          "a"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      },
+      {
+        "id": "independent",
+        "active": [
+          "persona"
+        ],
+        "active_claims": [
+          "b"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      },
+      {
+        "id": "alt",
+        "active": [
+          "other"
+        ],
+        "active_claims": [
+          "c"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      }
+    ]
+  },
+  "before_sha256": "b79867f497f3da4c1fde5b953864d8f381f006f68f5349a0abd80bf06a965501",
+  "after_sha256": "ae4fb08cb9e01e8f173992164defd98a68d19cc693539ee5e42dfa080be6284a",
+  "inventory_complete": {
+    "before": false,
+    "after": false
+  }
+}

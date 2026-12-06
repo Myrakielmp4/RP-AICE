@@ -1,0 +1,1 @@
+{"sources":{"example.js":"context.character.scenario = context.character.scenario + \"\\nExample cue\";"}}

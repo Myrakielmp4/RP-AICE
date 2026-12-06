@@ -1,0 +1,104 @@
+{
+  "before": {
+    "books": [
+      {
+        "id": "world",
+        "owner": null,
+        "book": {
+          "kind": "memory",
+          "name": "World",
+          "description": "",
+          "entries": [
+            {
+              "name": "Harbor",
+              "entry": "Harbor facts.",
+              "keywords": [
+                "port"
+              ],
+              "priority": 20,
+              "weight": 10,
+              "enabled": true
+            },
+            {
+              "name": "Archive",
+              "entry": "Archive facts.",
+              "keywords": [
+                "archive"
+              ],
+              "priority": 5,
+              "weight": 20,
+              "enabled": true
+            }
+          ]
+        }
+      }
+    ],
+    "participants": [
+      "Ada",
+      "Bryn"
+    ],
+    "speaker": "Ada",
+    "user": "Player",
+    "history": [
+      "archive",
+      "the port"
+    ],
+    "depth": 2,
+    "budget": 100,
+    "costs": {
+      "world:0": 10,
+      "world:1": 10
+    }
+  },
+  "after": {
+    "books": [
+      {
+        "id": "world",
+        "owner": null,
+        "book": {
+          "kind": "memory",
+          "name": "World",
+          "description": "",
+          "entries": [
+            {
+              "name": "Harbor",
+              "entry": "Harbor facts.",
+              "keywords": [
+                "port"
+              ],
+              "priority": 20,
+              "weight": 10,
+              "enabled": true
+            },
+            {
+              "name": "Archive",
+              "entry": "Archive facts.",
+              "keywords": [
+                "archive"
+              ],
+              "priority": 5,
+              "weight": 20,
+              "enabled": true
+            }
+          ]
+        }
+      }
+    ],
+    "participants": [
+      "Ada",
+      "Bryn"
+    ],
+    "speaker": "Ada",
+    "user": "Player",
+    "history": [
+      "archive",
+      "the port"
+    ],
+    "depth": 2,
+    "budget": 11,
+    "costs": {
+      "world:0": 10,
+      "world:1": 10
+    }
+  }
+}

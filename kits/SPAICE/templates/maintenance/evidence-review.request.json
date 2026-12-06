@@ -1,0 +1,18 @@
+{
+  "plan": {
+    "kind": "companion",
+    "scope": "synthetic-companion",
+    "revision": "r1",
+    "features": [
+      "greeting"
+    ],
+    "checks": {
+      "function.agency": {
+        "status": "reviewed",
+        "basis": "editorial",
+        "evidence": "Synthetic example only: greeting explicitly leaves the player choice open."
+      }
+    },
+    "issues": []
+  }
+}

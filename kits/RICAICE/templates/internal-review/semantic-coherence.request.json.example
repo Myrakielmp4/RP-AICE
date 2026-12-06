@@ -1,0 +1,207 @@
+{
+  "ensemble": {
+    "resources": {
+      "card": {
+        "kind": "character",
+        "world": "greywater",
+        "branch": "main",
+        "fields": {
+          "Character definition": "Mara trusts Ivo. Ivo distrusts Mara. Mara does not know the code."
+        },
+        "sha256": "d97c7f3f47bd6f1e0e2df5ca4f052982f75a0f102db606a446321f9c35c702d7",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "scene": {
+        "kind": "scenario",
+        "world": "greywater",
+        "branch": "main",
+        "fields": {
+          "Character scenario": "Always open the gate at alarm."
+        },
+        "sha256": "06a98b39efffceb7b5d4bc866713814344b71d870a09e9d58d754fdcf1960e8f",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "opening": {
+        "kind": "opening",
+        "world": "greywater",
+        "branch": "main",
+        "fields": {
+          "Selected greeting": "Mara reveals the code. The gate opens."
+        },
+        "sha256": "ddb36f7288636a60214251b8507614819e2d371b12877982e8a268d202465370",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "lore": {
+        "kind": "lorebook",
+        "world": "greywater",
+        "branch": "main",
+        "fields": {
+          "Lore excerpt": "The key is found."
+        },
+        "sha256": "72b212eb235ad1b05cae1d9198de23673cffa625aba475ad87e6fe22468b6f5a",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "guidance": {
+        "kind": "character",
+        "world": "greywater",
+        "branch": "main",
+        "fields": {
+          "Character guidance": "Never open the gate at alarm."
+        },
+        "sha256": "f15712c4a3e661d356bcf54c2c02ebb828cb07fc2000eab318132905bc5ed065",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      }
+    },
+    "claims": [],
+    "profiles": [
+      {
+        "id": "scene",
+        "active": [
+          "card",
+          "scene",
+          "opening",
+          "lore",
+          "guidance"
+        ],
+        "active_claims": [],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      }
+    ]
+  },
+  "annotations": [
+    {
+      "id": "rel-a",
+      "resource": "card",
+      "field": "Character definition",
+      "quote": "Mara trusts Ivo.",
+      "kind": "relation",
+      "data": {
+        "actor": "Mara",
+        "target": "Ivo",
+        "property": "trust",
+        "value": "yes"
+      }
+    },
+    {
+      "id": "rel-b",
+      "resource": "card",
+      "field": "Character definition",
+      "quote": "Ivo distrusts Mara.",
+      "kind": "relation",
+      "data": {
+        "actor": "Ivo",
+        "target": "Mara",
+        "property": "trust",
+        "value": "no"
+      }
+    },
+    {
+      "id": "know",
+      "resource": "card",
+      "field": "Character definition",
+      "quote": "Mara does not know the code.",
+      "kind": "knowledge",
+      "data": {
+        "actor": "Mara",
+        "fact": "gate-code",
+        "state": "unknown"
+      }
+    },
+    {
+      "id": "assert",
+      "resource": "opening",
+      "field": "Selected greeting",
+      "quote": "Mara reveals the code.",
+      "kind": "knowledge",
+      "data": {
+        "actor": "Mara",
+        "fact": "gate-code",
+        "state": "asserts"
+      }
+    },
+    {
+      "id": "open",
+      "resource": "opening",
+      "field": "Selected greeting",
+      "quote": "The gate opens.",
+      "kind": "event",
+      "data": {
+        "event": "open",
+        "start": 1,
+        "end": 2,
+        "requires": [
+          "find"
+        ]
+      }
+    },
+    {
+      "id": "find",
+      "resource": "lore",
+      "field": "Lore excerpt",
+      "quote": "The key is found.",
+      "kind": "event",
+      "data": {
+        "event": "find",
+        "start": 3,
+        "end": 4,
+        "requires": []
+      }
+    },
+    {
+      "id": "req",
+      "resource": "scene",
+      "field": "Character scenario",
+      "quote": "Always open the gate at alarm.",
+      "kind": "rule",
+      "data": {
+        "actor": "Mara",
+        "action": "open-gate",
+        "condition": "alarm",
+        "effect": "require"
+      }
+    },
+    {
+      "id": "forbid",
+      "resource": "guidance",
+      "field": "Character guidance",
+      "quote": "Never open the gate at alarm.",
+      "kind": "rule",
+      "data": {
+        "actor": "Mara",
+        "action": "open-gate",
+        "condition": "alarm",
+        "effect": "forbid"
+      }
+    }
+  ],
+  "cases": [
+    {
+      "id": "alarm",
+      "profile": "scene",
+      "active": [
+        "rel-a",
+        "rel-b",
+        "know",
+        "assert",
+        "open",
+        "find",
+        "req",
+        "forbid"
+      ],
+      "complete": false
+    }
+  ]
+}

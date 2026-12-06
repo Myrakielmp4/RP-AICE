@@ -1,0 +1,2 @@
+# Deterministic game-domain examples
+See `references/GAME_DOMAINS.md`. `dice.step.request.json` is a reference command. `demo.chat-pack.request.json` contains the common demonstration profile and initial state. `demo.chat-load.txt` is an example block; copy without trailing newline. Run `game-save-portfolio` to generate all three owner plans and native-shaped candidate requests; review each before export. For a different game, design its own profile and verify all load/capture adapters and semantic checks.

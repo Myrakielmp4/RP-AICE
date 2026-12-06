@@ -1,0 +1,19 @@
+{
+  "scope": "ANAICE-synthetic-projection",
+  "baseline_sha256": "c01fbc09255c26deb5a302b362d9e1571384b9f651e6bad51954d2c763a8526e",
+  "fields": {
+    "Opening 1": "North is open to passengers."
+  },
+  "edits": [
+    {
+      "field": "Opening 1",
+      "start": 0,
+      "end": 28,
+      "before": "North is open to passengers.",
+      "after": "North is closed for inspection.",
+      "issue": "coherence-1",
+      "reason": "Align the candidate with the established fact in this exact branch and epoch."
+    }
+  ],
+  "guards": []
+}

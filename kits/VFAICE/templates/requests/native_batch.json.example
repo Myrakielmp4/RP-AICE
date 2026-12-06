@@ -1,0 +1,63 @@
+{
+  "schema": "vfaice.native-batch/v1",
+  "resources": [
+    {
+      "key": "a",
+      "platform_id": "a-1",
+      "package": {
+        "schema": "vflip_character_v1",
+        "schema_version": 1,
+        "avatar": {
+          "name": "Example",
+          "bio": "Original",
+          "scenario": "Scene",
+          "worldId": "world-1",
+          "unknown": {
+            "id": 7,
+            "text": "keep"
+          },
+          "firstMessages": [
+            {
+              "text": "Hello",
+              "setup": "At dusk",
+              "unknown": true
+            }
+          ]
+        }
+      },
+      "source_sha256": "6576701979823fbaccace60dbf50456eb4dd787f02f5cb389433810688b6586b",
+      "output": "a.vflip.json",
+      "revision": {
+        "schema": "vfaice.native-revision/v1",
+        "source_sha256": "6576701979823fbaccace60dbf50456eb4dd787f02f5cb389433810688b6586b",
+        "edits": [
+          {
+            "path": [
+              "avatar",
+              "bio"
+            ],
+            "value": "New bio"
+          }
+        ]
+      },
+      "requires": [
+        "w"
+      ]
+    },
+    {
+      "key": "w",
+      "platform_id": "world-1",
+      "package": {
+        "schema": "vflip_world_v1",
+        "schema_version": 1,
+        "world": {
+          "name": "World",
+          "rooms": [],
+          "cast": []
+        }
+      },
+      "source_sha256": "b743a837f3674cdff4f4e4b8425cbce911b836f94426741506a0f03aab687b67",
+      "output": "w.world.json"
+    }
+  ]
+}

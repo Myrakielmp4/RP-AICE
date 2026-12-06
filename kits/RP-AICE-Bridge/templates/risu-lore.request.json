@@ -1,0 +1,19 @@
+{
+  "source_format": "ccv2-book",
+  "source": {
+    "extensions": {},
+    "entries": [
+      {
+        "keys": [
+          "harbor",
+          "port"
+        ],
+        "content": "The harbor is protected by the lighthouse.",
+        "extensions": {},
+        "enabled": true,
+        "insertion_order": 100,
+        "comment": "Harbor"
+      }
+    ]
+  }
+}

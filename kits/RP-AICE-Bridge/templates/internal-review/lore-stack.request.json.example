@@ -1,0 +1,278 @@
+{
+  "inventory": {
+    "coverage": "partial",
+    "resources": [
+      {
+        "id": "a",
+        "kind": "character",
+        "source": {
+          "spec": "chara_card_v3",
+          "spec_version": "3.0",
+          "data": {
+            "name": "Ada",
+            "description": "Archivist at the coast.",
+            "personality": "",
+            "scenario": "",
+            "first_mes": "A bell rings.",
+            "mes_example": "",
+            "creator_notes": "Private editorial notes.",
+            "system_prompt": "",
+            "post_history_instructions": "",
+            "creator": "",
+            "character_version": "",
+            "alternate_greetings": [
+              "The door opens."
+            ],
+            "tags": [],
+            "extensions": {},
+            "character_book": {
+              "name": "Harbor",
+              "extensions": {},
+              "entries": [
+                {
+                  "id": 7,
+                  "name": "Pier",
+                  "keys": [
+                    "pier"
+                  ],
+                  "content": "The pier opens at dawn.",
+                  "enabled": true,
+                  "insertion_order": 10,
+                  "extensions": {},
+                  "position": "after_char",
+                  "use_regex": false
+                }
+              ]
+            },
+            "group_only_greetings": [
+              "A group arrives."
+            ],
+            "nickname": "Archivist"
+          }
+        },
+        "format": "ccv3-card",
+        "universe": "Harbor",
+        "branch": "main",
+        "scope": "character:a",
+        "depends_on": [
+          "customs",
+          "private"
+        ],
+        "embedded_book_id": "harbor",
+        "embedded_book_scope": "world"
+      },
+      {
+        "id": "b",
+        "kind": "character",
+        "source": {
+          "spec": "chara_card_v3",
+          "spec_version": "3.0",
+          "data": {
+            "name": "Bea",
+            "description": "Archivist at the coast.",
+            "personality": "",
+            "scenario": "",
+            "first_mes": "A bell rings.",
+            "mes_example": "",
+            "creator_notes": "Private editorial notes.",
+            "system_prompt": "",
+            "post_history_instructions": "",
+            "creator": "",
+            "character_version": "",
+            "alternate_greetings": [
+              "The door opens."
+            ],
+            "tags": [],
+            "extensions": {},
+            "character_book": {
+              "name": "Harbor",
+              "extensions": {},
+              "entries": [
+                {
+                  "id": 7,
+                  "name": "Pier",
+                  "keys": [
+                    "pier"
+                  ],
+                  "content": "The pier opens at dawn.",
+                  "enabled": true,
+                  "insertion_order": 10,
+                  "extensions": {},
+                  "position": "after_char",
+                  "use_regex": false
+                }
+              ]
+            },
+            "group_only_greetings": [
+              "A group arrives."
+            ],
+            "nickname": "Archivist"
+          }
+        },
+        "format": "ccv3-card",
+        "universe": "Harbor",
+        "branch": "main",
+        "scope": "character:b",
+        "depends_on": [
+          "customs"
+        ],
+        "embedded_book_id": "harbor",
+        "embedded_book_scope": "world"
+      },
+      {
+        "id": "harbor",
+        "kind": "lorebook",
+        "source": {
+          "name": "Harbor",
+          "extensions": {},
+          "entries": [
+            {
+              "id": 7,
+              "name": "Pier",
+              "keys": [
+                "pier"
+              ],
+              "content": "The pier opens at dawn.",
+              "enabled": true,
+              "insertion_order": 10,
+              "extensions": {},
+              "position": "after_char",
+              "use_regex": false
+            }
+          ]
+        },
+        "format": "ccv3-book",
+        "universe": "Harbor",
+        "branch": "main",
+        "scope": "world",
+        "depends_on": []
+      },
+      {
+        "id": "world",
+        "kind": "world",
+        "source": {
+          "name": "Harbor"
+        },
+        "format": "opaque",
+        "universe": "Harbor",
+        "branch": "main",
+        "scope": "world",
+        "depends_on": [
+          "a",
+          "b"
+        ]
+      },
+      {
+        "id": "script",
+        "kind": "script",
+        "source": {
+          "code": "opaque"
+        },
+        "format": "opaque",
+        "universe": "Harbor",
+        "branch": "main",
+        "scope": "world",
+        "depends_on": [
+          "world"
+        ]
+      },
+      {
+        "id": "customs",
+        "kind": "lorebook",
+        "source": {
+          "name": "Customs",
+          "extensions": {},
+          "entries": [
+            {
+              "id": 7,
+              "name": "Pier",
+              "keys": [
+                "pier"
+              ],
+              "content": "Customs checks the pier.",
+              "enabled": true,
+              "insertion_order": 10,
+              "extensions": {},
+              "position": "after_char",
+              "use_regex": false
+            }
+          ]
+        },
+        "format": "ccv3-book",
+        "universe": "Harbor",
+        "branch": "main",
+        "scope": "world",
+        "depends_on": []
+      },
+      {
+        "id": "private",
+        "kind": "lorebook",
+        "source": {
+          "name": "Private",
+          "extensions": {},
+          "entries": [
+            {
+              "id": 7,
+              "name": "Pier",
+              "keys": [
+                "pier"
+              ],
+              "content": "Ada knows the code.",
+              "enabled": true,
+              "insertion_order": 10,
+              "extensions": {},
+              "position": "after_char",
+              "use_regex": false
+            }
+          ]
+        },
+        "format": "ccv3-book",
+        "universe": "Harbor",
+        "branch": "main",
+        "scope": "character:a",
+        "depends_on": []
+      }
+    ]
+  },
+  "target": "sillytavern",
+  "st_strategy": "sorted_evenly",
+  "stacks": [
+    {
+      "consumer": "a",
+      "primary": "harbor",
+      "books": [
+        {
+          "book_id": "harbor",
+          "carrier_id": "harbor",
+          "mode": "embedded"
+        },
+        {
+          "book_id": "customs",
+          "carrier_id": "customs",
+          "mode": "independent"
+        },
+        {
+          "book_id": "private",
+          "carrier_id": "private",
+          "mode": "independent"
+        }
+      ]
+    },
+    {
+      "consumer": "b",
+      "primary": "harbor",
+      "books": [
+        {
+          "book_id": "harbor",
+          "carrier_id": "harbor",
+          "mode": "embedded"
+        },
+        {
+          "book_id": "customs",
+          "carrier_id": "customs",
+          "mode": "independent"
+        }
+      ]
+    }
+  ]
+}

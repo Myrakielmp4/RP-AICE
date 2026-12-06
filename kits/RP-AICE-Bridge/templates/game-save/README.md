@@ -1,0 +1,1 @@
+Use RPS1 chat templates first. Read ../../references/GAME_SAVE_PROTOCOL.md. Examples are synthetic non-canon profiles; adapt all owner state and invariants. Older JSON archival templates are optional.

@@ -1,0 +1,29 @@
+{
+  "scope": "SPAICE-synthetic",
+  "baseline_sha256": "4901de3b0ce6a424a88560cb2edd3071731792f2648542f9569167738066ff78",
+  "fields": {
+    "Starting scenario message": "You accept the job. The sealed crate remains closed.",
+    "Companion card": "Mara is the harbor captain."
+  },
+  "edits": [
+    {
+      "field": "Starting scenario message",
+      "start": 0,
+      "end": 19,
+      "before": "You accept the job.",
+      "after": "Mara sets the dispatch form on the desk. \"Interested?\"",
+      "issue": "agency-1",
+      "reason": "Leave the decision to the player."
+    }
+  ],
+  "guards": [
+    {
+      "field": "Starting scenario message",
+      "quote": "The sealed crate remains closed."
+    },
+    {
+      "field": "Companion card",
+      "quote": "Mara is the harbor captain."
+    }
+  ]
+}

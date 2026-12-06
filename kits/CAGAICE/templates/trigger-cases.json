@@ -1,0 +1,23 @@
+[
+  {
+    "launcher": "one",
+    "messages": [
+      "At the harbor"
+    ],
+    "window": 1,
+    "expected": [
+      "card:mara:1",
+      "card:mara:2"
+    ]
+  },
+  {
+    "launcher": "one",
+    "messages": [
+      "Away from the coast"
+    ],
+    "window": 1,
+    "expected": [
+      "card:mara:2"
+    ]
+  }
+]

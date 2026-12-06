@@ -1,0 +1,4 @@
+{
+  "modules": ["advanced_workshop", "calibration"],
+  "requires": {"2": ["advanced_workshop"], "3": ["advanced_workshop", "calibration"]}
+}

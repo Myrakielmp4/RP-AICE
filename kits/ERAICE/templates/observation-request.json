@@ -1,0 +1,57 @@
+{
+  "card": {
+    "spec": "chara_card_v2",
+    "spec_version": "2.0",
+    "data": {
+      "name": "Ada",
+      "description": "Archivist.",
+      "personality": "",
+      "scenario": "",
+      "first_mes": "Bell rings.",
+      "mes_example": "",
+      "creator_notes": "private creator notes",
+      "system_prompt": "Stay grounded.",
+      "post_history_instructions": "",
+      "creator": "",
+      "character_version": "",
+      "alternate_greetings": [
+        "Gate opens."
+      ],
+      "tags": [],
+      "extensions": {}
+    }
+  },
+  "source_sha256": "a69c2ad7e080492f54f0e45dc89454ccb4fcc934acfeb755e17c3d3d34f61962",
+  "observed": [
+    {
+      "type": "character",
+      "name": "Ada",
+      "content": "Archivist.",
+      "source_path": "data.description+personality",
+      "sticky": false,
+      "placement": "user",
+      "selected": true,
+      "tags": []
+    },
+    {
+      "type": "prose",
+      "name": "Opening",
+      "content": "Bell rings.",
+      "source_path": "data.first_mes",
+      "sticky": false,
+      "placement": "user",
+      "selected": true,
+      "tags": []
+    },
+    {
+      "type": "guideline",
+      "name": "System Prompt",
+      "content": "Stay grounded.",
+      "source_path": "data.system_prompt",
+      "sticky": true,
+      "placement": "system",
+      "selected": true,
+      "tags": []
+    }
+  ]
+}

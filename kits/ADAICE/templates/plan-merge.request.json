@@ -1,0 +1,19 @@
+{
+  "existing": [
+    {
+      "keys": "Lantern Archive,Archivist",
+      "value": "The Lantern Archive stores weather journals.",
+      "title": "Lantern Archive",
+      "type": "location",
+      "useForCharacterCreation": false
+    }
+  ],
+  "incoming": [
+    {
+      "keys": "Harbor",
+      "value": "The harbor closes at dusk.",
+      "type": "location",
+      "title": "Harbor"
+    }
+  ]
+}

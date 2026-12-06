@@ -1,0 +1,317 @@
+{
+  "schema": "rp-aice.universe-maintenance/v1",
+  "before": {
+    "resources": {
+      "world": {
+        "kind": "world",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Mira — occupation: cartographer.",
+          "role_label": "Authoritative source notes"
+        },
+        "sha256": "d19df0efe51840d0bba21fcacfd7b255b59e837341b491439663186143e66d01",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "book": {
+        "kind": "lorebook",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Consult the canonical source before revising this dependency.",
+          "role_label": "embedded lore candidate"
+        },
+        "sha256": "af77c079ee9611492817724821605aa67c266d711655d190c3efead053f08552",
+        "requires": [
+          "world"
+        ],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "card": {
+        "kind": "character",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Use the reviewed dependent resource; keep the individual voice.",
+          "role_label": "character card"
+        },
+        "sha256": "9b2da13a3766d76c7f5001cfa7e832f867a26e1cfce7d029c2dec3ade079dae5",
+        "requires": [
+          "book"
+        ],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "persona": {
+        "kind": "character",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Mira — occupation: cartographer.",
+          "role_label": "independent card projection"
+        },
+        "sha256": "bb4c466c474964e964dc40b30a7e472c81ddb09c21f54e1626fe094997903153",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "other": {
+        "kind": "character",
+        "world": "harbor",
+        "branch": "alternate",
+        "fields": {
+          "text": "Mira — occupation: pilot.",
+          "role_label": "Independent alternate branch"
+        },
+        "sha256": "608a567f26cc57de2805e5b28448e2875626b0578f8402ee3a33be184d3bd3e6",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      }
+    },
+    "claims": [
+      {
+        "id": "a",
+        "resource": "world",
+        "field": "text",
+        "quote": "Mira — occupation: cartographer.",
+        "subject": "Mira",
+        "property": "occupation",
+        "epoch": "arrival",
+        "value": "cartographer",
+        "status": "fact",
+        "role": "primary"
+      },
+      {
+        "id": "b",
+        "resource": "persona",
+        "field": "text",
+        "quote": "Mira — occupation: cartographer.",
+        "subject": "Mira",
+        "property": "occupation",
+        "epoch": "arrival",
+        "value": "cartographer",
+        "status": "fact",
+        "role": "projection"
+      },
+      {
+        "id": "c",
+        "resource": "other",
+        "field": "text",
+        "quote": "Mira — occupation: pilot.",
+        "subject": "Mira",
+        "property": "occupation",
+        "epoch": "arrival",
+        "value": "pilot",
+        "status": "fact",
+        "role": "primary"
+      }
+    ],
+    "profiles": [
+      {
+        "id": "main",
+        "active": [
+          "world",
+          "book",
+          "card"
+        ],
+        "active_claims": [
+          "a"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      },
+      {
+        "id": "independent",
+        "active": [
+          "persona"
+        ],
+        "active_claims": [
+          "b"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      },
+      {
+        "id": "alt",
+        "active": [
+          "other"
+        ],
+        "active_claims": [
+          "c"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      }
+    ]
+  },
+  "after": {
+    "resources": {
+      "world": {
+        "kind": "world",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Mira — occupation: surveyor.",
+          "role_label": "Authoritative source notes"
+        },
+        "sha256": "1d4129229406d072102fbcba5ed7aa7968dba195e3cfc4fb4d41c92a3531260a",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "book": {
+        "kind": "lorebook",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Consult the canonical source before revising this dependency.",
+          "role_label": "embedded lore candidate"
+        },
+        "sha256": "af77c079ee9611492817724821605aa67c266d711655d190c3efead053f08552",
+        "requires": [
+          "world"
+        ],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "card": {
+        "kind": "character",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Use the reviewed dependent resource; keep the individual voice.",
+          "role_label": "character card"
+        },
+        "sha256": "9b2da13a3766d76c7f5001cfa7e832f867a26e1cfce7d029c2dec3ade079dae5",
+        "requires": [
+          "book"
+        ],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "persona": {
+        "kind": "character",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Mira — occupation: cartographer.",
+          "role_label": "independent card projection"
+        },
+        "sha256": "bb4c466c474964e964dc40b30a7e472c81ddb09c21f54e1626fe094997903153",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "other": {
+        "kind": "character",
+        "world": "harbor",
+        "branch": "alternate",
+        "fields": {
+          "text": "Mira — occupation: pilot.",
+          "role_label": "Independent alternate branch"
+        },
+        "sha256": "608a567f26cc57de2805e5b28448e2875626b0578f8402ee3a33be184d3bd3e6",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      }
+    },
+    "claims": [
+      {
+        "id": "a",
+        "resource": "world",
+        "field": "text",
+        "quote": "Mira — occupation: surveyor.",
+        "subject": "Mira",
+        "property": "occupation",
+        "epoch": "arrival",
+        "value": "surveyor",
+        "status": "fact",
+        "role": "primary"
+      },
+      {
+        "id": "b",
+        "resource": "persona",
+        "field": "text",
+        "quote": "Mira — occupation: cartographer.",
+        "subject": "Mira",
+        "property": "occupation",
+        "epoch": "arrival",
+        "value": "cartographer",
+        "status": "fact",
+        "role": "projection"
+      },
+      {
+        "id": "c",
+        "resource": "other",
+        "field": "text",
+        "quote": "Mira — occupation: pilot.",
+        "subject": "Mira",
+        "property": "occupation",
+        "epoch": "arrival",
+        "value": "pilot",
+        "status": "fact",
+        "role": "primary"
+      }
+    ],
+    "profiles": [
+      {
+        "id": "main",
+        "active": [
+          "world",
+          "book",
+          "card"
+        ],
+        "active_claims": [
+          "a"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      },
+      {
+        "id": "independent",
+        "active": [
+          "persona"
+        ],
+        "active_claims": [
+          "b"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      },
+      {
+        "id": "alt",
+        "active": [
+          "other"
+        ],
+        "active_claims": [
+          "c"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      }
+    ]
+  },
+  "before_sha256": "1a5e97cc84484af16d072945b8e207dee8db05a4ffa91636b9bb490b65845b21",
+  "after_sha256": "70d5de96c2f376cefb60ee9b43a6732c7813143ca88a394576091dd1162ed72c",
+  "inventory_complete": {
+    "before": false,
+    "after": false
+  }
+}

@@ -1,0 +1,3278 @@
+{
+  "date": "2026-11-28",
+  "scope": "37 active archives before common pass; actual path/title/hash inventory, not native test",
+  "tools": [
+    {
+      "tool": "ACCAICE",
+      "platform": "AICharacterCards",
+      "version": "0.5.0-alpha",
+      "existing_skills": 5,
+      "existing_rules": 2,
+      "existing_templates": 7,
+      "skill_rule_inventory": [
+        {
+          "path": "skills/CONTENT_AUTHORING.md",
+          "title": "AICharacterCards content authoring and review",
+          "sha256": "456e4198842cc97333918f9b066f3e34ad1b26d80d1f41f458aed970896044ac",
+          "bytes": 2767
+        },
+        {
+          "path": "skills/CONTEXT_OPTIMIZATION.md",
+          "title": "Context and knowledge optimization — operational conversational method",
+          "sha256": "da078d1a7b7d4a55fb6b6e0f75b4c946b3151c5857ac0753100f6024557e268e",
+          "bytes": 5312
+        },
+        {
+          "path": "skills/NARRATIVE_OPTIMIZATION.md",
+          "title": "Narrative optimization — operational conversational method",
+          "sha256": "7e22c82b42acaad1875394b98a9e73bc563a51cb3dd42102a9be3c6c854b51e5",
+          "bytes": 8725
+        },
+        {
+          "path": "skills/PLATFORM_OPTIMIZATION.md",
+          "title": "AICharacterCards — specialized editorial optimization",
+          "sha256": "2cccb7ffa775891502e1ee15a46b6dcbcee849579808931c0e91e4b08c8ca4bb",
+          "bytes": 2484
+        },
+        {
+          "path": "skills/SKILL.md",
+          "title": "---",
+          "sha256": "1cacd50d657f17fd77a5551a83a7ee3807672c1c353b10caa9d53a071851c43f",
+          "bytes": 2222
+        },
+        {
+          "path": "rules/EVIDENCE_REVIEW.md",
+          "title": "Evidence-led AICharacterCards review — 0.2.0-alpha",
+          "sha256": "4f307b9b9577b664a8d25fcaa5d9205c8989c5ff298a1eb6a5f809f770155636",
+          "bytes": 5116
+        },
+        {
+          "path": "rules/SCORING.md",
+          "title": "RP-AICE portable scorecard — v1 provisional rubric",
+          "sha256": "1f5ea139397846bf72f2d38972627cab63bf283c6a15018da81d78a9cf5a33d6",
+          "bytes": 7213
+        }
+      ],
+      "routes": [
+        "references/PLATFORM.md",
+        "skills/PLATFORM_OPTIMIZATION.md"
+      ],
+      "template_paths": [
+        "templates/CONTENT_WORKSHEET.md",
+        "templates/NATIVE_ACCEPTANCE.md",
+        "templates/REVIEW_REPORT.md",
+        "templates/canon-review.request.json",
+        "templates/character.editor.json",
+        "templates/evidence-review.request.json",
+        "templates/scorecard.json"
+      ]
+    },
+    {
+      "tool": "ADAICE",
+      "platform": "AI Dungeon",
+      "version": "0.7.0-alpha",
+      "existing_skills": 5,
+      "existing_rules": 3,
+      "existing_templates": 22,
+      "skill_rule_inventory": [
+        {
+          "path": "skills/CONTENT_AUTHORING.md",
+          "title": "AI Dungeon content authoring and review",
+          "sha256": "f22634fbe22c587ec5ee4452eedada45bd417d791db52b4f97b5d8bb085c5dc7",
+          "bytes": 3691
+        },
+        {
+          "path": "skills/CONTEXT_OPTIMIZATION.md",
+          "title": "Context and knowledge optimization — operational conversational method",
+          "sha256": "da078d1a7b7d4a55fb6b6e0f75b4c946b3151c5857ac0753100f6024557e268e",
+          "bytes": 5312
+        },
+        {
+          "path": "skills/NARRATIVE_OPTIMIZATION.md",
+          "title": "Narrative optimization — operational conversational method",
+          "sha256": "7e22c82b42acaad1875394b98a9e73bc563a51cb3dd42102a9be3c6c854b51e5",
+          "bytes": 8725
+        },
+        {
+          "path": "skills/PLATFORM_OPTIMIZATION.md",
+          "title": "AI Dungeon — scenario, world and mechanics optimization",
+          "sha256": "8a2886717503249c17951e552411e6a117e72f22effe2e5f6c6342ab341bd1c6",
+          "bytes": 6155
+        },
+        {
+          "path": "skills/SKILL.md",
+          "title": "---",
+          "sha256": "d890391e7b786a9142a5251d071fb32fd955fe906b1d2e4d1fc8b79bf9936c14",
+          "bytes": 2903
+        },
+        {
+          "path": "rules/EVIDENCE_REVIEW.md",
+          "title": "Evidence-led AI Dungeon review — 0.3.0-alpha",
+          "sha256": "e7bf2610bc7af7ba3b81d4d94c77cc82063f688c5c8e03322b3025455adb6021",
+          "bytes": 5186
+        },
+        {
+          "path": "rules/SCORING.md",
+          "title": "RP-AICE portable scorecard — v1 provisional rubric",
+          "sha256": "d99a3d1e4b9390ffd1d85712aa0b4a23291fc1db91e642164a82a6be16890ba0",
+          "bytes": 7428
+        },
+        {
+          "path": "rules/SCORING_PROFILES.md",
+          "title": "Specialized scoring profiles — companion to the existing rubric",
+          "sha256": "9b815d2a031ed598816d11630c9007c446a039a5dd283c4b3ab64625be4b29fc",
+          "bytes": 3837
+        }
+      ],
+      "routes": [
+        "references/ADVANCED_WORKFLOW.md",
+        "templates/PRODUCTION_PROFILES.md",
+        "references/PLATFORM.md"
+      ],
+      "template_paths": [
+        "templates/CONTENT_WORKSHEET.md",
+        "templates/NATIVE_ACCEPTANCE.md",
+        "templates/PRODUCTION_PROFILES.md",
+        "templates/PUBLIC_PRESENTATION.md",
+        "templates/REVIEW_REPORT.md",
+        "templates/SCRIPT_REVIEW.md",
+        "templates/audit-cards.request.json",
+        "templates/audit-scenario-deep.request.json",
+        "templates/build-counter.request.json",
+        "templates/canon-review.request.json",
+        "templates/compare-activation.request.json",
+        "templates/context-budget.request.json",
+        "templates/evidence-review.request.json",
+        "templates/placeholder-inventory.request.json",
+        "templates/plan-branches.request.json",
+        "templates/plan-merge.request.json",
+        "templates/preview-scenario.request.json",
+        "templates/scenario.editor.json",
+        "templates/scorecard.json",
+        "templates/simulate.request.json",
+        "templates/story-cards.json",
+        "templates/test-cards.request.json"
+      ]
+    },
+    {
+      "tool": "AGAICE",
+      "platform": "Agnai Chat",
+      "version": "0.8.0-alpha",
+      "existing_skills": 5,
+      "existing_rules": 3,
+      "existing_templates": 27,
+      "skill_rule_inventory": [
+        {
+          "path": "skills/BEHAVIORAL_REVIEW.md",
+          "title": "Behavioral and scene review — manual case-based protocol",
+          "sha256": "ababb8e16435a28ebd0aae18dbbd0bd7877d512292d25bae01bd5a9853b78e69",
+          "bytes": 4831
+        },
+        {
+          "path": "skills/CHARACTER_OPTIMIZATION.md",
+          "title": "Character optimization — normative conversational skill",
+          "sha256": "281441ea8bcf439977f5300acea4d00d66228b3060bdabcea075714d5e6c2896",
+          "bytes": 9257
+        },
+        {
+          "path": "skills/CONTENT_AUTHORING.md",
+          "title": "Agnai Chat content authoring and review",
+          "sha256": "bd2f5029af16f3e4cc472b29947381040bfa82ad779417ed5e0fcfb830d76f18",
+          "bytes": 4223
+        },
+        {
+          "path": "skills/MEMORY_OPTIMIZATION.md",
+          "title": "Agnai memory, resource allocation and context optimization",
+          "sha256": "65f3dfdbcc7c0f8b310575179fb16f570613bd89bb86ba849e3e192dad948d75",
+          "bytes": 7001
+        },
+        {
+          "path": "skills/SKILL.md",
+          "title": "---",
+          "sha256": "867b6b30cef35bc6bdfe06d4fdc74405937e8bf8188f42b0d9d60978a849d0d4",
+          "bytes": 3549
+        },
+        {
+          "path": "rules/EVIDENCE_REVIEW.md",
+          "title": "Evidence-led Agnai Chat review — 0.3.0-alpha",
+          "sha256": "96fa7dca4990e932f23236e369dd5f59aba3503906dc7b953f1cf8521b7d2c94",
+          "bytes": 5037
+        },
+        {
+          "path": "rules/SCORING.md",
+          "title": "RP-AICE portable scorecard — v1 provisional rubric",
+          "sha256": "d99a3d1e4b9390ffd1d85712aa0b4a23291fc1db91e642164a82a6be16890ba0",
+          "bytes": 7428
+        },
+        {
+          "path": "rules/SCORING_PROFILES.md",
+          "title": "Specialized scoring profiles — companion to the existing rubric",
+          "sha256": "87e6569f52cb701eec868698f532a3bc0ca14b709077b843c8d824ba594584d4",
+          "bytes": 4207
+        }
+      ],
+      "routes": [
+        "references/CHARACTER_FORMATS.md",
+        "references/MEMORY_AND_EVENTS.md",
+        "skills/CHARACTER_OPTIMIZATION.md",
+        "skills/MEMORY_OPTIMIZATION.md"
+      ],
+      "template_paths": [
+        "templates/CONTENT_WORKSHEET.md",
+        "templates/NATIVE_ACCEPTANCE.md",
+        "templates/PRODUCTION_PROFILES.md",
+        "templates/PROMPT_EMBED_REVIEW.md",
+        "templates/PUBLIC_PRESENTATION.md",
+        "templates/REVIEW_REPORT.md",
+        "templates/canon-review.request.json",
+        "templates/card-book-request.json",
+        "templates/card-fields.json",
+        "templates/card-with-book.json",
+        "templates/character-audit-request.json",
+        "templates/character-legacy.example.json",
+        "templates/character-native.example.json",
+        "templates/character-profile-review.request.json",
+        "templates/character-profile-revision.request.json",
+        "templates/character-v2-agnai.example.json",
+        "templates/context-budget.json",
+        "templates/editor-plan.json",
+        "templates/event-cases.json",
+        "templates/event-simulation.json",
+        "templates/evidence-review.request.json",
+        "templates/memory-book.json",
+        "templates/memory-cases.json",
+        "templates/memory-compare.json",
+        "templates/memory-simulation.json",
+        "templates/prompt-review.request.json",
+        "templates/scorecard.json"
+      ]
+    },
+    {
+      "tool": "AIRAICE",
+      "platform": "AI Revival",
+      "version": "0.6.0-alpha",
+      "existing_skills": 5,
+      "existing_rules": 2,
+      "existing_templates": 8,
+      "skill_rule_inventory": [
+        {
+          "path": "skills/CONTENT_AUTHORING.md",
+          "title": "AI Revival persona authoring and review",
+          "sha256": "5886f1c2314493fca7729f0bb7de61fba92903c7274c5f792653dbf8aed18e13",
+          "bytes": 5940
+        },
+        {
+          "path": "skills/CONTEXT_OPTIMIZATION.md",
+          "title": "Context and knowledge optimization — operational conversational method",
+          "sha256": "da078d1a7b7d4a55fb6b6e0f75b4c946b3151c5857ac0753100f6024557e268e",
+          "bytes": 5312
+        },
+        {
+          "path": "skills/NARRATIVE_OPTIMIZATION.md",
+          "title": "Narrative optimization — operational conversational method",
+          "sha256": "7e22c82b42acaad1875394b98a9e73bc563a51cb3dd42102a9be3c6c854b51e5",
+          "bytes": 8725
+        },
+        {
+          "path": "skills/PLATFORM_OPTIMIZATION.md",
+          "title": "AI Revival — specialized editorial optimization",
+          "sha256": "132b951d721a6db541996cd8408bbdcea0fd363c2cd19aa9c67e35762b44f933",
+          "bytes": 2619
+        },
+        {
+          "path": "skills/SKILL.md",
+          "title": "---",
+          "sha256": "d420b1dd15c95fd5086c980ff4f18138b91123acccebbd1a58e2812755b74323",
+          "bytes": 2486
+        },
+        {
+          "path": "rules/EVIDENCE_REVIEW.md",
+          "title": "Evidence-led AI Revival review — 0.3.0-alpha",
+          "sha256": "c6cf3ff32fd3b9c5c1d0d370f9fa7609e526b2b562d1732a6d5acea69cfcd46b",
+          "bytes": 4629
+        },
+        {
+          "path": "rules/SCORING.md",
+          "title": "RP-AICE portable scorecard — v1 provisional rubric",
+          "sha256": "b1fc68a080a1d75a5b30f1e833178c3bd81381bc4ff823ba90a31b4f4ea46323",
+          "bytes": 6897
+        }
+      ],
+      "routes": [
+        "references/PLATFORM.md",
+        "skills/CONTENT_AUTHORING.md",
+        "skills/PLATFORM_OPTIMIZATION.md"
+      ],
+      "template_paths": [
+        "templates/CONTENT_WORKSHEET.md",
+        "templates/NATIVE_ACCEPTANCE.md",
+        "templates/PERSONA_WORKSHEET.md",
+        "templates/REVIEW_REPORT.md",
+        "templates/canon-review.request.json",
+        "templates/card-fields.json",
+        "templates/evidence-review.request.json",
+        "templates/scorecard.json"
+      ]
+    },
+    {
+      "tool": "ANAICE",
+      "platform": "anime.gf",
+      "version": "0.5.0-alpha",
+      "existing_skills": 5,
+      "existing_rules": 2,
+      "existing_templates": 7,
+      "skill_rule_inventory": [
+        {
+          "path": "skills/CONTENT_AUTHORING.md",
+          "title": "anime.gf content authoring and review",
+          "sha256": "2b96175dfa97c7e9c0758f5ab5d4ba2ee0de984031eb9e060f59f3763fcb175e",
+          "bytes": 2809
+        },
+        {
+          "path": "skills/CONTEXT_OPTIMIZATION.md",
+          "title": "Context and knowledge optimization — operational conversational method",
+          "sha256": "da078d1a7b7d4a55fb6b6e0f75b4c946b3151c5857ac0753100f6024557e268e",
+          "bytes": 5312
+        },
+        {
+          "path": "skills/NARRATIVE_OPTIMIZATION.md",
+          "title": "Narrative optimization — operational conversational method",
+          "sha256": "7e22c82b42acaad1875394b98a9e73bc563a51cb3dd42102a9be3c6c854b51e5",
+          "bytes": 8725
+        },
+        {
+          "path": "skills/PLATFORM_OPTIMIZATION.md",
+          "title": "anime.gf — editorial optimization",
+          "sha256": "4895fae2e9250ee6f69e7cc8935dc41ef49132bb314d2e9fc0b3d813fc00ab14",
+          "bytes": 1805
+        },
+        {
+          "path": "skills/SKILL.md",
+          "title": "---",
+          "sha256": "84a7bf7326488220af634c5d4d9d05c7c557f34f4cd8f0b6b53fdc83bdf00305",
+          "bytes": 2256
+        },
+        {
+          "path": "rules/EVIDENCE_REVIEW.md",
+          "title": "Evidence-led anime.gf review — 0.2.0-alpha",
+          "sha256": "d70253a2591f672f579ab91c48f7f2d2ef45afcbe77e9fcfb1515564e27cc05f",
+          "bytes": 4669
+        },
+        {
+          "path": "rules/SCORING.md",
+          "title": "RP-AICE portable scorecard — v1 provisional rubric",
+          "sha256": "b1fc68a080a1d75a5b30f1e833178c3bd81381bc4ff823ba90a31b4f4ea46323",
+          "bytes": 6897
+        }
+      ],
+      "routes": [
+        "references/PLATFORM.md",
+        "skills/PLATFORM_OPTIMIZATION.md"
+      ],
+      "template_paths": [
+        "templates/CONTENT_WORKSHEET.md",
+        "templates/NATIVE_ACCEPTANCE.md",
+        "templates/REVIEW_REPORT.md",
+        "templates/canon-review.request.json",
+        "templates/character.editor.json",
+        "templates/evidence-review.request.json",
+        "templates/scorecard.json"
+      ]
+    },
+    {
+      "tool": "CAGAICE",
+      "platform": "Character Agent",
+      "version": "0.6.0-alpha",
+      "existing_skills": 7,
+      "existing_rules": 2,
+      "existing_templates": 11,
+      "skill_rule_inventory": [
+        {
+          "path": "skills/CONTENT_AUTHORING.md",
+          "title": "Character Agent content authoring and review",
+          "sha256": "308f4ec12295e2040f36ce03a540fab7487fa26081c9536771d8e2d597a6fc86",
+          "bytes": 2857
+        },
+        {
+          "path": "skills/CONTEXT_OPTIMIZATION.md",
+          "title": "Context and knowledge optimization — operational conversational method",
+          "sha256": "da078d1a7b7d4a55fb6b6e0f75b4c946b3151c5857ac0753100f6024557e268e",
+          "bytes": 5312
+        },
+        {
+          "path": "skills/EDITORIAL_QA.md",
+          "title": "Editorial production and semantic QA — RP-AICE",
+          "sha256": "25bc4605b303addf21c4734f82965193323f1e8e18ccf505424a5c8de23b9457",
+          "bytes": 8828
+        },
+        {
+          "path": "skills/NARRATIVE_OPTIMIZATION.md",
+          "title": "Narrative optimization — operational conversational method",
+          "sha256": "7e22c82b42acaad1875394b98a9e73bc563a51cb3dd42102a9be3c6c854b51e5",
+          "bytes": 8725
+        },
+        {
+          "path": "skills/NATIVE_PRODUCTION.md",
+          "title": "Character Agent — character, World Info and launcher production",
+          "sha256": "ae80d075ac119dea07a9e7e9cf712d78ee5b6f4fe87feaeb628e5459219250c1",
+          "bytes": 3922
+        },
+        {
+          "path": "skills/PLATFORM_OPTIMIZATION.md",
+          "title": "Character Agent — specialized editorial optimization",
+          "sha256": "a4b8be4b4023eeb324df9a5ca340798fff7ccaeb1550e9feb5c574df43e2888e",
+          "bytes": 2568
+        },
+        {
+          "path": "skills/SKILL.md",
+          "title": "---",
+          "sha256": "ae18cbd8ccf25377f9ef508813db242c9f593fede7ccf3ed97a4846fd6112a66",
+          "bytes": 2470
+        },
+        {
+          "path": "rules/EVIDENCE_REVIEW.md",
+          "title": "Evidence-led Character Agent review — 0.3.0-alpha",
+          "sha256": "c637c68c7eff91f4cb9bf6eeb0a26916485c47e7ff06956bfa5d577531599c6f",
+          "bytes": 5137
+        },
+        {
+          "path": "rules/SCORING.md",
+          "title": "RP-AICE portable scorecard — v1 provisional rubric",
+          "sha256": "c8d3d0bcfb7e401eec005ca86676084b6297f411a952286c73b83ce829a1f12a",
+          "bytes": 7206
+        }
+      ],
+      "routes": [
+        "references/PLATFORM.md",
+        "skills/NATIVE_PRODUCTION.md",
+        "skills/PLATFORM_OPTIMIZATION.md"
+      ],
+      "template_paths": [
+        "templates/BEHAVIOR_CASES.md",
+        "templates/CONTENT_WORKSHEET.md",
+        "templates/NATIVE_ACCEPTANCE.md",
+        "templates/REVIEW_REPORT.md",
+        "templates/canon-review.request.json",
+        "templates/card-fields.json",
+        "templates/evidence-review.request.json",
+        "templates/lore-fields.json",
+        "templates/resource-set.json",
+        "templates/scorecard.json",
+        "templates/trigger-cases.json"
+      ]
+    },
+    {
+      "tool": "CHAICE",
+      "platform": "CHUB",
+      "version": "0.6.0-alpha",
+      "existing_skills": 5,
+      "existing_rules": 2,
+      "existing_templates": 18,
+      "skill_rule_inventory": [
+        {
+          "path": "skills/CONTENT_AUTHORING.md",
+          "title": "CHUB content authoring and review",
+          "sha256": "52563deba25ece8e2f6913861150a56ebb72d365273c9d9e2874b8805c2b27bc",
+          "bytes": 2982
+        },
+        {
+          "path": "skills/CONTEXT_OPTIMIZATION.md",
+          "title": "Context and knowledge optimization — operational conversational method",
+          "sha256": "da078d1a7b7d4a55fb6b6e0f75b4c946b3151c5857ac0753100f6024557e268e",
+          "bytes": 5312
+        },
+        {
+          "path": "skills/NARRATIVE_OPTIMIZATION.md",
+          "title": "Narrative optimization — operational conversational method",
+          "sha256": "7e22c82b42acaad1875394b98a9e73bc563a51cb3dd42102a9be3c6c854b51e5",
+          "bytes": 8725
+        },
+        {
+          "path": "skills/PLATFORM_OPTIMIZATION.md",
+          "title": "CHAICE — platform-specific optimization",
+          "sha256": "e9d2d512034f51a9398ba17b30dbb1df5f117fabb1bff73269ba1262de21d84c",
+          "bytes": 3474
+        },
+        {
+          "path": "skills/SKILL.md",
+          "title": "---",
+          "sha256": "fba1e01de2942064e68edcd33a0ea95c5e7561f2899151c6d0f35b040e7fecbe",
+          "bytes": 2209
+        },
+        {
+          "path": "rules/EVIDENCE_REVIEW.md",
+          "title": "Evidence-led CHUB review — 0.3.0-alpha",
+          "sha256": "90fd571a8957068fb0de29a140b55492df0084e4d50c10bfbd57e4333fd8435b",
+          "bytes": 4977
+        },
+        {
+          "path": "rules/SCORING.md",
+          "title": "RP-AICE portable scorecard — v1 provisional rubric",
+          "sha256": "1f5ea139397846bf72f2d38972627cab63bf283c6a15018da81d78a9cf5a33d6",
+          "bytes": 7213
+        }
+      ],
+      "routes": [
+        "references/CHUB_MODEL.md",
+        "skills/PLATFORM_OPTIMIZATION.md"
+      ],
+      "template_paths": [
+        "templates/CONTENT_WORKSHEET.md",
+        "templates/NATIVE_ACCEPTANCE.md",
+        "templates/REVIEW_REPORT.md",
+        "templates/canon-review.request.json",
+        "templates/card-fields.json",
+        "templates/chub/audit-book.json",
+        "templates/chub/audit-bundle.json",
+        "templates/chub/build-book.json",
+        "templates/chub/build-card-book.json",
+        "templates/chub/compare-lore.json",
+        "templates/chub/compare-observed.json",
+        "templates/chub/context-budget.json",
+        "templates/chub/plan-prompt.json",
+        "templates/chub/plan-stages.json",
+        "templates/chub/preview-stage-state.json",
+        "templates/chub/simulate-lore.json",
+        "templates/evidence-review.request.json",
+        "templates/scorecard.json"
+      ]
+    },
+    {
+      "tool": "CLAICE",
+      "platform": "Clank World",
+      "version": "0.4.0-alpha",
+      "existing_skills": 3,
+      "existing_rules": 2,
+      "existing_templates": 2,
+      "skill_rule_inventory": [
+        {
+          "path": "skills/CONTEXT_OPTIMIZATION.md",
+          "title": "Context and knowledge optimization — operational conversational method",
+          "sha256": "da078d1a7b7d4a55fb6b6e0f75b4c946b3151c5857ac0753100f6024557e268e",
+          "bytes": 5312
+        },
+        {
+          "path": "skills/NARRATIVE_OPTIMIZATION.md",
+          "title": "Narrative optimization — operational conversational method",
+          "sha256": "7e22c82b42acaad1875394b98a9e73bc563a51cb3dd42102a9be3c6c854b51e5",
+          "bytes": 8725
+        },
+        {
+          "path": "skills/PLATFORM_OPTIMIZATION.md",
+          "title": "Clank World — editorial optimization",
+          "sha256": "9a03df02437b734d1dcccc9a60a10c47fb70780fbd9fcaa8421ae61aeb000c19",
+          "bytes": 2019
+        },
+        {
+          "path": "rules/EVIDENCE_REVIEW.md",
+          "title": "Manual evidence-led review",
+          "sha256": "2f775bac90d136cfb4679b8f746aeee3364fb1cf47473cb83f85b2d51a186ddd",
+          "bytes": 3009
+        },
+        {
+          "path": "rules/SCORING.md",
+          "title": "RP-AICE portable scorecard — v1 provisional rubric",
+          "sha256": "0f5c5ea4e3bd252d671da8959bdd4d433ffaa30095eafcdaec5e2ddf7e0f9a78",
+          "bytes": 6133
+        }
+      ],
+      "routes": [
+        "references/PLATFORM.md",
+        "references/BEHAVIORAL_PROBES.md",
+        "skills/PLATFORM_OPTIMIZATION.md"
+      ],
+      "template_paths": [
+        "templates/CONTENT_WORKSHEET.md",
+        "templates/REVIEW_REPORT.md"
+      ]
+    },
+    {
+      "tool": "COAICE",
+      "platform": "CrushOn",
+      "version": "0.6.0-alpha",
+      "existing_skills": 5,
+      "existing_rules": 2,
+      "existing_templates": 15,
+      "skill_rule_inventory": [
+        {
+          "path": "skills/CONTENT_AUTHORING.md",
+          "title": "CrushOn content authoring and review",
+          "sha256": "49baabaca2ca534b1345e506c697db80b40110fcf6782898922be19b3a8e494d",
+          "bytes": 2841
+        },
+        {
+          "path": "skills/CONTEXT_OPTIMIZATION.md",
+          "title": "Context and knowledge optimization — operational conversational method",
+          "sha256": "da078d1a7b7d4a55fb6b6e0f75b4c946b3151c5857ac0753100f6024557e268e",
+          "bytes": 5312
+        },
+        {
+          "path": "skills/NARRATIVE_OPTIMIZATION.md",
+          "title": "Narrative optimization — operational conversational method",
+          "sha256": "7e22c82b42acaad1875394b98a9e73bc563a51cb3dd42102a9be3c6c854b51e5",
+          "bytes": 8725
+        },
+        {
+          "path": "skills/PLATFORM_OPTIMIZATION.md",
+          "title": "Platform-specific optimization — World Card competition, public notes and ensemble writing",
+          "sha256": "610ba97128d1ad0e4727b1eba8c117209ecb817ef0b363722a9d59f0523b3c62",
+          "bytes": 2436
+        },
+        {
+          "path": "skills/SKILL.md",
+          "title": "---",
+          "sha256": "b7e9b35d701eeb3c4594e37ddb1c07f1555bf51a5d5ccee1d4a211470e319e1d",
+          "bytes": 2185
+        },
+        {
+          "path": "rules/EVIDENCE_REVIEW.md",
+          "title": "Evidence-led CrushOn review — 0.3.0-alpha",
+          "sha256": "b906f9cb788d94cef82c15aaf63f4be10cbb6c507d9353809e7bcad085d905e9",
+          "bytes": 4811
+        },
+        {
+          "path": "rules/SCORING.md",
+          "title": "RP-AICE portable scorecard — v1 provisional rubric",
+          "sha256": "37db7fbce1c1c2a45a9c429875f11d2f3596dd79311d81b8c85a19239a1fc94a",
+          "bytes": 7186
+        }
+      ],
+      "routes": [
+        "references/WORLD_CARD_ENGINE.md",
+        "skills/PLATFORM_OPTIMIZATION.md"
+      ],
+      "template_paths": [
+        "templates/CONTENT_WORKSHEET.md",
+        "templates/NATIVE_ACCEPTANCE.md",
+        "templates/REVIEW_REPORT.md",
+        "templates/activation-comparison.request.json",
+        "templates/bundle-audit.request.json",
+        "templates/canon-review.request.json",
+        "templates/character.editor.json",
+        "templates/context-budget.request.json",
+        "templates/editor-plan.request.json",
+        "templates/evidence-review.request.json",
+        "templates/observations.request.json",
+        "templates/scorecard.json",
+        "templates/simulation.request.json",
+        "templates/trigger-tests.request.json",
+        "templates/world_card.native.json"
+      ]
+    },
+    {
+      "tool": "CSAICE",
+      "platform": "CharSnap",
+      "version": "0.5.0-alpha",
+      "existing_skills": 5,
+      "existing_rules": 2,
+      "existing_templates": 8,
+      "skill_rule_inventory": [
+        {
+          "path": "skills/CONTENT_AUTHORING.md",
+          "title": "CharSnap content authoring and review",
+          "sha256": "86af6b21076f0c4f6bd8be5210fcbbde4a32129108cbaa5987782afcee074def",
+          "bytes": 2568
+        },
+        {
+          "path": "skills/CONTEXT_OPTIMIZATION.md",
+          "title": "Context and knowledge optimization — operational conversational method",
+          "sha256": "da078d1a7b7d4a55fb6b6e0f75b4c946b3151c5857ac0753100f6024557e268e",
+          "bytes": 5312
+        },
+        {
+          "path": "skills/NARRATIVE_OPTIMIZATION.md",
+          "title": "Narrative optimization — operational conversational method",
+          "sha256": "7e22c82b42acaad1875394b98a9e73bc563a51cb3dd42102a9be3c6c854b51e5",
+          "bytes": 8725
+        },
+        {
+          "path": "skills/PLATFORM_OPTIMIZATION.md",
+          "title": "CharSnap — editorial optimization",
+          "sha256": "6a7abc16f5d6d9b27cba8e4ec62ed29625fb2d2d05a4c80ff38b2be7c32505fb",
+          "bytes": 1804
+        },
+        {
+          "path": "skills/SKILL.md",
+          "title": "---",
+          "sha256": "191e7673357cd83348bfd8db20349e22fe5341eb20bf239616bc61afc569ad41",
+          "bytes": 2068
+        },
+        {
+          "path": "rules/EVIDENCE_REVIEW.md",
+          "title": "Evidence-led CharSnap review — 0.2.0-alpha",
+          "sha256": "daee6cbd033f517460596594d50026549c78dd9e842c671af20e2086188bf3dc",
+          "bytes": 4728
+        },
+        {
+          "path": "rules/SCORING.md",
+          "title": "RP-AICE portable scorecard — v1 provisional rubric",
+          "sha256": "e68a9d2d1fc08f2747b45dc68c68a260e4e3c370964f8bf4c925e836ec603e23",
+          "bytes": 7135
+        }
+      ],
+      "routes": [
+        "references/PLATFORM.md",
+        "skills/CONTENT_AUTHORING.md",
+        "skills/PLATFORM_OPTIMIZATION.md"
+      ],
+      "template_paths": [
+        "templates/CONTENT_WORKSHEET.md",
+        "templates/LOREBOOK_EDITOR.md",
+        "templates/NATIVE_ACCEPTANCE.md",
+        "templates/REVIEW_REPORT.md",
+        "templates/canon-review.request.json",
+        "templates/character.editor.json",
+        "templates/evidence-review.request.json",
+        "templates/scorecard.json"
+      ]
+    },
+    {
+      "tool": "CTAICE",
+      "platform": "Character Tavern",
+      "version": "0.6.0-alpha",
+      "existing_skills": 5,
+      "existing_rules": 2,
+      "existing_templates": 17,
+      "skill_rule_inventory": [
+        {
+          "path": "skills/CONTENT_AUTHORING.md",
+          "title": "Character Tavern content authoring and review",
+          "sha256": "a89fd83f6389e47d93dfa41b1b8baed071730bbc7a8e7482d8aba90653de7432",
+          "bytes": 2909
+        },
+        {
+          "path": "skills/CONTEXT_OPTIMIZATION.md",
+          "title": "Context and knowledge optimization — operational conversational method",
+          "sha256": "da078d1a7b7d4a55fb6b6e0f75b4c946b3151c5857ac0753100f6024557e268e",
+          "bytes": 5312
+        },
+        {
+          "path": "skills/NARRATIVE_OPTIMIZATION.md",
+          "title": "Narrative optimization — operational conversational method",
+          "sha256": "7e22c82b42acaad1875394b98a9e73bc563a51cb3dd42102a9be3c6c854b51e5",
+          "bytes": 8725
+        },
+        {
+          "path": "skills/PLATFORM_OPTIMIZATION.md",
+          "title": "CTAICE — platform-specific optimization",
+          "sha256": "dc90f3e1c829319a8c48c9916aacb751b9598a1b2b9e050f01e315f50bb87b95",
+          "bytes": 3105
+        },
+        {
+          "path": "skills/SKILL.md",
+          "title": "---",
+          "sha256": "adffd127d18ac45e5b57802e661eb1a483761f11e063aa85aaf7f5651c34647c",
+          "bytes": 2221
+        },
+        {
+          "path": "rules/EVIDENCE_REVIEW.md",
+          "title": "Evidence-led Character Tavern review — 0.3.0-alpha",
+          "sha256": "7979987fa544a6887ddbf77f6157aad1124a2608ac4ead1970c23a651e84455b",
+          "bytes": 5038
+        },
+        {
+          "path": "rules/SCORING.md",
+          "title": "RP-AICE portable scorecard — v1 provisional rubric",
+          "sha256": "1f5ea139397846bf72f2d38972627cab63bf283c6a15018da81d78a9cf5a33d6",
+          "bytes": 7213
+        }
+      ],
+      "routes": [
+        "references/EDITOR_MODEL.md",
+        "skills/PLATFORM_OPTIMIZATION.md"
+      ],
+      "template_paths": [
+        "templates/CONTENT_WORKSHEET.md",
+        "templates/NATIVE_ACCEPTANCE.md",
+        "templates/REVIEW_REPORT.md",
+        "templates/audit-card.json",
+        "templates/audit-chat-settings.json",
+        "templates/build-book.json",
+        "templates/build-card.json",
+        "templates/canon-review.request.json",
+        "templates/card-fields.json",
+        "templates/compare-observed.json",
+        "templates/context-budget.json",
+        "templates/evidence-review.request.json",
+        "templates/plan-import.json",
+        "templates/plan-publication.json",
+        "templates/probe-lore.json",
+        "templates/reconcile-import.json",
+        "templates/scorecard.json"
+      ]
+    },
+    {
+      "tool": "CTLAICE",
+      "platform": "CharTale",
+      "version": "0.6.0-alpha",
+      "existing_skills": 5,
+      "existing_rules": 2,
+      "existing_templates": 15,
+      "skill_rule_inventory": [
+        {
+          "path": "skills/CONTENT_AUTHORING.md",
+          "title": "CharTale content authoring and review",
+          "sha256": "e514d82663a61c186cda17f0c6ed571684547974a572becc8cf0bdad4f737a6f",
+          "bytes": 3025
+        },
+        {
+          "path": "skills/CONTEXT_OPTIMIZATION.md",
+          "title": "Context and knowledge optimization — operational conversational method",
+          "sha256": "da078d1a7b7d4a55fb6b6e0f75b4c946b3151c5857ac0753100f6024557e268e",
+          "bytes": 5312
+        },
+        {
+          "path": "skills/NARRATIVE_OPTIMIZATION.md",
+          "title": "Narrative optimization — operational conversational method",
+          "sha256": "7e22c82b42acaad1875394b98a9e73bc563a51cb3dd42102a9be3c6c854b51e5",
+          "bytes": 8725
+        },
+        {
+          "path": "skills/PLATFORM_OPTIMIZATION.md",
+          "title": "CTLAICE — platform-specific optimization",
+          "sha256": "1ea94a666b277269b87c5b05973246a91aeaf6aab0b7ffb6a5e9cebb839b1545",
+          "bytes": 3515
+        },
+        {
+          "path": "skills/SKILL.md",
+          "title": "---",
+          "sha256": "8f8efc69c9cc15263bde542daae0f64ac840b521aa4ce86b1448506bab2c4d28",
+          "bytes": 2324
+        },
+        {
+          "path": "rules/EVIDENCE_REVIEW.md",
+          "title": "Evidence-led CharTale review — 0.3.0-alpha",
+          "sha256": "3094dfc415728ab46c089c1d36901845b0ab28dfefcfaffabc6c5e2b60e7712e",
+          "bytes": 4642
+        },
+        {
+          "path": "rules/SCORING.md",
+          "title": "RP-AICE portable scorecard — v1 provisional rubric",
+          "sha256": "b1fc68a080a1d75a5b30f1e833178c3bd81381bc4ff823ba90a31b4f4ea46323",
+          "bytes": 6897
+        }
+      ],
+      "routes": [
+        "references/WORLD_IMPORT_MODEL.md",
+        "skills/PLATFORM_OPTIMIZATION.md"
+      ],
+      "template_paths": [
+        "templates/CONTENT_WORKSHEET.md",
+        "templates/NATIVE_ACCEPTANCE.md",
+        "templates/REVIEW_REPORT.md",
+        "templates/WORLD_SCENARIO_WORKSHEET.md",
+        "templates/audit-bundle.request.json",
+        "templates/build-world.request.json",
+        "templates/canon-review.request.json",
+        "templates/card-fields.json",
+        "templates/context-budget.request.json",
+        "templates/evidence-review.request.json",
+        "templates/inspect-world.request.json",
+        "templates/plan-card.request.json",
+        "templates/plan-update.request.json",
+        "templates/reconcile-world.request.json",
+        "templates/scorecard.json"
+      ]
+    },
+    {
+      "tool": "CUIAICE",
+      "platform": "ChatterUI",
+      "version": "0.6.0-alpha",
+      "existing_skills": 7,
+      "existing_rules": 2,
+      "existing_templates": 8,
+      "skill_rule_inventory": [
+        {
+          "path": "skills/CONTENT_AUTHORING.md",
+          "title": "ChatterUI content authoring and review",
+          "sha256": "f40aaa3eeb787fd98bc506573cb2d50a85a6464a74ef113f96dffa670973f56b",
+          "bytes": 2746
+        },
+        {
+          "path": "skills/CONTEXT_OPTIMIZATION.md",
+          "title": "Context and knowledge optimization — operational conversational method",
+          "sha256": "da078d1a7b7d4a55fb6b6e0f75b4c946b3151c5857ac0753100f6024557e268e",
+          "bytes": 5312
+        },
+        {
+          "path": "skills/EDITORIAL_QA.md",
+          "title": "Editorial production and semantic QA — RP-AICE",
+          "sha256": "25bc4605b303addf21c4734f82965193323f1e8e18ccf505424a5c8de23b9457",
+          "bytes": 8828
+        },
+        {
+          "path": "skills/NARRATIVE_OPTIMIZATION.md",
+          "title": "Narrative optimization — operational conversational method",
+          "sha256": "7e22c82b42acaad1875394b98a9e73bc563a51cb3dd42102a9be3c6c854b51e5",
+          "bytes": 8725
+        },
+        {
+          "path": "skills/NATIVE_PRODUCTION.md",
+          "title": "ChatterUI — native content production and review",
+          "sha256": "4082dc8f989056ff7d6c6cbf593f39c1e7a37c7a8768d428a0a4f209d3a11c84",
+          "bytes": 3289
+        },
+        {
+          "path": "skills/PLATFORM_OPTIMIZATION.md",
+          "title": "ChatterUI — specialized editorial optimization",
+          "sha256": "8f1170f4eeea1264205648f361fa567e3c03c623feab96ac59e73634ea5a21fa",
+          "bytes": 2328
+        },
+        {
+          "path": "skills/SKILL.md",
+          "title": "---",
+          "sha256": "1cb160b2e80b640586177701e933a7820ea2d10eacd15a6109271e28afa01e29",
+          "bytes": 2464
+        },
+        {
+          "path": "rules/EVIDENCE_REVIEW.md",
+          "title": "Evidence-led ChatterUI review — 0.3.0-alpha",
+          "sha256": "8da6c260edc6b97fb1e26b4152f729abc671fe15079c8a21099ba16765c9f493",
+          "bytes": 5119
+        },
+        {
+          "path": "rules/SCORING.md",
+          "title": "RP-AICE portable scorecard — v1 provisional rubric",
+          "sha256": "8a6bb3842750f7f2615506d131a89f21c268448d856226562995587889f50ea6",
+          "bytes": 7227
+        }
+      ],
+      "routes": [
+        "references/PLATFORM.md",
+        "skills/NATIVE_PRODUCTION.md",
+        "skills/PLATFORM_OPTIMIZATION.md"
+      ],
+      "template_paths": [
+        "templates/BEHAVIOR_CASES.md",
+        "templates/CONTENT_WORKSHEET.md",
+        "templates/NATIVE_ACCEPTANCE.md",
+        "templates/REVIEW_REPORT.md",
+        "templates/canon-review.request.json",
+        "templates/card-fields.json",
+        "templates/evidence-review.request.json",
+        "templates/scorecard.json"
+      ]
+    },
+    {
+      "tool": "CVAICE",
+      "platform": "Caveduck",
+      "version": "0.6.0-alpha",
+      "existing_skills": 5,
+      "existing_rules": 2,
+      "existing_templates": 22,
+      "skill_rule_inventory": [
+        {
+          "path": "skills/CONTENT_AUTHORING.md",
+          "title": "Caveduck content authoring and review",
+          "sha256": "df8e79ec70611412f2a2e21ee270e983ff57890aba4903dd0cf0432d60acc5ca",
+          "bytes": 2908
+        },
+        {
+          "path": "skills/CONTEXT_OPTIMIZATION.md",
+          "title": "Context and knowledge optimization — operational conversational method",
+          "sha256": "da078d1a7b7d4a55fb6b6e0f75b4c946b3151c5857ac0753100f6024557e268e",
+          "bytes": 5312
+        },
+        {
+          "path": "skills/NARRATIVE_OPTIMIZATION.md",
+          "title": "Narrative optimization — operational conversational method",
+          "sha256": "7e22c82b42acaad1875394b98a9e73bc563a51cb3dd42102a9be3c6c854b51e5",
+          "bytes": 8725
+        },
+        {
+          "path": "skills/PLATFORM_OPTIMIZATION.md",
+          "title": "Caveduck — specialized editorial, retrieval and episode optimization",
+          "sha256": "552a8a77a4bba95ab6e94ade221c0d0b0b7da29b1c089b6479e390d8668ade3b",
+          "bytes": 5510
+        },
+        {
+          "path": "skills/SKILL.md",
+          "title": "---",
+          "sha256": "bab438cb0cd34a269d5a1533a1a84991e1925defd464b01141691e23edd47f05",
+          "bytes": 2186
+        },
+        {
+          "path": "rules/EVIDENCE_REVIEW.md",
+          "title": "Evidence-led Caveduck review — 0.3.0-alpha",
+          "sha256": "5cb3bd7536fa6e8675b2ba4d6615f750e09d540434f5763fe8cb95997b58a41f",
+          "bytes": 4831
+        },
+        {
+          "path": "rules/SCORING.md",
+          "title": "RP-AICE portable scorecard — v1 provisional rubric",
+          "sha256": "37db7fbce1c1c2a45a9c429875f11d2f3596dd79311d81b8c85a19239a1fc94a",
+          "bytes": 7186
+        }
+      ],
+      "routes": [
+        "references/ADVANCED_WORKFLOW.md",
+        "skills/PLATFORM_OPTIMIZATION.md"
+      ],
+      "template_paths": [
+        "templates/CONTENT_WORKSHEET.md",
+        "templates/NATIVE_ACCEPTANCE.md",
+        "templates/REVIEW_REPORT.md",
+        "templates/audit-character.request.json",
+        "templates/audit-lore.request.json",
+        "templates/canon-review.request.json",
+        "templates/character.editor.json",
+        "templates/check-transition.request.json",
+        "templates/compare-lore.request.json",
+        "templates/compare-observed.request.json",
+        "templates/context-budget.request.json",
+        "templates/dice-plan.request.json",
+        "templates/dice-select.request.json",
+        "templates/evidence-review.request.json",
+        "templates/lorebook.editor.json",
+        "templates/plan-bundle.request.json",
+        "templates/scorecard.json",
+        "templates/shortcut-plan.request.json",
+        "templates/simulate.request.json",
+        "templates/test-lore.request.json",
+        "templates/widget-plan.request.json",
+        "templates/world.editor.json"
+      ]
+    },
+    {
+      "tool": "CVLAICE",
+      "platform": "CharacterVault",
+      "version": "0.5.0-alpha",
+      "existing_skills": 5,
+      "existing_rules": 2,
+      "existing_templates": 7,
+      "skill_rule_inventory": [
+        {
+          "path": "skills/CONTENT_AUTHORING.md",
+          "title": "CharacterVault content authoring and review",
+          "sha256": "8fd683c49104e614159521b2b32ae80f03d0e16d304b437ae4e242591162c5bf",
+          "bytes": 2605
+        },
+        {
+          "path": "skills/CONTEXT_OPTIMIZATION.md",
+          "title": "Context and knowledge optimization — operational conversational method",
+          "sha256": "da078d1a7b7d4a55fb6b6e0f75b4c946b3151c5857ac0753100f6024557e268e",
+          "bytes": 5312
+        },
+        {
+          "path": "skills/NARRATIVE_OPTIMIZATION.md",
+          "title": "Narrative optimization — operational conversational method",
+          "sha256": "7e22c82b42acaad1875394b98a9e73bc563a51cb3dd42102a9be3c6c854b51e5",
+          "bytes": 8725
+        },
+        {
+          "path": "skills/PLATFORM_OPTIMIZATION.md",
+          "title": "CharacterVault — editorial optimization",
+          "sha256": "c4e150f2d93ea6d67746a72cf7a106e3a6a0dd15f467d364e2aca02f255bf4ab",
+          "bytes": 1871
+        },
+        {
+          "path": "skills/SKILL.md",
+          "title": "---",
+          "sha256": "2426ca4720de18239438b83355320c808bc757081de17b7d7652ecc3900189eb",
+          "bytes": 2075
+        },
+        {
+          "path": "rules/EVIDENCE_REVIEW.md",
+          "title": "Evidence-led CharacterVault review — 0.2.0-alpha",
+          "sha256": "b85c087968912b91e5b659efb9d83662ac279f17197972f0a7a97db21c945ce8",
+          "bytes": 4679
+        },
+        {
+          "path": "rules/SCORING.md",
+          "title": "RP-AICE portable scorecard — v1 provisional rubric",
+          "sha256": "e68a9d2d1fc08f2747b45dc68c68a260e4e3c370964f8bf4c925e836ec603e23",
+          "bytes": 7135
+        }
+      ],
+      "routes": [
+        "references/PLATFORM.md",
+        "skills/PLATFORM_OPTIMIZATION.md"
+      ],
+      "template_paths": [
+        "templates/CONTENT_WORKSHEET.md",
+        "templates/NATIVE_ACCEPTANCE.md",
+        "templates/REVIEW_REPORT.md",
+        "templates/canon-review.request.json",
+        "templates/card-fields.json",
+        "templates/evidence-review.request.json",
+        "templates/scorecard.json"
+      ]
+    },
+    {
+      "tool": "DGAICE",
+      "platform": "DreamGen",
+      "version": "0.6.0-alpha",
+      "existing_skills": 5,
+      "existing_rules": 2,
+      "existing_templates": 15,
+      "skill_rule_inventory": [
+        {
+          "path": "skills/CONTENT_AUTHORING.md",
+          "title": "DreamGen content authoring and review",
+          "sha256": "4d4511a5f6d1911b67f87aba950897b62b4d8c19d694ff236eccc9c9f060231e",
+          "bytes": 2984
+        },
+        {
+          "path": "skills/CONTEXT_OPTIMIZATION.md",
+          "title": "Context and knowledge optimization — operational conversational method",
+          "sha256": "da078d1a7b7d4a55fb6b6e0f75b4c946b3151c5857ac0753100f6024557e268e",
+          "bytes": 5312
+        },
+        {
+          "path": "skills/NARRATIVE_OPTIMIZATION.md",
+          "title": "Narrative optimization — operational conversational method",
+          "sha256": "7e22c82b42acaad1875394b98a9e73bc563a51cb3dd42102a9be3c6c854b51e5",
+          "bytes": 8725
+        },
+        {
+          "path": "skills/PLATFORM_OPTIMIZATION.md",
+          "title": "DreamGen — specialized editorial optimization",
+          "sha256": "0bebbca01109524280bacdc7825e9f6c01d2e14295ec10e30028fd8cc01ea281",
+          "bytes": 5122
+        },
+        {
+          "path": "skills/SKILL.md",
+          "title": "---",
+          "sha256": "8f6bc6c8f59b79caadc0b8e33923efde9e2d6f9047053062745967f05f6666dd",
+          "bytes": 2286
+        },
+        {
+          "path": "rules/EVIDENCE_REVIEW.md",
+          "title": "Evidence-led DreamGen review — 0.3.0-alpha",
+          "sha256": "c957e0bba248402a3e04989e706b783f9e3302977010088db69aefe459d28f97",
+          "bytes": 5154
+        },
+        {
+          "path": "rules/SCORING.md",
+          "title": "RP-AICE portable scorecard — v1 provisional rubric",
+          "sha256": "55e410e6111af7a78a6ff8fd414403037876450fb35b707bab0d5f5f99b774d6",
+          "bytes": 7286
+        }
+      ],
+      "routes": [
+        "references/SCENARIO_WORKFLOW.md",
+        "skills/PLATFORM_OPTIMIZATION.md"
+      ],
+      "template_paths": [
+        "templates/CONTENT_WORKSHEET.md",
+        "templates/NATIVE_ACCEPTANCE.md",
+        "templates/REVIEW_REPORT.md",
+        "templates/audit-scenario.request.json",
+        "templates/canon-review.request.json",
+        "templates/compare-observed.request.json",
+        "templates/compare-scenario.request.json",
+        "templates/context-budget.request.json",
+        "templates/evidence-review.request.json",
+        "templates/plan-editor.request.json",
+        "templates/preview-opening.request.json",
+        "templates/scenario.editor.json",
+        "templates/scorecard.json",
+        "templates/structure-draft.request.json",
+        "templates/test-openings.request.json"
+      ]
+    },
+    {
+      "tool": "ERAICE",
+      "platform": "Errata",
+      "version": "0.6.0-alpha",
+      "existing_skills": 5,
+      "existing_rules": 2,
+      "existing_templates": 16,
+      "skill_rule_inventory": [
+        {
+          "path": "skills/CONTENT_AUTHORING.md",
+          "title": "Errata content authoring and review",
+          "sha256": "9728cb597073c4bb5899b1f3aae0555fbd02da69e06ee53ad3105e74a40a9b13",
+          "bytes": 3031
+        },
+        {
+          "path": "skills/CONTEXT_OPTIMIZATION.md",
+          "title": "Context and knowledge optimization — operational conversational method",
+          "sha256": "da078d1a7b7d4a55fb6b6e0f75b4c946b3151c5857ac0753100f6024557e268e",
+          "bytes": 5312
+        },
+        {
+          "path": "skills/NARRATIVE_OPTIMIZATION.md",
+          "title": "Narrative optimization — operational conversational method",
+          "sha256": "7e22c82b42acaad1875394b98a9e73bc563a51cb3dd42102a9be3c6c854b51e5",
+          "bytes": 8725
+        },
+        {
+          "path": "skills/PLATFORM_OPTIMIZATION.md",
+          "title": "ERAICE — platform-specific optimization",
+          "sha256": "82671ebf1cc82c83f50bbaa41ba058ae49bddb0b89ed3cc2f040e4798109b9c5",
+          "bytes": 3304
+        },
+        {
+          "path": "skills/SKILL.md",
+          "title": "---",
+          "sha256": "acc849795a3563bb9e92f97f2bdd08efc614500c246a1c2ce40b1adf7cf47366",
+          "bytes": 2321
+        },
+        {
+          "path": "rules/EVIDENCE_REVIEW.md",
+          "title": "Evidence-led Errata review — 0.3.0-alpha",
+          "sha256": "4d9aee8dd8ed2a2669e5473f62f77a4e0bd848e1fd9346b5c951d9496384e310",
+          "bytes": 4650
+        },
+        {
+          "path": "rules/SCORING.md",
+          "title": "RP-AICE portable scorecard — v1 provisional rubric",
+          "sha256": "b1fc68a080a1d75a5b30f1e833178c3bd81381bc4ff823ba90a31b4f4ea46323",
+          "bytes": 6897
+        }
+      ],
+      "routes": [
+        "references/FRAGMENT_MODEL.md",
+        "skills/PLATFORM_OPTIMIZATION.md"
+      ],
+      "template_paths": [
+        "templates/CONTENT_WORKSHEET.md",
+        "templates/FRAGMENT_WORKSHEET.md",
+        "templates/NATIVE_ACCEPTANCE.md",
+        "templates/REVIEW_REPORT.md",
+        "templates/branch-request.json",
+        "templates/bundle-request.json",
+        "templates/canon-review.request.json",
+        "templates/card-fields.json",
+        "templates/card-import.json",
+        "templates/compare-request.json",
+        "templates/context-request.json",
+        "templates/evidence-review.request.json",
+        "templates/fragment-bundle.json",
+        "templates/observation-request.json",
+        "templates/scorecard.json",
+        "templates/story.json"
+      ]
+    },
+    {
+      "tool": "FLAICE",
+      "platform": "FictionLab",
+      "version": "0.6.0-alpha",
+      "existing_skills": 5,
+      "existing_rules": 2,
+      "existing_templates": 14,
+      "skill_rule_inventory": [
+        {
+          "path": "skills/CONTENT_AUTHORING.md",
+          "title": "FictionLab content authoring and review",
+          "sha256": "236db9bf8c54e77751c5c7c5eb058a7e3073c4cdde2bc9a7524a0c1f5ebba035",
+          "bytes": 2993
+        },
+        {
+          "path": "skills/CONTEXT_OPTIMIZATION.md",
+          "title": "Context and knowledge optimization — operational conversational method",
+          "sha256": "da078d1a7b7d4a55fb6b6e0f75b4c946b3151c5857ac0753100f6024557e268e",
+          "bytes": 5312
+        },
+        {
+          "path": "skills/NARRATIVE_OPTIMIZATION.md",
+          "title": "Narrative optimization — operational conversational method",
+          "sha256": "7e22c82b42acaad1875394b98a9e73bc563a51cb3dd42102a9be3c6c854b51e5",
+          "bytes": 8725
+        },
+        {
+          "path": "skills/PLATFORM_OPTIMIZATION.md",
+          "title": "FictionLab — specialized editorial optimization",
+          "sha256": "d3ebb26e89c9d36728263c545b572f92b4cd89a70cf8bea92ece40a0ca0d0fb6",
+          "bytes": 4835
+        },
+        {
+          "path": "skills/SKILL.md",
+          "title": "---",
+          "sha256": "70c1f3e07a060fa03a05a0f7073da9dcbd1a4704e42bf113a734c9900ecd0213",
+          "bytes": 2288
+        },
+        {
+          "path": "rules/EVIDENCE_REVIEW.md",
+          "title": "Evidence-led FictionLab review — 0.3.0-alpha",
+          "sha256": "8ff679e6bc5251dae810b5f9db2541489b21953da8aced16410545987bf475bd",
+          "bytes": 5186
+        },
+        {
+          "path": "rules/SCORING.md",
+          "title": "RP-AICE portable scorecard — v1 provisional rubric",
+          "sha256": "55e410e6111af7a78a6ff8fd414403037876450fb35b707bab0d5f5f99b774d6",
+          "bytes": 7286
+        }
+      ],
+      "routes": [
+        "references/DEEP_WORKFLOW.md",
+        "skills/PLATFORM_OPTIMIZATION.md"
+      ],
+      "template_paths": [
+        "templates/CONTENT_WORKSHEET.md",
+        "templates/NATIVE_ACCEPTANCE.md",
+        "templates/REVIEW_REPORT.md",
+        "templates/audit-memory.request.json",
+        "templates/audit-project.request.json",
+        "templates/canon-review.request.json",
+        "templates/compare-observed.request.json",
+        "templates/context-budget.request.json",
+        "templates/evidence-review.request.json",
+        "templates/plan-branch.request.json",
+        "templates/plan-editor.request.json",
+        "templates/plan-memory-command.request.json",
+        "templates/scenario.editor.json",
+        "templates/scorecard.json"
+      ]
+    },
+    {
+      "tool": "HAICE",
+      "platform": "HammerAI",
+      "version": "0.6.0-alpha",
+      "existing_skills": 5,
+      "existing_rules": 2,
+      "existing_templates": 18,
+      "skill_rule_inventory": [
+        {
+          "path": "skills/CONTENT_AUTHORING.md",
+          "title": "HammerAI content authoring and review",
+          "sha256": "9df80a5df64748c6c871c4f5fd7789ee225211fa907c06302ac04b28d21cb80c",
+          "bytes": 3157
+        },
+        {
+          "path": "skills/CONTEXT_OPTIMIZATION.md",
+          "title": "Context and knowledge optimization — operational conversational method",
+          "sha256": "da078d1a7b7d4a55fb6b6e0f75b4c946b3151c5857ac0753100f6024557e268e",
+          "bytes": 5312
+        },
+        {
+          "path": "skills/NARRATIVE_OPTIMIZATION.md",
+          "title": "Narrative optimization — operational conversational method",
+          "sha256": "7e22c82b42acaad1875394b98a9e73bc563a51cb3dd42102a9be3c6c854b51e5",
+          "bytes": 8725
+        },
+        {
+          "path": "skills/PLATFORM_OPTIMIZATION.md",
+          "title": "Platform-specific optimization — literal lore, independent settings and portable card review",
+          "sha256": "00634e15e86d5032b9fb83ae9baa3dac2de218c6f9e588ba34233c55e1a50229",
+          "bytes": 2295
+        },
+        {
+          "path": "skills/SKILL.md",
+          "title": "---",
+          "sha256": "10c49cd47c600474524aaf4ca4dd3b9734d07aed6dd4b0180f8a1b4e1d95451a",
+          "bytes": 2294
+        },
+        {
+          "path": "rules/EVIDENCE_REVIEW.md",
+          "title": "Evidence-led HammerAI review — 0.3.0-alpha",
+          "sha256": "b3dfc9ef896843472c1cd821bd1fad1b354c0f41300b37a7dbed35b4d49b5210",
+          "bytes": 4724
+        },
+        {
+          "path": "rules/SCORING.md",
+          "title": "RP-AICE portable scorecard — v1 provisional rubric",
+          "sha256": "e68a9d2d1fc08f2747b45dc68c68a260e4e3c370964f8bf4c925e836ec603e23",
+          "bytes": 7135
+        }
+      ],
+      "routes": [
+        "references/HAMMER_MODEL.md",
+        "skills/PLATFORM_OPTIMIZATION.md"
+      ],
+      "template_paths": [
+        "templates/CONTENT_WORKSHEET.md",
+        "templates/NATIVE_ACCEPTANCE.md",
+        "templates/REVIEW_REPORT.md",
+        "templates/audit-bundle.request.json",
+        "templates/audit-lore.request.json",
+        "templates/audit-settings.request.json",
+        "templates/canon-review.request.json",
+        "templates/card-fields.json",
+        "templates/compare-lore.request.json",
+        "templates/compare-observed.request.json",
+        "templates/context-budget.request.json",
+        "templates/evidence-review.request.json",
+        "templates/plan-editor.request.json",
+        "templates/plan-model.request.json",
+        "templates/reconcile-import.request.json",
+        "templates/scorecard.json",
+        "templates/simulate-lore.request.json",
+        "templates/test-lore.request.json"
+      ]
+    },
+    {
+      "tool": "HARPAICE",
+      "platform": "Harpy",
+      "version": "0.4.0-alpha",
+      "existing_skills": 3,
+      "existing_rules": 2,
+      "existing_templates": 2,
+      "skill_rule_inventory": [
+        {
+          "path": "skills/CONTEXT_OPTIMIZATION.md",
+          "title": "Context and knowledge optimization — operational conversational method",
+          "sha256": "da078d1a7b7d4a55fb6b6e0f75b4c946b3151c5857ac0753100f6024557e268e",
+          "bytes": 5312
+        },
+        {
+          "path": "skills/NARRATIVE_OPTIMIZATION.md",
+          "title": "Narrative optimization — operational conversational method",
+          "sha256": "7e22c82b42acaad1875394b98a9e73bc563a51cb3dd42102a9be3c6c854b51e5",
+          "bytes": 8725
+        },
+        {
+          "path": "skills/PLATFORM_OPTIMIZATION.md",
+          "title": "Harpy — editorial optimization",
+          "sha256": "219cf1949b8a3fcbe396d8c6726b0708fea6127f637ba613a221a5f5ce277e33",
+          "bytes": 1936
+        },
+        {
+          "path": "rules/EVIDENCE_REVIEW.md",
+          "title": "Manual evidence-led review",
+          "sha256": "dd77db4c0d0fad18e2e33ca29ade202cf85ede6150018a4867e32cefc971aeb3",
+          "bytes": 3036
+        },
+        {
+          "path": "rules/SCORING.md",
+          "title": "RP-AICE portable scorecard — v1 provisional rubric",
+          "sha256": "0f5c5ea4e3bd252d671da8959bdd4d433ffaa30095eafcdaec5e2ddf7e0f9a78",
+          "bytes": 6133
+        }
+      ],
+      "routes": [
+        "references/PLATFORM.md",
+        "references/BEHAVIORAL_PROBES.md",
+        "skills/PLATFORM_OPTIMIZATION.md"
+      ],
+      "template_paths": [
+        "templates/CONTENT_WORKSHEET.md",
+        "templates/REVIEW_REPORT.md"
+      ]
+    },
+    {
+      "tool": "JAICE",
+      "platform": "JanitorAI",
+      "version": "1.4.0",
+      "existing_skills": 31,
+      "existing_rules": 2,
+      "existing_templates": 62,
+      "skill_rule_inventory": [
+        {
+          "path": "skills/SKILL.md",
+          "title": "Skill router",
+          "sha256": "f527096ce3bffd5e6fbd99307358671a1d3ef04b5d3e7d4e8131a93cc820f47b",
+          "bytes": 1673
+        },
+        {
+          "path": "skills/audit-and-optimize.md",
+          "title": "Audit, optimization and progress",
+          "sha256": "9fe8e89f9bc1a0d8c30eab1f565a98eff9f6304509b11bc4e1820cc0eff88599",
+          "bytes": 3012
+        },
+        {
+          "path": "skills/audit-bot.md",
+          "title": "Bot audit",
+          "sha256": "22c66ffc1ee320d6ca56d0395402a6d8604f78d886e3ab937e55e206d499b526",
+          "bytes": 3437
+        },
+        {
+          "path": "skills/avatars-and-cards.md",
+          "title": "Avatars and import cards",
+          "sha256": "5c0755d8fd87278644c83381563e7c197a329abb50d6ba17b9a480b7c3855bf7",
+          "bytes": 960
+        },
+        {
+          "path": "skills/bio-presentation.md",
+          "title": "Public bio presentation",
+          "sha256": "15571385318d2c835489eca2f7bbb73002798290739128b06b0829f3d32e2152",
+          "bytes": 2704
+        },
+        {
+          "path": "skills/bot-authoring.md",
+          "title": "Native bot authoring",
+          "sha256": "b12190b0fedb7ea778472eb89fcb5c3773697fec70f7cecfd904cc098e51286b",
+          "bytes": 7441
+        },
+        {
+          "path": "skills/bot-template-workflow.md",
+          "title": "Native bot field workflow",
+          "sha256": "ba83a5eb96f9a927e3422ea0b9188f4304b71fcb4f9df15a3a5f179f8ff90d0d",
+          "bytes": 1336
+        },
+        {
+          "path": "skills/canon-and-memory.md",
+          "title": "Canon, openings and memory verification",
+          "sha256": "e8180b964c2820912db70657d1a5cb262708cbd27ed9692a3db20350324bad78",
+          "bytes": 1836
+        },
+        {
+          "path": "skills/context-coupling.md",
+          "title": "Context coupling",
+          "sha256": "a266182e0377f04e3d635c9639e8f2ad24da0c7411f151522640fa756d447c0b",
+          "bytes": 2347
+        },
+        {
+          "path": "skills/control-flow-and-maintainability.md",
+          "title": "Control flow and maintainability",
+          "sha256": "b8b77ff8bff492481a203f91312fc8ef84148570b5e4875cc9cf83a772406c99",
+          "bytes": 1023
+        },
+        {
+          "path": "skills/dialogue-naturalness.md",
+          "title": "Dialogue naturalness",
+          "sha256": "66c7cb9a490f61a8acbe3567fdbb69b14a3cf27c4181e767feff607f18e1b3c1",
+          "bytes": 1523
+        },
+        {
+          "path": "skills/html-css-markdown.md",
+          "title": "HTML, CSS and Markdown review",
+          "sha256": "521505de1c24799d01ef26b5aaeb02fa261063b4bb560bfc42d2bcaf77327bad",
+          "bytes": 9884
+        },
+        {
+          "path": "skills/janitor-bot-production.md",
+          "title": "Bot production",
+          "sha256": "8547778ce12980ea9debbb06fe7f8392233f9a830da2b64fc5ed22584caa5827",
+          "bytes": 1034
+        },
+        {
+          "path": "skills/janitor-content-guidelines.md",
+          "title": "Publication and content-guideline review",
+          "sha256": "3a905e69abd6105795fe1ed363534f83f9180cdea49ef18dd22376279b7ca7c6",
+          "bytes": 5820
+        },
+        {
+          "path": "skills/janitor-script-runtime.md",
+          "title": "Janitor.AI sandbox engineering",
+          "sha256": "7b41199fd355387fff2660d3ea61cc2a982b72f6e410c92682c8ee9f17729936",
+          "bytes": 3912
+        },
+        {
+          "path": "skills/javascript-callbacks-and-clones.md",
+          "title": "Callbacks, error handling and duplication",
+          "sha256": "2e8cbb09be0535a4bda2696488633897073fe90aa879fae8db5c1157108076e5",
+          "bytes": 1319
+        },
+        {
+          "path": "skills/javascript-mastery.md",
+          "title": "JavaScript ES6+ semantic review",
+          "sha256": "142cafcad677c2018b4b56354ffd9ca81b95f6ecf958d8e153ef3134275997f4",
+          "bytes": 2099
+        },
+        {
+          "path": "skills/javascript-quality-practices.md",
+          "title": "Quality practices",
+          "sha256": "a3c9db531d2326913ac7a22122e1aeba39a66a890cb8572a55b7032b3727c892",
+          "bytes": 1127
+        },
+        {
+          "path": "skills/javascript-review.md",
+          "title": "ES6+ script creation and review",
+          "sha256": "d237c03a2c4655175d2aa8aab98f2203df1611dcd492612b11fac813dabdbcca",
+          "bytes": 5126
+        },
+        {
+          "path": "skills/js-scope-and-reference-parity.md",
+          "title": "Scope, class methods and reference expectations",
+          "sha256": "7528016bdbac9c3690866e1272d746868b99128ffd605b908229795ddc0befe0",
+          "bytes": 1330
+        },
+        {
+          "path": "skills/lorebook-review.md",
+          "title": "Lorebook creation and review",
+          "sha256": "9ba3de4fefd554b6db3d44d34fe25078b7c05b9f204f5c242f403cb16446f1f5",
+          "bytes": 6546
+        },
+        {
+          "path": "skills/memory-and-world.md",
+          "title": "State, lore and world continuity",
+          "sha256": "983aefd85154c54812b6f97447a005da486c60d5d25835a3a5f79c1de432e23e",
+          "bytes": 2484
+        },
+        {
+          "path": "skills/narrative-review.md",
+          "title": "Narrative and character review",
+          "sha256": "105f71baa9f70d7d03ec34d789b7e8f9c1fad4ec9d75135b6cb893efd877e343",
+          "bytes": 5913
+        },
+        {
+          "path": "skills/public-presentation.md",
+          "title": "Public bot presentation",
+          "sha256": "4cd7c565b74199dafd073e1c5aa34ec29067201c61460933834c92748b30d556",
+          "bytes": 2832
+        },
+        {
+          "path": "skills/quality-and-release.md",
+          "title": "Quality and delivery",
+          "sha256": "3d5d56fe79ddc88eb34e8d275b4a989fa8ed13b8f240a0b9299acc93c416acdd",
+          "bytes": 2096
+        },
+        {
+          "path": "skills/reference-lint-and-architecture.md",
+          "title": "Mechanical reference review",
+          "sha256": "8600746f0d9699c2c91016abf50e449d8287d86a0cbd9cefd5e37926cf39c68d",
+          "bytes": 962
+        },
+        {
+          "path": "skills/scene-consequences.md",
+          "title": "Scene consequences",
+          "sha256": "2bbc1fd5d8e7cc93ccb2669ff31ceb7a9eeb5d61e2898bad66366b1a5311b55d",
+          "bytes": 644
+        },
+        {
+          "path": "skills/script-engineering.md",
+          "title": "Developing and repairing ES6+ scripts",
+          "sha256": "3928e55ffd52fc092f36f928496f0cd7eb6764d2f6e37e0a50a9b883e4825fa7",
+          "bytes": 1038
+        },
+        {
+          "path": "skills/scripts-and-lorebooks.md",
+          "title": "Scripts and lorebooks",
+          "sha256": "776de7867d7402c4fcdc0abf87cd369af1a83232b7c7ff1c43c5d33fbcf4928a",
+          "bytes": 974
+        },
+        {
+          "path": "skills/template-crash-and-lifecycle.md",
+          "title": "Template and marker lifecycle",
+          "sha256": "c01fced7de63e4ecafaae4b751701ece089ab7a79fb74bfb194c526d5c3a2181",
+          "bytes": 1550
+        },
+        {
+          "path": "skills/ure-engineering.md",
+          "title": "Adapting advanced script templates",
+          "sha256": "999748b359876a9481d92cf7b2062fadb4104e1a56af939a580187ac6ba1cfbd",
+          "bytes": 7005
+        },
+        {
+          "path": "rules/DEPLOYMENT.md",
+          "title": "Native deployment and context rules",
+          "sha256": "472dc7cfe30d397dd33059e651385eec2937734539c4fc7c06e77767f7b9f419",
+          "bytes": 6482
+        },
+        {
+          "path": "rules/SCORING.md",
+          "title": "JAICE scorecard — v1 provisional rubric",
+          "sha256": "56e685c3a6b441d08b35ea9e29e4822a81a73cb0cfa115aed1bc5a549cfedd0c",
+          "bytes": 6850
+        }
+      ],
+      "routes": [
+        "skills/bot-authoring.md",
+        "skills/bio-presentation.md",
+        "skills/janitor-script-runtime.md",
+        "skills/script-engineering.md",
+        "references/PLATFORM_BASELINE.md"
+      ],
+      "template_paths": [
+        "templates/CONTENT_INTEGRATION_PILOT.md",
+        "templates/assets/avatar_placeholder.png",
+        "templates/bots/duo/01_Options.txt",
+        "templates/bots/duo/02_Bio.html",
+        "templates/bots/duo/03_Personality.md",
+        "templates/bots/duo/04_Scenario.md",
+        "templates/bots/duo/05_First_messages/01_Opening.md",
+        "templates/bots/duo/05_First_messages/02_Alternative.md",
+        "templates/bots/duo/06_Example_dialogs.md",
+        "templates/bots/duo/07_Avatar.png",
+        "templates/bots/single/01_Options.txt",
+        "templates/bots/single/02_Bio.html",
+        "templates/bots/single/03_Personality.md",
+        "templates/bots/single/04_Scenario.md",
+        "templates/bots/single/05_First_messages/01_Opening.md",
+        "templates/bots/single/05_First_messages/02_Alternative.md",
+        "templates/bots/single/06_Example_dialogs.md",
+        "templates/bots/single/07_Avatar.png",
+        "templates/bots/world/01_Options.txt",
+        "templates/bots/world/02_Bio.html",
+        "templates/bots/world/03_Personality.md",
+        "templates/bots/world/04_Scenario.md",
+        "templates/bots/world/05_First_messages/01_Opening.md",
+        "templates/bots/world/05_First_messages/02_Alternative.md",
+        "templates/bots/world/06_Example_dialogs.md",
+        "templates/bots/world/07_Avatar.png",
+        "templates/bots_json/duo.json",
+        "templates/bots_json/single.json",
+        "templates/bots_json/world.json",
+        "templates/game-save/BOT_SAVE_LOAD_PROMPT.md",
+        "templates/game-save/README.md",
+        "templates/game-save/adapter.request.json",
+        "templates/game-save/chat-adapter.request.json",
+        "templates/game-save/digimon.chat-load.txt",
+        "templates/game-save/digimon.chat-pack.request.json",
+        "templates/game-save/digimon.chat-unpack.request.json",
+        "templates/game-save/digimon.create.request.json",
+        "templates/game-save/digimon.restore.request.json",
+        "templates/game-save/exploration.chat.example.js",
+        "templates/game-save/exploration.example.js",
+        "templates/game-save/meridian_dungeon.chat-load.txt",
+        "templates/game-save/meridian_dungeon.chat-pack.request.json",
+        "templates/game-save/meridian_dungeon.chat-unpack.request.json",
+        "templates/game-save/meridian_dungeon.create.request.json",
+        "templates/game-save/meridian_dungeon.restore.request.json",
+        "templates/game-save/pokemon_wild.chat-load.txt",
+        "templates/game-save/pokemon_wild.chat-pack.request.json",
+        "templates/game-save/pokemon_wild.chat-unpack.request.json",
+        "templates/game-save/pokemon_wild.create.request.json",
+        "templates/game-save/pokemon_wild.restore.request.json",
+        "templates/lorebooks/README.md",
+        "templates/lorebooks/static-reference.json",
+        "templates/scripts/01_UMWC_MEMORY_WORLD_TEMPLATE.js",
+        "templates/scripts/02_LCSE_CHARACTERS_SOCIAL_TEMPLATE.js",
+        "templates/scripts/03_RINE_NARRATIVE_INTEGRITY_TEMPLATE.js",
+        "templates/scripts/04_AWSE_WORLD_SIMULATION_TEMPLATE.js",
+        "templates/scripts/README.md",
+        "templates/scripts/base.js",
+        "templates/scripts/commands.js",
+        "templates/scripts/events.js",
+        "templates/scripts/memory.js",
+        "templates/scripts/triggers.js"
+      ]
+    },
+    {
+      "tool": "MOAICE",
+      "platform": "Moescape",
+      "version": "0.6.0-alpha",
+      "existing_skills": 5,
+      "existing_rules": 2,
+      "existing_templates": 17,
+      "skill_rule_inventory": [
+        {
+          "path": "skills/CONTENT_AUTHORING.md",
+          "title": "Moescape content authoring and review",
+          "sha256": "d4e59b72b4537152534c31ea08869f1de2b4fa237741354146b5b427697ced95",
+          "bytes": 2822
+        },
+        {
+          "path": "skills/CONTEXT_OPTIMIZATION.md",
+          "title": "Context and knowledge optimization — operational conversational method",
+          "sha256": "da078d1a7b7d4a55fb6b6e0f75b4c946b3151c5857ac0753100f6024557e268e",
+          "bytes": 5312
+        },
+        {
+          "path": "skills/NARRATIVE_OPTIMIZATION.md",
+          "title": "Narrative optimization — operational conversational method",
+          "sha256": "7e22c82b42acaad1875394b98a9e73bc563a51cb3dd42102a9be3c6c854b51e5",
+          "bytes": 8725
+        },
+        {
+          "path": "skills/PLATFORM_OPTIMIZATION.md",
+          "title": "Platform-specific optimization — single-entry retrieval, private Memory Box and group chat",
+          "sha256": "b4116e164c836c6e9f5c59a3cabd3eacf4576b1ac4a0ccded9a9e1734684899e",
+          "bytes": 2515
+        },
+        {
+          "path": "skills/SKILL.md",
+          "title": "---",
+          "sha256": "cf25f1fea7a4102829d8997e7218dd1512c5a95ded3af91247f36c9e979d60b2",
+          "bytes": 2186
+        },
+        {
+          "path": "rules/EVIDENCE_REVIEW.md",
+          "title": "Evidence-led Moescape review — 0.3.0-alpha",
+          "sha256": "314e4e7af70f4a833d13c7175c5decdca9fcfb15a9e36696fc1a0c808d587b92",
+          "bytes": 4817
+        },
+        {
+          "path": "rules/SCORING.md",
+          "title": "RP-AICE portable scorecard — v1 provisional rubric",
+          "sha256": "37db7fbce1c1c2a45a9c429875f11d2f3596dd79311d81b8c85a19239a1fc94a",
+          "bytes": 7186
+        }
+      ],
+      "routes": [
+        "references/RETRIEVAL_MODEL.md",
+        "skills/PLATFORM_OPTIMIZATION.md"
+      ],
+      "template_paths": [
+        "templates/CONTENT_WORKSHEET.md",
+        "templates/NATIVE_ACCEPTANCE.md",
+        "templates/REVIEW_REPORT.md",
+        "templates/bundle.request.json",
+        "templates/canon-review.request.json",
+        "templates/character.editor.json",
+        "templates/context-budget.request.json",
+        "templates/evidence-review.request.json",
+        "templates/group.request.json",
+        "templates/lore-audit.request.json",
+        "templates/lorebook.editor.json",
+        "templates/persona.editor.json",
+        "templates/preset-audit.request.json",
+        "templates/preset.editor.json",
+        "templates/retrieval-comparison.request.json",
+        "templates/scorecard.json",
+        "templates/simulation.request.json"
+      ]
+    },
+    {
+      "tool": "MUAICE",
+      "platform": "MuahAI",
+      "version": "0.5.0-alpha",
+      "existing_skills": 5,
+      "existing_rules": 2,
+      "existing_templates": 8,
+      "skill_rule_inventory": [
+        {
+          "path": "skills/CONTENT_AUTHORING.md",
+          "title": "MuahAI content authoring and review",
+          "sha256": "b6ab1d4c2f1d04b5b271b746d97e5b9ebeb000b096510a5d0383b5dc9830f43d",
+          "bytes": 2786
+        },
+        {
+          "path": "skills/CONTEXT_OPTIMIZATION.md",
+          "title": "Context and knowledge optimization — operational conversational method",
+          "sha256": "da078d1a7b7d4a55fb6b6e0f75b4c946b3151c5857ac0753100f6024557e268e",
+          "bytes": 5312
+        },
+        {
+          "path": "skills/NARRATIVE_OPTIMIZATION.md",
+          "title": "Narrative optimization — operational conversational method",
+          "sha256": "7e22c82b42acaad1875394b98a9e73bc563a51cb3dd42102a9be3c6c854b51e5",
+          "bytes": 8725
+        },
+        {
+          "path": "skills/PLATFORM_OPTIMIZATION.md",
+          "title": "MuahAI — editorial optimization",
+          "sha256": "357d0d9820be473eae34a6047b8c9ca9dbf71c3713a866e7aea821f23499ae36",
+          "bytes": 1858
+        },
+        {
+          "path": "skills/SKILL.md",
+          "title": "---",
+          "sha256": "6c5b89a6d550bdcdd06e6c338fc6d0089d5e2a0a45c679e9265285f11c325c7c",
+          "bytes": 2254
+        },
+        {
+          "path": "rules/EVIDENCE_REVIEW.md",
+          "title": "Evidence-led MuahAI review — 0.2.0-alpha",
+          "sha256": "ab3b196ac8f7fff7cc006837b5d5db8aa11049f0edcfc7d49b5cf9c7b1a7f1df",
+          "bytes": 4709
+        },
+        {
+          "path": "rules/SCORING.md",
+          "title": "RP-AICE portable scorecard — v1 provisional rubric",
+          "sha256": "b1fc68a080a1d75a5b30f1e833178c3bd81381bc4ff823ba90a31b4f4ea46323",
+          "bytes": 6897
+        }
+      ],
+      "routes": [
+        "references/PLATFORM.md",
+        "skills/PLATFORM_OPTIMIZATION.md"
+      ],
+      "template_paths": [
+        "templates/CONTENT_WORKSHEET.md",
+        "templates/NATIVE_ACCEPTANCE.md",
+        "templates/REVIEW_REPORT.md",
+        "templates/canon-review.request.json",
+        "templates/character.editor.json",
+        "templates/evidence-review.request.json",
+        "templates/scorecard.json",
+        "templates/xcard.editor.json"
+      ]
+    },
+    {
+      "tool": "RICAICE",
+      "platform": "RinChat",
+      "version": "0.5.0-alpha",
+      "existing_skills": 5,
+      "existing_rules": 2,
+      "existing_templates": 7,
+      "skill_rule_inventory": [
+        {
+          "path": "skills/CONTENT_AUTHORING.md",
+          "title": "RinChat content authoring and review",
+          "sha256": "53ed015d05b7197d86346f92b01d42456a94be0adb6f50cecb3afafa212a2d84",
+          "bytes": 2890
+        },
+        {
+          "path": "skills/CONTEXT_OPTIMIZATION.md",
+          "title": "Context and knowledge optimization — operational conversational method",
+          "sha256": "da078d1a7b7d4a55fb6b6e0f75b4c946b3151c5857ac0753100f6024557e268e",
+          "bytes": 5312
+        },
+        {
+          "path": "skills/NARRATIVE_OPTIMIZATION.md",
+          "title": "Narrative optimization — operational conversational method",
+          "sha256": "7e22c82b42acaad1875394b98a9e73bc563a51cb3dd42102a9be3c6c854b51e5",
+          "bytes": 8725
+        },
+        {
+          "path": "skills/PLATFORM_OPTIMIZATION.md",
+          "title": "RinChat — editorial optimization",
+          "sha256": "c326854a18b85c74d014880d5fd06ba0bdfc5388c060c714ce8f49d631d93ee3",
+          "bytes": 1981
+        },
+        {
+          "path": "skills/SKILL.md",
+          "title": "---",
+          "sha256": "a8767b848811ecb892f4be4cffe4c79d3b0a2ede1bf4a1875cce134d786f8cb0",
+          "bytes": 2119
+        },
+        {
+          "path": "rules/EVIDENCE_REVIEW.md",
+          "title": "Evidence-led RinChat review — 0.2.0-alpha",
+          "sha256": "43db12989cac1723ddd72ea37be65937f34d1d15f79b6e694d8349cfc5d737c0",
+          "bytes": 4685
+        },
+        {
+          "path": "rules/SCORING.md",
+          "title": "RP-AICE portable scorecard — v1 provisional rubric",
+          "sha256": "37db7fbce1c1c2a45a9c429875f11d2f3596dd79311d81b8c85a19239a1fc94a",
+          "bytes": 7186
+        }
+      ],
+      "routes": [
+        "references/PLATFORM.md",
+        "skills/PLATFORM_OPTIMIZATION.md"
+      ],
+      "template_paths": [
+        "templates/CONTENT_WORKSHEET.md",
+        "templates/NATIVE_ACCEPTANCE.md",
+        "templates/REVIEW_REPORT.md",
+        "templates/canon-review.request.json",
+        "templates/card-fields.json",
+        "templates/evidence-review.request.json",
+        "templates/scorecard.json"
+      ]
+    },
+    {
+      "tool": "RISAICE",
+      "platform": "RisuAI",
+      "version": "0.7.0-alpha",
+      "existing_skills": 5,
+      "existing_rules": 3,
+      "existing_templates": 13,
+      "skill_rule_inventory": [
+        {
+          "path": "skills/CONTENT_AUTHORING.md",
+          "title": "RisuAI content authoring and review",
+          "sha256": "5d86f96c9a5222aa741937ed770fd5329a3b73058e864df089a230683b6b582e",
+          "bytes": 3616
+        },
+        {
+          "path": "skills/CONTEXT_OPTIMIZATION.md",
+          "title": "Context and knowledge optimization — operational conversational method",
+          "sha256": "da078d1a7b7d4a55fb6b6e0f75b4c946b3151c5857ac0753100f6024557e268e",
+          "bytes": 5312
+        },
+        {
+          "path": "skills/NARRATIVE_OPTIMIZATION.md",
+          "title": "Narrative optimization — operational conversational method",
+          "sha256": "7e22c82b42acaad1875394b98a9e73bc563a51cb3dd42102a9be3c6c854b51e5",
+          "bytes": 8725
+        },
+        {
+          "path": "skills/PLATFORM_OPTIMIZATION.md",
+          "title": "RisuAI — card, lore and module optimization",
+          "sha256": "24e2a98985f67b1b513df0f35fa55d4ec99e2f9cf1e30b3bad93645823da4f0a",
+          "bytes": 5830
+        },
+        {
+          "path": "skills/SKILL.md",
+          "title": "---",
+          "sha256": "1752764d3a7225684343afe4331cd919c265de06e185f4be27861ceb3258c114",
+          "bytes": 2900
+        },
+        {
+          "path": "rules/EVIDENCE_REVIEW.md",
+          "title": "Evidence-led RisuAI review — 0.3.0-alpha",
+          "sha256": "bf99cb1abd7a7cdf55ef49e9192f08153cc256979dd32fc49a4d86a2a8f2b2e0",
+          "bytes": 5015
+        },
+        {
+          "path": "rules/SCORING.md",
+          "title": "RP-AICE portable scorecard — v1 provisional rubric",
+          "sha256": "d99a3d1e4b9390ffd1d85712aa0b4a23291fc1db91e642164a82a6be16890ba0",
+          "bytes": 7428
+        },
+        {
+          "path": "rules/SCORING_PROFILES.md",
+          "title": "Specialized scoring profiles — companion to the existing rubric",
+          "sha256": "543f2c0173a84f03285a1c2050c0cc1d3445537d7a1a0418a5fc0040bce811d5",
+          "bytes": 3809
+        }
+      ],
+      "routes": [
+        "references/LITERAL_PROFILE.md",
+        "templates/PRODUCTION_PROFILES.md",
+        "skills/PLATFORM_OPTIMIZATION.md",
+        "references/PLATFORM_GUIDELINES.md"
+      ],
+      "template_paths": [
+        "templates/CONTENT_WORKSHEET.md",
+        "templates/NATIVE_ACCEPTANCE.md",
+        "templates/PRODUCTION_PROFILES.md",
+        "templates/PUBLIC_PRESENTATION.md",
+        "templates/REVIEW_REPORT.md",
+        "templates/canon-review.request.json",
+        "templates/card-fields.json",
+        "templates/evidence-review.request.json",
+        "templates/lorebook.json",
+        "templates/module.request.json",
+        "templates/scorecard.json",
+        "templates/simulate.request.json",
+        "templates/test-lore.request.json"
+      ]
+    },
+    {
+      "tool": "RP-AICE_Bridge",
+      "platform": "Bridge",
+      "version": "0.30.0-alpha",
+      "existing_skills": 0,
+      "existing_rules": 0,
+      "existing_templates": 67,
+      "skill_rule_inventory": [],
+      "routes": [
+        "references/CONVERSATIONAL_CONVERSION.md",
+        "references/PLATFORM_MIGRATION_POLICY.md",
+        "references/MECHANICS_MIGRATION.md"
+      ],
+      "template_paths": [
+        "templates/agnai-character.request.json",
+        "templates/agnai-memory.request.json",
+        "templates/aidungeon-story-cards.request.json",
+        "templates/card-png-dual.request.json",
+        "templates/card-png.request.json",
+        "templates/card-version.request.json",
+        "templates/character-agent.request.json",
+        "templates/charx.request.json",
+        "templates/companion.request.json",
+        "templates/crushon-world-card.request.json",
+        "templates/editor-aicharactercards.request.json",
+        "templates/editor-animegf.request.json",
+        "templates/editor-caveduck-lorebook.request.json",
+        "templates/editor-caveduck.request.json",
+        "templates/editor-charsnap.request.json",
+        "templates/editor-clankworld.request.json",
+        "templates/editor-draft.request.json",
+        "templates/editor-harpy.request.json",
+        "templates/editor-lorebook.request.json",
+        "templates/editor-muahai.request.json",
+        "templates/editor-tipsy.request.json",
+        "templates/editor-xchar.request.json",
+        "templates/game-save/BOT_SAVE_LOAD_PROMPT.md",
+        "templates/game-save/README.md",
+        "templates/game-save/chat-transfer.request.json",
+        "templates/game-save/digimon.chat-load.txt",
+        "templates/game-save/digimon.chat-pack.request.json",
+        "templates/game-save/digimon.chat-unpack.request.json",
+        "templates/game-save/digimon.create.request.json",
+        "templates/game-save/digimon.restore.request.json",
+        "templates/game-save/meridian_dungeon.chat-load.txt",
+        "templates/game-save/meridian_dungeon.chat-pack.request.json",
+        "templates/game-save/meridian_dungeon.chat-unpack.request.json",
+        "templates/game-save/meridian_dungeon.create.request.json",
+        "templates/game-save/meridian_dungeon.restore.request.json",
+        "templates/game-save/pokemon_wild.chat-load.txt",
+        "templates/game-save/pokemon_wild.chat-pack.request.json",
+        "templates/game-save/pokemon_wild.chat-unpack.request.json",
+        "templates/game-save/pokemon_wild.create.request.json",
+        "templates/game-save/pokemon_wild.restore.request.json",
+        "templates/game-save/transfer.request.json",
+        "templates/lore-profile.request.json",
+        "templates/lorebook.request.json",
+        "templates/mechanics-plan.request.json",
+        "templates/mechanics-prepare.request.json",
+        "templates/merge-lore.request.json",
+        "templates/migration-ledger.request.json",
+        "templates/migration.request.json",
+        "templates/partition-lore.request.json",
+        "templates/portable-airevival.request.json",
+        "templates/portable-animegf.request.json",
+        "templates/portable-character.request.json",
+        "templates/portable-charactervault.request.json",
+        "templates/portable-chartale.request.json",
+        "templates/portable-chatterui.request.json",
+        "templates/portable-errata.request.json",
+        "templates/portable-risuai.request.json",
+        "templates/portable-scyllachat.request.json",
+        "templates/portable-talemate.request.json",
+        "templates/portable-tavernai.request.json",
+        "templates/portable-tavernstudio.request.json",
+        "templates/reverse-companion.request.json",
+        "templates/risu-lore.request.json",
+        "templates/scylla.request.json",
+        "templates/st-character.request.json",
+        "templates/vflip-character.request.json",
+        "templates/vflip-lorebook.request.json"
+      ]
+    },
+    {
+      "tool": "SCAICE",
+      "platform": "SpicyChat",
+      "version": "0.6.0-alpha",
+      "existing_skills": 5,
+      "existing_rules": 2,
+      "existing_templates": 11,
+      "skill_rule_inventory": [
+        {
+          "path": "skills/CONTENT_AUTHORING.md",
+          "title": "SpicyChat content authoring and review",
+          "sha256": "cb1aff3b925452835bc57c11b17951e2b6d9eb069cf9170bcc9d06fd89bb76eb",
+          "bytes": 2823
+        },
+        {
+          "path": "skills/CONTEXT_OPTIMIZATION.md",
+          "title": "Context and knowledge optimization — operational conversational method",
+          "sha256": "da078d1a7b7d4a55fb6b6e0f75b4c946b3151c5857ac0753100f6024557e268e",
+          "bytes": 5312
+        },
+        {
+          "path": "skills/NARRATIVE_OPTIMIZATION.md",
+          "title": "Narrative optimization — operational conversational method",
+          "sha256": "7e22c82b42acaad1875394b98a9e73bc563a51cb3dd42102a9be3c6c854b51e5",
+          "bytes": 8725
+        },
+        {
+          "path": "skills/PLATFORM_OPTIMIZATION.md",
+          "title": "Platform-specific optimization — four-message lore window and manual editor transfer",
+          "sha256": "40bae48875dc67282101ae6330023e93b07f7d03eb33664c4f446f052d094ce1",
+          "bytes": 2393
+        },
+        {
+          "path": "skills/SKILL.md",
+          "title": "---",
+          "sha256": "e93b54d1e3e1f2259b70a5ce218954523cacaf1c20f374873b64a575254b3e9c",
+          "bytes": 2187
+        },
+        {
+          "path": "rules/EVIDENCE_REVIEW.md",
+          "title": "Evidence-led SpicyChat review — 0.3.0-alpha",
+          "sha256": "db96887949704b1b63fb17a4477e9cf46584d57a40ae09ff8d276c028708753e",
+          "bytes": 4822
+        },
+        {
+          "path": "rules/SCORING.md",
+          "title": "RP-AICE portable scorecard — v1 provisional rubric",
+          "sha256": "90500c0353bc4c8f6bfcfa73fd15b1f438e919d0c8345824563e65b52c9e08cc",
+          "bytes": 7167
+        }
+      ],
+      "routes": [
+        "references/LORE_MODEL.md",
+        "skills/PLATFORM_OPTIMIZATION.md"
+      ],
+      "template_paths": [
+        "templates/CONTENT_WORKSHEET.md",
+        "templates/NATIVE_ACCEPTANCE.md",
+        "templates/REVIEW_REPORT.md",
+        "templates/bundle.request.json",
+        "templates/canon-review.request.json",
+        "templates/character.editor.json",
+        "templates/context-budget.request.json",
+        "templates/evidence-review.request.json",
+        "templates/lorebook.editor.json",
+        "templates/scorecard.json",
+        "templates/simulation.request.json"
+      ]
+    },
+    {
+      "tool": "SCYAICE",
+      "platform": "ScyllaChat",
+      "version": "0.6.0-alpha",
+      "existing_skills": 5,
+      "existing_rules": 2,
+      "existing_templates": 16,
+      "skill_rule_inventory": [
+        {
+          "path": "skills/CONTENT_AUTHORING.md",
+          "title": "ScyllaChat content authoring and review",
+          "sha256": "5f6b0cfc22718f88cbb4ccb4b3a3c5244d860f7cf228414dbf95d13c3e9ae23c",
+          "bytes": 2985
+        },
+        {
+          "path": "skills/CONTEXT_OPTIMIZATION.md",
+          "title": "Context and knowledge optimization — operational conversational method",
+          "sha256": "da078d1a7b7d4a55fb6b6e0f75b4c946b3151c5857ac0753100f6024557e268e",
+          "bytes": 5312
+        },
+        {
+          "path": "skills/NARRATIVE_OPTIMIZATION.md",
+          "title": "Narrative optimization — operational conversational method",
+          "sha256": "7e22c82b42acaad1875394b98a9e73bc563a51cb3dd42102a9be3c6c854b51e5",
+          "bytes": 8725
+        },
+        {
+          "path": "skills/PLATFORM_OPTIMIZATION.md",
+          "title": "SCYAICE — platform-specific optimization",
+          "sha256": "9c9899259fa420759589fd55053347bd16e2f67fd5b1cb9a10e48c4c38e5dae5",
+          "bytes": 3425
+        },
+        {
+          "path": "skills/SKILL.md",
+          "title": "---",
+          "sha256": "ce20b535b3f87098536ddef2536ef69d6a0acd00eac33077fd493c12e5ff2d92",
+          "bytes": 2326
+        },
+        {
+          "path": "rules/EVIDENCE_REVIEW.md",
+          "title": "Evidence-led ScyllaChat review — 0.3.0-alpha",
+          "sha256": "7b45fe07161b7b841af4ccc689dd44330ccff0c431ad5c8726f4ae6369668421",
+          "bytes": 4632
+        },
+        {
+          "path": "rules/SCORING.md",
+          "title": "RP-AICE portable scorecard — v1 provisional rubric",
+          "sha256": "b1fc68a080a1d75a5b30f1e833178c3bd81381bc4ff823ba90a31b4f4ea46323",
+          "bytes": 6897
+        }
+      ],
+      "routes": [
+        "references/SCYLLA_RUNTIME.md",
+        "skills/PLATFORM_OPTIMIZATION.md"
+      ],
+      "template_paths": [
+        "templates/CONTENT_WORKSHEET.md",
+        "templates/NATIVE_ACCEPTANCE.md",
+        "templates/REVIEW_REPORT.md",
+        "templates/RUNTIME_WORKSHEET.md",
+        "templates/audit-bundle.json",
+        "templates/canon-review.request.json",
+        "templates/card-fields.json",
+        "templates/card-v3.json",
+        "templates/compare-lore.json",
+        "templates/context-budget.json",
+        "templates/evidence-review.request.json",
+        "templates/pipeline.json",
+        "templates/scorecard.json",
+        "templates/simulate-lore.json",
+        "templates/test-lore.json",
+        "templates/world-info.json"
+      ]
+    },
+    {
+      "tool": "SPAICE",
+      "platform": "Saucepan",
+      "version": "0.54.0-alpha",
+      "existing_skills": 20,
+      "existing_rules": 4,
+      "existing_templates": 102,
+      "skill_rule_inventory": [
+        {
+          "path": "skills/SKILL.md",
+          "title": "Skill router",
+          "sha256": "eff279bb75fc4fc615c9a5abfbe42429364117b046ff7312f05c039b20e2c423",
+          "bytes": 2243
+        },
+        {
+          "path": "skills/audit-and-optimize.md",
+          "title": "Audit and optimization",
+          "sha256": "dd3fa5ec0d1dc4738f07b355fc36586a00cca59a80fd572705abf71a402a6286",
+          "bytes": 1029
+        },
+        {
+          "path": "skills/behavioral-memory.md",
+          "title": "Behavioral memory (optional editorial workflow)",
+          "sha256": "259e8d2338865af03ba46aaf02e0833ba2965898afb9dbaa5744fd378fdbe9a6",
+          "bytes": 3261
+        },
+        {
+          "path": "skills/canon-and-memory.md",
+          "title": "Canon and memory",
+          "sha256": "9d1d298422362c0c679263d49a76d75610d9c2cda93a19f0f2610e1df8b07e4a",
+          "bytes": 838
+        },
+        {
+          "path": "skills/character-dynamics.md",
+          "title": "Character dynamics and bias design",
+          "sha256": "f7a8bb99d18913186e4dec9f89c5252a81eff5fdbfa399f32af7dfdcd023e889",
+          "bytes": 1502
+        },
+        {
+          "path": "skills/companion-authoring.md",
+          "title": "Companion creation",
+          "sha256": "433ef9ffa4823965cc2f95c8e879cc6f28626abe60f1cb8f80f899f7e150323a",
+          "bytes": 1554
+        },
+        {
+          "path": "skills/dialogue-naturalness.md",
+          "title": "Dialogue naturalness",
+          "sha256": "b8ba76379e7fd1efc7c77cee699011dc5efda3f618a93ec28894a361324b6d80",
+          "bytes": 1524
+        },
+        {
+          "path": "skills/editorial-workbench.md",
+          "title": "Editorial workbenches and release checks",
+          "sha256": "53c5ab1cddb16aad809c6a017b5a66b453b67d837109f87d68dba77faa9ac471",
+          "bytes": 847
+        },
+        {
+          "path": "skills/general-content-lifecycle.md",
+          "title": "General content lifecycle",
+          "sha256": "a48724a2838f2b1bef8cfbde81dc5443a882c733600bcfc25b0867a1b5382679",
+          "bytes": 1241
+        },
+        {
+          "path": "skills/lorebook-review.md",
+          "title": "Semantic lorebook authoring and audit",
+          "sha256": "a196b8cc6d1ba1c1d902eca4bab285e766c44b97fe87f28a41ef4bbccfd7996e",
+          "bytes": 2581
+        },
+        {
+          "path": "skills/maintenance.md",
+          "title": "Maintenance and evidence-led audit",
+          "sha256": "2d794102f94206ea742fc4745d39a81e3da04d46b202ec28aec000e751ab3286",
+          "bytes": 862
+        },
+        {
+          "path": "skills/mechanics-composition.md",
+          "title": "Mechanics composition and validation",
+          "sha256": "702dc85cc41ed8e8e6aacbdffd88398aa489af7686854e41fed2dc52ee26ce39",
+          "bytes": 1530
+        },
+        {
+          "path": "skills/narrative-review.md",
+          "title": "Narrative and character review",
+          "sha256": "105f71baa9f70d7d03ec34d789b7e8f9c1fad4ec9d75135b6cb893efd877e343",
+          "bytes": 5913
+        },
+        {
+          "path": "skills/native-builder.md",
+          "title": "Native Saucepan creation and maintenance",
+          "sha256": "eb03c535ebba0918e90b5784e90ee6c9b46ea014d694e93b8ea391a56739c5e7",
+          "bytes": 1684
+        },
+        {
+          "path": "skills/npc-and-discovery.md",
+          "title": "NPC, world motion and discovery",
+          "sha256": "863610a6ce8c61bf6dcaca535215fce4a5e4ba4cff4e88986fe887c868b03e9b",
+          "bytes": 2695
+        },
+        {
+          "path": "skills/playbook-engineering.md",
+          "title": "Playbook engineering",
+          "sha256": "062ae7347f601f5d99591b1a2b59e2f1ac5ea63c7b4c573dcab3b29dd33936d5",
+          "bytes": 3749
+        },
+        {
+          "path": "skills/presentation.md",
+          "title": "Public presentation, avatar and collections",
+          "sha256": "ce0288d582c2a67fa0422f61efc7ebf66ac9bd1bdb30117e2d7b1e954da0f718",
+          "bytes": 1092
+        },
+        {
+          "path": "skills/publication.md",
+          "title": "Collections, Posts and Prompts — manual editor delivery",
+          "sha256": "295ec93c66fa06616d7467d7512806c3cf4b238db9c7c4bc0b8375dceb58211c",
+          "bytes": 1977
+        },
+        {
+          "path": "skills/quality-and-release.md",
+          "title": "Quality and release",
+          "sha256": "5cbbcdc26600648bc86ad30bf4ffd14e6a801a99ee9725a366ef6535ced86917",
+          "bytes": 739
+        },
+        {
+          "path": "skills/scene-consequences.md",
+          "title": "Scene consequences",
+          "sha256": "2bbc1fd5d8e7cc93ccb2669ff31ceb7a9eeb5d61e2898bad66366b1a5311b55d",
+          "bytes": 644
+        },
+        {
+          "path": "rules/DEPLOYMENT.md",
+          "title": "Deployment and context",
+          "sha256": "1e00e2be7af942c72deb851b5fc7c44f9bac8a018df23cb455b46e0a14408822",
+          "bytes": 4087
+        },
+        {
+          "path": "rules/EVIDENCE_REVIEW.md",
+          "title": "Evidence-led review — SPAICE 0.53.0-alpha",
+          "sha256": "c1aafe32130bf09b1f4eb8938be51b5dbfd82077ade172846d0f209b3ea03408",
+          "bytes": 16364
+        },
+        {
+          "path": "rules/NATIVE_ACCEPTANCE.md",
+          "title": "Native acceptance evidence — private, optional",
+          "sha256": "e7cd2bca6bd30ed2230bd6749b51e45d5ac28a8a449eb49c9496abd5dba42053",
+          "bytes": 4422
+        },
+        {
+          "path": "rules/SCORING.md",
+          "title": "SPAICE scorecard — v1 provisional rubric",
+          "sha256": "c68958b69a015c5a57a6f5a867fb9b88e442b0651060b09966fd5f41ce79831c",
+          "bytes": 7504
+        }
+      ],
+      "routes": [
+        "skills/companion-authoring.md",
+        "skills/playbook-engineering.md",
+        "skills/editorial-workbench.md",
+        "skills/presentation.md",
+        "references/NATIVE_FORMATS.md"
+      ],
+      "template_paths": [
+        "templates/CONTENT_INTEGRATION_PILOT.md",
+        "templates/README.md",
+        "templates/authoring/companion-ensemble.md",
+        "templates/authoring/companion-single.md",
+        "templates/authoring/companion-world.md",
+        "templates/authoring/lore-chunk-workbench.md",
+        "templates/authoring/memory-workbench.md",
+        "templates/builder/companion.request.json",
+        "templates/builder/lorebook.request.json",
+        "templates/builder/playbook.request.json",
+        "templates/catalogs/chat-only-workshop.request.json",
+        "templates/catalogs/economy-workshop.request.json",
+        "templates/catalogs/generic-workshop.request.json",
+        "templates/catalogs/layout-workshop.request.json",
+        "templates/catalogs/navigation-workshop.request.json",
+        "templates/catalogs/operations-workshop.request.json",
+        "templates/catalogs/optional-workshop.gates.json",
+        "templates/catalogs/optional-workshop.request.json",
+        "templates/catalogs/portable-workshop.request.json",
+        "templates/catalogs/raid-workshop.request.json",
+        "templates/catalogs/staffing-workshop.request.json",
+        "templates/collection.md",
+        "templates/companions/duo.draft.json",
+        "templates/companions/single.draft.json",
+        "templates/companions/world.draft.json",
+        "templates/controls/creature.request.json",
+        "templates/controls/lore-cue.request.json",
+        "templates/controls/quest.request.json",
+        "templates/game-domains/README.md",
+        "templates/game-domains/demo.chat-load.txt",
+        "templates/game-domains/demo.chat-pack.request.json",
+        "templates/game-domains/dice.step.request.json",
+        "templates/game-save/BOT_SAVE_LOAD_PROMPT.md",
+        "templates/game-save/README.md",
+        "templates/game-save/adapter.request.json",
+        "templates/game-save/chat-adapter.request.json",
+        "templates/game-save/exploration.chat.example.lua",
+        "templates/game-save/exploration.example.lua",
+        "templates/lorebooks/editor.md",
+        "templates/lorebooks/lorebook.draft.json",
+        "templates/maintenance/archive-manifest.json",
+        "templates/maintenance/batch.example.json",
+        "templates/maintenance/evidence-review.request.json",
+        "templates/maintenance/repair.example.json",
+        "templates/mechanics/clock-composition.options.json",
+        "templates/mechanics/compose.request.json",
+        "templates/mechanics/continuity.json",
+        "templates/mechanics/dating-portfolio.request.json",
+        "templates/mechanics/discovery.json",
+        "templates/mechanics/economy.json",
+        "templates/mechanics/narrative.json",
+        "templates/mechanics/needs.json",
+        "templates/mechanics/scale.json",
+        "templates/mechanics/simulation.json",
+        "templates/mechanics/social.json",
+        "templates/memory/editor.md",
+        "templates/memory/ledger.request.json",
+        "templates/playbooks/editor-plan.example.json",
+        "templates/playbooks/editor-spec.md",
+        "templates/playbooks/empty.draft.json",
+        "templates/playbooks/probes.request.json",
+        "templates/playbooks/reputation.test-suite.json",
+        "templates/playbooks/runtime-lab.observations.json",
+        "templates/publication/collection.copy.md",
+        "templates/publication/collection.request.json",
+        "templates/publication/post.copy.md",
+        "templates/publication/post.request.json",
+        "templates/publication/prompt.copy.md",
+        "templates/publication/prompt.request.json",
+        "templates/recipes/aspirations.editor.json",
+        "templates/recipes/progression.editor.json",
+        "templates/recipes/reputation.editor.json",
+        "templates/reply-events/quest.request.json",
+        "templates/roster/workshop-advancement.request.json",
+        "templates/roster/workshop-progression.request.json",
+        "templates/roster/workshop-teams.request.json",
+        "templates/roster/workshop.request.json",
+        "templates/specialists/creature-rpg.portfolio.json",
+        "templates/specialists/dating.portfolio.json",
+        "templates/specialists/isolation.request.json",
+        "templates/specialists/tournament.portfolio.json",
+        "templates/ure/candidates/lorebook.json",
+        "templates/ure/candidates/playbook.json",
+        "templates/ure/clock-step.example.json",
+        "templates/ure/clock.request.json",
+        "templates/ure/companion-core.md",
+        "templates/ure/economy-clock-composition.json",
+        "templates/ure/economy-step.example.json",
+        "templates/ure/economy.request.json",
+        "templates/ure/editor_plan.json",
+        "templates/ure/lorebook_request.json",
+        "templates/ure/options.json",
+        "templates/ure/playbook_request.json",
+        "templates/ure/runtime_cases.json",
+        "templates/ure/setup.md",
+        "templates/validation/luau.request.json",
+        "templates/validation/native_acceptance.json.example",
+        "templates/validation/retrieval.request.json",
+        "templates/validation/simulation.request.json",
+        "templates/workbench/avatar.request.json",
+        "templates/workbench/release.request.json",
+        "templates/workbench/snapshot.request.json"
+      ]
+    },
+    {
+      "tool": "STAICE",
+      "platform": "SillyTavern",
+      "version": "0.16.0-beta",
+      "existing_skills": 10,
+      "existing_rules": 6,
+      "existing_templates": 22,
+      "skill_rule_inventory": [
+        {
+          "path": "skills/SKILL.md",
+          "title": "Skill router",
+          "sha256": "01d08ae285426a525c7b35d5cb4c63cf87fcab590b663c743eb82d438771038a",
+          "bytes": 874
+        },
+        {
+          "path": "skills/authoring.md",
+          "title": "Character authoring",
+          "sha256": "4abd5728630773937dc767b2f075db921ffb6d813fba1755410de99fe77f9834",
+          "bytes": 1292
+        },
+        {
+          "path": "skills/automation.md",
+          "title": "STscript and Quick Replies",
+          "sha256": "068242b1fcdf6279804aecaa8f1c41bea9741cb6638ae55f05f6a53cb5284663",
+          "bytes": 2089
+        },
+        {
+          "path": "skills/conversion.md",
+          "title": "Native compatibility, batch review and Bridge handoff",
+          "sha256": "25eaa0ea69a05fb0262e4fc9427a26e1b9d0a29b7b4c4ce630a1902423f29177",
+          "bytes": 2597
+        },
+        {
+          "path": "skills/extensions.md",
+          "title": "Regex and optional extensions",
+          "sha256": "e7caaf73647f34e51af39b7d21ead4888258f054f774322d785efb6487c86f5a",
+          "bytes": 2089
+        },
+        {
+          "path": "skills/mechanics.md",
+          "title": "Design and review of roleplay mechanics",
+          "sha256": "98fd6702c4286383be95ca2bfa7d16376540f89ba8c5e35d2caed6b13da3bb9b",
+          "bytes": 3266
+        },
+        {
+          "path": "skills/memory.md",
+          "title": "Memory and game state",
+          "sha256": "78552842a70aa6627145979c7c9b2ae3bc87ffade0310a464258ed18e38e65a8",
+          "bytes": 2279
+        },
+        {
+          "path": "skills/prompts.md",
+          "title": "Prompt configuration",
+          "sha256": "4b5888fe0ba7bee76cfd4ae61f8b1c1a6e40ce0b3ebac752310fc282721ee623",
+          "bytes": 2041
+        },
+        {
+          "path": "skills/review.md",
+          "title": "Evidence-led review",
+          "sha256": "65540715fd5e2f7d900ef10507e5833cfee92e924cf80d93893888fa5b08dafc",
+          "bytes": 1500
+        },
+        {
+          "path": "skills/world-info.md",
+          "title": "World Info",
+          "sha256": "06e2be572060eb89c8da802590a43f3ed5e86cfb2e591855b0b43ff48d62a737",
+          "bytes": 2408
+        },
+        {
+          "path": "rules/DEPLOYMENT.md",
+          "title": "Deployment rules",
+          "sha256": "54d0f3eaae79d311b8198c6dee56062c92bcc1a2cb8770d8fb4de5d6b48cd15a",
+          "bytes": 1360
+        },
+        {
+          "path": "rules/NATIVE_ACCEPTANCE.md",
+          "title": "Native acceptance — release gate",
+          "sha256": "38e9666ec4ad639e7b1c5d3047c913ae990f4053082447dc9bb8dca73108629c",
+          "bytes": 7304
+        },
+        {
+          "path": "rules/PROFILES.md",
+          "title": "Capability profiles — use the lowest sufficient level",
+          "sha256": "0ab9a6e46d9068e9a6b6cbfca6677499c22176f39588f8cf0c5cf7b44e164227",
+          "bytes": 2068
+        },
+        {
+          "path": "rules/RELEASE.md",
+          "title": "Cumulative releases — one active archive",
+          "sha256": "87a46840cd40127b1a6787aeba333752b20b6b2874488e6cb7d486236ed400cb",
+          "bytes": 1180
+        },
+        {
+          "path": "rules/SCORING.md",
+          "title": "STAICE scorecard — v1 provisional rubric",
+          "sha256": "52d2e5277ba3de674be769421c13daf2ac7deba8f057fb04abfc6acc9597d094",
+          "bytes": 7078
+        },
+        {
+          "path": "rules/WORKFLOWS.md",
+          "title": "Practical workflows — authoring and review",
+          "sha256": "313b1e0d43e44a771b745b9aa3f8c2b779ed4c5e2263fbbb0b040d5b1c703d68",
+          "bytes": 6878
+        }
+      ],
+      "routes": [
+        "skills/authoring.md",
+        "skills/world-info.md",
+        "skills/automation.md",
+        "skills/mechanics.md",
+        "references/PLATFORM_BASELINE.md"
+      ],
+      "template_paths": [
+        "templates/CONTENT_INTEGRATION_PILOT.md",
+        "templates/README.md",
+        "templates/acceptance/report.json.example",
+        "templates/batch/request.json.example",
+        "templates/cards/card-v2-embedded.json",
+        "templates/cards/card-v2.json",
+        "templates/cards/card-v3-embedded.json",
+        "templates/cards/card-v3.json",
+        "templates/cards/editor.md",
+        "templates/extensions/contract.md",
+        "templates/mechanics/design.json.example",
+        "templates/mechanics/editor.md",
+        "templates/memory/checkpoint-request.json.example",
+        "templates/memory/checkpoint.md",
+        "templates/personas/editor.md",
+        "templates/prompts/editor.md",
+        "templates/prompts/plan.json.example",
+        "templates/regex/rule.json",
+        "templates/review/evidence.json.example",
+        "templates/stscript/manual-variables.md",
+        "templates/stscript/quick-reply-v2.json",
+        "templates/world-info/world.json"
+      ]
+    },
+    {
+      "tool": "TIAICE",
+      "platform": "Tipsy",
+      "version": "0.5.0-alpha",
+      "existing_skills": 5,
+      "existing_rules": 2,
+      "existing_templates": 7,
+      "skill_rule_inventory": [
+        {
+          "path": "skills/CONTENT_AUTHORING.md",
+          "title": "Tipsy content authoring and review",
+          "sha256": "161414f89dbd2eb930bc43cb561a28a28155fb242a739500948a300bf642f18f",
+          "bytes": 2871
+        },
+        {
+          "path": "skills/CONTEXT_OPTIMIZATION.md",
+          "title": "Context and knowledge optimization — operational conversational method",
+          "sha256": "da078d1a7b7d4a55fb6b6e0f75b4c946b3151c5857ac0753100f6024557e268e",
+          "bytes": 5312
+        },
+        {
+          "path": "skills/NARRATIVE_OPTIMIZATION.md",
+          "title": "Narrative optimization — operational conversational method",
+          "sha256": "7e22c82b42acaad1875394b98a9e73bc563a51cb3dd42102a9be3c6c854b51e5",
+          "bytes": 8725
+        },
+        {
+          "path": "skills/PLATFORM_OPTIMIZATION.md",
+          "title": "Tipsy — editorial optimization",
+          "sha256": "4280ee9b4ed67c9b3644870b347187fa626c26efe576b90ddddd424bf2e7bdc8",
+          "bytes": 1849
+        },
+        {
+          "path": "skills/SKILL.md",
+          "title": "---",
+          "sha256": "e876129fb942973bd16b2ec92e58da41f8ef31f955ac44d168fc9277a69e5470",
+          "bytes": 2116
+        },
+        {
+          "path": "rules/EVIDENCE_REVIEW.md",
+          "title": "Evidence-led Tipsy review — 0.2.0-alpha",
+          "sha256": "6349ae4ceb9d3769d105fcbb929ec1fc76a01295d65bb76d4c076b9d9e8d15a7",
+          "bytes": 4727
+        },
+        {
+          "path": "rules/SCORING.md",
+          "title": "RP-AICE portable scorecard — v1 provisional rubric",
+          "sha256": "37db7fbce1c1c2a45a9c429875f11d2f3596dd79311d81b8c85a19239a1fc94a",
+          "bytes": 7186
+        }
+      ],
+      "routes": [
+        "references/PLATFORM.md",
+        "skills/PLATFORM_OPTIMIZATION.md"
+      ],
+      "template_paths": [
+        "templates/CONTENT_WORKSHEET.md",
+        "templates/NATIVE_ACCEPTANCE.md",
+        "templates/REVIEW_REPORT.md",
+        "templates/canon-review.request.json",
+        "templates/character.editor.json",
+        "templates/evidence-review.request.json",
+        "templates/scorecard.json"
+      ]
+    },
+    {
+      "tool": "TMAICE",
+      "platform": "Talemate",
+      "version": "0.8.0-alpha",
+      "existing_skills": 7,
+      "existing_rules": 3,
+      "existing_templates": 20,
+      "skill_rule_inventory": [
+        {
+          "path": "skills/CONTENT_AUTHORING.md",
+          "title": "Talemate content authoring and review",
+          "sha256": "37033c3ed2d2b39cf780c06fe548db37d7ec41b538e66a8ea1a8df049ff5b4f7",
+          "bytes": 3432
+        },
+        {
+          "path": "skills/CONTEXT_OPTIMIZATION.md",
+          "title": "Context and knowledge optimization — operational conversational method",
+          "sha256": "da078d1a7b7d4a55fb6b6e0f75b4c946b3151c5857ac0753100f6024557e268e",
+          "bytes": 5312
+        },
+        {
+          "path": "skills/EDITORIAL_QA.md",
+          "title": "Editorial production and semantic QA — RP-AICE",
+          "sha256": "a7373075fafc8cf6a188bb4caf89e99f6454bbbc9bfc9c2caa73507c66ed39ff",
+          "bytes": 8774
+        },
+        {
+          "path": "skills/NARRATIVE_OPTIMIZATION.md",
+          "title": "Narrative optimization — operational conversational method",
+          "sha256": "7e22c82b42acaad1875394b98a9e73bc563a51cb3dd42102a9be3c6c854b51e5",
+          "bytes": 8725
+        },
+        {
+          "path": "skills/NATIVE_PRODUCTION.md",
+          "title": "Talemate — scene, cast, knowledge and tracked-state authoring",
+          "sha256": "ca7590d99a52d37cce23a1f9bfc01e0edf4320775bf1abe105e9c1e62a5e3a33",
+          "bytes": 4069
+        },
+        {
+          "path": "skills/PLATFORM_OPTIMIZATION.md",
+          "title": "Talemate — scene-led optimization",
+          "sha256": "a0097c8bb637ad87e1598d31615f1150293f051c8f7c89419ac56f65b06cb4c7",
+          "bytes": 5888
+        },
+        {
+          "path": "skills/SKILL.md",
+          "title": "---",
+          "sha256": "5716c444b5ed8ec660511a527bbdc94747e18da7b1825fe616ec820d8b5ce5f0",
+          "bytes": 3023
+        },
+        {
+          "path": "rules/EVIDENCE_REVIEW.md",
+          "title": "Evidence-led Talemate review — 0.4.0-alpha",
+          "sha256": "d0a6bf20412d9e8e0ae636f6baa389c32ebada1a9f6d220528bde74fea21c7a6",
+          "bytes": 5966
+        },
+        {
+          "path": "rules/SCORING.md",
+          "title": "RP-AICE portable scorecard — v1 provisional rubric",
+          "sha256": "08b9cdc857d59c3c9a8c91c289bde817cd8fd3412b8414511a2afaf7a422bd36",
+          "bytes": 7315
+        },
+        {
+          "path": "rules/SCORING_PROFILES.md",
+          "title": "Specialized scoring profiles — companion to the existing rubric",
+          "sha256": "af1d58b6187e196a52e65b25ba8067abc2baffe0488c74a6efd6fd4fe83798f5",
+          "bytes": 3900
+        }
+      ],
+      "routes": [
+        "references/SCENE_MODEL.md",
+        "skills/NATIVE_PRODUCTION.md",
+        "skills/PLATFORM_OPTIMIZATION.md"
+      ],
+      "template_paths": [
+        "templates/BEHAVIOR_CASES.md",
+        "templates/CONTENT_WORKSHEET.md",
+        "templates/NATIVE_ACCEPTANCE.md",
+        "templates/PRODUCTION_PROFILES.md",
+        "templates/PUBLIC_PRESENTATION.md",
+        "templates/REVIEW_REPORT.md",
+        "templates/SCENE_WORKSHEET.md",
+        "templates/audit-import-observation.request.json",
+        "templates/canon-review.request.json",
+        "templates/card-book.request.json",
+        "templates/card-fields.json",
+        "templates/compare-observed.request.json",
+        "templates/compare-pins.request.json",
+        "templates/context-budget.request.json",
+        "templates/evaluate-pins.request.json",
+        "templates/evidence-review.request.json",
+        "templates/import-plan.request.json",
+        "templates/scene-audit.json",
+        "templates/scorecard.json",
+        "templates/test-pins.request.json"
+      ]
+    },
+    {
+      "tool": "TSAICE",
+      "platform": "Tavern Studio",
+      "version": "0.6.0-alpha",
+      "existing_skills": 5,
+      "existing_rules": 2,
+      "existing_templates": 16,
+      "skill_rule_inventory": [
+        {
+          "path": "skills/CONTENT_AUTHORING.md",
+          "title": "Tavern Studio content authoring and review",
+          "sha256": "eb669d4874a4e5d5cd82df7159db7ea957f0890d9daf11fc205cc2146c1d7580",
+          "bytes": 3517
+        },
+        {
+          "path": "skills/CONTEXT_OPTIMIZATION.md",
+          "title": "Context and knowledge optimization — operational conversational method",
+          "sha256": "da078d1a7b7d4a55fb6b6e0f75b4c946b3151c5857ac0753100f6024557e268e",
+          "bytes": 5312
+        },
+        {
+          "path": "skills/NARRATIVE_OPTIMIZATION.md",
+          "title": "Narrative optimization — operational conversational method",
+          "sha256": "7e22c82b42acaad1875394b98a9e73bc563a51cb3dd42102a9be3c6c854b51e5",
+          "bytes": 8725
+        },
+        {
+          "path": "skills/PLATFORM_OPTIMIZATION.md",
+          "title": "Platform-specific optimization — portable cards, World Info, presets and explicit bindings",
+          "sha256": "40e143c8bdd5e855899d7399973d162a5b9c6ab48324aa575c6fd37f2bcdb247",
+          "bytes": 2279
+        },
+        {
+          "path": "skills/SKILL.md",
+          "title": "---",
+          "sha256": "c5d4aafb356a44dd81a551d1ea06bfcb22c1fc09a2b60b5df60c925e19a92486",
+          "bytes": 2488
+        },
+        {
+          "path": "rules/EVIDENCE_REVIEW.md",
+          "title": "Evidence-led Tavern Studio review — 0.3.0-alpha",
+          "sha256": "fe19339fbb5f6466cc3a58c926bd101b0a431b87136046f7d0ace6515620fa67",
+          "bytes": 4607
+        },
+        {
+          "path": "rules/SCORING.md",
+          "title": "RP-AICE portable scorecard — v1 provisional rubric",
+          "sha256": "b1fc68a080a1d75a5b30f1e833178c3bd81381bc4ff823ba90a31b4f4ea46323",
+          "bytes": 6897
+        }
+      ],
+      "routes": [
+        "references/STUDIO_PROFILE.md",
+        "skills/PLATFORM_OPTIMIZATION.md"
+      ],
+      "template_paths": [
+        "templates/CONTENT_WORKSHEET.md",
+        "templates/IMPORT_WORKSHEET.md",
+        "templates/NATIVE_ACCEPTANCE.md",
+        "templates/REVIEW_REPORT.md",
+        "templates/audit-preset.json",
+        "templates/audit-world.json",
+        "templates/build-world.json",
+        "templates/canon-review.request.json",
+        "templates/card-fields.json",
+        "templates/compare-observed.json",
+        "templates/evidence-review.request.json",
+        "templates/fingerprint-asset.json",
+        "templates/plan-migration.json",
+        "templates/probe-world.json",
+        "templates/reconcile-import.json",
+        "templates/scorecard.json"
+      ]
+    },
+    {
+      "tool": "TVAICE",
+      "platform": "TavernAI",
+      "version": "0.6.0-alpha",
+      "existing_skills": 7,
+      "existing_rules": 2,
+      "existing_templates": 9,
+      "skill_rule_inventory": [
+        {
+          "path": "skills/CONTENT_AUTHORING.md",
+          "title": "TavernAI content authoring and review",
+          "sha256": "11700c105ca238cb23af1a5549a4a310850ca3deeebf41195e8780dab72ce4f9",
+          "bytes": 2691
+        },
+        {
+          "path": "skills/CONTEXT_OPTIMIZATION.md",
+          "title": "Context and knowledge optimization — operational conversational method",
+          "sha256": "da078d1a7b7d4a55fb6b6e0f75b4c946b3151c5857ac0753100f6024557e268e",
+          "bytes": 5312
+        },
+        {
+          "path": "skills/EDITORIAL_QA.md",
+          "title": "Editorial production and semantic QA — RP-AICE",
+          "sha256": "25bc4605b303addf21c4734f82965193323f1e8e18ccf505424a5c8de23b9457",
+          "bytes": 8828
+        },
+        {
+          "path": "skills/NARRATIVE_OPTIMIZATION.md",
+          "title": "Narrative optimization — operational conversational method",
+          "sha256": "7e22c82b42acaad1875394b98a9e73bc563a51cb3dd42102a9be3c6c854b51e5",
+          "bytes": 8725
+        },
+        {
+          "path": "skills/NATIVE_PRODUCTION.md",
+          "title": "TavernAI — edition-aware native content production",
+          "sha256": "b66738f2435154b267d1ffaf2de6ef62af94e9239bef822d1543e70e6d4ff6b3",
+          "bytes": 3046
+        },
+        {
+          "path": "skills/PLATFORM_OPTIMIZATION.md",
+          "title": "TavernAI — specialized editorial optimization",
+          "sha256": "909007fbff6191dbea25804619e1f8f6764ccf7400df002e1aa6b46232caed3f",
+          "bytes": 2185
+        },
+        {
+          "path": "skills/SKILL.md",
+          "title": "---",
+          "sha256": "536eb0dc23231caf18017a3e50ddac317296b456df4902f26f98b9a950478add",
+          "bytes": 2462
+        },
+        {
+          "path": "rules/EVIDENCE_REVIEW.md",
+          "title": "Evidence-led TavernAI review — 0.3.0-alpha",
+          "sha256": "3d0452bf1cf0fd9f6a100290c0fe58e610c33b1bf039835d42b625aeb6a35e13",
+          "bytes": 5121
+        },
+        {
+          "path": "rules/SCORING.md",
+          "title": "RP-AICE portable scorecard — v1 provisional rubric",
+          "sha256": "8a6bb3842750f7f2615506d131a89f21c268448d856226562995587889f50ea6",
+          "bytes": 7227
+        }
+      ],
+      "routes": [
+        "references/PLATFORM.md",
+        "skills/NATIVE_PRODUCTION.md",
+        "skills/PLATFORM_OPTIMIZATION.md"
+      ],
+      "template_paths": [
+        "templates/BEHAVIOR_CASES.md",
+        "templates/CONTENT_WORKSHEET.md",
+        "templates/EDITION_WORKSHEET.md",
+        "templates/NATIVE_ACCEPTANCE.md",
+        "templates/REVIEW_REPORT.md",
+        "templates/canon-review.request.json",
+        "templates/card-fields.json",
+        "templates/evidence-review.request.json",
+        "templates/scorecard.json"
+      ]
+    },
+    {
+      "tool": "VFAICE",
+      "platform": "vFlip",
+      "version": "0.21.0-alpha",
+      "existing_skills": 4,
+      "existing_rules": 18,
+      "existing_templates": 33,
+      "skill_rule_inventory": [
+        {
+          "path": "skills/SKILL.md",
+          "title": "Routing",
+          "sha256": "41fca0db8534b8a8dfb8bb43cf0709bd24a7eca64cc908bbca15991e62af2592",
+          "bytes": 5682
+        },
+        {
+          "path": "skills/authoring.md",
+          "title": "Authoring",
+          "sha256": "1fe07b6963084501b2a1c5111503017df24641f2fd732255a182b4168fe1f18e",
+          "bytes": 3811
+        },
+        {
+          "path": "skills/lore-script.md",
+          "title": "Lorebooks and script design",
+          "sha256": "fd42b72baefa99ca12b3e6157fbe51c26646d70dec93d3eb5999c2b7b18889cd",
+          "bytes": 1548
+        },
+        {
+          "path": "skills/review.md",
+          "title": "Review",
+          "sha256": "6842050126accae372addb4e3e37f280e0ca4280722988ecaff529a3d882e87a",
+          "bytes": 4189
+        },
+        {
+          "path": "rules/CANON_CONTRACT.md",
+          "title": "Canon source-bound review — 0.20.0-alpha",
+          "sha256": "ad9b8c834ffcd4dbde2e4f5668a99748861f322137322d52d0842000499ffc18",
+          "bytes": 5523
+        },
+        {
+          "path": "rules/CHAPTER_WORKFLOW.md",
+          "title": "World chapter authoring, review and enhancement",
+          "sha256": "9ffa8b9abb12e6409af3654fdfec8c39e37108003beeee5102ca8797def5bb5e",
+          "bytes": 2505
+        },
+        {
+          "path": "rules/CHARACTER_WORKFLOW.md",
+          "title": "Character authoring, review and optimization",
+          "sha256": "70f73d047f04eabb922551eebc9f70590ed22dd6fb1de14b6d944aceb090ef25",
+          "bytes": 9701
+        },
+        {
+          "path": "rules/COLLECTION_WORKFLOW.md",
+          "title": "Collection maintenance — 0.10.0-alpha",
+          "sha256": "708d7b1eabd9098f231a71650ea03650b39deb71e5a77ec46a6b366f7451000d",
+          "bytes": 4969
+        },
+        {
+          "path": "rules/EVIDENCE_REVIEW.md",
+          "title": "Evidence-led review (0.16.0)",
+          "sha256": "50bb11bd5e3b97d2d7095177c8254dbfc77840a01a82e70fe54f722afa7c1bf7",
+          "bytes": 6312
+        },
+        {
+          "path": "rules/LOREBOOK_MERGE.md",
+          "title": "Controlled native lorebook fusion",
+          "sha256": "5f2fb3d607230ca7d7081662c29136f912d3f2ca17d9c77a7ac4f36a2d6b7401",
+          "bytes": 4876
+        },
+        {
+          "path": "rules/LOREBOOK_STRUCTURE.md",
+          "title": "Native lorebook structural maintenance",
+          "sha256": "bb8ef7ed51c8bfbab798c1fb092fe22d9b1a6474f298397089b72bb36a949c76",
+          "bytes": 4667
+        },
+        {
+          "path": "rules/LOREBOOK_WORKFLOW.md",
+          "title": "Lorebook Write — create, review, enhance, maintain",
+          "sha256": "306a733c015d447858cca3f8e54047cf1eaac2a401c47ddd5a22f8a3be281169",
+          "bytes": 5480
+        },
+        {
+          "path": "rules/NATIVE_ACCEPTANCE.md",
+          "title": "Native acceptance evidence — private, optional",
+          "sha256": "a56adb82adb622f43335b6d86fc0eaa13f3f7346c0a9890ca8ca9d59ad2bfea9",
+          "bytes": 4383
+        },
+        {
+          "path": "rules/NATIVE_BATCH.md",
+          "title": "Native batch maintenance",
+          "sha256": "e785c3c14dcea912cf74dc62933e16ff7530b946ee8b16296f193ac68fb8d2a1",
+          "bytes": 2825
+        },
+        {
+          "path": "rules/NATIVE_REVISION.md",
+          "title": "Native text maintenance — 0.11.0-alpha",
+          "sha256": "d2d7aa88f338fba575d9fdf7d2c2f260ff5aac8959d3698acf1981d444749a21",
+          "bytes": 3891
+        },
+        {
+          "path": "rules/PERSONA_WORKFLOW.md",
+          "title": "Persona authoring, review and optimization",
+          "sha256": "44b5e7ad1a08b95580c337e9c7a07413ffb23d530662af675b4b0ea79f527b25",
+          "bytes": 3636
+        },
+        {
+          "path": "rules/RELEASE.md",
+          "title": "Release policy",
+          "sha256": "ec6cb09e285a2d07fc32565f0c1ae748c5f7be231ead8c7f4606fbc6e980def1",
+          "bytes": 465
+        },
+        {
+          "path": "rules/SCORING.md",
+          "title": "VFAICE scorecard — v1 provisional rubric",
+          "sha256": "665a3f09dadd162041bc8e42c8ac90f7c7c57f53851911f1510c94d60d486f6c",
+          "bytes": 7445
+        },
+        {
+          "path": "rules/SCRIPT_DESIGN.md",
+          "title": "Design and optimization of native script mechanics — 0.9.0",
+          "sha256": "8b8b1e9021f77ea74f251abc84afc43b87e197596a97b209f0a2bce369423b49",
+          "bytes": 7464
+        },
+        {
+          "path": "rules/SCRIPT_WORKFLOW.md",
+          "title": "VFAICE native script design, review and tests",
+          "sha256": "f00ddeac39b7db23f0372fa9b727fe15c7155ba52c7d7b7abe1ac7e8685df2a5",
+          "bytes": 3132
+        },
+        {
+          "path": "rules/STORY_DIRECTOR_WORKFLOW.md",
+          "title": "Story Director — create, review, enhance",
+          "sha256": "77c320f853b66f798d8d48d037d58a004b66805e6d07a394d8dbdfa147b83c2f",
+          "bytes": 3814
+        },
+        {
+          "path": "rules/WORLD_WORKFLOW.md",
+          "title": "World creation, review and enhancement — VFAICE 0.5.2",
+          "sha256": "0baf82df042d262cd7da8b1d940d6619b5daa042643283e14f72569e0fa48c7a",
+          "bytes": 8439
+        }
+      ],
+      "routes": [
+        "rules/CHARACTER_WORKFLOW.md",
+        "rules/WORLD_WORKFLOW.md",
+        "rules/SCRIPT_WORKFLOW.md",
+        "references/NATIVE_FORMATS.md"
+      ],
+      "template_paths": [
+        "templates/CHARACTER_BEHAVIOR_TEST.md",
+        "templates/CONTENT_INTEGRATION_PILOT.md",
+        "templates/README.md",
+        "templates/STORY_DIRECTOR_DESIGN.md",
+        "templates/WORLD_STORY_DESIGN.md",
+        "templates/character.json.example",
+        "templates/lorebook.json.example",
+        "templates/native/README.md",
+        "templates/native/character.json.example",
+        "templates/native/lorebook.json.example",
+        "templates/native/persona.json.example",
+        "templates/native/script-lab.json.example",
+        "templates/native/script-lorebook.json.example",
+        "templates/native/world.json.example",
+        "templates/persona.json.example",
+        "templates/post.json.example",
+        "templates/requests/canon.json.example",
+        "templates/requests/chapter_plan.json.example",
+        "templates/requests/collection.json.example",
+        "templates/requests/evidence_review.json.example",
+        "templates/requests/lorebook_merge.json.example",
+        "templates/requests/lorebook_probe.json.example",
+        "templates/requests/lorebook_structure.json.example",
+        "templates/requests/merge_sources/a.json",
+        "templates/requests/merge_sources/b.json",
+        "templates/requests/native_acceptance.json.example",
+        "templates/requests/native_batch.json.example",
+        "templates/requests/native_revision.json.example",
+        "templates/requests/persona_compare.json.example",
+        "templates/requests/script_design.json.example",
+        "templates/requests/script_observations.json.example",
+        "templates/script.json.example",
+        "templates/world.json.example"
+      ]
+    },
+    {
+      "tool": "WYAICE",
+      "platform": "Wyvern",
+      "version": "0.6.0-alpha",
+      "existing_skills": 5,
+      "existing_rules": 2,
+      "existing_templates": 17,
+      "skill_rule_inventory": [
+        {
+          "path": "skills/CONTENT_AUTHORING.md",
+          "title": "Wyvern content authoring and review",
+          "sha256": "39d344de45593ec03cf3e2608944ad52567da5a4d865fe7b73865d3a3979ec0c",
+          "bytes": 3091
+        },
+        {
+          "path": "skills/CONTEXT_OPTIMIZATION.md",
+          "title": "Context and knowledge optimization — operational conversational method",
+          "sha256": "da078d1a7b7d4a55fb6b6e0f75b4c946b3151c5857ac0753100f6024557e268e",
+          "bytes": 5312
+        },
+        {
+          "path": "skills/NARRATIVE_OPTIMIZATION.md",
+          "title": "Narrative optimization — operational conversational method",
+          "sha256": "7e22c82b42acaad1875394b98a9e73bc563a51cb3dd42102a9be3c6c854b51e5",
+          "bytes": 8725
+        },
+        {
+          "path": "skills/PLATFORM_OPTIMIZATION.md",
+          "title": "Wyvern — specialized editorial and mechanics optimization",
+          "sha256": "e0e18e4d13a9e2c040558bf55d59446e9fcebb6063b2a75d548c5b1174ba64bd",
+          "bytes": 4921
+        },
+        {
+          "path": "skills/SKILL.md",
+          "title": "---",
+          "sha256": "abfcd0aac785bdfb202d42752760b52d1983203e6f771a8d60e0ce1d81475c6b",
+          "bytes": 2184
+        },
+        {
+          "path": "rules/EVIDENCE_REVIEW.md",
+          "title": "Evidence-led Wyvern review — 0.3.0-alpha",
+          "sha256": "5da401155fa1b5a33e759114a0edc0c79c40cbd334193c9f2c5843f22fee149c",
+          "bytes": 4685
+        },
+        {
+          "path": "rules/SCORING.md",
+          "title": "RP-AICE portable scorecard — v1 provisional rubric",
+          "sha256": "37db7fbce1c1c2a45a9c429875f11d2f3596dd79311d81b8c85a19239a1fc94a",
+          "bytes": 7186
+        }
+      ],
+      "routes": [
+        "references/STORYENGINE.md",
+        "skills/PLATFORM_OPTIMIZATION.md"
+      ],
+      "template_paths": [
+        "templates/CONTENT_WORKSHEET.md",
+        "templates/NATIVE_ACCEPTANCE.md",
+        "templates/REVIEW_REPORT.md",
+        "templates/canon-review.request.json",
+        "templates/character.editor.json",
+        "templates/character_scenario.editor.json",
+        "templates/engine.compile.json",
+        "templates/engine.design.json",
+        "templates/engine.migration.json",
+        "templates/engine.simulate.json",
+        "templates/evidence-review.request.json",
+        "templates/lore.compare.json",
+        "templates/lore.design.json",
+        "templates/lore.simulate.json",
+        "templates/scorecard.json",
+        "templates/storyengine.editor.json",
+        "templates/world.editor.json"
+      ]
+    },
+    {
+      "tool": "XAICE",
+      "platform": "Xchar",
+      "version": "0.5.0-alpha",
+      "existing_skills": 5,
+      "existing_rules": 2,
+      "existing_templates": 8,
+      "skill_rule_inventory": [
+        {
+          "path": "skills/CONTENT_AUTHORING.md",
+          "title": "Xchar content authoring and review",
+          "sha256": "4b536084e0963303caf865e1627e7e3b07d14698fb9690002226cf13c1af198d",
+          "bytes": 2815
+        },
+        {
+          "path": "skills/CONTEXT_OPTIMIZATION.md",
+          "title": "Context and knowledge optimization — operational conversational method",
+          "sha256": "da078d1a7b7d4a55fb6b6e0f75b4c946b3151c5857ac0753100f6024557e268e",
+          "bytes": 5312
+        },
+        {
+          "path": "skills/NARRATIVE_OPTIMIZATION.md",
+          "title": "Narrative optimization — operational conversational method",
+          "sha256": "7e22c82b42acaad1875394b98a9e73bc563a51cb3dd42102a9be3c6c854b51e5",
+          "bytes": 8725
+        },
+        {
+          "path": "skills/PLATFORM_OPTIMIZATION.md",
+          "title": "Xchar — editorial optimization",
+          "sha256": "8d0bf5d7217988cbaa3f9a8e10989f61d0eaeefe3e8308c4f7082f24476246a3",
+          "bytes": 1812
+        },
+        {
+          "path": "skills/SKILL.md",
+          "title": "---",
+          "sha256": "97abbcda245ee297c2d216414788d039fd3a400db8b5ff27528ef6979520c70e",
+          "bytes": 2252
+        },
+        {
+          "path": "rules/EVIDENCE_REVIEW.md",
+          "title": "Evidence-led Xchar review — 0.2.0-alpha",
+          "sha256": "c51a656488ce504046864e726612ae7940edd1eb0c13150916d2f4cc0f1cc864",
+          "bytes": 4698
+        },
+        {
+          "path": "rules/SCORING.md",
+          "title": "RP-AICE portable scorecard — v1 provisional rubric",
+          "sha256": "b1fc68a080a1d75a5b30f1e833178c3bd81381bc4ff823ba90a31b4f4ea46323",
+          "bytes": 6897
+        }
+      ],
+      "routes": [
+        "references/PLATFORM.md",
+        "skills/PLATFORM_OPTIMIZATION.md"
+      ],
+      "template_paths": [
+        "templates/CONTENT_WORKSHEET.md",
+        "templates/NATIVE_ACCEPTANCE.md",
+        "templates/REVIEW_REPORT.md",
+        "templates/canon-review.request.json",
+        "templates/character.editor.json",
+        "templates/evidence-review.request.json",
+        "templates/persona.editor.json",
+        "templates/scorecard.json"
+      ]
+    }
+  ]
+}

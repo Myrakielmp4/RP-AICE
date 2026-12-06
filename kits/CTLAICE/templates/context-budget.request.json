@@ -1,0 +1,17 @@
+{
+  "capacity": 8192,
+  "fixed": 1000,
+  "reserve": 1000,
+  "entries": [
+    {
+      "id": "port",
+      "status": "pinned",
+      "tokens": 12
+    },
+    {
+      "id": "other",
+      "status": "unknown",
+      "tokens": 100
+    }
+  ]
+}

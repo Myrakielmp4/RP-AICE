@@ -1,0 +1,19 @@
+{
+  "plan": {
+    "kind": "resource_set",
+    "scope": "example-resource",
+    "revision": "r1",
+    "features": [
+      "independent-opening",
+      "restricted-knowledge"
+    ],
+    "checks": {
+      "function.prompt": {
+        "status": "reviewed",
+        "basis": "editorial",
+        "evidence": "Synthetic example only: Review character instructions, example dialogue and instruct format boundaries; do not assume one model template or macro expansion applies to every model."
+      }
+    },
+    "issues": []
+  }
+}

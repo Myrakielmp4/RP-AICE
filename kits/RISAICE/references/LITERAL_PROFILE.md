@@ -1,0 +1,17 @@
+# RisuAI literal lore and module profile
+Source inspected 2026-11-27: https://raw.githubusercontent.com/kwaroran/Risuai/main/src/ts/process/lorebook.svelte.ts (load, import/export), https://raw.githubusercontent.com/kwaroran/Risuai/main/src/ts/process/modules.ts (JSON import and module structure), https://github.com/kwaroran/Risuai/wiki/Regex-Script (four modification stages). The inspected source is a cached main-branch snapshot, not a pinned installed runtime.
+
+Supported native candidate: `{type:"risu",ver:1,data:[...]}` containing only ordinary literal entries. Character, chat, enabled modules in provided database order; native import appends, so back up and review duplicate entries. The simulator uses a positive explicit scan depth, ASCII-space stripping for partial matching and splitting on literal spaces for full-word matching, approximates locale case folding, removes the two documented comment forms. Secondary keys are OR within the secondary set and AND with the primary. Recursion runs before budget filtering; an excluded entry can still trigger another. Selection by descending insertion order, final injection list reversed. Costs are externally measured, not inferred. Ties follow stable local activation order. Local limits: 4 MiB JSON, 1024 entries, 128 modules, 2 million match checks, unique comment labels, 64 test cases. These are tool limits, not Risu limits.
+
+Unsupported: regex, folders/child entries, decorators, CBS/macros, probabilities, advanced positions, persistent activation flags and arbitrary script execution; fail closed, keep originals. Module JSON builder accepts only lore and disables low-level access. Module audit inventories unsupported fields (including scripts, CJS, assets, MCP, custom toggles) for manual review; does not parse or run imported code. Native JSON import regenerates module IDs: reattach by actual new ID. Legacy .risum RPack and newer CHARX module packaging are separate formats, not generated here. Use Bridge generic packaging only for documented supported subsets; preserve native archives with opaque module payloads.
+
+## Review workflow
+1. Inventory global/chat/module scope, canonical facts, greetings and permissions. Review all scripts separately as data; never execute imported scripts in the authoring environment.
+2. Build literal entries or use Bridge plan/build-risu-lore for reviewed conversion. Keep originals and review duplicate append risks.
+3. Run positive and negative tests for each essential fact, competing entries, recursive activation and actual token budgets. Compare before/after with identical messages and costs measured independently.
+4. Review narrative, agency, canon and privacy using existing scorecard, not automatic heuristic penalties. Audit character and lore separately; manual semantic review of shared canon.
+5. Import privately, inspect actual prompt and compare observations. Do not equate local activation with native verification.
+
+
+## 2026-12-01 — Bounded module audit
+For the bounded lore-only Risu JSON module profile, require the explicit risuModule discriminator, string description and explicit lorebook list; report missing or invalid fields for manual review instead of treating absent lore as empty. Internal module objects may differ; this is not a native runtime requirement. Source: https://raw.githubusercontent.com/kwaroran/Risuai/main/src/ts/process/modules.ts (retrieved source snapshot; JSON import checks the discriminator and regenerates IDs; installed runtime untested).

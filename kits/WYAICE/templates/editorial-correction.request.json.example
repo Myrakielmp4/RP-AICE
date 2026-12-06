@@ -1,0 +1,29 @@
+{
+  "scope": "WYAICE-synthetic-correction",
+  "baseline_sha256": "c7e531f837497c5bd30846f3b87f91ba1e4e480a87739bbbaadf24a66ee0f732",
+  "fields": {
+    "World opening": "You spend a lantern charge. The lantern starts with three charges.",
+    "Setting": "The road connects the shelter and beacon."
+  },
+  "edits": [
+    {
+      "field": "World opening",
+      "start": 0,
+      "end": 27,
+      "before": "You spend a lantern charge.",
+      "after": "Tessa holds up the lantern. \"Shall we light it?\"",
+      "issue": "opening-agency-1",
+      "reason": "Remove imposed player action while retaining NPC initiative."
+    }
+  ],
+  "guards": [
+    {
+      "field": "World opening",
+      "quote": "The lantern starts with three charges."
+    },
+    {
+      "field": "Setting",
+      "quote": "The road connects the shelter and beacon."
+    }
+  ]
+}

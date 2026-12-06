@@ -1,0 +1,121 @@
+{
+  "resources": {
+    "primary": {
+      "kind": "opening",
+      "world": "greywater-synthetic",
+      "branch": "main",
+      "fields": {
+        "Opening": "Vic is in the archive and not present in the entrance scene."
+      },
+      "sha256": "0e6a51b45c6d8f62c2d4f81ca7f99b8db53498aec446a9d508b5812d0e864e06",
+      "requires": [],
+      "tokens": null,
+      "tokenizer": null
+    },
+    "candidate": {
+      "kind": "scenario",
+      "world": "greywater-synthetic",
+      "branch": "main",
+      "fields": {
+        "Character editor scene note": "Vic is present in the entrance scene."
+      },
+      "sha256": "e7b8fb73367611ae981722a766d47dd2eedba8030e5d941167cc5ae40aa772a5",
+      "requires": [],
+      "tokens": null,
+      "tokenizer": null
+    },
+    "alternate": {
+      "kind": "scenario",
+      "world": "greywater-synthetic",
+      "branch": "alternate",
+      "fields": {
+        "Character editor scene note": "Vic is present in the entrance scene."
+      },
+      "sha256": "e7b8fb73367611ae981722a766d47dd2eedba8030e5d941167cc5ae40aa772a5",
+      "requires": [],
+      "tokens": null,
+      "tokenizer": null
+    }
+  },
+  "claims": [
+    {
+      "id": "established",
+      "resource": "primary",
+      "field": "Opening",
+      "quote": "Vic is in the archive and not present in the entrance scene.",
+      "subject": "Vic",
+      "property": "location",
+      "epoch": "arrival",
+      "value": "archive",
+      "status": "fact",
+      "role": "primary"
+    },
+    {
+      "id": "projection",
+      "resource": "candidate",
+      "field": "Character editor scene note",
+      "quote": "Vic is present in the entrance scene.",
+      "subject": "Vic",
+      "property": "location",
+      "epoch": "arrival",
+      "value": "entrance",
+      "status": "fact",
+      "role": "projection"
+    },
+    {
+      "id": "alternate-fact",
+      "resource": "alternate",
+      "field": "Character editor scene note",
+      "quote": "Vic is present in the entrance scene.",
+      "subject": "Vic",
+      "property": "location",
+      "epoch": "arrival",
+      "value": "entrance",
+      "status": "fact",
+      "role": "primary"
+    }
+  ],
+  "profiles": [
+    {
+      "id": "base",
+      "active": [
+        "primary"
+      ],
+      "active_claims": [
+        "established"
+      ],
+      "complete": false,
+      "tokenizer": null,
+      "limit": null,
+      "overhead": null
+    },
+    {
+      "id": "explicit-review-overlap",
+      "active": [
+        "primary",
+        "candidate"
+      ],
+      "active_claims": [
+        "established",
+        "projection"
+      ],
+      "complete": false,
+      "tokenizer": null,
+      "limit": null,
+      "overhead": null
+    },
+    {
+      "id": "independent-alternate",
+      "active": [
+        "alternate"
+      ],
+      "active_claims": [
+        "alternate-fact"
+      ],
+      "complete": false,
+      "tokenizer": null,
+      "limit": null,
+      "overhead": null
+    }
+  ]
+}

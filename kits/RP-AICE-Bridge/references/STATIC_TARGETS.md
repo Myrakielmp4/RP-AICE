@@ -1,0 +1,25 @@
+# Additional static target adapters — 0.8.0-alpha
+
+Evidence: STAICE 0.14.1-beta `STAICE_CORE/native.py` (V2 card contract), VFAICE 0.19.1-alpha `VFAICE_CORE/native.py`, `templates/native/lorebook.json.example`, and the creator's observed vFlip v1 exports. Existing Bridge source contracts supply Saucepan and World Info field names. These are local format observations, not live platform verification. No external runtime dependencies or account calls.
+
+## Character to SillyTavern V2 JSON
+
+```
+python bridge.py plan-st-character source.json --output plan.json
+python bridge.py build-st-character reviewed-request.json --output candidate.json
+```
+
+Supported source: observed vFlip Character v1 or unwrapped Saucepan Companion. A nonblank vFlip chatName becomes Tavern name; otherwise the public name is used with a review note. Missing optional firstMessages and definitionSections are treated as empty, but present malformed fields are rejected. Empty personality headings are omitted; a reviewed nonblank core is required for build; Personality and definition section text go to a labeled personality draft; scenario, primary greeting, alternatives and example dialogue map to their native text fields. Saucepan name/core/openings/examples map to the corresponding fields. Keep source order and duplicate openings if present; never infer a baseline scenario for a Companion. Public Bio/full_description, display name, private setup, advanced prompts, relationship controls, tags, media, scripts, links, content warnings and other unmapped fields are separate review obligations. Public profile is not inserted into model-facing identity. Empty description is a deliberate draft choice, not a requirement for final editorial allocation. Creator notes, prompts and tags start empty, review and populate as appropriate. Do not copy secret information into public notes. No embedded Character Book, extensions, assets, automation, PNG metadata or V3 builder in this adapter. Use STAICE to review the resulting V2 card.
+
+## Static lore to vFlip Write
+
+```
+python bridge.py plan-vflip-lorebook source.json --name 'Harbor' --output plan.json
+python bridge.py build-vflip-lorebook reviewed-request.json --output candidate.json
+```
+
+Supported source: unwrapped SillyTavern World Info (`entries` object), standalone `lorebook_v3`, or Saucepan Lorebook (`name`, `content` chapter list). See PRIMARY_LORE_ROUTES.md for the current shared inventory, literal-key guards, per-control paths and reviewed draft fingerprints. A name is required when the source has none. Supply the same optional name in the build request as in the planning command. Map each nonempty static entry/chapter to one Write entry, keeping original traversal order. Do not auto-deduplicate. Source title/text copied as draft; World Info primary keys are suggestions only; Saucepan semantic retrieval supplies no literal keys, so do not invent them. Explicitly review title, chapter, text, keys, activation (`auto` with nonblank keys, or `constant`). Known script/activationScript metadata and @@ decorators are withheld with a review path; unknown metadata and other gates must be reconciled, not automatically interpreted. Disabled source entries stay present but disabled; never silently drop them. Empty source entries are withheld and reported. All candidate entries are disabled; no assumption of activation equivalence or preservation of source ordering/priority at runtime. Use the observed Write fields and neutral/default settings; global settings and additional controls are protected by this bounded adapter, edit them explicitly in VFAICE after reviewing source. Do not attach/enable without reviewing secrets, retrieval semantics, probability, regex, secondary conditions, recursion, budget, insertion and group behavior. No code generated or executed. No automatic migration of remote references. Use separate mechanics planning for dynamic entries. Historical name/description thresholds (120/4000 UTF-16 units) are local checks only.
+
+## Reviewed build contract
+
+Both builders take exact `source`, `source_sha256` from plan (canonical JSON hash), explicit `reviewed: true`, `classification_reviewed: true`, and `resolutions` with every exact review path and a nonblank disposition. Copy draft into `data` (card) or `lorebook` (Write). For a renamed lorebook supply `name` used during planning. Recompute plan from source; reject stale hashes, missing/extra resolution paths, bad field types, extra fields, changed alternate/entry counts, automatic lore activation or unauthorized runtime controls. Keep source and plan separate from final native JSON. A successful build is an editorial attestation and bounded structural check, not proof the dispositions are correct, that semantics were preserved, or that native import succeeds. Output uses exclusive creation; no overwrite. Templates are unapproved examples deliberately requiring review. No conversion by STAICE/VFAICE required for these routes. For the updated source-bound Saucepan conversion route, see PRIMARY_LORE_ROUTES.md and CONVERSION_WORKFLOW.md.

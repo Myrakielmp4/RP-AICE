@@ -1,0 +1,15 @@
+{
+  "schema": "vflip_persona_v1",
+  "schema_version": 1,
+  "persona": {
+    "name": "Example",
+    "pronouns": "",
+    "appearance": "",
+    "personality": "",
+    "background": "",
+    "likes": "",
+    "dislikes": "",
+    "details": "",
+    "image_url": null
+  }
+}

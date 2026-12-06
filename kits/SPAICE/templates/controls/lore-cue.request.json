@@ -1,0 +1,12 @@
+{
+  "domain":"discovery",
+  "variables":[
+    {"id":"ruins_mentioned","type":"boolean","default":false},
+    {"id":"market_mentioned","type":"boolean","default":false}
+  ],
+  "mode":"native",
+  "terms":[
+    {"term":"Ancient Ruins","set":{"ruins_mentioned":true}},
+    {"term":"Market Square","set":{"market_mentioned":true}}
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "plan": {
+    "kind": "resource_set",
+    "scope": "example-resource",
+    "revision": "r1",
+    "features": [
+      "independent-opening",
+      "restricted-knowledge"
+    ],
+    "checks": {
+      "function.scope": {
+        "status": "reviewed",
+        "basis": "editorial",
+        "evidence": "Synthetic example only: Check active speaker/owner filtering, lorebook scope and public/downloadable creator notes; inspect actual privacy settings rather than treating inactive entries as private."
+      }
+    },
+    "issues": []
+  }
+}

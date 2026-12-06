@@ -1,0 +1,13 @@
+{
+  "domain":"quest",
+  "variables":[
+    {"id":"stage","type":"number","default":0,"min":0,"max":3,"integer":true},
+    {"id":"found","type":"boolean","default":false},
+    {"id":"location","type":"text","default":"unknown"}
+  ],
+  "mode":"exact",
+  "terms":[
+    {"term":"[rp:quest:found]","set":{"stage":1,"found":true,"location":"Dungeon entrance"}},
+    {"term":"[rp:quest:reset]","set":{"stage":0,"found":false,"location":"unknown"}}
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "entries": {
+    "0": {
+      "uid": 0,
+      "comment": "Port",
+      "key": [
+        "port"
+      ],
+      "keysecondary": [],
+      "content": "A harbor.",
+      "constant": false,
+      "selective": false,
+      "order": 10,
+      "position": 0,
+      "disable": false
+    },
+    "1": {
+      "uid": 1,
+      "comment": "Gate",
+      "key": [
+        "gate"
+      ],
+      "keysecondary": [],
+      "content": "A gate.",
+      "constant": false,
+      "selective": false,
+      "order": 20,
+      "position": 0,
+      "disable": true
+    }
+  }
+}

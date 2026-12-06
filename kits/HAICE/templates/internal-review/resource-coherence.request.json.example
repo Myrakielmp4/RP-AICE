@@ -1,0 +1,121 @@
+{
+  "resources": {
+    "primary": {
+      "kind": "character",
+      "world": "greywater-synthetic",
+      "branch": "main",
+      "fields": {
+        "Character definition": "The private route ledger is locked."
+      },
+      "sha256": "f18cb48b1bf85091dc9a336b5bb3de98e197f102b5abdd24df4591b0edabe59c",
+      "requires": [],
+      "tokens": null,
+      "tokenizer": null
+    },
+    "candidate": {
+      "kind": "lorebook",
+      "world": "greywater-synthetic",
+      "branch": "main",
+      "fields": {
+        "Lorebook entry": "The private route ledger is unlocked."
+      },
+      "sha256": "92f68a876d3683520f82f2a4eba7d27133ade751065fed09aa5e4a03e1acc6e8",
+      "requires": [],
+      "tokens": null,
+      "tokenizer": null
+    },
+    "alternate": {
+      "kind": "lorebook",
+      "world": "greywater-synthetic",
+      "branch": "alternate",
+      "fields": {
+        "Lorebook entry": "The private route ledger is unlocked."
+      },
+      "sha256": "92f68a876d3683520f82f2a4eba7d27133ade751065fed09aa5e4a03e1acc6e8",
+      "requires": [],
+      "tokens": null,
+      "tokenizer": null
+    }
+  },
+  "claims": [
+    {
+      "id": "established",
+      "resource": "primary",
+      "field": "Character definition",
+      "quote": "The private route ledger is locked.",
+      "subject": "private route ledger",
+      "property": "lock state",
+      "epoch": "arrival",
+      "value": "locked",
+      "status": "fact",
+      "role": "primary"
+    },
+    {
+      "id": "projection",
+      "resource": "candidate",
+      "field": "Lorebook entry",
+      "quote": "The private route ledger is unlocked.",
+      "subject": "private route ledger",
+      "property": "lock state",
+      "epoch": "arrival",
+      "value": "unlocked",
+      "status": "fact",
+      "role": "projection"
+    },
+    {
+      "id": "alternate-fact",
+      "resource": "alternate",
+      "field": "Lorebook entry",
+      "quote": "The private route ledger is unlocked.",
+      "subject": "private route ledger",
+      "property": "lock state",
+      "epoch": "arrival",
+      "value": "unlocked",
+      "status": "fact",
+      "role": "primary"
+    }
+  ],
+  "profiles": [
+    {
+      "id": "base",
+      "active": [
+        "primary"
+      ],
+      "active_claims": [
+        "established"
+      ],
+      "complete": false,
+      "tokenizer": null,
+      "limit": null,
+      "overhead": null
+    },
+    {
+      "id": "explicit-review-overlap",
+      "active": [
+        "primary",
+        "candidate"
+      ],
+      "active_claims": [
+        "established",
+        "projection"
+      ],
+      "complete": false,
+      "tokenizer": null,
+      "limit": null,
+      "overhead": null
+    },
+    {
+      "id": "independent-alternate",
+      "active": [
+        "alternate"
+      ],
+      "active_claims": [
+        "alternate-fact"
+      ],
+      "complete": false,
+      "tokenizer": null,
+      "limit": null,
+      "overhead": null
+    }
+  ]
+}

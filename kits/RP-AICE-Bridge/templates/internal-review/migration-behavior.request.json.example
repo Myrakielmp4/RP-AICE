@@ -1,0 +1,1006 @@
+{
+  "schema": "rp-aice.migration-behavior/v1",
+  "comparison": {
+    "schema": "rp-aice.long-comparison/v1",
+    "mode": "migration",
+    "before": {
+      "trace": {
+        "schema": "jaice.roleplay-transcript/v1",
+        "turns": [
+          {
+            "role": "user",
+            "content": "Check 0."
+          },
+          {
+            "role": "assistant",
+            "content": "Mara waits. 0"
+          },
+          {
+            "role": "user",
+            "content": "Check 1."
+          },
+          {
+            "role": "assistant",
+            "content": "Mara waits. 1"
+          },
+          {
+            "role": "user",
+            "content": "Check 2."
+          },
+          {
+            "role": "assistant",
+            "content": "Mara waits. 2"
+          }
+        ],
+        "behavior_review": {
+          "schema": "rp-aice.behavior-review/v1",
+          "source_sha256": "463bbe3494284bca56193b26ef58d2e087f4113b3a0e0a80954d2e7b794db9b3",
+          "reviewed_turns": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "observations": [],
+          "assessments": [
+            {
+              "id": "agency",
+              "criterion": "agency",
+              "status": "supported",
+              "reason": "Synthetic review.",
+              "evidence": [
+                {
+                  "turn": 2,
+                  "start": 0,
+                  "quote": "Mara waits. 0"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "trace_sha256": "900783f5aaf64d65a69ebf5812e41ae825b68bc13ea98248450f14d8b0380b7b",
+      "conditions": {
+        "model": "fixture"
+      },
+      "resources": [
+        {
+          "id": "character",
+          "kind": "character",
+          "text": "Mara waits."
+        }
+      ]
+    },
+    "after": {
+      "trace": {
+        "schema": "spaice.roleplay-transcript/v1",
+        "turns": [
+          {
+            "role": "user",
+            "content": "Check 0."
+          },
+          {
+            "role": "assistant",
+            "content": "Mara directs the visitor. 0"
+          },
+          {
+            "role": "user",
+            "content": "Check 1."
+          },
+          {
+            "role": "assistant",
+            "content": "Mara directs the visitor. 1"
+          },
+          {
+            "role": "user",
+            "content": "Check 2."
+          },
+          {
+            "role": "assistant",
+            "content": "Mara directs the visitor. 2"
+          }
+        ],
+        "behavior_review": {
+          "schema": "rp-aice.behavior-review/v1",
+          "source_sha256": "a9888f0ed093f9df65d9385c3d45f6ebc2d4689dcd48cf7907ed039b65eaaa6b",
+          "reviewed_turns": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "observations": [],
+          "assessments": [
+            {
+              "id": "agency",
+              "criterion": "agency",
+              "status": "concern",
+              "reason": "Synthetic review.",
+              "evidence": [
+                {
+                  "turn": 2,
+                  "start": 0,
+                  "quote": "Mara directs the visitor. 0"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "trace_sha256": "300bcef73b0e54ca40dac15db68883a73182ac02b274dd6f074e0d2dcf418650",
+      "conditions": {
+        "model": "fixture"
+      },
+      "resources": [
+        {
+          "id": "character",
+          "kind": "character",
+          "text": "Mara directs the visitor."
+        }
+      ]
+    },
+    "checkpoints": [
+      {
+        "id": "agency-check",
+        "before": "agency",
+        "after": "agency",
+        "reason": "Same situation."
+      }
+    ]
+  },
+  "mapping_rows": [
+    {
+      "source": [
+        "/character"
+      ],
+      "target": [
+        "/character"
+      ],
+      "mode": "adapted",
+      "reason": "Different text."
+    }
+  ],
+  "loss_links": [
+    {
+      "checkpoint": "agency-check",
+      "row": 0,
+      "kind": "narrative",
+      "reason": "Possible change in autonomy."
+    }
+  ],
+  "context": {
+    "before": {
+      "trace_sha256": "900783f5aaf64d65a69ebf5812e41ae825b68bc13ea98248450f14d8b0380b7b",
+      "side_sha256": "d5cb6fa9d5668ff7788e16458124273fa55df9e927e503b99e3bf6d68fd59917",
+      "ledger": {
+        "model": "fixture",
+        "limit": {
+          "scope": "total_context",
+          "tokens": 1000,
+          "source": "synthetic",
+          "free_evidence": "unverified"
+        },
+        "scenarios": {
+          "low": {
+            "components": [
+              {
+                "id": "character",
+                "category": "character",
+                "basis": "estimate",
+                "tokens": 10
+              },
+              {
+                "id": "persona",
+                "category": "persona",
+                "basis": "estimate",
+                "tokens": 10
+              },
+              {
+                "id": "world",
+                "category": "world",
+                "basis": "estimate",
+                "tokens": 10
+              },
+              {
+                "id": "scenario",
+                "category": "scenario",
+                "basis": "estimate",
+                "tokens": 10
+              },
+              {
+                "id": "opening",
+                "category": "opening",
+                "basis": "estimate",
+                "tokens": 10
+              },
+              {
+                "id": "examples",
+                "category": "examples",
+                "basis": "estimate",
+                "tokens": 10
+              },
+              {
+                "id": "injections",
+                "category": "injections",
+                "basis": "estimate",
+                "tokens": 10
+              },
+              {
+                "id": "memory",
+                "category": "memory",
+                "basis": "estimate",
+                "tokens": 10
+              },
+              {
+                "id": "history",
+                "category": "history",
+                "basis": "estimate",
+                "tokens": 10
+              },
+              {
+                "id": "overhead",
+                "category": "overhead",
+                "basis": "estimate",
+                "tokens": 10
+              },
+              {
+                "id": "reserve",
+                "category": "reserve",
+                "basis": "estimate",
+                "tokens": 10
+              }
+            ]
+          },
+          "typical": {
+            "components": [
+              {
+                "id": "character",
+                "category": "character",
+                "basis": "estimate",
+                "tokens": 10
+              },
+              {
+                "id": "persona",
+                "category": "persona",
+                "basis": "estimate",
+                "tokens": 10
+              },
+              {
+                "id": "world",
+                "category": "world",
+                "basis": "estimate",
+                "tokens": 10
+              },
+              {
+                "id": "scenario",
+                "category": "scenario",
+                "basis": "estimate",
+                "tokens": 10
+              },
+              {
+                "id": "opening",
+                "category": "opening",
+                "basis": "estimate",
+                "tokens": 10
+              },
+              {
+                "id": "examples",
+                "category": "examples",
+                "basis": "estimate",
+                "tokens": 10
+              },
+              {
+                "id": "injections",
+                "category": "injections",
+                "basis": "estimate",
+                "tokens": 10
+              },
+              {
+                "id": "memory",
+                "category": "memory",
+                "basis": "estimate",
+                "tokens": 10
+              },
+              {
+                "id": "history",
+                "category": "history",
+                "basis": "estimate",
+                "tokens": 10
+              },
+              {
+                "id": "overhead",
+                "category": "overhead",
+                "basis": "estimate",
+                "tokens": 10
+              },
+              {
+                "id": "reserve",
+                "category": "reserve",
+                "basis": "estimate",
+                "tokens": 10
+              }
+            ]
+          },
+          "worst": {
+            "components": [
+              {
+                "id": "character",
+                "category": "character",
+                "basis": "estimate",
+                "tokens": 10
+              },
+              {
+                "id": "persona",
+                "category": "persona",
+                "basis": "estimate",
+                "tokens": 10
+              },
+              {
+                "id": "world",
+                "category": "world",
+                "basis": "estimate",
+                "tokens": 10
+              },
+              {
+                "id": "scenario",
+                "category": "scenario",
+                "basis": "estimate",
+                "tokens": 10
+              },
+              {
+                "id": "opening",
+                "category": "opening",
+                "basis": "estimate",
+                "tokens": 10
+              },
+              {
+                "id": "examples",
+                "category": "examples",
+                "basis": "estimate",
+                "tokens": 10
+              },
+              {
+                "id": "injections",
+                "category": "injections",
+                "basis": "estimate",
+                "tokens": 10
+              },
+              {
+                "id": "memory",
+                "category": "memory",
+                "basis": "estimate",
+                "tokens": 10
+              },
+              {
+                "id": "history",
+                "category": "history",
+                "basis": "estimate",
+                "tokens": 10
+              },
+              {
+                "id": "overhead",
+                "category": "overhead",
+                "basis": "estimate",
+                "tokens": 10
+              },
+              {
+                "id": "reserve",
+                "category": "reserve",
+                "basis": "estimate",
+                "tokens": 10
+              }
+            ]
+          }
+        }
+      }
+    },
+    "after": {
+      "trace_sha256": "300bcef73b0e54ca40dac15db68883a73182ac02b274dd6f074e0d2dcf418650",
+      "side_sha256": "ed5f4f609f9cbaed93de36b6651661a3fd82d5dcdb627d584a76ac1c3ee8e86c",
+      "ledger": {
+        "model": "fixture",
+        "limit": {
+          "scope": "total_context",
+          "tokens": 1000,
+          "source": "synthetic",
+          "free_evidence": "unverified"
+        },
+        "scenarios": {
+          "low": {
+            "components": [
+              {
+                "id": "character",
+                "category": "character",
+                "basis": "estimate",
+                "tokens": 10
+              },
+              {
+                "id": "persona",
+                "category": "persona",
+                "basis": "estimate",
+                "tokens": 10
+              },
+              {
+                "id": "world",
+                "category": "world",
+                "basis": "estimate",
+                "tokens": 10
+              },
+              {
+                "id": "scenario",
+                "category": "scenario",
+                "basis": "estimate",
+                "tokens": 10
+              },
+              {
+                "id": "opening",
+                "category": "opening",
+                "basis": "estimate",
+                "tokens": 10
+              },
+              {
+                "id": "examples",
+                "category": "examples",
+                "basis": "estimate",
+                "tokens": 10
+              },
+              {
+                "id": "injections",
+                "category": "injections",
+                "basis": "estimate",
+                "tokens": 10
+              },
+              {
+                "id": "memory",
+                "category": "memory",
+                "basis": "estimate",
+                "tokens": 10
+              },
+              {
+                "id": "history",
+                "category": "history",
+                "basis": "estimate",
+                "tokens": 10
+              },
+              {
+                "id": "overhead",
+                "category": "overhead",
+                "basis": "estimate",
+                "tokens": 10
+              },
+              {
+                "id": "reserve",
+                "category": "reserve",
+                "basis": "estimate",
+                "tokens": 10
+              }
+            ]
+          },
+          "typical": {
+            "components": [
+              {
+                "id": "character",
+                "category": "character",
+                "basis": "estimate",
+                "tokens": 10
+              },
+              {
+                "id": "persona",
+                "category": "persona",
+                "basis": "estimate",
+                "tokens": 10
+              },
+              {
+                "id": "world",
+                "category": "world",
+                "basis": "estimate",
+                "tokens": 10
+              },
+              {
+                "id": "scenario",
+                "category": "scenario",
+                "basis": "estimate",
+                "tokens": 10
+              },
+              {
+                "id": "opening",
+                "category": "opening",
+                "basis": "estimate",
+                "tokens": 10
+              },
+              {
+                "id": "examples",
+                "category": "examples",
+                "basis": "estimate",
+                "tokens": 10
+              },
+              {
+                "id": "injections",
+                "category": "injections",
+                "basis": "estimate",
+                "tokens": 10
+              },
+              {
+                "id": "memory",
+                "category": "memory",
+                "basis": "estimate",
+                "tokens": 10
+              },
+              {
+                "id": "history",
+                "category": "history",
+                "basis": "estimate",
+                "tokens": 10
+              },
+              {
+                "id": "overhead",
+                "category": "overhead",
+                "basis": "estimate",
+                "tokens": 10
+              },
+              {
+                "id": "reserve",
+                "category": "reserve",
+                "basis": "estimate",
+                "tokens": 10
+              }
+            ]
+          },
+          "worst": {
+            "components": [
+              {
+                "id": "character",
+                "category": "character",
+                "basis": "estimate",
+                "tokens": 10
+              },
+              {
+                "id": "persona",
+                "category": "persona",
+                "basis": "estimate",
+                "tokens": 10
+              },
+              {
+                "id": "world",
+                "category": "world",
+                "basis": "estimate",
+                "tokens": 10
+              },
+              {
+                "id": "scenario",
+                "category": "scenario",
+                "basis": "estimate",
+                "tokens": 10
+              },
+              {
+                "id": "opening",
+                "category": "opening",
+                "basis": "estimate",
+                "tokens": 10
+              },
+              {
+                "id": "examples",
+                "category": "examples",
+                "basis": "estimate",
+                "tokens": 10
+              },
+              {
+                "id": "injections",
+                "category": "injections",
+                "basis": "estimate",
+                "tokens": 10
+              },
+              {
+                "id": "memory",
+                "category": "memory",
+                "basis": "estimate",
+                "tokens": 10
+              },
+              {
+                "id": "history",
+                "category": "history",
+                "basis": "estimate",
+                "tokens": 10
+              },
+              {
+                "id": "overhead",
+                "category": "overhead",
+                "basis": "estimate",
+                "tokens": 10
+              },
+              {
+                "id": "reserve",
+                "category": "reserve",
+                "basis": "estimate",
+                "tokens": 10
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "revision": {
+    "schema": "rp-aice.long-comparison/v1",
+    "mode": "revision",
+    "before": {
+      "trace": {
+        "schema": "spaice.roleplay-transcript/v1",
+        "turns": [
+          {
+            "role": "user",
+            "content": "Check 0."
+          },
+          {
+            "role": "assistant",
+            "content": "Mara directs the visitor. 0"
+          },
+          {
+            "role": "user",
+            "content": "Check 1."
+          },
+          {
+            "role": "assistant",
+            "content": "Mara directs the visitor. 1"
+          },
+          {
+            "role": "user",
+            "content": "Check 2."
+          },
+          {
+            "role": "assistant",
+            "content": "Mara directs the visitor. 2"
+          }
+        ],
+        "behavior_review": {
+          "schema": "rp-aice.behavior-review/v1",
+          "source_sha256": "a9888f0ed093f9df65d9385c3d45f6ebc2d4689dcd48cf7907ed039b65eaaa6b",
+          "reviewed_turns": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "observations": [],
+          "assessments": [
+            {
+              "id": "agency",
+              "criterion": "agency",
+              "status": "concern",
+              "reason": "Synthetic review.",
+              "evidence": [
+                {
+                  "turn": 2,
+                  "start": 0,
+                  "quote": "Mara directs the visitor. 0"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "trace_sha256": "300bcef73b0e54ca40dac15db68883a73182ac02b274dd6f074e0d2dcf418650",
+      "conditions": {
+        "model": "fixture"
+      },
+      "resources": [
+        {
+          "id": "character",
+          "kind": "character",
+          "text": "Mara directs the visitor."
+        }
+      ]
+    },
+    "after": {
+      "trace": {
+        "schema": "spaice.roleplay-transcript/v1",
+        "turns": [
+          {
+            "role": "user",
+            "content": "Check 0."
+          },
+          {
+            "role": "assistant",
+            "content": "Mara waits. 0"
+          },
+          {
+            "role": "user",
+            "content": "Check 1."
+          },
+          {
+            "role": "assistant",
+            "content": "Mara waits. 1"
+          },
+          {
+            "role": "user",
+            "content": "Check 2."
+          },
+          {
+            "role": "assistant",
+            "content": "Mara waits. 2"
+          }
+        ],
+        "behavior_review": {
+          "schema": "rp-aice.behavior-review/v1",
+          "source_sha256": "e44bfb56e47dfd6d0c5353bf405dec3f4ca81bb19eedb464fb42006cdb031b04",
+          "reviewed_turns": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "observations": [],
+          "assessments": [
+            {
+              "id": "agency",
+              "criterion": "agency",
+              "status": "supported",
+              "reason": "Synthetic review.",
+              "evidence": [
+                {
+                  "turn": 2,
+                  "start": 0,
+                  "quote": "Mara waits. 0"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "trace_sha256": "12d025b70367d5bb228ab9a73e1a37ffa0cc6279550a5c7cc7f2d3ead4ef5c43",
+      "conditions": {
+        "model": "fixture"
+      },
+      "resources": [
+        {
+          "id": "character",
+          "kind": "character",
+          "text": "Mara waits."
+        }
+      ]
+    },
+    "checkpoints": [
+      {
+        "id": "repair",
+        "before": "agency",
+        "after": "agency",
+        "reason": "Recheck the same issue; conditions intentionally incomplete."
+      }
+    ]
+  },
+  "revision_context": {
+    "after": {
+      "trace_sha256": "12d025b70367d5bb228ab9a73e1a37ffa0cc6279550a5c7cc7f2d3ead4ef5c43",
+      "side_sha256": "12853b8fa9592b97b07a97950516feafc1e79ecd3c92fca914c4836c0cc3a4ca",
+      "ledger": {
+        "model": "fixture",
+        "limit": {
+          "scope": "total_context",
+          "tokens": 1000,
+          "source": "synthetic",
+          "free_evidence": "unverified"
+        },
+        "scenarios": {
+          "low": {
+            "components": [
+              {
+                "id": "character",
+                "category": "character",
+                "basis": "estimate",
+                "tokens": 10
+              },
+              {
+                "id": "persona",
+                "category": "persona",
+                "basis": "estimate",
+                "tokens": 10
+              },
+              {
+                "id": "world",
+                "category": "world",
+                "basis": "estimate",
+                "tokens": 10
+              },
+              {
+                "id": "scenario",
+                "category": "scenario",
+                "basis": "estimate",
+                "tokens": 10
+              },
+              {
+                "id": "opening",
+                "category": "opening",
+                "basis": "estimate",
+                "tokens": 10
+              },
+              {
+                "id": "examples",
+                "category": "examples",
+                "basis": "estimate",
+                "tokens": 10
+              },
+              {
+                "id": "injections",
+                "category": "injections",
+                "basis": "estimate",
+                "tokens": 10
+              },
+              {
+                "id": "memory",
+                "category": "memory",
+                "basis": "estimate",
+                "tokens": 10
+              },
+              {
+                "id": "history",
+                "category": "history",
+                "basis": "estimate",
+                "tokens": 10
+              },
+              {
+                "id": "overhead",
+                "category": "overhead",
+                "basis": "estimate",
+                "tokens": 10
+              },
+              {
+                "id": "reserve",
+                "category": "reserve",
+                "basis": "estimate",
+                "tokens": 10
+              }
+            ]
+          },
+          "typical": {
+            "components": [
+              {
+                "id": "character",
+                "category": "character",
+                "basis": "estimate",
+                "tokens": 10
+              },
+              {
+                "id": "persona",
+                "category": "persona",
+                "basis": "estimate",
+                "tokens": 10
+              },
+              {
+                "id": "world",
+                "category": "world",
+                "basis": "estimate",
+                "tokens": 10
+              },
+              {
+                "id": "scenario",
+                "category": "scenario",
+                "basis": "estimate",
+                "tokens": 10
+              },
+              {
+                "id": "opening",
+                "category": "opening",
+                "basis": "estimate",
+                "tokens": 10
+              },
+              {
+                "id": "examples",
+                "category": "examples",
+                "basis": "estimate",
+                "tokens": 10
+              },
+              {
+                "id": "injections",
+                "category": "injections",
+                "basis": "estimate",
+                "tokens": 10
+              },
+              {
+                "id": "memory",
+                "category": "memory",
+                "basis": "estimate",
+                "tokens": 10
+              },
+              {
+                "id": "history",
+                "category": "history",
+                "basis": "estimate",
+                "tokens": 10
+              },
+              {
+                "id": "overhead",
+                "category": "overhead",
+                "basis": "estimate",
+                "tokens": 10
+              },
+              {
+                "id": "reserve",
+                "category": "reserve",
+                "basis": "estimate",
+                "tokens": 10
+              }
+            ]
+          },
+          "worst": {
+            "components": [
+              {
+                "id": "character",
+                "category": "character",
+                "basis": "estimate",
+                "tokens": 10
+              },
+              {
+                "id": "persona",
+                "category": "persona",
+                "basis": "estimate",
+                "tokens": 10
+              },
+              {
+                "id": "world",
+                "category": "world",
+                "basis": "estimate",
+                "tokens": 10
+              },
+              {
+                "id": "scenario",
+                "category": "scenario",
+                "basis": "estimate",
+                "tokens": 10
+              },
+              {
+                "id": "opening",
+                "category": "opening",
+                "basis": "estimate",
+                "tokens": 10
+              },
+              {
+                "id": "examples",
+                "category": "examples",
+                "basis": "estimate",
+                "tokens": 10
+              },
+              {
+                "id": "injections",
+                "category": "injections",
+                "basis": "estimate",
+                "tokens": 10
+              },
+              {
+                "id": "memory",
+                "category": "memory",
+                "basis": "estimate",
+                "tokens": 10
+              },
+              {
+                "id": "history",
+                "category": "history",
+                "basis": "estimate",
+                "tokens": 10
+              },
+              {
+                "id": "overhead",
+                "category": "overhead",
+                "basis": "estimate",
+                "tokens": 10
+              },
+              {
+                "id": "reserve",
+                "category": "reserve",
+                "basis": "estimate",
+                "tokens": 10
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

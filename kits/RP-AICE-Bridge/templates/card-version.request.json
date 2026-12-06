@@ -1,0 +1,9 @@
+{
+  "source": null,
+  "target": "v3",
+  "source_sha256": "COPY_FROM_PLAN",
+  "candidate_sha256": "COPY_FROM_PLAN",
+  "accepted_losses": [],
+  "reviewed": false,
+  "classification_reviewed": false
+}

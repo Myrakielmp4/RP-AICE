@@ -1,0 +1,29 @@
+{
+  "rooms": ["hall", "garden"],
+  "cast": ["guide", "guard"],
+  "flags": ["invited"],
+  "variables": ["visits"],
+  "events": ["garden_opened"],
+  "scars": [],
+  "relationship_chapters": [],
+  "chapters": [
+    {
+      "id": "garden_access",
+      "name": "The garden opens",
+      "priority": 1,
+      "description": "The garden is accessible; the guide remains available in the hall.",
+      "mode": "all",
+      "conditions": [
+        {"kind": "flag", "target": "invited", "value": true},
+        {"kind": "current_room", "target": "hall", "op": "is"}
+      ],
+      "effects": [
+        {"kind": "unlock_room", "target": "garden"},
+        {"kind": "record_event", "target": "garden_opened"}
+      ],
+      "ask": true,
+      "once": true
+    }
+  ],
+  "endings": []
+}

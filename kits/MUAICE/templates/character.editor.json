@@ -1,0 +1,20 @@
+{
+  "schema": "rp-aice.editor-draft/v1",
+  "target": "muahai",
+  "kind": "character",
+  "sections": {
+    "title": "[Name]",
+    "character_name": "[Name]",
+    "description": "[Identity, appearance, history]",
+    "personality": "[Motives, voice, behavior]",
+    "premise": "[Scene]",
+    "openings": [
+      "[NPC opening]"
+    ],
+    "publication": "[Public synopsis; review before sharing]",
+    "core_data": "[Reviewed runtime character definition]",
+    "look_like": "[Appearance description]",
+    "texting_style": "[Text style]"
+  },
+  "review_only": {}
+}

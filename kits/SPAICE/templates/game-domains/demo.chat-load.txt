@@ -1,0 +1,5 @@
+/load
+RPS1|game_domains_demo|v1|b721fc65357f0d59ac794a9ac6513b99a700a5905582c7e88acf8930ae9dcf48|demo
+calendar|1|480|0|fbf12370
+dice|0|1|0|2a67215f
+inventory||0|72b922db

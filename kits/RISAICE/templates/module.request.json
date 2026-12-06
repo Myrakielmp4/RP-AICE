@@ -1,0 +1,21 @@
+{
+  "name": "Harbor lore",
+  "id": "harbor-lore",
+  "description": "Reusable harbor facts",
+  "lorebook": {
+    "type": "risu",
+    "ver": 1,
+    "data": [
+      {
+        "comment": "Harbor",
+        "key": "harbor,port",
+        "content": "The harbor is protected by the lighthouse.",
+        "mode": "normal",
+        "insertorder": 100,
+        "alwaysActive": false,
+        "secondkey": "",
+        "selective": false
+      }
+    ]
+  }
+}

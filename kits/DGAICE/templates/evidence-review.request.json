@@ -1,0 +1,19 @@
+{
+  "plan": {
+    "kind": "resource_set",
+    "scope": "example-resource",
+    "revision": "r1",
+    "features": [
+      "independent-opening",
+      "restricted-knowledge"
+    ],
+    "checks": {
+      "function.scope": {
+        "status": "reviewed",
+        "basis": "editorial",
+        "evidence": "Synthetic example only: Review model-visible vs player-visible interactions, opening descriptions, private review metadata and publication preview; Hidden is not security and Excluded is not model context."
+      }
+    },
+    "issues": []
+  }
+}

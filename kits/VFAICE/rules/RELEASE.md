@@ -1,0 +1,2 @@
+# Release policy
+X.Y.Z, X=0 while alpha/beta. Increment Y for features, Z for fixes. Test syntax, full regression suite, template consistency, manifest and ZIP CRC. Preserve cumulative work; exclude cache, private user data and secrets. Verify exact replacement in the dedicated vFlip Drive folder before trashing only obsolete VFAICE archives; never remove other content or unrelated tools. A locally validated release is not a native compatibility certification.

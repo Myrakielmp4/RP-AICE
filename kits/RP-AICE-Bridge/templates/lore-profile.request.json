@@ -1,0 +1,29 @@
+{
+  "source": {
+    "entries": {
+      "0": {
+        "uid": 0,
+        "key": ["harbor"],
+        "keysecondary": ["night"],
+        "comment": "Harbor",
+        "content": "The ferry departs at dawn.",
+        "constant": false,
+        "selective": true,
+        "selectiveLogic": 0,
+        "order": 100,
+        "position": 1,
+        "disable": false,
+        "probability": 100,
+        "useProbability": true
+      }
+    }
+  },
+  "source_format": "st-world-info",
+  "target_format": "ccv2-book",
+  "target_profile": "sillytavern",
+  "source_sha256": "COPY_FROM_PLAN",
+  "candidate_sha256": "COPY_FROM_PLAN",
+  "reviewed": false,
+  "classification_reviewed": false,
+  "accepted_losses": []
+}

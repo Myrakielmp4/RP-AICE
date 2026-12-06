@@ -1,0 +1,19 @@
+{
+  "scope": "CVAICE-synthetic-projection",
+  "baseline_sha256": "0856fc582c6fb885b831db814b0ea831063e3ca68b4d33db552b32504bc6daf3",
+  "fields": {
+    "Episode A opening": "The lamp starts with one power unit."
+  },
+  "edits": [
+    {
+      "field": "Episode A opening",
+      "start": 0,
+      "end": 36,
+      "before": "The lamp starts with one power unit.",
+      "after": "The lamp starts with three power units.",
+      "issue": "coherence-1",
+      "reason": "Align the candidate with the established fact in this exact branch and epoch."
+    }
+  ],
+  "guards": []
+}

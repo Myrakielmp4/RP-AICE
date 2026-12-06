@@ -1,24 +1,24 @@
-# RP-AICE — Contrôles de développement des spécialistes
+# Development checks
 
-Ces outils internes valident les kits et les ressources natives. Ils ne constituent pas une application pour les créateurs. Lire [le périmètre obligatoire](../AGENTS.md) avant toute modification. Aucun nouvel outil de QA autonome ne doit remplacer la correction d'un spécialiste.
+The public kits are ordinary directories. Their original member manifests are preserved, with updated hashes for narrowly documented public-distribution edits. `KIT_PINS.json` pins the active directory inventory, versions, member counts and manifest SHA-256 values.
 
-Depuis la racine du dépôt, avec Python 3.10+ :
+Run from the repository root with Python 3.10+:
 
 ```sh
 python -m unittest discover -s ci -v
 python ci/run_kits.py --integrity-only
 python ci/run_kits.py --only JAICE --only SPAICE
-python ci/run_ci.py
+python ci/run_kits.py --workers 2 --timeout 180
 ```
 
-`KIT_PINS.json` fixe les 37 Git blob SHA-256 actifs. Le contrôleur vérifie l'inventaire exact, les empreintes des archives et les manifestes internes, rejette les chemins ZIP dangereux et exécute les tests existants dans des répertoires temporaires. `run_ci.py` rejoue le cas de production historique de quatre spécialistes avec ses archives source exactes (résolution dans `kits/` puis `archives/kits/` uniquement en l'absence du fichier actif). Il n'exécute plus d'application auxiliaire.
+Tests run in disposable copies. Some kit tests also need their documented optional runtime (for example Node.js). Missing dependencies or failed tests are not evidence of compatibility. Reports go to `kit-report/`; no test artifacts are part of the creator's deliverables.
 
-`compare_versions.py` vérifie la conservation des fichiers entre deux versions exactes. Fournir les SHA-256 bruts des ZIP, pas les identifiants Git :
+To compare two verified unpacked versions without running their code:
 
 ```sh
-python ci/compare_versions.py BASELINE.zip CANDIDATE.zip --baseline-sha256 SHA256_BASELINE --candidate-sha256 SHA256_CANDIDATE
+python ci/run_kits.py --compare /path/to/old/kit /path/to/new/kit
 ```
 
-Les modifications, suppressions et ajouts doivent être explicitement revus. Une revue JSON optionnelle contient `baseline_sha256`, `candidate_sha256`, et `changes` (lignes avec `path`, `before_sha256`, `after_sha256`, `reason` non vide). Passer `--review review.json` uniquement après examen réel des différences. Les manifestes sont vérifiés séparément. Sortie 0 : comparaison conforme à la revue déclarée ; 1 : modification non revue ; 2 : entrée invalide ou erreur d'intégrité. La comparaison ne prouve pas une équivalence sémantique ou native.
+Exit 1 indicates changes to review (added, removed or modified files); integrity errors are failures. This is a byte-level comparison, not semantic or native-import certification. Historical archive-based QA and its version-comparison workflow are retained in Git history, not in the active distribution. Native import tests and live LLM evaluation are separate from these local checks.
 
-Les workflows GitHub Actions restent manuels. Les tests de contrôleurs (48) et les 96 vérifications du cas de production historique ont réussi localement après retrait de l'infrastructure hors périmètre. Aucun lancement hébergé, importation réelle, exécution native ou appel LLM réel n'est attesté. Les 37 kits actifs sont inchangés.
+When editing a kit, review the actual changes, update its VERSION, changelog, member manifest and pins together, and run the relevant regression tests. Never generate a new manifest merely to hide an unexpected mismatch.

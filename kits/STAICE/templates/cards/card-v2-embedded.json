@@ -1,0 +1,46 @@
+{
+  "spec": "chara_card_v2",
+  "spec_version": "2.0",
+  "data": {
+    "name": "[Character name]",
+    "description": "[Identity, appearance, background, motives, relationships, voice and behavioral boundaries.]",
+    "personality": "[Traits, internal conflicts, ordinary behavior.]",
+    "scenario": "[Current circumstances and stakes. Player role, if established.]",
+    "first_mes": "*[Describe surroundings and NPC actions only.]*\n\"[NPC dialogue.]\"",
+    "mes_example": "<START>\n{{user}}: [Player example.]\n{{char}}: \"[Character example.]\"",
+    "creator_notes": "[Public synopsis and content notes.]",
+    "system_prompt": "",
+    "post_history_instructions": "",
+    "creator": "",
+    "character_version": "0.1.0",
+    "alternate_greetings": [
+      "*[Alternative opening without player actions.]*"
+    ],
+    "tags": [],
+    "extensions": {},
+    "character_book": {
+      "name": "[Character lore]",
+      "description": "",
+      "scan_depth": 4,
+      "token_budget": 500,
+      "recursive_scanning": false,
+      "extensions": {},
+      "entries": [
+        {
+          "id": 0,
+          "keys": [
+            "[specific term]"
+          ],
+          "secondary_keys": [],
+          "content": "[Relevant lore fact.]",
+          "extensions": {},
+          "enabled": true,
+          "insertion_order": 100,
+          "constant": false,
+          "selective": false,
+          "position": "before_char"
+        }
+      ]
+    }
+  }
+}

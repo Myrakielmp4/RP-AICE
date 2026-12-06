@@ -1,0 +1,29 @@
+{
+  "scope": "XAICE-synthetic-correction",
+  "baseline_sha256": "819b650efccf3e93d4089046915ec1efdd3887f011ad786a2e5ab34595f73d15",
+  "fields": {
+    "Opening 1": "You sign as Captain Ash and take the message. Recipient unknown; no delivery confirmed.",
+    "Public description": "A harbor clerk with a small delivery mystery and room for ordinary conversation."
+  },
+  "edits": [
+    {
+      "field": "Opening 1",
+      "start": 0,
+      "end": 45,
+      "before": "You sign as Captain Ash and take the message.",
+      "after": "Tamsin checks the sealed message. \"May I verify the recipient?\"",
+      "issue": "opening-agency-1",
+      "reason": "Remove imposed player action while retaining NPC initiative."
+    }
+  ],
+  "guards": [
+    {
+      "field": "Opening 1",
+      "quote": "Recipient unknown; no delivery confirmed."
+    },
+    {
+      "field": "Public description",
+      "quote": "A harbor clerk with a small delivery mystery and room for ordinary conversation."
+    }
+  ]
+}

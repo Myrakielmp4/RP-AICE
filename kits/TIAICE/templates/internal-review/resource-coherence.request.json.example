@@ -1,0 +1,121 @@
+{
+  "resources": {
+    "primary": {
+      "kind": "character",
+      "world": "greywater-synthetic",
+      "branch": "main",
+      "fields": {
+        "Role card premise": "Trays remain undamaged."
+      },
+      "sha256": "6ab7dd6ce1270c39b0f53f333761dca94c06a48584418f04b167330280f48ab4",
+      "requires": [],
+      "tokens": null,
+      "tokenizer": null
+    },
+    "candidate": {
+      "kind": "opening",
+      "world": "greywater-synthetic",
+      "branch": "main",
+      "fields": {
+        "Opening 1": "The trays are damaged."
+      },
+      "sha256": "1da5a9b58530ccc71579a0bd8de4aca24582d1b8f2d2ddcbb32cccfcf912c2c9",
+      "requires": [],
+      "tokens": null,
+      "tokenizer": null
+    },
+    "alternate": {
+      "kind": "opening",
+      "world": "greywater-synthetic",
+      "branch": "alternate",
+      "fields": {
+        "Opening 1": "The trays are damaged."
+      },
+      "sha256": "1da5a9b58530ccc71579a0bd8de4aca24582d1b8f2d2ddcbb32cccfcf912c2c9",
+      "requires": [],
+      "tokens": null,
+      "tokenizer": null
+    }
+  },
+  "claims": [
+    {
+      "id": "established",
+      "resource": "primary",
+      "field": "Role card premise",
+      "quote": "Trays remain undamaged.",
+      "subject": "greenhouse trays",
+      "property": "condition",
+      "epoch": "arrival",
+      "value": "undamaged",
+      "status": "fact",
+      "role": "primary"
+    },
+    {
+      "id": "projection",
+      "resource": "candidate",
+      "field": "Opening 1",
+      "quote": "The trays are damaged.",
+      "subject": "greenhouse trays",
+      "property": "condition",
+      "epoch": "arrival",
+      "value": "damaged",
+      "status": "fact",
+      "role": "projection"
+    },
+    {
+      "id": "alternate-fact",
+      "resource": "alternate",
+      "field": "Opening 1",
+      "quote": "The trays are damaged.",
+      "subject": "greenhouse trays",
+      "property": "condition",
+      "epoch": "arrival",
+      "value": "damaged",
+      "status": "fact",
+      "role": "primary"
+    }
+  ],
+  "profiles": [
+    {
+      "id": "base",
+      "active": [
+        "primary"
+      ],
+      "active_claims": [
+        "established"
+      ],
+      "complete": false,
+      "tokenizer": null,
+      "limit": null,
+      "overhead": null
+    },
+    {
+      "id": "explicit-review-overlap",
+      "active": [
+        "primary",
+        "candidate"
+      ],
+      "active_claims": [
+        "established",
+        "projection"
+      ],
+      "complete": false,
+      "tokenizer": null,
+      "limit": null,
+      "overhead": null
+    },
+    {
+      "id": "independent-alternate",
+      "active": [
+        "alternate"
+      ],
+      "active_claims": [
+        "alternate-fact"
+      ],
+      "complete": false,
+      "tokenizer": null,
+      "limit": null,
+      "overhead": null
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "auto_memory": true,
+  "difficulty": "Fair",
+  "story_drive": "You lead",
+  "custom_main_prompt": "{{summary}}\nContinue the story.",
+  "response_length": "Medium"
+}

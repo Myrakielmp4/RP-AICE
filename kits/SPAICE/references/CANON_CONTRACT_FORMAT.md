@@ -1,0 +1,2 @@
+# Canon contract (manual review)
+Inventory stable facts using ID, source, exact evidence, actor, scope, time, expected invariant and relevant native field (`card`, `starting_scenarios[n].message`, `example_dialogue`, `advanced_prompt`, `formatting_instructions`, chapter title/text). Preserve unresolved canon conflicts and distinguish paraphrase from absence. Compare versions with the same inventory. No executable checker is supplied for this contract; evidence and semantic review are required.

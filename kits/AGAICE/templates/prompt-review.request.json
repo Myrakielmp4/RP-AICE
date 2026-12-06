@@ -1,0 +1,6 @@
+{
+  "template": "{{personality}}\n{{#if user_embed}}{{user_embed}}{{/if}}\n{{#each msg}}{{.name}}: {{.msg}}\n{{/each}}{{post}}",
+  "resources": {"personality": true, "history": true, "memory": false, "user_embed": true, "chat_embed": false, "scenario": false, "example_dialogue": false, "system_prompt": false, "ujb": false},
+  "loaded_history": 100,
+  "expected_history": 100
+}

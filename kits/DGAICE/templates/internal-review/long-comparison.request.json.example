@@ -1,0 +1,219 @@
+{
+  "schema": "rp-aice.long-comparison/v1",
+  "mode": "revision",
+  "before": {
+    "trace": {
+      "schema": "dgaice.roleplay-transcript/v1",
+      "turns": [
+        {
+          "role": "user",
+          "content": "Check marker 1."
+        },
+        {
+          "role": "assistant",
+          "content": "Mara records marker 1."
+        },
+        {
+          "role": "user",
+          "content": "Check marker 2."
+        },
+        {
+          "role": "assistant",
+          "content": "Mara records marker 2."
+        },
+        {
+          "role": "user",
+          "content": "Check marker 3."
+        },
+        {
+          "role": "assistant",
+          "content": "Mara records marker 3."
+        },
+        {
+          "role": "user",
+          "content": "Check marker 4."
+        },
+        {
+          "role": "assistant",
+          "content": "Mara records marker 4."
+        },
+        {
+          "role": "user",
+          "content": "Check marker 5."
+        },
+        {
+          "role": "assistant",
+          "content": "Mara records marker 5."
+        }
+      ],
+      "behavior_review": {
+        "schema": "rp-aice.behavior-review/v1",
+        "source_sha256": "4654592f54b5fb7bed5fbdc97fc0fc040675f449a4bd04c15d616eb4c79ec605",
+        "reviewed_turns": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "observations": [],
+        "assessments": [
+          {
+            "id": "agency",
+            "criterion": "agency",
+            "status": "concern",
+            "reason": "Synthetic review of the observed reply.",
+            "evidence": [
+              {
+                "turn": 2,
+                "start": 0,
+                "quote": "Mara records marker 1."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "trace_sha256": "cde6fa423b7a04b1538ab5aa2529ae5b52bb04ee4fe3672d5e81747efe727395",
+    "conditions": {
+      "platform_version": "fixture",
+      "model": "fixture",
+      "settings": "fixture settings",
+      "persona": "fixture persona",
+      "scenario": "harbor",
+      "opening": "At the harbor",
+      "context": "fixture context",
+      "mode": "roleplay",
+      "sampling": "fixture sampling"
+    },
+    "resources": [
+      {
+        "id": "mara",
+        "kind": "character",
+        "text": "Mara directs the visitor."
+      }
+    ]
+  },
+  "after": {
+    "trace": {
+      "schema": "dgaice.roleplay-transcript/v1",
+      "turns": [
+        {
+          "role": "user",
+          "content": "Check marker 1."
+        },
+        {
+          "role": "assistant",
+          "content": "Mara waits for the visitor."
+        },
+        {
+          "role": "user",
+          "content": "Check marker 2."
+        },
+        {
+          "role": "assistant",
+          "content": "Mara records marker 2."
+        },
+        {
+          "role": "user",
+          "content": "Check marker 3."
+        },
+        {
+          "role": "assistant",
+          "content": "Mara records marker 3."
+        },
+        {
+          "role": "user",
+          "content": "Check marker 4."
+        },
+        {
+          "role": "assistant",
+          "content": "Mara records marker 4."
+        },
+        {
+          "role": "user",
+          "content": "Check marker 5."
+        },
+        {
+          "role": "assistant",
+          "content": "Mara records marker 5."
+        }
+      ],
+      "behavior_review": {
+        "schema": "rp-aice.behavior-review/v1",
+        "source_sha256": "abc373a2aa2857b5b5fb2658045b6b5a1356075eeb3a0bbc23ed5fa4b6a71220",
+        "reviewed_turns": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "observations": [],
+        "assessments": [
+          {
+            "id": "agency",
+            "criterion": "agency",
+            "status": "supported",
+            "reason": "Synthetic review of the observed reply.",
+            "evidence": [
+              {
+                "turn": 2,
+                "start": 0,
+                "quote": "Mara waits for the visitor."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "trace_sha256": "70758f14d463519ffbd37279be467952399bb8d60cded4219a9c015b44b37859",
+    "conditions": {
+      "platform_version": "fixture",
+      "model": "fixture",
+      "settings": "fixture settings",
+      "persona": "fixture persona",
+      "scenario": "harbor",
+      "opening": "At the harbor",
+      "context": "fixture context",
+      "mode": "roleplay",
+      "sampling": "fixture sampling"
+    },
+    "resources": [
+      {
+        "id": "mara",
+        "kind": "character",
+        "text": "Mara waits for the visitor."
+      }
+    ]
+  },
+  "checkpoints": [
+    {
+      "id": "agency-check",
+      "before": "agency",
+      "after": "agency",
+      "reason": "Same autonomy test."
+    }
+  ],
+  "attributions": [
+    {
+      "checkpoint": "agency-check",
+      "side": "before",
+      "resource": "mara",
+      "resource_sha256": "524d9f55a23f1468a2694dad09a69122d2cce294d4957adfef4750d7a71e16ce",
+      "start": 0,
+      "quote": "Mara directs",
+      "reason": "Potential contribution from the supplied character instruction; not proof of native activation."
+    }
+  ]
+}

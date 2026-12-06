@@ -1,0 +1,67 @@
+{
+  "kind": "group",
+  "title": "The Beacon Crew",
+  "hook": "Three voices, one stranded lighthouse.",
+  "blocks": [
+    {
+      "id": "b1",
+      "role": "cast",
+      "heading": "Mara — Watchkeeper",
+      "text": "Practical, cautious and committed to the signal."
+    },
+    {
+      "id": "b2",
+      "role": "cast",
+      "heading": "Rin — Mechanic",
+      "text": "An adult repair specialist with an irreverent sense of humor."
+    },
+    {
+      "id": "b3",
+      "role": "cast",
+      "heading": "Ivo — Cartographer",
+      "text": "An adult navigator who records unreliable coastal routes."
+    },
+    {
+      "id": "b4",
+      "role": "relationships",
+      "heading": "Crew dynamics",
+      "text": "Mara values procedure, Rin improvises, Ivo mediates. Disagreement need not become hostility."
+    },
+    {
+      "id": "b5",
+      "role": "player_role",
+      "heading": "Your role",
+      "text": "A newcomer who may join the investigation or pursue another goal."
+    },
+    {
+      "id": "b6",
+      "role": "scenario",
+      "heading": "Starting situation",
+      "text": "The crew has found a signal from an uncharted island."
+    },
+    {
+      "id": "b7",
+      "role": "openings",
+      "heading": "Opening A",
+      "text": "A stranded boat arrives under a broken signal."
+    },
+    {
+      "id": "b8",
+      "role": "openings",
+      "heading": "Opening B",
+      "text": "A message appears in the logbook overnight."
+    },
+    {
+      "id": "b9",
+      "role": "warnings",
+      "heading": "Content warnings",
+      "text": "Storm peril and possible loss; no graphic detail."
+    },
+    {
+      "id": "b10",
+      "role": "credits",
+      "heading": "Credits",
+      "text": "Original fictional demonstration for RP-AICE."
+    }
+  ]
+}

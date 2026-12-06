@@ -1,0 +1,10 @@
+{
+  "schema": "vfaice.editor-plan/v1",
+  "kind": "lorebook",
+  "fields": {
+    "name": "[Lorebook name]",
+    "description": "",
+    "write": "[Semantic knowledge only; no executable code.]",
+    "script_refs": []
+  }
+}

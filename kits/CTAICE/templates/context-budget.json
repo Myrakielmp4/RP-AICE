@@ -1,0 +1,11 @@
+{
+  "capacity": 8192,
+  "fixed": 2000,
+  "reserve": 1000,
+  "confirmed": {
+    "port": 100
+  },
+  "possible": {
+    "archive": 150
+  }
+}

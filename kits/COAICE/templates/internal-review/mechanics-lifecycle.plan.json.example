@@ -1,0 +1,127 @@
+{
+  "schema": "rp-aice.mechanics-lifecycle/v1",
+  "scope": {
+    "world": "Greywater Coast (synthetic)",
+    "branch": "selected review branch",
+    "consumer": "COAICE Standalone character / selected scene"
+  },
+  "artifacts": [
+    {
+      "id": "scene-rule",
+      "text": "Only a confirmed authorized use of the key unlocks the gate. Mentioning a key in a note does not unlock it.\nSynthetic editorial design; no native execution or import implied.",
+      "sha256": "0158abc2171e0b22dc6c9edc53c38b983a473ff6cb55aa94c27a84045e7264fe"
+    }
+  ],
+  "states": [
+    {
+      "id": "review.scene.gate",
+      "owner": "scene-rule",
+      "kind": "enum",
+      "initial": "locked",
+      "values": [
+        "locked",
+        "unlocked"
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "normal-and-recovery",
+      "kind": "normal",
+      "steps": [
+        {
+          "id": "confirm",
+          "operation": "commit",
+          "actor": "scene-rule",
+          "input": "Only a confirmed authorized use of the key unlocks the gate. Mentioning a key in a note does not unlock it.",
+          "expected": {
+            "review.scene.gate": "unlocked"
+          },
+          "event": "confirmed-1"
+        },
+        {
+          "id": "repeat",
+          "operation": "replay",
+          "actor": "scene-rule",
+          "input": "Same accepted event presented again",
+          "expected": {
+            "review.scene.gate": "unlocked"
+          },
+          "event": "confirmed-1"
+        },
+        {
+          "id": "decline",
+          "operation": "blocked",
+          "actor": "scene-rule",
+          "input": "A different proposed event is not authorized",
+          "expected": {
+            "review.scene.gate": "unlocked"
+          },
+          "event": "refused-2"
+        },
+        {
+          "id": "checkpoint",
+          "operation": "save",
+          "actor": "scene-rule",
+          "input": "Record manual reference snapshot",
+          "expected": {
+            "review.scene.gate": "unlocked"
+          },
+          "checkpoint": "review-snapshot"
+        },
+        {
+          "id": "initial",
+          "operation": "reset",
+          "actor": "scene-rule",
+          "input": "Reset independent test to initial values",
+          "expected": {
+            "review.scene.gate": "locked"
+          }
+        },
+        {
+          "id": "recover",
+          "operation": "restore",
+          "actor": "scene-rule",
+          "input": "Restore reference snapshot in the synthetic review",
+          "expected": {
+            "review.scene.gate": "unlocked"
+          },
+          "checkpoint": "review-snapshot"
+        }
+      ]
+    },
+    {
+      "id": "branch-guard",
+      "kind": "branch",
+      "steps": [
+        {
+          "id": "freeze",
+          "operation": "branch_freeze",
+          "actor": "scene-rule",
+          "input": "Branch changed; freeze until reconciliation",
+          "expected": {
+            "review.scene.gate": "locked"
+          }
+        },
+        {
+          "id": "display",
+          "operation": "render",
+          "actor": "scene-rule",
+          "input": "Read state without mutation",
+          "expected": {
+            "review.scene.gate": "locked"
+          }
+        },
+        {
+          "id": "invalid",
+          "operation": "failure",
+          "actor": "scene-rule",
+          "input": "Malformed input rejected",
+          "expected": {
+            "review.scene.gate": "locked"
+          }
+        }
+      ]
+    }
+  ]
+}

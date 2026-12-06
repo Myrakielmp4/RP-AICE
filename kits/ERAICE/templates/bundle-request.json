@@ -1,0 +1,23 @@
+{
+  "source": "12345678-1234-4234-8234-123456789abc",
+  "exportedAt": "2026-11-28T08:00:00Z",
+  "storyName": "Archives",
+  "fragments": [
+    {
+      "type": "character",
+      "name": "Ada",
+      "description": "",
+      "content": "Archivist.",
+      "tags": [],
+      "sticky": false
+    },
+    {
+      "type": "guideline",
+      "name": "Tone",
+      "description": "",
+      "content": "Stay grounded.",
+      "tags": [],
+      "sticky": true
+    }
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "resources": {
+    "primary": {
+      "kind": "character",
+      "world": "greywater-synthetic",
+      "branch": "main",
+      "fields": {
+        "Mara character definition": "The ledger is closed."
+      },
+      "sha256": "f7ccaf48ba46a6ea207f7653a9f663472359c7a52b9aa57d57e670aba71aab06",
+      "requires": [],
+      "tokens": null,
+      "tokenizer": null
+    },
+    "candidate": {
+      "kind": "lorebook",
+      "world": "greywater-synthetic",
+      "branch": "main",
+      "fields": {
+        "Chat lorebook entry": "The ledger is already open."
+      },
+      "sha256": "6e9defcf24fc634825f2bbd1df3bf05f4a71125fed6903f842d7338f0f197996",
+      "requires": [],
+      "tokens": null,
+      "tokenizer": null
+    },
+    "alternate": {
+      "kind": "lorebook",
+      "world": "greywater-synthetic",
+      "branch": "alternate",
+      "fields": {
+        "Chat lorebook entry": "The ledger is already open."
+      },
+      "sha256": "6e9defcf24fc634825f2bbd1df3bf05f4a71125fed6903f842d7338f0f197996",
+      "requires": [],
+      "tokens": null,
+      "tokenizer": null
+    }
+  },
+  "claims": [
+    {
+      "id": "established",
+      "resource": "primary",
+      "field": "Mara character definition",
+      "quote": "The ledger is closed.",
+      "subject": "ledger",
+      "property": "state",
+      "epoch": "arrival",
+      "value": "closed",
+      "status": "fact",
+      "role": "primary"
+    },
+    {
+      "id": "projection",
+      "resource": "candidate",
+      "field": "Chat lorebook entry",
+      "quote": "The ledger is already open.",
+      "subject": "ledger",
+      "property": "state",
+      "epoch": "arrival",
+      "value": "open",
+      "status": "fact",
+      "role": "projection"
+    },
+    {
+      "id": "alternate-fact",
+      "resource": "alternate",
+      "field": "Chat lorebook entry",
+      "quote": "The ledger is already open.",
+      "subject": "ledger",
+      "property": "state",
+      "epoch": "arrival",
+      "value": "open",
+      "status": "fact",
+      "role": "primary"
+    }
+  ],
+  "profiles": [
+    {
+      "id": "base",
+      "active": [
+        "primary"
+      ],
+      "active_claims": [
+        "established"
+      ],
+      "complete": false,
+      "tokenizer": null,
+      "limit": null,
+      "overhead": null
+    },
+    {
+      "id": "explicit-review-overlap",
+      "active": [
+        "primary",
+        "candidate"
+      ],
+      "active_claims": [
+        "established",
+        "projection"
+      ],
+      "complete": false,
+      "tokenizer": null,
+      "limit": null,
+      "overhead": null
+    },
+    {
+      "id": "independent-alternate",
+      "active": [
+        "alternate"
+      ],
+      "active_claims": [
+        "alternate-fact"
+      ],
+      "complete": false,
+      "tokenizer": null,
+      "limit": null,
+      "overhead": null
+    }
+  ]
+}

@@ -1,0 +1,542 @@
+{
+  "bot": {
+    "checklist": "DGAICE.evidence-review.1",
+    "kind": "bot",
+    "checks": [
+      {
+        "id": "compliance.format",
+        "dimension": "compliance",
+        "question": "Review the target representation and observed field contract; distinguish local and native evidence.",
+        "optional": false
+      },
+      {
+        "id": "compliance.limits",
+        "dimension": "compliance",
+        "question": "Review applicable limits and unknowns using dated evidence; avoid foreign limits.",
+        "optional": false
+      },
+      {
+        "id": "intent.canon",
+        "dimension": "intent",
+        "question": "Check established canon, author intent and intended audience against the artifact.",
+        "optional": false
+      },
+      {
+        "id": "intent.features",
+        "dimension": "intent",
+        "question": "Check the agreed feature inventory and distinguish omissions from optional choices.",
+        "optional": false
+      },
+      {
+        "id": "context.relevance",
+        "dimension": "context",
+        "question": "Review information placement, relevance and avoidable duplication.",
+        "optional": false
+      },
+      {
+        "id": "context.budget",
+        "dimension": "context",
+        "question": "Review actual or estimated context cost, distinguishing unknown quantities.",
+        "optional": false
+      },
+      {
+        "id": "maintenance.integrity",
+        "dimension": "maintenance",
+        "question": "Check stable identities, retained data and maintenance burden.",
+        "optional": false
+      },
+      {
+        "id": "maintenance.links",
+        "dimension": "maintenance",
+        "question": "Review external dependencies, optional services and references if used.",
+        "optional": true
+      },
+      {
+        "id": "presentation.clarity",
+        "dimension": "presentation",
+        "question": "Review clarity, readability and intended tone, without penalizing stylistic preferences.",
+        "optional": false
+      },
+      {
+        "id": "function.scope",
+        "dimension": "function",
+        "question": "Review model-visible vs player-visible interactions, opening descriptions, private review metadata and publication preview; Hidden is not security and Excluded is not model context.",
+        "optional": false
+      },
+      {
+        "id": "function.mechanics",
+        "dimension": "function",
+        "question": "Trace interaction kinds and order, selected roleplay mode, narrator setting and explicitly chosen continuation role; no script runtime or Building Blocks serialization is assumed.",
+        "optional": true
+      },
+      {
+        "id": "function.activation",
+        "dimension": "function",
+        "question": "Review documented context inclusion and retention of examples, Hidden/Excluded/Sticky interactions; inspect actual model context when available, not invented trigger retrieval.",
+        "optional": true
+      },
+      {
+        "id": "function.speaker",
+        "dimension": "function",
+        "question": "Check case-insensitive local label collisions, references and mapping to actual characters, not objects/locations; distinguish player, NPC, narrator and instruction interactions.",
+        "optional": true
+      },
+      {
+        "id": "context.aggregate",
+        "dimension": "context",
+        "question": "Review measured fixed scenario, demonstrations, selected opening, history, technical and output reserve; exclude model-invisible interactions and avoid duplicate opening cost; local packing is a projection.",
+        "optional": false
+      },
+      {
+        "id": "compliance.version",
+        "dimension": "compliance",
+        "question": "Distinguish local editor draft and structured scenario from native serialization; check actual editor fields, mode and model capacity; do not claim native import.",
+        "optional": false
+      },
+      {
+        "id": "intent.import",
+        "dimension": "intent",
+        "question": "Compare original cast, locations, objects, plot, history, examples, openings and metadata; map all source items without silently dropping alternative openings or private notes.",
+        "optional": true
+      },
+      {
+        "id": "function.agency",
+        "dimension": "function",
+        "question": "Review player control against chosen Take-Turns, NPC Only, Spectate or author mode; inspect narrative and instructions as well as actor labels; examples are hypothetical, not binding actions.",
+        "optional": false
+      },
+      {
+        "id": "function.behavior",
+        "dimension": "function",
+        "question": "Review distinct cast motives, causal continuity, world state, narrative initiative, player deviation and separation of examples from actual history. Review natural narrative progression and consequences according to the agreed pace, even without configured mechanics.",
+        "optional": false
+      },
+      {
+        "id": "presentation.voice",
+        "dimension": "presentation",
+        "question": "Review prose, style examples, dialogue voice, opening descriptions and interaction sequence; do not impose roleplay agency constraints on an explicitly author-led story.",
+        "optional": false
+      },
+      {
+        "id": "function.openings",
+        "dimension": "function",
+        "question": "Review each alternative opening as an independent continuity; test ordered player and model projections and actual role selection; inspect Hidden, Excluded and Sticky separately.",
+        "optional": true
+      }
+    ]
+  },
+  "script": {
+    "checklist": "DGAICE.evidence-review.1",
+    "kind": "script",
+    "checks": [
+      {
+        "id": "compliance.format",
+        "dimension": "compliance",
+        "question": "Review the target representation and observed field contract; distinguish local and native evidence.",
+        "optional": false
+      },
+      {
+        "id": "compliance.limits",
+        "dimension": "compliance",
+        "question": "Review applicable limits and unknowns using dated evidence; avoid foreign limits.",
+        "optional": false
+      },
+      {
+        "id": "intent.canon",
+        "dimension": "intent",
+        "question": "Check established canon, author intent and intended audience against the artifact.",
+        "optional": false
+      },
+      {
+        "id": "intent.features",
+        "dimension": "intent",
+        "question": "Check the agreed feature inventory and distinguish omissions from optional choices.",
+        "optional": false
+      },
+      {
+        "id": "context.relevance",
+        "dimension": "context",
+        "question": "Review information placement, relevance and avoidable duplication.",
+        "optional": false
+      },
+      {
+        "id": "context.budget",
+        "dimension": "context",
+        "question": "Review actual or estimated context cost, distinguishing unknown quantities.",
+        "optional": false
+      },
+      {
+        "id": "maintenance.integrity",
+        "dimension": "maintenance",
+        "question": "Check stable identities, retained data and maintenance burden.",
+        "optional": false
+      },
+      {
+        "id": "maintenance.links",
+        "dimension": "maintenance",
+        "question": "Review external dependencies, optional services and references if used.",
+        "optional": true
+      },
+      {
+        "id": "presentation.clarity",
+        "dimension": "presentation",
+        "question": "Review clarity, readability and intended tone, without penalizing stylistic preferences.",
+        "optional": false
+      },
+      {
+        "id": "function.scope",
+        "dimension": "function",
+        "question": "Review model-visible vs player-visible interactions, opening descriptions, private review metadata and publication preview; Hidden is not security and Excluded is not model context.",
+        "optional": false
+      },
+      {
+        "id": "function.mechanics",
+        "dimension": "function",
+        "question": "Trace interaction kinds and order, selected roleplay mode, narrator setting and explicitly chosen continuation role; no script runtime or Building Blocks serialization is assumed.",
+        "optional": true
+      },
+      {
+        "id": "function.activation",
+        "dimension": "function",
+        "question": "Review documented context inclusion and retention of examples, Hidden/Excluded/Sticky interactions; inspect actual model context when available, not invented trigger retrieval.",
+        "optional": true
+      },
+      {
+        "id": "function.speaker",
+        "dimension": "function",
+        "question": "Check case-insensitive local label collisions, references and mapping to actual characters, not objects/locations; distinguish player, NPC, narrator and instruction interactions.",
+        "optional": true
+      },
+      {
+        "id": "context.aggregate",
+        "dimension": "context",
+        "question": "Review measured fixed scenario, demonstrations, selected opening, history, technical and output reserve; exclude model-invisible interactions and avoid duplicate opening cost; local packing is a projection.",
+        "optional": false
+      },
+      {
+        "id": "compliance.version",
+        "dimension": "compliance",
+        "question": "Distinguish local editor draft and structured scenario from native serialization; check actual editor fields, mode and model capacity; do not claim native import.",
+        "optional": false
+      },
+      {
+        "id": "function.openings",
+        "dimension": "function",
+        "question": "Review each alternative opening as an independent continuity; test ordered player and model projections and actual role selection; inspect Hidden, Excluded and Sticky separately.",
+        "optional": true
+      },
+      {
+        "id": "compliance.native_support",
+        "dimension": "compliance",
+        "question": "Verify evidence for the requested mechanism and its target representation; unsupported scripts are not native candidates.",
+        "optional": false
+      },
+      {
+        "id": "function.contract",
+        "dimension": "function",
+        "question": "Review actual supported behavior or supplied artifact, inputs, boundaries and failure cases.",
+        "optional": false
+      }
+    ]
+  },
+  "lorebook": {
+    "checklist": "DGAICE.evidence-review.1",
+    "kind": "lorebook",
+    "checks": [
+      {
+        "id": "compliance.format",
+        "dimension": "compliance",
+        "question": "Review the target representation and observed field contract; distinguish local and native evidence.",
+        "optional": false
+      },
+      {
+        "id": "compliance.limits",
+        "dimension": "compliance",
+        "question": "Review applicable limits and unknowns using dated evidence; avoid foreign limits.",
+        "optional": false
+      },
+      {
+        "id": "intent.canon",
+        "dimension": "intent",
+        "question": "Check established canon, author intent and intended audience against the artifact.",
+        "optional": false
+      },
+      {
+        "id": "intent.features",
+        "dimension": "intent",
+        "question": "Check the agreed feature inventory and distinguish omissions from optional choices.",
+        "optional": false
+      },
+      {
+        "id": "context.relevance",
+        "dimension": "context",
+        "question": "Review information placement, relevance and avoidable duplication.",
+        "optional": false
+      },
+      {
+        "id": "context.budget",
+        "dimension": "context",
+        "question": "Review actual or estimated context cost, distinguishing unknown quantities.",
+        "optional": false
+      },
+      {
+        "id": "maintenance.integrity",
+        "dimension": "maintenance",
+        "question": "Check stable identities, retained data and maintenance burden.",
+        "optional": false
+      },
+      {
+        "id": "maintenance.links",
+        "dimension": "maintenance",
+        "question": "Review external dependencies, optional services and references if used.",
+        "optional": true
+      },
+      {
+        "id": "presentation.clarity",
+        "dimension": "presentation",
+        "question": "Review clarity, readability and intended tone, without penalizing stylistic preferences.",
+        "optional": false
+      },
+      {
+        "id": "function.scope",
+        "dimension": "function",
+        "question": "Review model-visible vs player-visible interactions, opening descriptions, private review metadata and publication preview; Hidden is not security and Excluded is not model context.",
+        "optional": false
+      },
+      {
+        "id": "function.activation",
+        "dimension": "function",
+        "question": "Review documented context inclusion and retention of examples, Hidden/Excluded/Sticky interactions; inspect actual model context when available, not invented trigger retrieval.",
+        "optional": true
+      },
+      {
+        "id": "context.aggregate",
+        "dimension": "context",
+        "question": "Review measured fixed scenario, demonstrations, selected opening, history, technical and output reserve; exclude model-invisible interactions and avoid duplicate opening cost; local packing is a projection.",
+        "optional": false
+      },
+      {
+        "id": "intent.import",
+        "dimension": "intent",
+        "question": "Compare original cast, locations, objects, plot, history, examples, openings and metadata; map all source items without silently dropping alternative openings or private notes.",
+        "optional": true
+      },
+      {
+        "id": "compliance.version",
+        "dimension": "compliance",
+        "question": "Distinguish local editor draft and structured scenario from native serialization; check actual editor fields, mode and model capacity; do not claim native import.",
+        "optional": false
+      },
+      {
+        "id": "function.speaker",
+        "dimension": "function",
+        "question": "Check case-insensitive local label collisions, references and mapping to actual characters, not objects/locations; distinguish player, NPC, narrator and instruction interactions.",
+        "optional": true
+      },
+      {
+        "id": "function.openings",
+        "dimension": "function",
+        "question": "Review each alternative opening as an independent continuity; test ordered player and model projections and actual role selection; inspect Hidden, Excluded and Sticky separately.",
+        "optional": true
+      },
+      {
+        "id": "function.audience",
+        "dimension": "function",
+        "question": "Review facts, beliefs, secrets and intended audience against canon; activation is not access control.",
+        "optional": false
+      }
+    ]
+  },
+  "avatar": {
+    "checklist": "DGAICE.evidence-review.1",
+    "kind": "avatar",
+    "checks": [
+      {
+        "id": "compliance.format",
+        "dimension": "compliance",
+        "question": "Review the target representation and observed field contract; distinguish local and native evidence.",
+        "optional": false
+      },
+      {
+        "id": "compliance.limits",
+        "dimension": "compliance",
+        "question": "Review applicable limits and unknowns using dated evidence; avoid foreign limits.",
+        "optional": false
+      },
+      {
+        "id": "intent.canon",
+        "dimension": "intent",
+        "question": "Check established canon, author intent and intended audience against the artifact.",
+        "optional": false
+      },
+      {
+        "id": "intent.features",
+        "dimension": "intent",
+        "question": "Check the agreed feature inventory and distinguish omissions from optional choices.",
+        "optional": false
+      },
+      {
+        "id": "maintenance.integrity",
+        "dimension": "maintenance",
+        "question": "Check stable identities, retained data and maintenance burden.",
+        "optional": false
+      },
+      {
+        "id": "maintenance.links",
+        "dimension": "maintenance",
+        "question": "Review external dependencies, optional services and references if used.",
+        "optional": true
+      },
+      {
+        "id": "presentation.clarity",
+        "dimension": "presentation",
+        "question": "Review clarity, readability and intended tone, without penalizing stylistic preferences.",
+        "optional": false
+      },
+      {
+        "id": "intent.fidelity",
+        "dimension": "intent",
+        "question": "Review fidelity to approved identity, canon and style.",
+        "optional": false
+      },
+      {
+        "id": "presentation.composition",
+        "dimension": "presentation",
+        "question": "Review composition, legibility, anatomy and visual consistency.",
+        "optional": false
+      },
+      {
+        "id": "presentation.media",
+        "dimension": "presentation",
+        "question": "Review media quality at intended display size.",
+        "optional": false
+      }
+    ]
+  },
+  "resource_set": {
+    "checklist": "DGAICE.evidence-review.1",
+    "kind": "resource_set",
+    "checks": [
+      {
+        "id": "compliance.format",
+        "dimension": "compliance",
+        "question": "Review the target representation and observed field contract; distinguish local and native evidence.",
+        "optional": false
+      },
+      {
+        "id": "compliance.limits",
+        "dimension": "compliance",
+        "question": "Review applicable limits and unknowns using dated evidence; avoid foreign limits.",
+        "optional": false
+      },
+      {
+        "id": "intent.canon",
+        "dimension": "intent",
+        "question": "Check established canon, author intent and intended audience against the artifact.",
+        "optional": false
+      },
+      {
+        "id": "intent.features",
+        "dimension": "intent",
+        "question": "Check the agreed feature inventory and distinguish omissions from optional choices.",
+        "optional": false
+      },
+      {
+        "id": "context.relevance",
+        "dimension": "context",
+        "question": "Review information placement, relevance and avoidable duplication.",
+        "optional": false
+      },
+      {
+        "id": "context.budget",
+        "dimension": "context",
+        "question": "Review actual or estimated context cost, distinguishing unknown quantities.",
+        "optional": false
+      },
+      {
+        "id": "maintenance.integrity",
+        "dimension": "maintenance",
+        "question": "Check stable identities, retained data and maintenance burden.",
+        "optional": false
+      },
+      {
+        "id": "maintenance.links",
+        "dimension": "maintenance",
+        "question": "Review external dependencies, optional services and references if used.",
+        "optional": true
+      },
+      {
+        "id": "presentation.clarity",
+        "dimension": "presentation",
+        "question": "Review clarity, readability and intended tone, without penalizing stylistic preferences.",
+        "optional": false
+      },
+      {
+        "id": "function.scope",
+        "dimension": "function",
+        "question": "Review model-visible vs player-visible interactions, opening descriptions, private review metadata and publication preview; Hidden is not security and Excluded is not model context.",
+        "optional": false
+      },
+      {
+        "id": "function.mechanics",
+        "dimension": "function",
+        "question": "Trace interaction kinds and order, selected roleplay mode, narrator setting and explicitly chosen continuation role; no script runtime or Building Blocks serialization is assumed.",
+        "optional": true
+      },
+      {
+        "id": "function.activation",
+        "dimension": "function",
+        "question": "Review documented context inclusion and retention of examples, Hidden/Excluded/Sticky interactions; inspect actual model context when available, not invented trigger retrieval.",
+        "optional": true
+      },
+      {
+        "id": "function.speaker",
+        "dimension": "function",
+        "question": "Check case-insensitive local label collisions, references and mapping to actual characters, not objects/locations; distinguish player, NPC, narrator and instruction interactions.",
+        "optional": true
+      },
+      {
+        "id": "context.aggregate",
+        "dimension": "context",
+        "question": "Review measured fixed scenario, demonstrations, selected opening, history, technical and output reserve; exclude model-invisible interactions and avoid duplicate opening cost; local packing is a projection.",
+        "optional": false
+      },
+      {
+        "id": "compliance.version",
+        "dimension": "compliance",
+        "question": "Distinguish local editor draft and structured scenario from native serialization; check actual editor fields, mode and model capacity; do not claim native import.",
+        "optional": false
+      },
+      {
+        "id": "intent.import",
+        "dimension": "intent",
+        "question": "Compare original cast, locations, objects, plot, history, examples, openings and metadata; map all source items without silently dropping alternative openings or private notes.",
+        "optional": true
+      },
+      {
+        "id": "function.agency",
+        "dimension": "function",
+        "question": "Review player control against chosen Take-Turns, NPC Only, Spectate or author mode; inspect narrative and instructions as well as actor labels; examples are hypothetical, not binding actions.",
+        "optional": false
+      },
+      {
+        "id": "function.behavior",
+        "dimension": "function",
+        "question": "Review distinct cast motives, causal continuity, world state, narrative initiative, player deviation and separation of examples from actual history. Review natural narrative progression and consequences according to the agreed pace, even without configured mechanics.",
+        "optional": false
+      },
+      {
+        "id": "presentation.voice",
+        "dimension": "presentation",
+        "question": "Review prose, style examples, dialogue voice, opening descriptions and interaction sequence; do not impose roleplay agency constraints on an explicitly author-led story.",
+        "optional": false
+      },
+      {
+        "id": "function.openings",
+        "dimension": "function",
+        "question": "Review each alternative opening as an independent continuity; test ordered player and model projections and actual role selection; inspect Hidden, Excluded and Sticky separately.",
+        "optional": true
+      }
+    ]
+  }
+}

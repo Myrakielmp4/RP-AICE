@@ -1,0 +1,127 @@
+{
+  "resources": {
+    "canon": {
+      "kind": "world",
+      "world": "greywater",
+      "branch": "main",
+      "fields": {
+        "Source world field": "Mara is the harbor captain."
+      },
+      "sha256": "f6bc1ede377650b04bdca7b91194c24a3f2914bc3f1e10424ac561f4ea6cfff2",
+      "requires": [],
+      "tokens": null,
+      "tokenizer": null
+    },
+    "card": {
+      "kind": "character",
+      "world": "greywater",
+      "branch": "main",
+      "fields": {
+        "Source character field": "Mara is the harbor captain."
+      },
+      "sha256": "d39a0b62170d92da6f8902f8ac13a49347e28c4b3c8f71363b2be3d8be1a4e8d",
+      "requires": [
+        "canon"
+      ],
+      "tokens": null,
+      "tokenizer": null
+    },
+    "lore": {
+      "kind": "lorebook",
+      "world": "greywater",
+      "branch": "main",
+      "fields": {
+        "Destination lore candidate": "Mara is the harbor guard."
+      },
+      "sha256": "64a03edea9ace096d960a330784a08398ef0d1dee546f64185573923685b8779",
+      "requires": [],
+      "tokens": null,
+      "tokenizer": null
+    }
+  },
+  "claims": [
+    {
+      "id": "primary",
+      "resource": "canon",
+      "field": "Source world field",
+      "quote": "Mara is the harbor captain.",
+      "subject": "Mara",
+      "property": "rank",
+      "epoch": "arrival",
+      "value": "captain",
+      "status": "fact",
+      "role": "primary"
+    },
+    {
+      "id": "card-projection",
+      "resource": "card",
+      "field": "Source character field",
+      "quote": "Mara is the harbor captain.",
+      "subject": "Mara",
+      "property": "rank",
+      "epoch": "arrival",
+      "value": "captain",
+      "status": "fact",
+      "role": "required_repeat"
+    },
+    {
+      "id": "lore-projection",
+      "resource": "lore",
+      "field": "Destination lore candidate",
+      "quote": "Mara is the harbor guard.",
+      "subject": "Mara",
+      "property": "rank",
+      "epoch": "arrival",
+      "value": "guard",
+      "status": "fact",
+      "role": "projection"
+    }
+  ],
+  "profiles": [
+    {
+      "id": "base",
+      "active": [
+        "canon",
+        "card"
+      ],
+      "active_claims": [
+        "primary",
+        "card-projection"
+      ],
+      "complete": true,
+      "tokenizer": null,
+      "limit": null,
+      "overhead": null
+    },
+    {
+      "id": "explicit-comparison-not-native",
+      "active": [
+        "canon",
+        "card",
+        "lore"
+      ],
+      "active_claims": [
+        "primary",
+        "card-projection",
+        "lore-projection"
+      ],
+      "complete": false,
+      "tokenizer": null,
+      "limit": null,
+      "overhead": null
+    },
+    {
+      "id": "destination-only",
+      "active": [
+        "lore"
+      ],
+      "active_claims": [
+        "lore-projection"
+      ],
+      "complete": false,
+      "tokenizer": null,
+      "limit": null,
+      "overhead": null
+    }
+  ]
+}

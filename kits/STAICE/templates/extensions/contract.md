@@ -1,0 +1,2 @@
+# Optional extension / Regex workbench
+Feature, reason native commands are insufficient, installed version, verified API/events, required permissions, scope, dependencies, input/output contract, failure modes, state commit and rollback, chat switching and branch behavior, security/privacy review, test plan and manual uninstall. Regex: find pattern, flags, replacement, placement, scope, prompt/display effect, disabled default for risky transforms, positive/negative fixtures. No invented native JSON fields or executable extension in this template.

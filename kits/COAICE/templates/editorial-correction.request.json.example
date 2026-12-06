@@ -1,0 +1,29 @@
+{
+  "scope": "COAICE-synthetic-correction",
+  "baseline_sha256": "a6c7692d2fdd7d869723fdf99eedc7c4a5fdacf9dd285c3908fe848e72e1dbff",
+  "fields": {
+    "Greeting": "You unlock the calibration room and step in. Calibration room access requires Iona’s inspection.",
+    "Public intro": "A coastal observatory; its calibration room awaits inspection."
+  },
+  "edits": [
+    {
+      "field": "Greeting",
+      "start": 0,
+      "end": 44,
+      "before": "You unlock the calibration room and step in.",
+      "after": "Iona sets down her inspection notes. \"The calibration room is locked.\"",
+      "issue": "opening-agency-1",
+      "reason": "Remove imposed player action while retaining NPC initiative."
+    }
+  ],
+  "guards": [
+    {
+      "field": "Greeting",
+      "quote": "Calibration room access requires Iona’s inspection."
+    },
+    {
+      "field": "Public intro",
+      "quote": "A coastal observatory; its calibration room awaits inspection."
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "sources": {
+    "source-r1": "Only the station clerk knows the code."
+  },
+  "facts": [
+    {
+      "id": "fact-001",
+      "source": "source-r1",
+      "quote": "Only the station clerk knows the code.",
+      "continuity": "opening.station.hidden",
+      "audience": "station clerk only",
+      "placements": [
+        "opening.station.hidden"
+      ]
+    }
+  ],
+  "destinations": {
+    "opening.station.hidden": "The station clerk alone knows the code."
+  },
+  "observations": [
+    {
+      "fact": "fact-001",
+      "placement": "opening.station.hidden",
+      "status": "paraphrased",
+      "quote": "The station clerk alone knows the code.",
+      "reason": "The explicitly scoped fact is retained in this synthetic worksheet."
+    }
+  ]
+}

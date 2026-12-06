@@ -1,0 +1,40 @@
+{
+  "domain": "quest",
+  "variables": [
+    {
+      "id": "xp",
+      "type": "number",
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "integer": true
+    },
+    {
+      "id": "found",
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "id": "place",
+      "type": "text",
+      "default": "unknown"
+    }
+  ],
+  "events": [
+    {
+      "id": "found",
+      "set": {
+        "found": true,
+        "place": "Étage 1"
+      },
+      "add": {
+        "xp": 10
+      }
+    },
+    {
+      "id": "failed",
+      "set": {},
+      "add": {}
+    }
+  ]
+}

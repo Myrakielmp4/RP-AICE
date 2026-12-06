@@ -1,0 +1,24 @@
+{
+  "schema": "rp-aice.editor-draft/v1",
+  "target": "tipsy",
+  "kind": "character",
+  "sections": {
+    "title": "[Name]",
+    "character_name": "[Name]",
+    "description": "[Identity, appearance, history]",
+    "personality": "[Motives, voice, behavior]",
+    "premise": "[Scene]",
+    "openings": [
+      "[NPC opening]"
+    ],
+    "examples": [
+      "[Dialogue style]"
+    ],
+    "publication": "[Public synopsis; classification reviewed separately]",
+    "background": "[Stable character and scenario background]",
+    "character_type": "single",
+    "visibility": "[Explicit creator choice]",
+    "classification": "[Review current platform rules]"
+  },
+  "review_only": {}
+}

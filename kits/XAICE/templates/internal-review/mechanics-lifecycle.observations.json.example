@@ -1,0 +1,76 @@
+{
+  "plan_sha256": "c737faa6d7ad92ef132511c29122bb4575e3d7d69bb44e24ff9701e58aeae5cd",
+  "basis": "synthetic",
+  "cases": [
+    {
+      "id": "normal-and-recovery",
+      "initial": {
+        "review.chat.delivery": "pending"
+      },
+      "steps": [
+        {
+          "id": "confirm",
+          "state": {
+            "review.chat.delivery": "confirmed"
+          }
+        },
+        {
+          "id": "repeat",
+          "state": {
+            "review.chat.delivery": "confirmed"
+          }
+        },
+        {
+          "id": "decline",
+          "state": {
+            "review.chat.delivery": "confirmed"
+          }
+        },
+        {
+          "id": "checkpoint",
+          "state": {
+            "review.chat.delivery": "confirmed"
+          }
+        },
+        {
+          "id": "initial",
+          "state": {
+            "review.chat.delivery": "pending"
+          }
+        },
+        {
+          "id": "recover",
+          "state": {
+            "review.chat.delivery": "confirmed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "branch-guard",
+      "initial": {
+        "review.chat.delivery": "pending"
+      },
+      "steps": [
+        {
+          "id": "freeze",
+          "state": {
+            "review.chat.delivery": "pending"
+          }
+        },
+        {
+          "id": "display",
+          "state": {
+            "review.chat.delivery": "pending"
+          }
+        },
+        {
+          "id": "invalid",
+          "state": {
+            "review.chat.delivery": "pending"
+          }
+        }
+      ]
+    }
+  ]
+}

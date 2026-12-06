@@ -1,0 +1,87 @@
+{
+  "plan_sha256": "5c5d60a34890a07e6981f4cb8c56f1d4db9caecd46e43456f52332236467222f",
+  "basis": "synthetic",
+  "cases": [
+    {
+      "id": "transfer",
+      "initial": {
+        "stock": 5,
+        "capacity": 10
+      },
+      "steps": [
+        {
+          "id": "a",
+          "state": {
+            "stock": 3,
+            "capacity": 10
+          }
+        },
+        {
+          "id": "b",
+          "state": {
+            "stock": 3,
+            "capacity": 10
+          }
+        },
+        {
+          "id": "c",
+          "state": {
+            "stock": 3,
+            "capacity": 10
+          }
+        },
+        {
+          "id": "d",
+          "state": {
+            "stock": 3,
+            "capacity": 10
+          }
+        },
+        {
+          "id": "e",
+          "state": {
+            "stock": 5,
+            "capacity": 10
+          }
+        },
+        {
+          "id": "f",
+          "state": {
+            "stock": 3,
+            "capacity": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "branch-guard",
+      "initial": {
+        "stock": 5,
+        "capacity": 10
+      },
+      "steps": [
+        {
+          "id": "freeze",
+          "state": {
+            "stock": 5,
+            "capacity": 10
+          }
+        },
+        {
+          "id": "render",
+          "state": {
+            "stock": 5,
+            "capacity": 10
+          }
+        },
+        {
+          "id": "error",
+          "state": {
+            "stock": 5,
+            "capacity": 10
+          }
+        }
+      ]
+    }
+  ]
+}

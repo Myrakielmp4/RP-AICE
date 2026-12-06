@@ -1,0 +1,50 @@
+{
+  "schema": "vfaice.canon/v1",
+  "sources": {
+    "canon": {
+      "text": "The character is a court scribe.",
+      "sha256": "083484aa156d5551defff16a0abbe1f1c91dbe343aec55c5335bb2c793b1def8"
+    }
+  },
+  "resources": {
+    "char": {
+      "package": {
+        "schema": "vflip_character_v1",
+        "schema_version": 1,
+        "avatar": {
+          "name": "Fictional scribe",
+          "personality": "A court scribe.",
+          "greeting": "The court scribe opens the door."
+        }
+      },
+      "sha256": "1fd210c726cdef6d01bd2213f49a150dba3e74166f03009eadc065c04de02bfb"
+    }
+  },
+  "facts": [
+    {
+      "id": "profession",
+      "source": "canon",
+      "quote": "The character is a court scribe.",
+      "expected": "court scribe",
+      "targets": [
+        {
+          "resource": "char",
+          "path": [
+            "avatar",
+            "personality"
+          ],
+          "mode": "require"
+        },
+        {
+          "resource": "char",
+          "path": [
+            "avatar",
+            "greeting"
+          ],
+          "mode": "avoid",
+          "phrase": "reigning monarch"
+        }
+      ]
+    }
+  ]
+}

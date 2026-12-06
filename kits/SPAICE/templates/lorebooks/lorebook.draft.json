@@ -1,0 +1,22 @@
+{
+  "name": "Lantern Harbor — civic lore",
+  "short_description": "Customs and institutions of a coastal town.",
+  "access_level": "private",
+  "image_id": "",
+  "nsfw": false,
+  "very_nsfw": false,
+  "tags": [],
+  "fandom_tags": [],
+  "content": [
+    {
+      "title": "Lantern Harbor — Harbor Watch",
+      "text": "The Harbor Watch patrols Lantern Harbor’s docks and responds to alarms from the western lighthouse. Its captain may grant temporary access to the locked rescue boathouse during emergencies.",
+      "id": "00000000-0000-4000-8000-000000000001"
+    },
+    {
+      "title": "Lantern Harbor — Lantern Festival",
+      "text": "During the annual Lantern Festival, the docks remain open late and volunteers guide visitors to the market. The Harbor Watch keeps emergency lanes clear.",
+      "id": "00000000-0000-4000-8000-000000000002"
+    }
+  ]
+}

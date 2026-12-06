@@ -1,0 +1,121 @@
+{
+  "resources": {
+    "primary": {
+      "kind": "character",
+      "world": "greywater-synthetic",
+      "branch": "main",
+      "fields": {
+        "Card definition": "The dispatch remains sealed until receipt."
+      },
+      "sha256": "c384d6105d8ee36c521194842726897a4303b835999aab09abeb8e4651b7dba3",
+      "requires": [],
+      "tokens": null,
+      "tokenizer": null
+    },
+    "candidate": {
+      "kind": "opening",
+      "world": "greywater-synthetic",
+      "branch": "main",
+      "fields": {
+        "Opening": "The dispatch is already unsealed on arrival."
+      },
+      "sha256": "bc5137639009de29baae00d96c86de710344f2a525d43316c7cbd59f465623c1",
+      "requires": [],
+      "tokens": null,
+      "tokenizer": null
+    },
+    "alternate": {
+      "kind": "opening",
+      "world": "greywater-synthetic",
+      "branch": "alternate",
+      "fields": {
+        "Opening": "The dispatch is already unsealed on arrival."
+      },
+      "sha256": "bc5137639009de29baae00d96c86de710344f2a525d43316c7cbd59f465623c1",
+      "requires": [],
+      "tokens": null,
+      "tokenizer": null
+    }
+  },
+  "claims": [
+    {
+      "id": "established",
+      "resource": "primary",
+      "field": "Card definition",
+      "quote": "The dispatch remains sealed until receipt.",
+      "subject": "dispatch seal",
+      "property": "condition",
+      "epoch": "arrival",
+      "value": "sealed until receipt",
+      "status": "fact",
+      "role": "primary"
+    },
+    {
+      "id": "projection",
+      "resource": "candidate",
+      "field": "Opening",
+      "quote": "The dispatch is already unsealed on arrival.",
+      "subject": "dispatch seal",
+      "property": "condition",
+      "epoch": "arrival",
+      "value": "unsealed on arrival",
+      "status": "fact",
+      "role": "projection"
+    },
+    {
+      "id": "alternate-fact",
+      "resource": "alternate",
+      "field": "Opening",
+      "quote": "The dispatch is already unsealed on arrival.",
+      "subject": "dispatch seal",
+      "property": "condition",
+      "epoch": "arrival",
+      "value": "unsealed on arrival",
+      "status": "fact",
+      "role": "primary"
+    }
+  ],
+  "profiles": [
+    {
+      "id": "base",
+      "active": [
+        "primary"
+      ],
+      "active_claims": [
+        "established"
+      ],
+      "complete": false,
+      "tokenizer": null,
+      "limit": null,
+      "overhead": null
+    },
+    {
+      "id": "explicit-review-overlap",
+      "active": [
+        "primary",
+        "candidate"
+      ],
+      "active_claims": [
+        "established",
+        "projection"
+      ],
+      "complete": false,
+      "tokenizer": null,
+      "limit": null,
+      "overhead": null
+    },
+    {
+      "id": "independent-alternate",
+      "active": [
+        "alternate"
+      ],
+      "active_claims": [
+        "alternate-fact"
+      ],
+      "complete": false,
+      "tokenizer": null,
+      "limit": null,
+      "overhead": null
+    }
+  ]
+}

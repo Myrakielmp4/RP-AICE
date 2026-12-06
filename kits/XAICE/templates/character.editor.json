@@ -1,0 +1,21 @@
+{
+  "schema": "rp-aice.editor-draft/v1",
+  "target": "xchar",
+  "kind": "character",
+  "sections": {
+    "title": "[Name]",
+    "character_name": "[Name]",
+    "description": "[Identity, appearance, history]",
+    "personality": "[Motives, voice, behavior]",
+    "premise": "[Scene]",
+    "openings": [
+      "[NPC opening]"
+    ],
+    "publication": "[Public synopsis; review before sharing]",
+    "definition": "[Advanced definition and reviewed OOC rules]",
+    "response_settings": "[Model and response format choice]",
+    "voice": "[Voice choice]",
+    "memory_plan": "[Private chat memory; not public profile]"
+  },
+  "review_only": {}
+}

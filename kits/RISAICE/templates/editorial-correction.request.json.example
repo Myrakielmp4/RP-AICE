@@ -1,0 +1,29 @@
+{
+  "scope": "RISAICE-synthetic-correction",
+  "baseline_sha256": "3c9e775ea019e3ecb5baafad2daf393da99a464f597af7cbfc454f4bdfad50ef",
+  "fields": {
+    "Character first message": "You choose the secret passage. The iron gate remains locked.",
+    "Creator notes": "A harbor guard at the Salt Gate."
+  },
+  "edits": [
+    {
+      "field": "Character first message",
+      "start": 0,
+      "end": 30,
+      "before": "You choose the secret passage.",
+      "after": "Mara gestures toward the quay. \"The gate is closed.\"",
+      "issue": "opening-agency-1",
+      "reason": "Remove imposed player action while retaining NPC initiative."
+    }
+  ],
+  "guards": [
+    {
+      "field": "Character first message",
+      "quote": "The iron gate remains locked."
+    },
+    {
+      "field": "Creator notes",
+      "quote": "A harbor guard at the Salt Gate."
+    }
+  ]
+}

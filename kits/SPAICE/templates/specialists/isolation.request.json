@@ -1,0 +1,19 @@
+{
+  "domains": [
+    "stats",
+    "relations",
+    "combat",
+    "techniques",
+    "tournament",
+    "evolution"
+  ],
+  "messages": [
+    "[sp:stats=1:train_strength:5]",
+    "[sp:relations=1:trust_gain:5]",
+    "[sp:combat=1:damage:100]",
+    "[sp:techniques=1:learn:1]",
+    "[sp:tournament=1:win:1]",
+    "[sp:evolution=1:advance:1]",
+    "[sp:stats=1:train_strength:5]"
+  ]
+}

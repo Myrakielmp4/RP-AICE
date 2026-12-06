@@ -1,0 +1,29 @@
+{
+  "sources": {
+    "source-r1": "The north pass is closed in the winter opening."
+  },
+  "facts": [
+    {
+      "id": "fact-001",
+      "source": "source-r1",
+      "quote": "The north pass is closed in the winter opening.",
+      "continuity": "greeting.winter",
+      "audience": "shared within winter opening",
+      "placements": [
+        "greeting.winter"
+      ]
+    }
+  ],
+  "destinations": {
+    "greeting.winter": "In the winter opening, the north pass remains closed."
+  },
+  "observations": [
+    {
+      "fact": "fact-001",
+      "placement": "greeting.winter",
+      "status": "paraphrased",
+      "quote": "In the winter opening, the north pass remains closed.",
+      "reason": "The explicitly scoped fact is retained in this synthetic worksheet."
+    }
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "resources": {
+    "primary": {
+      "kind": "opening",
+      "world": "greywater-synthetic",
+      "branch": "main",
+      "fields": {
+        "Greeting": "No seat is reserved."
+      },
+      "sha256": "6d5d22d73804fd9d56c96f9927b6e6fadf6ffec6a7d97c65b76a6eea67a4cfca",
+      "requires": [],
+      "tokens": null,
+      "tokenizer": null
+    },
+    "candidate": {
+      "kind": "memory",
+      "world": "greywater-synthetic",
+      "branch": "main",
+      "fields": {
+        "AutoMemory candidate": "A seat is already reserved for the visitor."
+      },
+      "sha256": "fe83112c4e6b80499d2b6b3c746aca0758be429933b320734f752a151c256349",
+      "requires": [],
+      "tokens": null,
+      "tokenizer": null
+    },
+    "alternate": {
+      "kind": "memory",
+      "world": "greywater-synthetic",
+      "branch": "alternate",
+      "fields": {
+        "AutoMemory candidate": "A seat is already reserved for the visitor."
+      },
+      "sha256": "fe83112c4e6b80499d2b6b3c746aca0758be429933b320734f752a151c256349",
+      "requires": [],
+      "tokens": null,
+      "tokenizer": null
+    }
+  },
+  "claims": [
+    {
+      "id": "established",
+      "resource": "primary",
+      "field": "Greeting",
+      "quote": "No seat is reserved.",
+      "subject": "visitor seat",
+      "property": "reservation",
+      "epoch": "arrival",
+      "value": "none",
+      "status": "fact",
+      "role": "primary"
+    },
+    {
+      "id": "projection",
+      "resource": "candidate",
+      "field": "AutoMemory candidate",
+      "quote": "A seat is already reserved for the visitor.",
+      "subject": "visitor seat",
+      "property": "reservation",
+      "epoch": "arrival",
+      "value": "reserved",
+      "status": "fact",
+      "role": "projection"
+    },
+    {
+      "id": "alternate-fact",
+      "resource": "alternate",
+      "field": "AutoMemory candidate",
+      "quote": "A seat is already reserved for the visitor.",
+      "subject": "visitor seat",
+      "property": "reservation",
+      "epoch": "arrival",
+      "value": "reserved",
+      "status": "fact",
+      "role": "primary"
+    }
+  ],
+  "profiles": [
+    {
+      "id": "base",
+      "active": [
+        "primary"
+      ],
+      "active_claims": [
+        "established"
+      ],
+      "complete": false,
+      "tokenizer": null,
+      "limit": null,
+      "overhead": null
+    },
+    {
+      "id": "explicit-review-overlap",
+      "active": [
+        "primary",
+        "candidate"
+      ],
+      "active_claims": [
+        "established",
+        "projection"
+      ],
+      "complete": false,
+      "tokenizer": null,
+      "limit": null,
+      "overhead": null
+    },
+    {
+      "id": "independent-alternate",
+      "active": [
+        "alternate"
+      ],
+      "active_claims": [
+        "alternate-fact"
+      ],
+      "complete": false,
+      "tokenizer": null,
+      "limit": null,
+      "overhead": null
+    }
+  ]
+}

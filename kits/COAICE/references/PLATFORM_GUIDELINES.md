@@ -1,0 +1,7 @@
+# Policy and free evidence — CrushOn
+
+Consulted 2026-11-28. PARTIAL/UNVERIFIED; dates of last successful full policy checks not established. Cached/indexed evidence does not satisfy daily freshness gate.
+
+PARTIAL official https://aiwiki.crushon.ai/wiki/World_Card_Guides read cached revision 6030 (edited 2026-07-27), FAQ §7 says activation needs Ultra models; browsing/saving is free. Overview may mention some Pro eligibility, so verify actual model. https://aiwiki.crushon.ai/wiki/Ultra_Model_Limits indexed text excludes free subscription; direct fetch challenge. Treat runtime World Card as excluded from free release unless authoritative new evidence establishes eligibility. https://aiwiki.crushon.ai/wiki/Companion_with_AI marketing describes free 8K memory and 17 models; not a confirmed total prompt ceiling or current availability. https://aiwiki.crushon.ai/wiki/Rules_%26_Prohibited_Content indexed privacy, threats, moderation; full retrieval failed. https://aiwiki.crushon.ai/wiki/Quick_Start indexed minor prohibition and image rules; obtain full current rules before publication.
+
+Review current source, exact applicable scope and effective date; inspect text, images, publication, rights, age, privacy and provider policies separately. Apply stricter applicable rule; report gaps without inventing restrictions. Do not equate technical docs with policy. Follow GUIDELINE_FRESHNESS.md.

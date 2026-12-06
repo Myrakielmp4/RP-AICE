@@ -1,0 +1,317 @@
+{
+  "schema": "rp-aice.universe-maintenance/v1",
+  "before": {
+    "resources": {
+      "world": {
+        "kind": "world",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Harbor archive — location: old courthouse.",
+          "role_label": "Setting canon"
+        },
+        "sha256": "09a6d082067d868ac2cf732fdc4cdd5c42135a3cdea659357070248524fb8327",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "book": {
+        "kind": "lorebook",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Consult the canonical source before revising this dependency.",
+          "role_label": "knowledge fragment"
+        },
+        "sha256": "84aa8bd8a05b199c45bd006bb5cf6ee1c64e49babeb1dc50d5de77d14bb4b33c",
+        "requires": [
+          "world"
+        ],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "card": {
+        "kind": "character",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Use the reviewed dependent resource; keep the individual voice.",
+          "role_label": "character fragment"
+        },
+        "sha256": "0eebe0ee69989b721ef75c3e5e890a1faf0b97013353482e7561fe9970e019f6",
+        "requires": [
+          "book"
+        ],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "persona": {
+        "kind": "lorebook",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Harbor archive — location: old courthouse.",
+          "role_label": "independent knowledge projection"
+        },
+        "sha256": "f3093c26c8f9124d088c6c3c5a42ec1e5e9152f6ef1cfa3edf117fbf3bedf390",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "other": {
+        "kind": "character",
+        "world": "harbor",
+        "branch": "alternate",
+        "fields": {
+          "text": "Harbor archive — location: river vault.",
+          "role_label": "Independent alternate branch"
+        },
+        "sha256": "f41bbdcfc6d32ed1861d4171051061340ae1b04b81c6ca1df8b23345992a40d3",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      }
+    },
+    "claims": [
+      {
+        "id": "a",
+        "resource": "world",
+        "field": "text",
+        "quote": "Harbor archive — location: old courthouse.",
+        "subject": "Harbor archive",
+        "property": "location",
+        "epoch": "arrival",
+        "value": "old courthouse",
+        "status": "fact",
+        "role": "primary"
+      },
+      {
+        "id": "b",
+        "resource": "persona",
+        "field": "text",
+        "quote": "Harbor archive — location: old courthouse.",
+        "subject": "Harbor archive",
+        "property": "location",
+        "epoch": "arrival",
+        "value": "old courthouse",
+        "status": "fact",
+        "role": "projection"
+      },
+      {
+        "id": "c",
+        "resource": "other",
+        "field": "text",
+        "quote": "Harbor archive — location: river vault.",
+        "subject": "Harbor archive",
+        "property": "location",
+        "epoch": "arrival",
+        "value": "river vault",
+        "status": "fact",
+        "role": "primary"
+      }
+    ],
+    "profiles": [
+      {
+        "id": "main",
+        "active": [
+          "world",
+          "book",
+          "card"
+        ],
+        "active_claims": [
+          "a"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      },
+      {
+        "id": "independent",
+        "active": [
+          "persona"
+        ],
+        "active_claims": [
+          "b"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      },
+      {
+        "id": "alt",
+        "active": [
+          "other"
+        ],
+        "active_claims": [
+          "c"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      }
+    ]
+  },
+  "after": {
+    "resources": {
+      "world": {
+        "kind": "world",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Harbor archive — location: north tower.",
+          "role_label": "Setting canon"
+        },
+        "sha256": "7d9d8154b5f8ec1e3c76d6cb1187fcddc0bd8b5074e7ac9513661d76f988801e",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "book": {
+        "kind": "lorebook",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Consult the canonical source before revising this dependency.",
+          "role_label": "knowledge fragment"
+        },
+        "sha256": "84aa8bd8a05b199c45bd006bb5cf6ee1c64e49babeb1dc50d5de77d14bb4b33c",
+        "requires": [
+          "world"
+        ],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "card": {
+        "kind": "character",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Use the reviewed dependent resource; keep the individual voice.",
+          "role_label": "character fragment"
+        },
+        "sha256": "0eebe0ee69989b721ef75c3e5e890a1faf0b97013353482e7561fe9970e019f6",
+        "requires": [
+          "book"
+        ],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "persona": {
+        "kind": "lorebook",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Harbor archive — location: old courthouse.",
+          "role_label": "independent knowledge projection"
+        },
+        "sha256": "f3093c26c8f9124d088c6c3c5a42ec1e5e9152f6ef1cfa3edf117fbf3bedf390",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "other": {
+        "kind": "character",
+        "world": "harbor",
+        "branch": "alternate",
+        "fields": {
+          "text": "Harbor archive — location: river vault.",
+          "role_label": "Independent alternate branch"
+        },
+        "sha256": "f41bbdcfc6d32ed1861d4171051061340ae1b04b81c6ca1df8b23345992a40d3",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      }
+    },
+    "claims": [
+      {
+        "id": "a",
+        "resource": "world",
+        "field": "text",
+        "quote": "Harbor archive — location: north tower.",
+        "subject": "Harbor archive",
+        "property": "location",
+        "epoch": "arrival",
+        "value": "north tower",
+        "status": "fact",
+        "role": "primary"
+      },
+      {
+        "id": "b",
+        "resource": "persona",
+        "field": "text",
+        "quote": "Harbor archive — location: old courthouse.",
+        "subject": "Harbor archive",
+        "property": "location",
+        "epoch": "arrival",
+        "value": "old courthouse",
+        "status": "fact",
+        "role": "projection"
+      },
+      {
+        "id": "c",
+        "resource": "other",
+        "field": "text",
+        "quote": "Harbor archive — location: river vault.",
+        "subject": "Harbor archive",
+        "property": "location",
+        "epoch": "arrival",
+        "value": "river vault",
+        "status": "fact",
+        "role": "primary"
+      }
+    ],
+    "profiles": [
+      {
+        "id": "main",
+        "active": [
+          "world",
+          "book",
+          "card"
+        ],
+        "active_claims": [
+          "a"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      },
+      {
+        "id": "independent",
+        "active": [
+          "persona"
+        ],
+        "active_claims": [
+          "b"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      },
+      {
+        "id": "alt",
+        "active": [
+          "other"
+        ],
+        "active_claims": [
+          "c"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      }
+    ]
+  },
+  "before_sha256": "3f9f023e4494beb5ee1d26c91c355c024ce242b3b09b4af11d5a7a91b698c3e2",
+  "after_sha256": "5309decf2458daac1e31755e57aba3991f13436a1a88e397b6347525eb9a1632",
+  "inventory_complete": {
+    "before": false,
+    "after": false
+  }
+}

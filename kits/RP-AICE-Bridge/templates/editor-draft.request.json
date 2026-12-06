@@ -1,0 +1,23 @@
+{
+  "target": "dreamgen",
+  "source": {
+    "spec": "chara_card_v2",
+    "spec_version": "2.0",
+    "data": {
+      "name": "Mara",
+      "description": "Cartographer",
+      "personality": "",
+      "scenario": "A storm approaches.",
+      "first_mes": "The harbor bell rings.",
+      "mes_example": "",
+      "creator_notes": "",
+      "system_prompt": "",
+      "post_history_instructions": "",
+      "creator": "",
+      "character_version": "",
+      "alternate_greetings": [],
+      "tags": [],
+      "extensions": {}
+    }
+  }
+}

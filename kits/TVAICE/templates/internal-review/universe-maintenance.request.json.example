@@ -1,0 +1,317 @@
+{
+  "schema": "rp-aice.universe-maintenance/v1",
+  "before": {
+    "resources": {
+      "world": {
+        "kind": "world",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Harbor lighthouse — fuel: oil.",
+          "role_label": "Room setting canon"
+        },
+        "sha256": "2de4e6b3224fe95aceb04d4319bb61df069bacd7d5fbeb513c7bc5426cb25fd2",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "book": {
+        "kind": "lorebook",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Consult the canonical source before revising this dependency.",
+          "role_label": "World Info reference"
+        },
+        "sha256": "6b0baf707a76ada383d5c2b34515f15ac6d2f89dd781d5ffe694c0f9570e42d6",
+        "requires": [
+          "world"
+        ],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "card": {
+        "kind": "character",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Use the reviewed dependent resource; keep the individual voice.",
+          "role_label": "room character"
+        },
+        "sha256": "c84286ba1dd3ec6064d9e2a62a720bfd9cbafcd26ff3f41ac5f80526234b7cf7",
+        "requires": [
+          "book"
+        ],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "persona": {
+        "kind": "character",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Harbor lighthouse — fuel: oil.",
+          "role_label": "independent card projection"
+        },
+        "sha256": "945d0beaa0e4fdb954932f998f439bb7718c916a95fd2aef10e2d7e650f208b3",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "other": {
+        "kind": "character",
+        "world": "harbor",
+        "branch": "alternate",
+        "fields": {
+          "text": "Harbor lighthouse — fuel: wood.",
+          "role_label": "Independent alternate branch"
+        },
+        "sha256": "57f1bb0847605c5c6f1176a8e5b6f01da25700b9d4ba58f274b16dcb0376a54e",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      }
+    },
+    "claims": [
+      {
+        "id": "a",
+        "resource": "world",
+        "field": "text",
+        "quote": "Harbor lighthouse — fuel: oil.",
+        "subject": "Harbor lighthouse",
+        "property": "fuel",
+        "epoch": "arrival",
+        "value": "oil",
+        "status": "fact",
+        "role": "primary"
+      },
+      {
+        "id": "b",
+        "resource": "persona",
+        "field": "text",
+        "quote": "Harbor lighthouse — fuel: oil.",
+        "subject": "Harbor lighthouse",
+        "property": "fuel",
+        "epoch": "arrival",
+        "value": "oil",
+        "status": "fact",
+        "role": "projection"
+      },
+      {
+        "id": "c",
+        "resource": "other",
+        "field": "text",
+        "quote": "Harbor lighthouse — fuel: wood.",
+        "subject": "Harbor lighthouse",
+        "property": "fuel",
+        "epoch": "arrival",
+        "value": "wood",
+        "status": "fact",
+        "role": "primary"
+      }
+    ],
+    "profiles": [
+      {
+        "id": "main",
+        "active": [
+          "world",
+          "book",
+          "card"
+        ],
+        "active_claims": [
+          "a"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      },
+      {
+        "id": "independent",
+        "active": [
+          "persona"
+        ],
+        "active_claims": [
+          "b"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      },
+      {
+        "id": "alt",
+        "active": [
+          "other"
+        ],
+        "active_claims": [
+          "c"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      }
+    ]
+  },
+  "after": {
+    "resources": {
+      "world": {
+        "kind": "world",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Harbor lighthouse — fuel: gas.",
+          "role_label": "Room setting canon"
+        },
+        "sha256": "210a1abc90eed00bfc2ef5db03515c7c7b0384bc555212c950cc5889bc8eaadb",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "book": {
+        "kind": "lorebook",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Consult the canonical source before revising this dependency.",
+          "role_label": "World Info reference"
+        },
+        "sha256": "6b0baf707a76ada383d5c2b34515f15ac6d2f89dd781d5ffe694c0f9570e42d6",
+        "requires": [
+          "world"
+        ],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "card": {
+        "kind": "character",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Use the reviewed dependent resource; keep the individual voice.",
+          "role_label": "room character"
+        },
+        "sha256": "c84286ba1dd3ec6064d9e2a62a720bfd9cbafcd26ff3f41ac5f80526234b7cf7",
+        "requires": [
+          "book"
+        ],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "persona": {
+        "kind": "character",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Harbor lighthouse — fuel: oil.",
+          "role_label": "independent card projection"
+        },
+        "sha256": "945d0beaa0e4fdb954932f998f439bb7718c916a95fd2aef10e2d7e650f208b3",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "other": {
+        "kind": "character",
+        "world": "harbor",
+        "branch": "alternate",
+        "fields": {
+          "text": "Harbor lighthouse — fuel: wood.",
+          "role_label": "Independent alternate branch"
+        },
+        "sha256": "57f1bb0847605c5c6f1176a8e5b6f01da25700b9d4ba58f274b16dcb0376a54e",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      }
+    },
+    "claims": [
+      {
+        "id": "a",
+        "resource": "world",
+        "field": "text",
+        "quote": "Harbor lighthouse — fuel: gas.",
+        "subject": "Harbor lighthouse",
+        "property": "fuel",
+        "epoch": "arrival",
+        "value": "gas",
+        "status": "fact",
+        "role": "primary"
+      },
+      {
+        "id": "b",
+        "resource": "persona",
+        "field": "text",
+        "quote": "Harbor lighthouse — fuel: oil.",
+        "subject": "Harbor lighthouse",
+        "property": "fuel",
+        "epoch": "arrival",
+        "value": "oil",
+        "status": "fact",
+        "role": "projection"
+      },
+      {
+        "id": "c",
+        "resource": "other",
+        "field": "text",
+        "quote": "Harbor lighthouse — fuel: wood.",
+        "subject": "Harbor lighthouse",
+        "property": "fuel",
+        "epoch": "arrival",
+        "value": "wood",
+        "status": "fact",
+        "role": "primary"
+      }
+    ],
+    "profiles": [
+      {
+        "id": "main",
+        "active": [
+          "world",
+          "book",
+          "card"
+        ],
+        "active_claims": [
+          "a"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      },
+      {
+        "id": "independent",
+        "active": [
+          "persona"
+        ],
+        "active_claims": [
+          "b"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      },
+      {
+        "id": "alt",
+        "active": [
+          "other"
+        ],
+        "active_claims": [
+          "c"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      }
+    ]
+  },
+  "before_sha256": "766ee5e368b43ee61856ced1fd8fa4717aa62f9b41f83ac6d7f245af149ac709",
+  "after_sha256": "01e88800caa33bcb9bdac2606462049e318b2b3429647932d60c9bd3df6d358c",
+  "inventory_complete": {
+    "before": false,
+    "after": false
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "schema": "rp-aice.mechanics-lifecycle/v1",
+  "scope": {
+    "world": "Greywater Coast (synthetic)",
+    "branch": "selected review branch",
+    "consumer": "AIRAICE Compiled persona / selected greeting"
+  },
+  "artifacts": [
+    {
+      "id": "persona-rule",
+      "text": "Only an accepted ticket handover in the selected greeting continuity establishes possession; examples and alternate greetings do not.\nSynthetic editorial design; no native execution or import implied.",
+      "sha256": "f605ff30e82ff158d6f1ca51cf8fc33e9d37b49dbb5352e602e82ba6a46de8b2"
+    }
+  ],
+  "states": [
+    {
+      "id": "review.scene.ticket",
+      "owner": "persona-rule",
+      "kind": "bool",
+      "initial": false
+    }
+  ],
+  "cases": [
+    {
+      "id": "normal-and-recovery",
+      "kind": "normal",
+      "steps": [
+        {
+          "id": "confirm",
+          "operation": "commit",
+          "actor": "persona-rule",
+          "input": "Only an accepted ticket handover in the selected greeting continuity establishes possession; examples and alternate greetings do not.",
+          "expected": {
+            "review.scene.ticket": true
+          },
+          "event": "confirmed-1"
+        },
+        {
+          "id": "repeat",
+          "operation": "replay",
+          "actor": "persona-rule",
+          "input": "Same accepted event presented again",
+          "expected": {
+            "review.scene.ticket": true
+          },
+          "event": "confirmed-1"
+        },
+        {
+          "id": "decline",
+          "operation": "blocked",
+          "actor": "persona-rule",
+          "input": "A different proposed event is not authorized",
+          "expected": {
+            "review.scene.ticket": true
+          },
+          "event": "refused-2"
+        },
+        {
+          "id": "checkpoint",
+          "operation": "save",
+          "actor": "persona-rule",
+          "input": "Record manual reference snapshot",
+          "expected": {
+            "review.scene.ticket": true
+          },
+          "checkpoint": "review-snapshot"
+        },
+        {
+          "id": "initial",
+          "operation": "reset",
+          "actor": "persona-rule",
+          "input": "Reset independent test to initial values",
+          "expected": {
+            "review.scene.ticket": false
+          }
+        },
+        {
+          "id": "recover",
+          "operation": "restore",
+          "actor": "persona-rule",
+          "input": "Restore reference snapshot in the synthetic review",
+          "expected": {
+            "review.scene.ticket": true
+          },
+          "checkpoint": "review-snapshot"
+        }
+      ]
+    },
+    {
+      "id": "branch-guard",
+      "kind": "branch",
+      "steps": [
+        {
+          "id": "freeze",
+          "operation": "branch_freeze",
+          "actor": "persona-rule",
+          "input": "Branch changed; freeze until reconciliation",
+          "expected": {
+            "review.scene.ticket": false
+          }
+        },
+        {
+          "id": "display",
+          "operation": "render",
+          "actor": "persona-rule",
+          "input": "Read state without mutation",
+          "expected": {
+            "review.scene.ticket": false
+          }
+        },
+        {
+          "id": "invalid",
+          "operation": "failure",
+          "actor": "persona-rule",
+          "input": "Malformed input rejected",
+          "expected": {
+            "review.scene.ticket": false
+          }
+        }
+      ]
+    }
+  ]
+}

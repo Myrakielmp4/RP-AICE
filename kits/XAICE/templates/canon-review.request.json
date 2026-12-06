@@ -1,0 +1,29 @@
+{
+  "sources": {
+    "source-r1": "The engineer works in the observatory."
+  },
+  "facts": [
+    {
+      "id": "fact-001",
+      "source": "source-r1",
+      "quote": "The engineer works in the observatory.",
+      "continuity": "definition.role",
+      "audience": "shared",
+      "placements": [
+        "definition.role"
+      ]
+    }
+  ],
+  "destinations": {
+    "definition.role": "The engineer is based at the observatory."
+  },
+  "observations": [
+    {
+      "fact": "fact-001",
+      "placement": "definition.role",
+      "status": "paraphrased",
+      "quote": "The engineer is based at the observatory.",
+      "reason": "The explicitly scoped fact is retained in this synthetic worksheet."
+    }
+  ]
+}

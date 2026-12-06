@@ -1,0 +1,4 @@
+# Canon and memory
+Inventory source facts, contradictions, character knowledge, narrative time and current events. Separate permanent lore from changing state; no claim that a chapter remembers a chat. Review current chat memory and persona when supplied; do not infer hidden memory or overwrite player identity. Where a Playbook is used, review initial state, updates and branch/regeneration tests; a prompt-based recap is not persistence. Maintain chronology, NPC autonomy, unresolved events and explicit user choices. Use references/CANON_CONTRACT_FORMAT.md and ROLEPLAY_TRACE_AUDIT_PROTOCOL.md. No invented native observations.
+
+For optional behavior-oriented memory extraction, read behavioral-memory.md. Maintain an independent factual record; do not conflate semantic memories with persistent Playbook variables or actual archive.

@@ -1,0 +1,525 @@
+{
+  "playbooks": [
+    {
+      "id": "stats",
+      "purpose": "One subject’s permanent fictional training attributes. No automatic combat modifiers or skill checks; confirm earned training before updates.",
+      "state_ownership": {
+        "strength": "stats.strength",
+        "agility": "stats.agility",
+        "intellect": "stats.intellect",
+        "seq": "stats.seq"
+      },
+      "requires_playbooks": [],
+      "plan": {
+        "schema": "spaice.editor-plan/v1",
+        "variables": [
+          {
+            "id": "strength",
+            "name": "Strength",
+            "type": "number",
+            "default": 10,
+            "min": 0,
+            "max": 100,
+            "integer": true
+          },
+          {
+            "id": "agility",
+            "name": "Agility",
+            "type": "number",
+            "default": 10,
+            "min": 0,
+            "max": 100,
+            "integer": true
+          },
+          {
+            "id": "intellect",
+            "name": "Intellect",
+            "type": "number",
+            "default": 10,
+            "min": 0,
+            "max": 100,
+            "integer": true
+          },
+          {
+            "id": "seq",
+            "name": "Seq",
+            "type": "number",
+            "default": 0,
+            "min": 0,
+            "max": 1000000,
+            "integer": true
+          }
+        ],
+        "rules": {
+          "before": [
+            {
+              "id": "stats_step",
+              "kind": "script",
+              "condition": {
+                "op": "always"
+              },
+              "writes": [
+                "strength",
+                "agility",
+                "intellect",
+                "seq"
+              ],
+              "code": "-- Confirmed standalone domain commands; no external state.\nif type(state) ~= \"table\" or type(user_message) ~= \"string\" then return {} end\nlocal function bounded(v, cap) return type(v)==\"number\" and v>=0 and v<=cap and v%1==0 end\nif not bounded(state.seq, 1000000) then return {} end\nif not bounded(state.strength, 100) then return {} end\nif not bounded(state.agility, 100) then return {} end\nif not bounded(state.intellect, 100) then return {} end\nlocal seq, op, raw = string.match(user_message, \"^%[sp:stats=([1-9][0-9]*):([a-z_]+):([1-9][0-9]*)%]$\")\nif not seq or #seq>7 or #raw>5 then return {} end\nseq, raw = tonumber(seq), tonumber(raw)\nif seq ~= state.seq+1 or seq>1000000 then return {} end\nif op==\"train_strength\" and raw<=10 then\n  local v=state.strength+raw\n  if bounded(v,100) and v~=state.strength then return {strength=v,seq=seq} end\n  return {}\nend\nif op==\"train_agility\" and raw<=10 then\n  local v=state.agility+raw\n  if bounded(v,100) and v~=state.agility then return {agility=v,seq=seq} end\n  return {}\nend\nif op==\"train_intellect\" and raw<=10 then\n  local v=state.intellect+raw\n  if bounded(v,100) and v~=state.intellect then return {intellect=v,seq=seq} end\n  return {}\nend\nreturn {}\n"
+            }
+          ],
+          "after": []
+        },
+        "lorebooks": [
+          {
+            "key": "stats",
+            "default_enabled": true,
+            "chapters": [
+              {
+                "key": "core",
+                "title": "Specialist — Stats — scope",
+                "default_enabled": true
+              },
+              {
+                "key": "high_strength",
+                "title": "Specialist — Stats — High strength",
+                "default_enabled": false,
+                "condition": {
+                  "op": "gte",
+                  "variable": "strength",
+                  "value": 80
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "relations",
+      "purpose": "One explicitly identified relationship. Scores are fictional tracking aids, never proof of attraction, consent, loyalty, or the player’s feelings. No automatic romance or action.",
+      "state_ownership": {
+        "trust": "relations.trust",
+        "affinity": "relations.affinity",
+        "seq": "relations.seq"
+      },
+      "requires_playbooks": [],
+      "plan": {
+        "schema": "spaice.editor-plan/v1",
+        "variables": [
+          {
+            "id": "trust",
+            "name": "Trust",
+            "type": "number",
+            "default": 0,
+            "min": 0,
+            "max": 100,
+            "integer": true
+          },
+          {
+            "id": "affinity",
+            "name": "Affinity",
+            "type": "number",
+            "default": 0,
+            "min": 0,
+            "max": 100,
+            "integer": true
+          },
+          {
+            "id": "seq",
+            "name": "Seq",
+            "type": "number",
+            "default": 0,
+            "min": 0,
+            "max": 1000000,
+            "integer": true
+          }
+        ],
+        "rules": {
+          "before": [
+            {
+              "id": "relations_step",
+              "kind": "script",
+              "condition": {
+                "op": "always"
+              },
+              "writes": [
+                "trust",
+                "affinity",
+                "seq"
+              ],
+              "code": "-- Confirmed standalone domain commands; no external state.\nif type(state) ~= \"table\" or type(user_message) ~= \"string\" then return {} end\nlocal function bounded(v, cap) return type(v)==\"number\" and v>=0 and v<=cap and v%1==0 end\nif not bounded(state.seq, 1000000) then return {} end\nif not bounded(state.trust, 100) then return {} end\nif not bounded(state.affinity, 100) then return {} end\nlocal seq, op, raw = string.match(user_message, \"^%[sp:relations=([1-9][0-9]*):([a-z_]+):([1-9][0-9]*)%]$\")\nif not seq or #seq>7 or #raw>5 then return {} end\nseq, raw = tonumber(seq), tonumber(raw)\nif seq ~= state.seq+1 or seq>1000000 then return {} end\nif op==\"trust_gain\" and raw<=10 then\n  local v=state.trust+raw\n  if bounded(v,100) and v~=state.trust then return {trust=v,seq=seq} end\n  return {}\nend\nif op==\"trust_loss\" and raw<=10 then\n  local v=state.trust-raw\n  if bounded(v,100) and v~=state.trust then return {trust=v,seq=seq} end\n  return {}\nend\nif op==\"affinity_gain\" and raw<=10 then\n  local v=state.affinity+raw\n  if bounded(v,100) and v~=state.affinity then return {affinity=v,seq=seq} end\n  return {}\nend\nif op==\"affinity_loss\" and raw<=10 then\n  local v=state.affinity-raw\n  if bounded(v,100) and v~=state.affinity then return {affinity=v,seq=seq} end\n  return {}\nend\nreturn {}\n"
+            }
+          ],
+          "after": []
+        },
+        "lorebooks": [
+          {
+            "key": "relations",
+            "default_enabled": true,
+            "chapters": [
+              {
+                "key": "core",
+                "title": "Specialist — Relations — scope",
+                "default_enabled": true
+              },
+              {
+                "key": "established_trust",
+                "title": "Specialist — Relations — Established trust",
+                "default_enabled": false,
+                "condition": {
+                  "op": "gte",
+                  "variable": "trust",
+                  "value": 70
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "combat",
+      "purpose": "One combatant, fixed illustrative HP and stamina maxima. Apply only already-resolved damage, healing or expenditure; no attack roll, initiative, technique validation, automatic death or player action.",
+      "state_ownership": {
+        "hp": "combat.hp",
+        "stamina": "combat.stamina",
+        "seq": "combat.seq"
+      },
+      "requires_playbooks": [],
+      "plan": {
+        "schema": "spaice.editor-plan/v1",
+        "variables": [
+          {
+            "id": "hp",
+            "name": "Hp",
+            "type": "number",
+            "default": 100,
+            "min": 0,
+            "max": 100,
+            "integer": true
+          },
+          {
+            "id": "stamina",
+            "name": "Stamina",
+            "type": "number",
+            "default": 100,
+            "min": 0,
+            "max": 100,
+            "integer": true
+          },
+          {
+            "id": "seq",
+            "name": "Seq",
+            "type": "number",
+            "default": 0,
+            "min": 0,
+            "max": 1000000,
+            "integer": true
+          }
+        ],
+        "rules": {
+          "before": [
+            {
+              "id": "combat_step",
+              "kind": "script",
+              "condition": {
+                "op": "always"
+              },
+              "writes": [
+                "hp",
+                "stamina",
+                "seq"
+              ],
+              "code": "-- Confirmed standalone domain commands; no external state.\nif type(state) ~= \"table\" or type(user_message) ~= \"string\" then return {} end\nlocal function bounded(v, cap) return type(v)==\"number\" and v>=0 and v<=cap and v%1==0 end\nif not bounded(state.seq, 1000000) then return {} end\nif not bounded(state.hp, 100) then return {} end\nif not bounded(state.stamina, 100) then return {} end\nlocal seq, op, raw = string.match(user_message, \"^%[sp:combat=([1-9][0-9]*):([a-z_]+):([1-9][0-9]*)%]$\")\nif not seq or #seq>7 or #raw>5 then return {} end\nseq, raw = tonumber(seq), tonumber(raw)\nif seq ~= state.seq+1 or seq>1000000 then return {} end\nif op==\"damage\" and raw<=10000 then\n  local v=math.max(0,math.min(100,state.hp-raw))\n  if bounded(v,100) and v~=state.hp then return {hp=v,seq=seq} end\n  return {}\nend\nif op==\"heal\" and raw<=10000 then\n  local v=math.max(0,math.min(100,state.hp+raw))\n  if bounded(v,100) and v~=state.hp then return {hp=v,seq=seq} end\n  return {}\nend\nif op==\"spend\" and raw<=100 then\n  local v=state.stamina-raw\n  if bounded(v,100) and v~=state.stamina then return {stamina=v,seq=seq} end\n  return {}\nend\nif op==\"recover\" and raw<=100 then\n  local v=math.max(0,math.min(100,state.stamina+raw))\n  if bounded(v,100) and v~=state.stamina then return {stamina=v,seq=seq} end\n  return {}\nend\nreturn {}\n"
+            }
+          ],
+          "after": []
+        },
+        "lorebooks": [
+          {
+            "key": "combat",
+            "default_enabled": true,
+            "chapters": [
+              {
+                "key": "core",
+                "title": "Specialist — Combat — scope",
+                "default_enabled": true
+              },
+              {
+                "key": "zero_hp",
+                "title": "Specialist — Combat — Zero HP",
+                "default_enabled": false,
+                "condition": {
+                  "op": "eq",
+                  "variable": "hp",
+                  "value": 0
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "techniques",
+      "purpose": "Six technique slots for one subject. Define the actual names, prerequisites and effects in the associated lore before use. A learned flag alone does not establish successful execution or satisfy combat costs.",
+      "state_ownership": {
+        "slot1": "techniques.slot1",
+        "slot2": "techniques.slot2",
+        "slot3": "techniques.slot3",
+        "slot4": "techniques.slot4",
+        "slot5": "techniques.slot5",
+        "slot6": "techniques.slot6",
+        "seq": "techniques.seq"
+      },
+      "requires_playbooks": [],
+      "plan": {
+        "schema": "spaice.editor-plan/v1",
+        "variables": [
+          {
+            "id": "slot1",
+            "name": "Slot1",
+            "type": "boolean",
+            "default": false
+          },
+          {
+            "id": "slot2",
+            "name": "Slot2",
+            "type": "boolean",
+            "default": false
+          },
+          {
+            "id": "slot3",
+            "name": "Slot3",
+            "type": "boolean",
+            "default": false
+          },
+          {
+            "id": "slot4",
+            "name": "Slot4",
+            "type": "boolean",
+            "default": false
+          },
+          {
+            "id": "slot5",
+            "name": "Slot5",
+            "type": "boolean",
+            "default": false
+          },
+          {
+            "id": "slot6",
+            "name": "Slot6",
+            "type": "boolean",
+            "default": false
+          },
+          {
+            "id": "seq",
+            "name": "Seq",
+            "type": "number",
+            "default": 0,
+            "min": 0,
+            "max": 1000000,
+            "integer": true
+          }
+        ],
+        "rules": {
+          "before": [
+            {
+              "id": "techniques_step",
+              "kind": "script",
+              "condition": {
+                "op": "always"
+              },
+              "writes": [
+                "slot1",
+                "slot2",
+                "slot3",
+                "slot4",
+                "slot5",
+                "slot6",
+                "seq"
+              ],
+              "code": "-- Confirmed standalone domain commands; no external state.\nif type(state) ~= \"table\" or type(user_message) ~= \"string\" then return {} end\nlocal function bounded(v, cap) return type(v)==\"number\" and v>=0 and v<=cap and v%1==0 end\nif not bounded(state.seq, 1000000) then return {} end\nif type(state.slot1) ~= \"boolean\" then return {} end\nif type(state.slot2) ~= \"boolean\" then return {} end\nif type(state.slot3) ~= \"boolean\" then return {} end\nif type(state.slot4) ~= \"boolean\" then return {} end\nif type(state.slot5) ~= \"boolean\" then return {} end\nif type(state.slot6) ~= \"boolean\" then return {} end\nlocal seq, op, raw = string.match(user_message, \"^%[sp:techniques=([1-9][0-9]*):([a-z_]+):([1-9][0-9]*)%]$\")\nif not seq or #seq>7 or #raw>5 then return {} end\nseq, raw = tonumber(seq), tonumber(raw)\nif seq ~= state.seq+1 or seq>1000000 then return {} end\nif op==\"learn\" and raw<=6 then\n  if raw==1 and state.slot1~=true then return {slot1=true, seq=seq} end\n  if raw==2 and state.slot2~=true then return {slot2=true, seq=seq} end\n  if raw==3 and state.slot3~=true then return {slot3=true, seq=seq} end\n  if raw==4 and state.slot4~=true then return {slot4=true, seq=seq} end\n  if raw==5 and state.slot5~=true then return {slot5=true, seq=seq} end\n  if raw==6 and state.slot6~=true then return {slot6=true, seq=seq} end\n  return {}\nend\nif op==\"forget\" and raw<=6 then\n  if raw==1 and state.slot1~=false then return {slot1=false, seq=seq} end\n  if raw==2 and state.slot2~=false then return {slot2=false, seq=seq} end\n  if raw==3 and state.slot3~=false then return {slot3=false, seq=seq} end\n  if raw==4 and state.slot4~=false then return {slot4=false, seq=seq} end\n  if raw==5 and state.slot5~=false then return {slot5=false, seq=seq} end\n  if raw==6 and state.slot6~=false then return {slot6=false, seq=seq} end\n  return {}\nend\nreturn {}\n"
+            }
+          ],
+          "after": []
+        },
+        "lorebooks": [
+          {
+            "key": "techniques",
+            "default_enabled": true,
+            "chapters": [
+              {
+                "key": "core",
+                "title": "Specialist — Techniques — scope",
+                "default_enabled": true
+              },
+              {
+                "key": "known_1",
+                "title": "Specialist — Techniques — Known technique 1",
+                "default_enabled": false,
+                "condition": {
+                  "op": "eq",
+                  "variable": "slot1",
+                  "value": true
+                }
+              },
+              {
+                "key": "known_2",
+                "title": "Specialist — Techniques — Known technique 2",
+                "default_enabled": false,
+                "condition": {
+                  "op": "eq",
+                  "variable": "slot2",
+                  "value": true
+                }
+              },
+              {
+                "key": "known_3",
+                "title": "Specialist — Techniques — Known technique 3",
+                "default_enabled": false,
+                "condition": {
+                  "op": "eq",
+                  "variable": "slot3",
+                  "value": true
+                }
+              },
+              {
+                "key": "known_4",
+                "title": "Specialist — Techniques — Known technique 4",
+                "default_enabled": false,
+                "condition": {
+                  "op": "eq",
+                  "variable": "slot4",
+                  "value": true
+                }
+              },
+              {
+                "key": "known_5",
+                "title": "Specialist — Techniques — Known technique 5",
+                "default_enabled": false,
+                "condition": {
+                  "op": "eq",
+                  "variable": "slot5",
+                  "value": true
+                }
+              },
+              {
+                "key": "known_6",
+                "title": "Specialist — Techniques — Known technique 6",
+                "default_enabled": false,
+                "condition": {
+                  "op": "eq",
+                  "variable": "slot6",
+                  "value": true
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "evolution",
+      "purpose": "One tracked creature and a configured linear path of up to four stages (0–3). Confirm canon, conditions, choice and outcome before advancing. No branching, reversal, or automatic evolution; adapt these separately.",
+      "state_ownership": {
+        "stage": "evolution.stage",
+        "seq": "evolution.seq"
+      },
+      "requires_playbooks": [],
+      "plan": {
+        "schema": "spaice.editor-plan/v1",
+        "variables": [
+          {
+            "id": "stage",
+            "name": "Stage",
+            "type": "number",
+            "default": 0,
+            "min": 0,
+            "max": 3,
+            "integer": true
+          },
+          {
+            "id": "seq",
+            "name": "Seq",
+            "type": "number",
+            "default": 0,
+            "min": 0,
+            "max": 1000000,
+            "integer": true
+          }
+        ],
+        "rules": {
+          "before": [
+            {
+              "id": "evolution_step",
+              "kind": "script",
+              "condition": {
+                "op": "always"
+              },
+              "writes": [
+                "stage",
+                "seq"
+              ],
+              "code": "-- Confirmed standalone domain commands; no external state.\nif type(state) ~= \"table\" or type(user_message) ~= \"string\" then return {} end\nlocal function bounded(v, cap) return type(v)==\"number\" and v>=0 and v<=cap and v%1==0 end\nif not bounded(state.seq, 1000000) then return {} end\nif not bounded(state.stage, 3) then return {} end\nlocal seq, op, raw = string.match(user_message, \"^%[sp:evolution=([1-9][0-9]*):([a-z_]+):([1-9][0-9]*)%]$\")\nif not seq or #seq>7 or #raw>5 then return {} end\nseq, raw = tonumber(seq), tonumber(raw)\nif seq ~= state.seq+1 or seq>1000000 then return {} end\nif op==\"advance\" and raw<=1 then\n  local v=state.stage+raw\n  if bounded(v,3) and v~=state.stage then return {stage=v,seq=seq} end\n  return {}\nend\nreturn {}\n"
+            }
+          ],
+          "after": []
+        },
+        "lorebooks": [
+          {
+            "key": "evolution",
+            "default_enabled": true,
+            "chapters": [
+              {
+                "key": "core",
+                "title": "Specialist — Evolution — scope",
+                "default_enabled": true
+              },
+              {
+                "key": "stage_0",
+                "title": "Specialist — Evolution — Confirmed stage 0",
+                "default_enabled": false,
+                "condition": {
+                  "op": "eq",
+                  "variable": "stage",
+                  "value": 0
+                }
+              },
+              {
+                "key": "stage_1",
+                "title": "Specialist — Evolution — Confirmed stage 1",
+                "default_enabled": false,
+                "condition": {
+                  "op": "eq",
+                  "variable": "stage",
+                  "value": 1
+                }
+              },
+              {
+                "key": "stage_2",
+                "title": "Specialist — Evolution — Confirmed stage 2",
+                "default_enabled": false,
+                "condition": {
+                  "op": "eq",
+                  "variable": "stage",
+                  "value": 2
+                }
+              },
+              {
+                "key": "stage_3",
+                "title": "Specialist — Evolution — Confirmed stage 3",
+                "default_enabled": false,
+                "condition": {
+                  "op": "eq",
+                  "variable": "stage",
+                  "value": 3
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

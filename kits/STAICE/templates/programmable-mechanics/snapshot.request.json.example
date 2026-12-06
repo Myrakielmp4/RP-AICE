@@ -1,0 +1,68 @@
+{
+  "recipes": [
+    {
+      "id": "clock",
+      "inputs": {
+        "minute": 1430,
+        "elapsed": 25
+      }
+    },
+    {
+      "id": "elapsed",
+      "inputs": {
+        "total": 1440,
+        "elapsed": 30
+      }
+    },
+    {
+      "id": "travel",
+      "inputs": {
+        "distance": 1500,
+        "speed": 100
+      }
+    },
+    {
+      "id": "scale",
+      "inputs": {
+        "size": 175,
+        "factor": 3
+      }
+    },
+    {
+      "id": "needs",
+      "inputs": {
+        "available": 5,
+        "used": 10
+      }
+    },
+    {
+      "id": "trade",
+      "inputs": {
+        "balance": 100,
+        "price": 15,
+        "quantity": 3
+      }
+    },
+    {
+      "id": "inventory",
+      "inputs": {
+        "count": 12,
+        "removed": 5
+      }
+    },
+    {
+      "id": "progress",
+      "inputs": {
+        "xp": 100,
+        "gain": 25
+      }
+    },
+    {
+      "id": "relation",
+      "inputs": {
+        "score": 5,
+        "delta": -20
+      }
+    }
+  ]
+}

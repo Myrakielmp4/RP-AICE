@@ -1,0 +1,464 @@
+{
+  "bot": {
+    "checklist": "TMAICE.evidence-review.1",
+    "kind": "bot",
+    "checks": [
+      {
+        "id": "compliance.format",
+        "dimension": "compliance",
+        "question": "Review the target representation and observed field contract; distinguish local and native evidence.",
+        "optional": false
+      },
+      {
+        "id": "compliance.limits",
+        "dimension": "compliance",
+        "question": "Review applicable limits and unknowns using dated evidence; avoid foreign limits.",
+        "optional": false
+      },
+      {
+        "id": "intent.canon",
+        "dimension": "intent",
+        "question": "Check established canon, author intent and intended audience against the artifact.",
+        "optional": false
+      },
+      {
+        "id": "intent.features",
+        "dimension": "intent",
+        "question": "Check the agreed feature inventory and distinguish omissions from optional choices.",
+        "optional": false
+      },
+      {
+        "id": "context.relevance",
+        "dimension": "context",
+        "question": "Review information placement, relevance and avoidable duplication.",
+        "optional": false
+      },
+      {
+        "id": "context.budget",
+        "dimension": "context",
+        "question": "Review actual or estimated context cost, distinguishing unknown quantities.",
+        "optional": false
+      },
+      {
+        "id": "maintenance.integrity",
+        "dimension": "maintenance",
+        "question": "Check stable identities, retained data and maintenance burden.",
+        "optional": false
+      },
+      {
+        "id": "maintenance.links",
+        "dimension": "maintenance",
+        "question": "Review external dependencies, optional services and references if used.",
+        "optional": true
+      },
+      {
+        "id": "presentation.clarity",
+        "dimension": "presentation",
+        "question": "Review clarity, readability and intended tone, without penalizing stylistic preferences.",
+        "optional": false
+      },
+      {
+        "id": "function.agency",
+        "dimension": "function",
+        "question": "Inspect all player-facing openings and examples for unauthorized player decisions, speech, feelings or actions.",
+        "optional": false
+      },
+      {
+        "id": "function.audience",
+        "dimension": "function",
+        "question": "Review character-specific knowledge, narrator knowledge and restricted facts; distinguish perspective settings from verified access.",
+        "optional": false
+      },
+      {
+        "id": "function.episodes",
+        "dimension": "function",
+        "question": "Review separate episode starting states; check chronology, cast presence and cross-episode leakage.",
+        "optional": false
+      },
+      {
+        "id": "function.behavior",
+        "dimension": "function",
+        "question": "Review distinct cast voices, motivations, initiative and plausible reactions to changed circumstances. Review natural narrative progression and consequences according to the agreed pace, even without configured mechanics.",
+        "optional": false
+      },
+      {
+        "id": "intent.import",
+        "dimension": "intent",
+        "question": "Review imported source facts, disabled book entries and AI-generated enrichment against original canon.",
+        "optional": true
+      },
+      {
+        "id": "presentation.voice",
+        "dimension": "presentation",
+        "question": "Review dialogue and narrative craft across actors and episode variants.",
+        "optional": false
+      }
+    ]
+  },
+  "script": {
+    "checklist": "TMAICE.evidence-review.1",
+    "kind": "script",
+    "checks": [
+      {
+        "id": "compliance.format",
+        "dimension": "compliance",
+        "question": "Review the target representation and observed field contract; distinguish local and native evidence.",
+        "optional": false
+      },
+      {
+        "id": "compliance.limits",
+        "dimension": "compliance",
+        "question": "Review applicable limits and unknowns using dated evidence; avoid foreign limits.",
+        "optional": false
+      },
+      {
+        "id": "intent.canon",
+        "dimension": "intent",
+        "question": "Check established canon, author intent and intended audience against the artifact.",
+        "optional": false
+      },
+      {
+        "id": "intent.features",
+        "dimension": "intent",
+        "question": "Check the agreed feature inventory and distinguish omissions from optional choices.",
+        "optional": false
+      },
+      {
+        "id": "context.relevance",
+        "dimension": "context",
+        "question": "Review information placement, relevance and avoidable duplication.",
+        "optional": false
+      },
+      {
+        "id": "context.budget",
+        "dimension": "context",
+        "question": "Review actual or estimated context cost, distinguishing unknown quantities.",
+        "optional": false
+      },
+      {
+        "id": "maintenance.integrity",
+        "dimension": "maintenance",
+        "question": "Check stable identities, retained data and maintenance burden.",
+        "optional": false
+      },
+      {
+        "id": "maintenance.links",
+        "dimension": "maintenance",
+        "question": "Review external dependencies, optional services and references if used.",
+        "optional": true
+      },
+      {
+        "id": "presentation.clarity",
+        "dimension": "presentation",
+        "question": "Review clarity, readability and intended tone, without penalizing stylistic preferences.",
+        "optional": false
+      },
+      {
+        "id": "compliance.native_support",
+        "dimension": "compliance",
+        "question": "Verify the requested mechanic and representation; do not infer general scripting support.",
+        "optional": false
+      },
+      {
+        "id": "function.contract",
+        "dimension": "function",
+        "question": "Review the actual supported condition or state mechanic; verify boundaries and failure cases.",
+        "optional": false
+      },
+      {
+        "id": "function.pins",
+        "dimension": "function",
+        "question": "Review manual, grouped Game State and AI-evaluated pins; unknown AI observations remain unknown. Check transitions and missing values.",
+        "optional": true
+      },
+      {
+        "id": "function.tracked_states",
+        "dimension": "function",
+        "question": "Review state owner, update question, attachment method, stale state and regeneration behavior.",
+        "optional": true
+      },
+      {
+        "id": "context.aggregate",
+        "dimension": "context",
+        "question": "Review combined active pins, tracked states, retrieval and history. Separate measured, estimated and unbudgeted costs.",
+        "optional": false
+      }
+    ]
+  },
+  "lorebook": {
+    "checklist": "TMAICE.evidence-review.1",
+    "kind": "lorebook",
+    "checks": [
+      {
+        "id": "compliance.format",
+        "dimension": "compliance",
+        "question": "Review the target representation and observed field contract; distinguish local and native evidence.",
+        "optional": false
+      },
+      {
+        "id": "compliance.limits",
+        "dimension": "compliance",
+        "question": "Review applicable limits and unknowns using dated evidence; avoid foreign limits.",
+        "optional": false
+      },
+      {
+        "id": "intent.canon",
+        "dimension": "intent",
+        "question": "Check established canon, author intent and intended audience against the artifact.",
+        "optional": false
+      },
+      {
+        "id": "intent.features",
+        "dimension": "intent",
+        "question": "Check the agreed feature inventory and distinguish omissions from optional choices.",
+        "optional": false
+      },
+      {
+        "id": "context.relevance",
+        "dimension": "context",
+        "question": "Review information placement, relevance and avoidable duplication.",
+        "optional": false
+      },
+      {
+        "id": "context.budget",
+        "dimension": "context",
+        "question": "Review actual or estimated context cost, distinguishing unknown quantities.",
+        "optional": false
+      },
+      {
+        "id": "maintenance.integrity",
+        "dimension": "maintenance",
+        "question": "Check stable identities, retained data and maintenance burden.",
+        "optional": false
+      },
+      {
+        "id": "maintenance.links",
+        "dimension": "maintenance",
+        "question": "Review external dependencies, optional services and references if used.",
+        "optional": true
+      },
+      {
+        "id": "presentation.clarity",
+        "dimension": "presentation",
+        "question": "Review clarity, readability and intended tone, without penalizing stylistic preferences.",
+        "optional": false
+      },
+      {
+        "id": "function.audience",
+        "dimension": "function",
+        "question": "Review character-specific knowledge, narrator knowledge and restricted facts; distinguish perspective settings from verified access.",
+        "optional": false
+      },
+      {
+        "id": "function.pins",
+        "dimension": "function",
+        "question": "Review manual, grouped Game State and AI-evaluated pins; unknown AI observations remain unknown. Check transitions and missing values.",
+        "optional": true
+      },
+      {
+        "id": "intent.import",
+        "dimension": "intent",
+        "question": "Review imported source facts, disabled book entries and AI-generated enrichment against original canon.",
+        "optional": true
+      },
+      {
+        "id": "maintenance.shared",
+        "dimension": "maintenance",
+        "question": "Review shared world context, independent episode data and propagation of corrections.",
+        "optional": true
+      },
+      {
+        "id": "function.scope",
+        "dimension": "function",
+        "question": "Review manual context eligibility and contradictory entries; imported Character Book keys are not native pin rules.",
+        "optional": false
+      }
+    ]
+  },
+  "avatar": {
+    "checklist": "TMAICE.evidence-review.1",
+    "kind": "avatar",
+    "checks": [
+      {
+        "id": "compliance.format",
+        "dimension": "compliance",
+        "question": "Review the target representation and observed field contract; distinguish local and native evidence.",
+        "optional": false
+      },
+      {
+        "id": "compliance.limits",
+        "dimension": "compliance",
+        "question": "Review applicable limits and unknowns using dated evidence; avoid foreign limits.",
+        "optional": false
+      },
+      {
+        "id": "intent.canon",
+        "dimension": "intent",
+        "question": "Check established canon, author intent and intended audience against the artifact.",
+        "optional": false
+      },
+      {
+        "id": "intent.features",
+        "dimension": "intent",
+        "question": "Check the agreed feature inventory and distinguish omissions from optional choices.",
+        "optional": false
+      },
+      {
+        "id": "maintenance.integrity",
+        "dimension": "maintenance",
+        "question": "Check stable identities, retained data and maintenance burden.",
+        "optional": false
+      },
+      {
+        "id": "maintenance.links",
+        "dimension": "maintenance",
+        "question": "Review external dependencies, optional services and references if used.",
+        "optional": true
+      },
+      {
+        "id": "presentation.clarity",
+        "dimension": "presentation",
+        "question": "Review clarity, readability and intended tone, without penalizing stylistic preferences.",
+        "optional": false
+      },
+      {
+        "id": "intent.fidelity",
+        "dimension": "intent",
+        "question": "Review fidelity to approved identity, canon and style.",
+        "optional": false
+      },
+      {
+        "id": "presentation.composition",
+        "dimension": "presentation",
+        "question": "Review composition, legibility, anatomy and visual consistency.",
+        "optional": false
+      },
+      {
+        "id": "presentation.media",
+        "dimension": "presentation",
+        "question": "Review media quality at intended display size.",
+        "optional": false
+      }
+    ]
+  },
+  "resource_set": {
+    "checklist": "TMAICE.evidence-review.1",
+    "kind": "resource_set",
+    "checks": [
+      {
+        "id": "compliance.format",
+        "dimension": "compliance",
+        "question": "Review the target representation and observed field contract; distinguish local and native evidence.",
+        "optional": false
+      },
+      {
+        "id": "compliance.limits",
+        "dimension": "compliance",
+        "question": "Review applicable limits and unknowns using dated evidence; avoid foreign limits.",
+        "optional": false
+      },
+      {
+        "id": "intent.canon",
+        "dimension": "intent",
+        "question": "Check established canon, author intent and intended audience against the artifact.",
+        "optional": false
+      },
+      {
+        "id": "intent.features",
+        "dimension": "intent",
+        "question": "Check the agreed feature inventory and distinguish omissions from optional choices.",
+        "optional": false
+      },
+      {
+        "id": "context.relevance",
+        "dimension": "context",
+        "question": "Review information placement, relevance and avoidable duplication.",
+        "optional": false
+      },
+      {
+        "id": "context.budget",
+        "dimension": "context",
+        "question": "Review actual or estimated context cost, distinguishing unknown quantities.",
+        "optional": false
+      },
+      {
+        "id": "maintenance.integrity",
+        "dimension": "maintenance",
+        "question": "Check stable identities, retained data and maintenance burden.",
+        "optional": false
+      },
+      {
+        "id": "maintenance.links",
+        "dimension": "maintenance",
+        "question": "Review external dependencies, optional services and references if used.",
+        "optional": true
+      },
+      {
+        "id": "presentation.clarity",
+        "dimension": "presentation",
+        "question": "Review clarity, readability and intended tone, without penalizing stylistic preferences.",
+        "optional": false
+      },
+      {
+        "id": "function.agency",
+        "dimension": "function",
+        "question": "Inspect all player-facing openings and examples for unauthorized player decisions, speech, feelings or actions.",
+        "optional": false
+      },
+      {
+        "id": "function.audience",
+        "dimension": "function",
+        "question": "Review character-specific knowledge, narrator knowledge and restricted facts; distinguish perspective settings from verified access.",
+        "optional": false
+      },
+      {
+        "id": "function.episodes",
+        "dimension": "function",
+        "question": "Review separate episode starting states; check chronology, cast presence and cross-episode leakage.",
+        "optional": false
+      },
+      {
+        "id": "function.behavior",
+        "dimension": "function",
+        "question": "Review distinct cast voices, motivations, initiative and plausible reactions to changed circumstances. Review natural narrative progression and consequences according to the agreed pace, even without configured mechanics.",
+        "optional": false
+      },
+      {
+        "id": "function.pins",
+        "dimension": "function",
+        "question": "Review manual, grouped Game State and AI-evaluated pins; unknown AI observations remain unknown. Check transitions and missing values.",
+        "optional": true
+      },
+      {
+        "id": "function.tracked_states",
+        "dimension": "function",
+        "question": "Review state owner, update question, attachment method, stale state and regeneration behavior.",
+        "optional": true
+      },
+      {
+        "id": "context.aggregate",
+        "dimension": "context",
+        "question": "Review combined active pins, tracked states, retrieval and history. Separate measured, estimated and unbudgeted costs.",
+        "optional": false
+      },
+      {
+        "id": "maintenance.shared",
+        "dimension": "maintenance",
+        "question": "Review shared world context, independent episode data and propagation of corrections.",
+        "optional": true
+      },
+      {
+        "id": "intent.import",
+        "dimension": "intent",
+        "question": "Review imported source facts, disabled book entries and AI-generated enrichment against original canon.",
+        "optional": true
+      },
+      {
+        "id": "presentation.voice",
+        "dimension": "presentation",
+        "question": "Review dialogue and narrative craft across actors and episode variants.",
+        "optional": false
+      }
+    ]
+  }
+}

@@ -1,0 +1,317 @@
+{
+  "schema": "rp-aice.universe-maintenance/v1",
+  "before": {
+    "resources": {
+      "world": {
+        "kind": "scenario",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Mara — rank: captain.",
+          "role_label": "Library scenario canon"
+        },
+        "sha256": "f0e24a3000aef870e3c7264f19109dd5263befbc58bde69014bc9a760f30331e",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "book": {
+        "kind": "lorebook",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Consult the canonical source before revising this dependency.",
+          "role_label": "Memory Book customs"
+        },
+        "sha256": "5493288eb674b59f1fae9372b4d0ec92ef99508010aad6a598a4e4ccaa195218",
+        "requires": [
+          "world"
+        ],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "card": {
+        "kind": "character",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Use the reviewed dependent resource; keep the individual voice.",
+          "role_label": "scenario participant"
+        },
+        "sha256": "e9e8b05cca9bdd6ad0e5240298f3779b605078d98a46ce32919b00331aef69ae",
+        "requires": [
+          "book"
+        ],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "persona": {
+        "kind": "persona",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Mara — rank: captain.",
+          "role_label": "independent character Persona"
+        },
+        "sha256": "9b942e49a7cc6c8522736b2a91f690f47ebea172253f92bb4559c13aaaa5e944",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "other": {
+        "kind": "character",
+        "world": "harbor",
+        "branch": "alternate",
+        "fields": {
+          "text": "Mara — rank: guard.",
+          "role_label": "Independent alternate branch"
+        },
+        "sha256": "1dc3e1247aaffb70fd835791f320850d7cad4cebd6f486d2bc5a3fe286aec57f",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      }
+    },
+    "claims": [
+      {
+        "id": "a",
+        "resource": "world",
+        "field": "text",
+        "quote": "Mara — rank: captain.",
+        "subject": "Mara",
+        "property": "rank",
+        "epoch": "arrival",
+        "value": "captain",
+        "status": "fact",
+        "role": "primary"
+      },
+      {
+        "id": "b",
+        "resource": "persona",
+        "field": "text",
+        "quote": "Mara — rank: captain.",
+        "subject": "Mara",
+        "property": "rank",
+        "epoch": "arrival",
+        "value": "captain",
+        "status": "fact",
+        "role": "projection"
+      },
+      {
+        "id": "c",
+        "resource": "other",
+        "field": "text",
+        "quote": "Mara — rank: guard.",
+        "subject": "Mara",
+        "property": "rank",
+        "epoch": "arrival",
+        "value": "guard",
+        "status": "fact",
+        "role": "primary"
+      }
+    ],
+    "profiles": [
+      {
+        "id": "main",
+        "active": [
+          "world",
+          "book",
+          "card"
+        ],
+        "active_claims": [
+          "a"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      },
+      {
+        "id": "independent",
+        "active": [
+          "persona"
+        ],
+        "active_claims": [
+          "b"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      },
+      {
+        "id": "alt",
+        "active": [
+          "other"
+        ],
+        "active_claims": [
+          "c"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      }
+    ]
+  },
+  "after": {
+    "resources": {
+      "world": {
+        "kind": "scenario",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Mara — rank: admiral.",
+          "role_label": "Library scenario canon"
+        },
+        "sha256": "4bfef778a91b82200c839549d68206b8b77a36b8f227fe68facffea5c887fb67",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "book": {
+        "kind": "lorebook",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Consult the canonical source before revising this dependency.",
+          "role_label": "Memory Book customs"
+        },
+        "sha256": "5493288eb674b59f1fae9372b4d0ec92ef99508010aad6a598a4e4ccaa195218",
+        "requires": [
+          "world"
+        ],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "card": {
+        "kind": "character",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Use the reviewed dependent resource; keep the individual voice.",
+          "role_label": "scenario participant"
+        },
+        "sha256": "e9e8b05cca9bdd6ad0e5240298f3779b605078d98a46ce32919b00331aef69ae",
+        "requires": [
+          "book"
+        ],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "persona": {
+        "kind": "persona",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Mara — rank: captain.",
+          "role_label": "independent character Persona"
+        },
+        "sha256": "9b942e49a7cc6c8522736b2a91f690f47ebea172253f92bb4559c13aaaa5e944",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "other": {
+        "kind": "character",
+        "world": "harbor",
+        "branch": "alternate",
+        "fields": {
+          "text": "Mara — rank: guard.",
+          "role_label": "Independent alternate branch"
+        },
+        "sha256": "1dc3e1247aaffb70fd835791f320850d7cad4cebd6f486d2bc5a3fe286aec57f",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      }
+    },
+    "claims": [
+      {
+        "id": "a",
+        "resource": "world",
+        "field": "text",
+        "quote": "Mara — rank: admiral.",
+        "subject": "Mara",
+        "property": "rank",
+        "epoch": "arrival",
+        "value": "admiral",
+        "status": "fact",
+        "role": "primary"
+      },
+      {
+        "id": "b",
+        "resource": "persona",
+        "field": "text",
+        "quote": "Mara — rank: captain.",
+        "subject": "Mara",
+        "property": "rank",
+        "epoch": "arrival",
+        "value": "captain",
+        "status": "fact",
+        "role": "projection"
+      },
+      {
+        "id": "c",
+        "resource": "other",
+        "field": "text",
+        "quote": "Mara — rank: guard.",
+        "subject": "Mara",
+        "property": "rank",
+        "epoch": "arrival",
+        "value": "guard",
+        "status": "fact",
+        "role": "primary"
+      }
+    ],
+    "profiles": [
+      {
+        "id": "main",
+        "active": [
+          "world",
+          "book",
+          "card"
+        ],
+        "active_claims": [
+          "a"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      },
+      {
+        "id": "independent",
+        "active": [
+          "persona"
+        ],
+        "active_claims": [
+          "b"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      },
+      {
+        "id": "alt",
+        "active": [
+          "other"
+        ],
+        "active_claims": [
+          "c"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      }
+    ]
+  },
+  "before_sha256": "c5614c438c1bc525f6fa409c7ece5fedc8bc6f6afd407c9986e1658a23655eea",
+  "after_sha256": "44ba3438d5d694cbd271ade68d441c5397ce68f57c0da715f7e3141067d51c14",
+  "inventory_complete": {
+    "before": false,
+    "after": false
+  }
+}

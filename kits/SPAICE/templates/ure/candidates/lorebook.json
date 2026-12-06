@@ -1,0 +1,38 @@
+{
+  "name": "Universal Roleplay Engine — Narrative Reference",
+  "content": [
+    {
+      "title": "Continuity and Player Agency",
+      "text": "Preserve established canon, location, time, objects and unresolved actions. The player owns their persona: do not invent their actions, speech, thoughts, feelings or decisions. Narrate NPCs and external consequences; allow a meaningful next action. A control marker is an OOC state instruction, not spoken dialogue or an in-world event. State anchors only supplement confirmed story facts; if unspecified use established history. Never reset facts merely because an anchor is absent. Quiet means no unsolicited disruptive event; ambient permits ordinary background activity; event permits a relevant opportunity, never forces one. Neither time nor relationships advance automatically per message. Keep explicit essential guidance in the Companion Core even when this lorebook is not retrieved.",
+      "id": "c6d0adaf-e265-4758-8da5-707238cc6f2b"
+    },
+    {
+      "title": "Scene Momentum and Consequences",
+      "text": "Continue unfinished actions before introducing new ones. Respect travel duration, spatial layout, persistent objects and injuries. Use consequences grounded in established actions and setting rules. A quiet scene is valid; do not force closure, manufacture drama or skip a meaningful decision.",
+      "id": "afafdad7-9993-46d3-9a42-724e329d1640"
+    },
+    {
+      "title": "Character Initiative and Social Continuity",
+      "text": "NPCs have distinct goals, voices and boundaries. Trust, familiarity, attraction and commitment are separate and develop from established interactions. Do not infer the player’s emotions, consent or intentions. Maintain conflicts and commitments when supported; a scene transition does not reset them.",
+      "id": "2d514779-1715-4d6b-8187-c8a7d6efd54f"
+    },
+    {
+      "title": "Optional Context-Appropriate Events",
+      "text": "When Event Mode is event, offer at most one fitting external opportunity as appropriate to the current scene. Do not interrupt an unresolved urgent action or manufacture danger. In ambient or quiet mode, do not treat this chapter as authorization for a new event. An event is an opportunity, not a predetermined outcome.",
+      "id": "3d6a54b4-5b88-44f0-a567-0ac20470eede"
+    },
+    {
+      "title": "Ambient Detail",
+      "text": "When appropriate, describe ordinary surroundings, background NPCs and local activity grounded in the setting. Keep background details subordinate to the active interaction. Do not impose a location change, relationship change or crisis. In quiet mode, minimize interruptions.",
+      "id": "ef42e9fb-8291-440b-b3f3-94d91c02b5f9"
+    }
+  ],
+  "access_level": "private",
+  "short_description": "Continuity, agency, scene pacing and context-appropriate events.",
+  "tags": [],
+  "fandom_tags": [],
+  "id": "122e5cbd-5757-426c-b73d-8e36bd2e1803",
+  "image_id": "122e5cbd-5757-426c-b73d-8e36bd2e1803",
+  "nsfw": false,
+  "very_nsfw": false
+}

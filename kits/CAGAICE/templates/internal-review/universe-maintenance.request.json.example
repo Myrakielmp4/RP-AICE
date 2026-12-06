@@ -1,0 +1,317 @@
+{
+  "schema": "rp-aice.universe-maintenance/v1",
+  "before": {
+    "resources": {
+      "world": {
+        "kind": "world",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Harbor guild — headquarters: East wharf.",
+          "role_label": "Setting canon"
+        },
+        "sha256": "f5b23b255fce19aece2db0c4d5692e2be723999a33f950ffbdf14b87c610cdf5",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "book": {
+        "kind": "lorebook",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Consult the canonical source before revising this dependency.",
+          "role_label": "Character Book"
+        },
+        "sha256": "21b2a8b665da96cb9af162f668632df89f345ecd887d1aa09f6922ad79c90c5b",
+        "requires": [
+          "world"
+        ],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "card": {
+        "kind": "character",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Use the reviewed dependent resource; keep the individual voice.",
+          "role_label": "launcher character"
+        },
+        "sha256": "6a4b4197e2ca1d595eb20e40e55eb87868a916fe61b9f0a7f6988f86700697a6",
+        "requires": [
+          "book"
+        ],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "persona": {
+        "kind": "character",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Harbor guild — headquarters: East wharf.",
+          "role_label": "independent character projection"
+        },
+        "sha256": "e04a2b74e3dd9d4c9b542bdf583771d4de6e3482ea93daee5bdcb044d7534c28",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "other": {
+        "kind": "character",
+        "world": "harbor",
+        "branch": "alternate",
+        "fields": {
+          "text": "Harbor guild — headquarters: Hill fort.",
+          "role_label": "Independent alternate branch"
+        },
+        "sha256": "7af0a2a2b9fa9cd1cda17e6e64c62950fd5cbd3b5fb42d204b6fb499bbbcc701",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      }
+    },
+    "claims": [
+      {
+        "id": "a",
+        "resource": "world",
+        "field": "text",
+        "quote": "Harbor guild — headquarters: East wharf.",
+        "subject": "Harbor guild",
+        "property": "headquarters",
+        "epoch": "arrival",
+        "value": "East wharf",
+        "status": "fact",
+        "role": "primary"
+      },
+      {
+        "id": "b",
+        "resource": "persona",
+        "field": "text",
+        "quote": "Harbor guild — headquarters: East wharf.",
+        "subject": "Harbor guild",
+        "property": "headquarters",
+        "epoch": "arrival",
+        "value": "East wharf",
+        "status": "fact",
+        "role": "projection"
+      },
+      {
+        "id": "c",
+        "resource": "other",
+        "field": "text",
+        "quote": "Harbor guild — headquarters: Hill fort.",
+        "subject": "Harbor guild",
+        "property": "headquarters",
+        "epoch": "arrival",
+        "value": "Hill fort",
+        "status": "fact",
+        "role": "primary"
+      }
+    ],
+    "profiles": [
+      {
+        "id": "main",
+        "active": [
+          "world",
+          "book",
+          "card"
+        ],
+        "active_claims": [
+          "a"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      },
+      {
+        "id": "independent",
+        "active": [
+          "persona"
+        ],
+        "active_claims": [
+          "b"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      },
+      {
+        "id": "alt",
+        "active": [
+          "other"
+        ],
+        "active_claims": [
+          "c"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      }
+    ]
+  },
+  "after": {
+    "resources": {
+      "world": {
+        "kind": "world",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Harbor guild — headquarters: West wharf.",
+          "role_label": "Setting canon"
+        },
+        "sha256": "1f0a7d7e4486533a72deadd1d606756fe4a8d7a861bde4a75c9f68a54a9edaf4",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "book": {
+        "kind": "lorebook",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Consult the canonical source before revising this dependency.",
+          "role_label": "Character Book"
+        },
+        "sha256": "21b2a8b665da96cb9af162f668632df89f345ecd887d1aa09f6922ad79c90c5b",
+        "requires": [
+          "world"
+        ],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "card": {
+        "kind": "character",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Use the reviewed dependent resource; keep the individual voice.",
+          "role_label": "launcher character"
+        },
+        "sha256": "6a4b4197e2ca1d595eb20e40e55eb87868a916fe61b9f0a7f6988f86700697a6",
+        "requires": [
+          "book"
+        ],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "persona": {
+        "kind": "character",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Harbor guild — headquarters: East wharf.",
+          "role_label": "independent character projection"
+        },
+        "sha256": "e04a2b74e3dd9d4c9b542bdf583771d4de6e3482ea93daee5bdcb044d7534c28",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "other": {
+        "kind": "character",
+        "world": "harbor",
+        "branch": "alternate",
+        "fields": {
+          "text": "Harbor guild — headquarters: Hill fort.",
+          "role_label": "Independent alternate branch"
+        },
+        "sha256": "7af0a2a2b9fa9cd1cda17e6e64c62950fd5cbd3b5fb42d204b6fb499bbbcc701",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      }
+    },
+    "claims": [
+      {
+        "id": "a",
+        "resource": "world",
+        "field": "text",
+        "quote": "Harbor guild — headquarters: West wharf.",
+        "subject": "Harbor guild",
+        "property": "headquarters",
+        "epoch": "arrival",
+        "value": "West wharf",
+        "status": "fact",
+        "role": "primary"
+      },
+      {
+        "id": "b",
+        "resource": "persona",
+        "field": "text",
+        "quote": "Harbor guild — headquarters: East wharf.",
+        "subject": "Harbor guild",
+        "property": "headquarters",
+        "epoch": "arrival",
+        "value": "East wharf",
+        "status": "fact",
+        "role": "projection"
+      },
+      {
+        "id": "c",
+        "resource": "other",
+        "field": "text",
+        "quote": "Harbor guild — headquarters: Hill fort.",
+        "subject": "Harbor guild",
+        "property": "headquarters",
+        "epoch": "arrival",
+        "value": "Hill fort",
+        "status": "fact",
+        "role": "primary"
+      }
+    ],
+    "profiles": [
+      {
+        "id": "main",
+        "active": [
+          "world",
+          "book",
+          "card"
+        ],
+        "active_claims": [
+          "a"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      },
+      {
+        "id": "independent",
+        "active": [
+          "persona"
+        ],
+        "active_claims": [
+          "b"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      },
+      {
+        "id": "alt",
+        "active": [
+          "other"
+        ],
+        "active_claims": [
+          "c"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      }
+    ]
+  },
+  "before_sha256": "e1bf43441cf517838bfd4f3cbd877490e9453cca9a472faa273795f7f35a5057",
+  "after_sha256": "920885f2af10e8899011dbf687b7e5899c7bea41a2a8c5f9f41e59c49757af92",
+  "inventory_complete": {
+    "before": false,
+    "after": false
+  }
+}

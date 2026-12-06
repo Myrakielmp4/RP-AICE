@@ -1,0 +1,29 @@
+{
+  "scope": "VFAICE-synthetic",
+  "baseline_sha256": "065c3a3ba20a61dad9a3dba16901d1bacb7384e626cc0934211d6daba04e344e",
+  "fields": {
+    "First message": "You accept the job. The sealed crate remains closed.",
+    "Character Psychology": "Mara is the harbor captain."
+  },
+  "edits": [
+    {
+      "field": "First message",
+      "start": 0,
+      "end": 19,
+      "before": "You accept the job.",
+      "after": "Mara sets the dispatch form on the desk. \"Interested?\"",
+      "issue": "agency-1",
+      "reason": "Leave the decision to the player."
+    }
+  ],
+  "guards": [
+    {
+      "field": "First message",
+      "quote": "The sealed crate remains closed."
+    },
+    {
+      "field": "Character Psychology",
+      "quote": "Mara is the harbor captain."
+    }
+  ]
+}

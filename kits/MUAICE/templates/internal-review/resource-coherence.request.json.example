@@ -1,0 +1,121 @@
+{
+  "resources": {
+    "primary": {
+      "kind": "character",
+      "world": "greywater-synthetic",
+      "branch": "main",
+      "fields": {
+        "Core Data": "Her left hand is stiff after an old injury."
+      },
+      "sha256": "db7695459ec0311f327854471238e5d3800cc5ab4efcb01c1270370ad759b8db",
+      "requires": [],
+      "tokens": null,
+      "tokenizer": null
+    },
+    "candidate": {
+      "kind": "opening",
+      "world": "greywater-synthetic",
+      "branch": "main",
+      "fields": {
+        "Opening 1": "Her left hand is fully flexible."
+      },
+      "sha256": "1dbdc46b1a97e94547c0c1e528fc95a6008fccaeaa521f6b61bfd7640d79f95f",
+      "requires": [],
+      "tokens": null,
+      "tokenizer": null
+    },
+    "alternate": {
+      "kind": "opening",
+      "world": "greywater-synthetic",
+      "branch": "alternate",
+      "fields": {
+        "Opening 1": "Her left hand is fully flexible."
+      },
+      "sha256": "1dbdc46b1a97e94547c0c1e528fc95a6008fccaeaa521f6b61bfd7640d79f95f",
+      "requires": [],
+      "tokens": null,
+      "tokenizer": null
+    }
+  },
+  "claims": [
+    {
+      "id": "established",
+      "resource": "primary",
+      "field": "Core Data",
+      "quote": "Her left hand is stiff after an old injury.",
+      "subject": "Sera left hand",
+      "property": "mobility",
+      "epoch": "arrival",
+      "value": "stiff",
+      "status": "fact",
+      "role": "primary"
+    },
+    {
+      "id": "projection",
+      "resource": "candidate",
+      "field": "Opening 1",
+      "quote": "Her left hand is fully flexible.",
+      "subject": "Sera left hand",
+      "property": "mobility",
+      "epoch": "arrival",
+      "value": "fully flexible",
+      "status": "fact",
+      "role": "projection"
+    },
+    {
+      "id": "alternate-fact",
+      "resource": "alternate",
+      "field": "Opening 1",
+      "quote": "Her left hand is fully flexible.",
+      "subject": "Sera left hand",
+      "property": "mobility",
+      "epoch": "arrival",
+      "value": "fully flexible",
+      "status": "fact",
+      "role": "primary"
+    }
+  ],
+  "profiles": [
+    {
+      "id": "base",
+      "active": [
+        "primary"
+      ],
+      "active_claims": [
+        "established"
+      ],
+      "complete": false,
+      "tokenizer": null,
+      "limit": null,
+      "overhead": null
+    },
+    {
+      "id": "explicit-review-overlap",
+      "active": [
+        "primary",
+        "candidate"
+      ],
+      "active_claims": [
+        "established",
+        "projection"
+      ],
+      "complete": false,
+      "tokenizer": null,
+      "limit": null,
+      "overhead": null
+    },
+    {
+      "id": "independent-alternate",
+      "active": [
+        "alternate"
+      ],
+      "active_claims": [
+        "alternate-fact"
+      ],
+      "complete": false,
+      "tokenizer": null,
+      "limit": null,
+      "overhead": null
+    }
+  ]
+}

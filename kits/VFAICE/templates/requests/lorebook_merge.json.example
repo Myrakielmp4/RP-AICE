@@ -1,0 +1,18 @@
+{
+  "schema": "vfaice.lorebook-merge/v1",
+  "sources": [
+    {
+      "file": "merge_sources/a.json",
+      "sha256": "ff67d045a078ab5dc68c300ecde575098232f6af9e98e3e964f54b4d2464ed0f"
+    },
+    {
+      "file": "merge_sources/b.json",
+      "sha256": "b35ec28a55953ab841113d6dd63533c156e44ae093bb520f33c9c5d1194ca6bc"
+    }
+  ],
+  "name": "Example Library and Garden",
+  "description": "Combined opening information.",
+  "reindex": [
+    "write"
+  ]
+}

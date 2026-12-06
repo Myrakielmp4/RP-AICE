@@ -1,0 +1,125 @@
+{
+  "schema": "rp-aice.mechanics-lifecycle/v1",
+  "scope": {
+    "world": "Greywater Coast (synthetic)",
+    "branch": "selected review branch",
+    "consumer": "WYAICE Selected StoryEngine host / action"
+  },
+  "artifacts": [
+    {
+      "id": "engine-rule",
+      "text": "Only an authorized confirmed action consumes two charges. Rendering status with Handlebars and replaying the event leave charges unchanged.\nSynthetic editorial design; no native execution or import implied.",
+      "sha256": "4cc00e5cf6a7f97fb05c010cce4459617668613f7372a38005d98fc8713c8bfd"
+    }
+  ],
+  "states": [
+    {
+      "id": "review.engine.charge",
+      "owner": "engine-rule",
+      "kind": "int",
+      "initial": 5,
+      "min": 0,
+      "max": 5
+    }
+  ],
+  "cases": [
+    {
+      "id": "normal-and-recovery",
+      "kind": "normal",
+      "steps": [
+        {
+          "id": "confirm",
+          "operation": "commit",
+          "actor": "engine-rule",
+          "input": "Only an authorized confirmed action consumes two charges. Rendering status with Handlebars and replaying the event leave charges unchanged.",
+          "expected": {
+            "review.engine.charge": 3
+          },
+          "event": "confirmed-1"
+        },
+        {
+          "id": "repeat",
+          "operation": "replay",
+          "actor": "engine-rule",
+          "input": "Same accepted event presented again",
+          "expected": {
+            "review.engine.charge": 3
+          },
+          "event": "confirmed-1"
+        },
+        {
+          "id": "decline",
+          "operation": "blocked",
+          "actor": "engine-rule",
+          "input": "A different proposed event is not authorized",
+          "expected": {
+            "review.engine.charge": 3
+          },
+          "event": "refused-2"
+        },
+        {
+          "id": "checkpoint",
+          "operation": "save",
+          "actor": "engine-rule",
+          "input": "Record manual reference snapshot",
+          "expected": {
+            "review.engine.charge": 3
+          },
+          "checkpoint": "review-snapshot"
+        },
+        {
+          "id": "initial",
+          "operation": "reset",
+          "actor": "engine-rule",
+          "input": "Reset independent test to initial values",
+          "expected": {
+            "review.engine.charge": 5
+          }
+        },
+        {
+          "id": "recover",
+          "operation": "restore",
+          "actor": "engine-rule",
+          "input": "Restore reference snapshot in the synthetic review",
+          "expected": {
+            "review.engine.charge": 3
+          },
+          "checkpoint": "review-snapshot"
+        }
+      ]
+    },
+    {
+      "id": "branch-guard",
+      "kind": "branch",
+      "steps": [
+        {
+          "id": "freeze",
+          "operation": "branch_freeze",
+          "actor": "engine-rule",
+          "input": "Branch changed; freeze until reconciliation",
+          "expected": {
+            "review.engine.charge": 5
+          }
+        },
+        {
+          "id": "display",
+          "operation": "render",
+          "actor": "engine-rule",
+          "input": "Read state without mutation",
+          "expected": {
+            "review.engine.charge": 5
+          }
+        },
+        {
+          "id": "invalid",
+          "operation": "failure",
+          "actor": "engine-rule",
+          "input": "Malformed input rejected",
+          "expected": {
+            "review.engine.charge": 5
+          }
+        }
+      ]
+    }
+  ]
+}

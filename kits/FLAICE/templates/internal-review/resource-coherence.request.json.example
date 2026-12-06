@@ -1,0 +1,121 @@
+{
+  "resources": {
+    "primary": {
+      "kind": "lorebook",
+      "world": "greywater-synthetic",
+      "branch": "main",
+      "fields": {
+        "Story Card payload": "The sealed catalog remains in Mara’s cabinet."
+      },
+      "sha256": "65045e29290fd4a513164b41d00fe79083df90a6437bcb109be02f252151b876",
+      "requires": [],
+      "tokens": null,
+      "tokenizer": null
+    },
+    "candidate": {
+      "kind": "opening",
+      "world": "greywater-synthetic",
+      "branch": "main",
+      "fields": {
+        "Opening A": "The sealed catalog is in the visitor’s bag."
+      },
+      "sha256": "6df697a1b79899694c567db5f3af13b09f57cac9d720a32a3fa322cb126ab707",
+      "requires": [],
+      "tokens": null,
+      "tokenizer": null
+    },
+    "alternate": {
+      "kind": "opening",
+      "world": "greywater-synthetic",
+      "branch": "alternate",
+      "fields": {
+        "Opening A": "The sealed catalog is in the visitor’s bag."
+      },
+      "sha256": "6df697a1b79899694c567db5f3af13b09f57cac9d720a32a3fa322cb126ab707",
+      "requires": [],
+      "tokens": null,
+      "tokenizer": null
+    }
+  },
+  "claims": [
+    {
+      "id": "established",
+      "resource": "primary",
+      "field": "Story Card payload",
+      "quote": "The sealed catalog remains in Mara’s cabinet.",
+      "subject": "sealed catalog",
+      "property": "location",
+      "epoch": "arrival",
+      "value": "cabinet",
+      "status": "fact",
+      "role": "primary"
+    },
+    {
+      "id": "projection",
+      "resource": "candidate",
+      "field": "Opening A",
+      "quote": "The sealed catalog is in the visitor’s bag.",
+      "subject": "sealed catalog",
+      "property": "location",
+      "epoch": "arrival",
+      "value": "visitor bag",
+      "status": "fact",
+      "role": "projection"
+    },
+    {
+      "id": "alternate-fact",
+      "resource": "alternate",
+      "field": "Opening A",
+      "quote": "The sealed catalog is in the visitor’s bag.",
+      "subject": "sealed catalog",
+      "property": "location",
+      "epoch": "arrival",
+      "value": "visitor bag",
+      "status": "fact",
+      "role": "primary"
+    }
+  ],
+  "profiles": [
+    {
+      "id": "base",
+      "active": [
+        "primary"
+      ],
+      "active_claims": [
+        "established"
+      ],
+      "complete": false,
+      "tokenizer": null,
+      "limit": null,
+      "overhead": null
+    },
+    {
+      "id": "explicit-review-overlap",
+      "active": [
+        "primary",
+        "candidate"
+      ],
+      "active_claims": [
+        "established",
+        "projection"
+      ],
+      "complete": false,
+      "tokenizer": null,
+      "limit": null,
+      "overhead": null
+    },
+    {
+      "id": "independent-alternate",
+      "active": [
+        "alternate"
+      ],
+      "active_claims": [
+        "alternate-fact"
+      ],
+      "complete": false,
+      "tokenizer": null,
+      "limit": null,
+      "overhead": null
+    }
+  ]
+}

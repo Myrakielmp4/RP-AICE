@@ -1,0 +1,17 @@
+{
+  "schema":"spaice.editor-plan/v1",
+  "variables":[
+    {"id":"event_mode","type":"text","default":"ambient"},
+    {"id":"cooldown","type":"number","default":0,"min":0,"max":3,"integer":true},
+    {"id":"event_confirmed","type":"boolean","default":false}
+  ],
+  "rules":{"before":[
+    {"id":"control","kind":"logic","condition":{"op":"message","source":"user","comparison":"contains","value":"[event on]"},"actions":[{"op":"set","variable":"event_mode","value":"active"}]},
+    {"id":"cooldown","kind":"logic","condition":{"op":"gt","variable":"cooldown","value":0},"actions":[{"op":"decrease","variable":"cooldown","value":1}]}
+  ],"after":[]},
+  "lorebooks":[{"key":"world","default_enabled":true,"chapters":[
+    {"key":"core","default_enabled":true},
+    {"key":"event","default_enabled":false,"condition":{"op":"all","conditions":[{"op":"eq","variable":"event_mode","value":"active"},{"op":"eq","variable":"cooldown","value":0}]}},
+    {"key":"ambient","default_enabled":true,"condition":{"op":"eq","variable":"event_mode","value":"active"}}
+  ]}]
+}

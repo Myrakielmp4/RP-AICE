@@ -1,0 +1,29 @@
+{
+  "scope": "CTAICE-synthetic-correction",
+  "baseline_sha256": "f8e1fcc7aa4be64cd933901c7a4c6defd9223033c80b9d6e9e963fac18236c90",
+  "fields": {
+    "Greeting": "You pay the fare and sit beside Nell. No seat is reserved.",
+    "Alternate opening": "The last ferry is delayed. Nell opens a new request sheet."
+  },
+  "edits": [
+    {
+      "field": "Greeting",
+      "start": 0,
+      "end": 37,
+      "before": "You pay the fare and sit beside Nell.",
+      "after": "Nell opens a blank request sheet. \"Would you like to ask about a crossing?\"",
+      "issue": "opening-agency-1",
+      "reason": "Remove imposed player action while retaining NPC initiative."
+    }
+  ],
+  "guards": [
+    {
+      "field": "Greeting",
+      "quote": "No seat is reserved."
+    },
+    {
+      "field": "Alternate opening",
+      "quote": "The last ferry is delayed. Nell opens a new request sheet."
+    }
+  ]
+}

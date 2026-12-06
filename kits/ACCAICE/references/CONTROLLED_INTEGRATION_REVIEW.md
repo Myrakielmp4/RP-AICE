@@ -1,0 +1,8 @@
+# Controlled integration review
+
+Use references/CONVERSATIONAL_WORKFLOW.md and rules/SCORING.md. Compare the same content scope with ordinary and edge-case interactions, verify changes against canon, preserve unresolved findings and explicitly separate manual analysis from observed native results. No new required resources.
+
+## Canon-bound integration cycle
+Read `references/CANON_CONTINUITY.md` for platform-specific fixtures and placement rules. Before creating or revising, freeze the relevant source revision and record required facts and affordances. For every test, write starting state and branch, visible actors, allowed and forbidden effects, player input, expected range, actual output if supplied, and evidence basis. Repeat with the same model/settings and inputs when comparing; otherwise label the change in conditions. Use one positive and one negative case for each critical mechanism, an independent opening, a disagreement/refusal, a scope or secret boundary, and a competing-context case where relevant. Check the actual revised field and any linked resources; if a field is missing, distinguish absent content from unavailable evidence. Do not move a fact into shared lore solely to pass a placement check. Carry unresolved issues forward under stable IDs in the existing evidence review.
+
+Acceptance gates: source/register complete; placements reviewed; contradictions and unsupported transfers explicitly reported; public/private review performed; requested resources delivered in existing destination formats. An incomplete gate is a limitation, not permission to invent native behavior. This is an editorial procedure, not a mandatory extra deliverable.

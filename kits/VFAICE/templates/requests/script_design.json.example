@@ -1,0 +1,17 @@
+{
+  "schema": "vfaice.script-design/v1",
+  "entries": [
+    {"id":"simulation","estimates":{"source_bytes":1000,"state_bytes":256,"text_bytes":160}},
+    {"id":"style","estimates":{"source_bytes":300,"state_bytes":0,"text_bytes":80}}
+  ],
+  "mechanics": [
+    {"id":"time","entry":"simulation","domain":"temporal","reads":["clock"],"writes":["clock"],"replay":"unresolved"},
+    {"id":"inventory","entry":"simulation","domain":"economic","reads":["clock","items"],"writes":["items"],"replay":"unresolved"},
+    {"id":"narration","entry":"style","domain":"literary","reads":[],"writes":[],"replay":"not_applicable","native_candidate":"creator_controls"}
+  ],
+  "states": [
+    {"id":"clock","owner":"time","retention":"fixed"},
+    {"id":"items","owner":"inventory","retention":"bounded","max_records":20}
+  ],
+  "budgets":{"source_bytes_per_entry":5000,"state_bytes_per_entry":1000,"text_bytes_total":500}
+}

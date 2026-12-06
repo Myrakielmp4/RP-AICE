@@ -1,0 +1,54 @@
+{
+  "character": {
+    "schema": "rp-aice.editor-draft/v1",
+    "target": "moescape",
+    "kind": "character",
+    "sections": {
+      "title": "Ada",
+      "character_name": "Ada",
+      "description": "Archivist",
+      "personality": "Curious and direct",
+      "premise": "At the port",
+      "openings": [
+        "Ada opens the door.",
+        "Ada examines a map."
+      ],
+      "publication": "An archivist."
+    },
+    "review_only": {
+      "creator_notes": "PRIVATE AUTHOR",
+      "system_prompt": "Remain in character",
+      "mes_example": "Ada: Welcome."
+    }
+  },
+  "lorebooks": [
+    {
+      "id": "port",
+      "scan_depth": 2,
+      "enabled": true,
+      "visibility": "private",
+      "draft": {
+        "schema": "rp-aice.editor-draft/v1",
+        "target": "moescape",
+        "kind": "lorebook",
+        "sections": {
+          "title": "port",
+          "entries": [
+            {
+              "name": "port",
+              "keywords": [
+                "port"
+              ],
+              "content": "Port facts"
+            }
+          ],
+          "activation_plan": "Test triggers"
+        },
+        "review_only": {}
+      }
+    }
+  ],
+  "selected_opening": 0,
+  "visibility": "private",
+  "memory_box": "The player has an appointment tomorrow."
+}

@@ -1,0 +1,394 @@
+{
+  "schema": "rp-aice.universe-sync/v1",
+  "maintenance": {
+    "schema": "rp-aice.universe-maintenance/v1",
+    "before": {
+      "resources": {
+        "world": {
+          "kind": "world",
+          "world": "harbor",
+          "branch": "main",
+          "fields": {
+            "text": "Mara is captain."
+          },
+          "sha256": "27f63d70ce17988cea8a1183e9a416db8c611de0c8a1d0f52a510c0b5698c7d9",
+          "requires": [],
+          "tokens": 10,
+          "tokenizer": "synthetic"
+        },
+        "book": {
+          "kind": "lorebook",
+          "world": "harbor",
+          "branch": "main",
+          "fields": {
+            "text": "Harbor customs."
+          },
+          "sha256": "8e4c59afcc00329255ebe565fc098bf2dbab3dff12aacdb1927bbf67874e1281",
+          "requires": [
+            "world"
+          ],
+          "tokens": 10,
+          "tokenizer": "synthetic"
+        },
+        "card": {
+          "kind": "character",
+          "world": "harbor",
+          "branch": "main",
+          "fields": {
+            "text": "Mara is captain."
+          },
+          "sha256": "27f63d70ce17988cea8a1183e9a416db8c611de0c8a1d0f52a510c0b5698c7d9",
+          "requires": [
+            "book"
+          ],
+          "tokens": 10,
+          "tokenizer": "synthetic"
+        },
+        "persona": {
+          "kind": "persona",
+          "world": "harbor",
+          "branch": "main",
+          "fields": {
+            "text": "Mara is captain."
+          },
+          "sha256": "27f63d70ce17988cea8a1183e9a416db8c611de0c8a1d0f52a510c0b5698c7d9",
+          "requires": [],
+          "tokens": 10,
+          "tokenizer": "synthetic"
+        },
+        "other": {
+          "kind": "character",
+          "world": "harbor",
+          "branch": "alternate",
+          "fields": {
+            "text": "Mara is guard."
+          },
+          "sha256": "b2c647f4b823111f37ec49ed4747379335468151ae4a23e5eea363f7727cc96c",
+          "requires": [],
+          "tokens": 10,
+          "tokenizer": "synthetic"
+        }
+      },
+      "claims": [
+        {
+          "id": "a",
+          "resource": "world",
+          "field": "text",
+          "quote": "Mara is captain.",
+          "subject": "Mara",
+          "property": "rank",
+          "epoch": "arrival",
+          "value": "captain",
+          "status": "fact",
+          "role": "primary"
+        },
+        {
+          "id": "b",
+          "resource": "persona",
+          "field": "text",
+          "quote": "Mara is captain.",
+          "subject": "Mara",
+          "property": "rank",
+          "epoch": "arrival",
+          "value": "captain",
+          "status": "fact",
+          "role": "projection"
+        },
+        {
+          "id": "c",
+          "resource": "other",
+          "field": "text",
+          "quote": "Mara is guard.",
+          "subject": "Mara",
+          "property": "rank",
+          "epoch": "arrival",
+          "value": "guard",
+          "status": "fact",
+          "role": "primary"
+        }
+      ],
+      "profiles": [
+        {
+          "id": "main",
+          "active": [
+            "world",
+            "book",
+            "card"
+          ],
+          "active_claims": [
+            "a"
+          ],
+          "complete": true,
+          "tokenizer": "synthetic",
+          "limit": 100,
+          "overhead": 5
+        },
+        {
+          "id": "independent",
+          "active": [
+            "persona"
+          ],
+          "active_claims": [
+            "b"
+          ],
+          "complete": true,
+          "tokenizer": "synthetic",
+          "limit": 100,
+          "overhead": 5
+        },
+        {
+          "id": "alt",
+          "active": [
+            "other"
+          ],
+          "active_claims": [
+            "c"
+          ],
+          "complete": true,
+          "tokenizer": "synthetic",
+          "limit": 100,
+          "overhead": 5
+        }
+      ]
+    },
+    "after": {
+      "resources": {
+        "world": {
+          "kind": "world",
+          "world": "harbor",
+          "branch": "main",
+          "fields": {
+            "text": "Mara is admiral."
+          },
+          "sha256": "922760ab159cfb76e23eecb230c86225af4fda683205f0dbc73563c2ffe90076",
+          "requires": [],
+          "tokens": 10,
+          "tokenizer": "synthetic"
+        },
+        "book": {
+          "kind": "lorebook",
+          "world": "harbor",
+          "branch": "main",
+          "fields": {
+            "text": "Harbor customs."
+          },
+          "sha256": "8e4c59afcc00329255ebe565fc098bf2dbab3dff12aacdb1927bbf67874e1281",
+          "requires": [
+            "world"
+          ],
+          "tokens": 10,
+          "tokenizer": "synthetic"
+        },
+        "card": {
+          "kind": "character",
+          "world": "harbor",
+          "branch": "main",
+          "fields": {
+            "text": "Mara is captain."
+          },
+          "sha256": "27f63d70ce17988cea8a1183e9a416db8c611de0c8a1d0f52a510c0b5698c7d9",
+          "requires": [
+            "book"
+          ],
+          "tokens": 10,
+          "tokenizer": "synthetic"
+        },
+        "persona": {
+          "kind": "persona",
+          "world": "harbor",
+          "branch": "main",
+          "fields": {
+            "text": "Mara is captain."
+          },
+          "sha256": "27f63d70ce17988cea8a1183e9a416db8c611de0c8a1d0f52a510c0b5698c7d9",
+          "requires": [],
+          "tokens": 10,
+          "tokenizer": "synthetic"
+        },
+        "other": {
+          "kind": "character",
+          "world": "harbor",
+          "branch": "alternate",
+          "fields": {
+            "text": "Mara is guard."
+          },
+          "sha256": "b2c647f4b823111f37ec49ed4747379335468151ae4a23e5eea363f7727cc96c",
+          "requires": [],
+          "tokens": 10,
+          "tokenizer": "synthetic"
+        }
+      },
+      "claims": [
+        {
+          "id": "a",
+          "resource": "world",
+          "field": "text",
+          "quote": "Mara is admiral.",
+          "subject": "Mara",
+          "property": "rank",
+          "epoch": "arrival",
+          "value": "admiral",
+          "status": "fact",
+          "role": "primary"
+        },
+        {
+          "id": "b",
+          "resource": "persona",
+          "field": "text",
+          "quote": "Mara is captain.",
+          "subject": "Mara",
+          "property": "rank",
+          "epoch": "arrival",
+          "value": "captain",
+          "status": "fact",
+          "role": "projection"
+        },
+        {
+          "id": "c",
+          "resource": "other",
+          "field": "text",
+          "quote": "Mara is guard.",
+          "subject": "Mara",
+          "property": "rank",
+          "epoch": "arrival",
+          "value": "guard",
+          "status": "fact",
+          "role": "primary"
+        }
+      ],
+      "profiles": [
+        {
+          "id": "main",
+          "active": [
+            "world",
+            "book",
+            "card"
+          ],
+          "active_claims": [
+            "a"
+          ],
+          "complete": true,
+          "tokenizer": "synthetic",
+          "limit": 100,
+          "overhead": 5
+        },
+        {
+          "id": "independent",
+          "active": [
+            "persona"
+          ],
+          "active_claims": [
+            "b"
+          ],
+          "complete": true,
+          "tokenizer": "synthetic",
+          "limit": 100,
+          "overhead": 5
+        },
+        {
+          "id": "alt",
+          "active": [
+            "other"
+          ],
+          "active_claims": [
+            "c"
+          ],
+          "complete": true,
+          "tokenizer": "synthetic",
+          "limit": 100,
+          "overhead": 5
+        }
+      ]
+    },
+    "before_sha256": "4e262e255189a1debe6476aa36075243cb499ff4de4fa227e7e646b526e7c8d4",
+    "after_sha256": "c2aa8f98d6848b121258d21b415e1fd6cf9ded5ca81bd63ec2c0ee9acde92731",
+    "inventory_complete": {
+      "before": true,
+      "after": true
+    }
+  },
+  "exports_complete": true,
+  "exports": [
+    {
+      "id": "j",
+      "tool": "JAICE",
+      "edition": "synthetic",
+      "source_bindings": {
+        "card": "85090e4da8c1f90d72e268674cd03bbe632e2682cebeb02921eb7b27879e7936"
+      },
+      "baseline": {
+        "text": "Mara is captain."
+      },
+      "baseline_sha256": "27f63d70ce17988cea8a1183e9a416db8c611de0c8a1d0f52a510c0b5698c7d9",
+      "observed": {
+        "text": "Mara is captain."
+      },
+      "observed_sha256": "27f63d70ce17988cea8a1183e9a416db8c611de0c8a1d0f52a510c0b5698c7d9",
+      "mapping_rows": [
+        {
+          "source": [
+            "/card/text"
+          ],
+          "target": [
+            "/text"
+          ],
+          "mode": "exact"
+        }
+      ]
+    },
+    {
+      "id": "s",
+      "tool": "SPAICE",
+      "edition": "synthetic",
+      "source_bindings": {
+        "persona": "a46c806b1204852b7f61d0349b72943c8084fbf36c69ebc2a3155ee3d62b665c"
+      },
+      "baseline": {
+        "text": "Mara is captain."
+      },
+      "baseline_sha256": "27f63d70ce17988cea8a1183e9a416db8c611de0c8a1d0f52a510c0b5698c7d9",
+      "observed": {
+        "text": "Mara is captain."
+      },
+      "observed_sha256": "27f63d70ce17988cea8a1183e9a416db8c611de0c8a1d0f52a510c0b5698c7d9",
+      "mapping_rows": [
+        {
+          "source": [
+            "/persona/text"
+          ],
+          "target": [
+            "/text"
+          ],
+          "mode": "exact"
+        }
+      ]
+    },
+    {
+      "id": "v",
+      "tool": "VFAICE",
+      "edition": "synthetic",
+      "source_bindings": {
+        "other": "0ec0a862efe5fad672ad8f6dd66f761db1344fc9fa24558e7f87558f09f46d2a"
+      },
+      "baseline": {
+        "text": "Mara is guard."
+      },
+      "baseline_sha256": "b2c647f4b823111f37ec49ed4747379335468151ae4a23e5eea363f7727cc96c",
+      "observed": {
+        "text": "Mara is guard."
+      },
+      "observed_sha256": "b2c647f4b823111f37ec49ed4747379335468151ae4a23e5eea363f7727cc96c",
+      "mapping_rows": [
+        {
+          "source": [
+            "/other/text"
+          ],
+          "target": [
+            "/text"
+          ],
+          "mode": "exact"
+        }
+      ]
+    }
+  ]
+}

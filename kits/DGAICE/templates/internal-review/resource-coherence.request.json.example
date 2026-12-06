@@ -1,0 +1,121 @@
+{
+  "resources": {
+    "primary": {
+      "kind": "scenario",
+      "world": "greywater-synthetic",
+      "branch": "main",
+      "fields": {
+        "Scenario setting": "The brass gauge is intact."
+      },
+      "sha256": "83074bee54e638207732c4a19c6d08bca2428c7dc636bec487fe2086a477a068",
+      "requires": [],
+      "tokens": null,
+      "tokenizer": null
+    },
+    "candidate": {
+      "kind": "opening",
+      "world": "greywater-synthetic",
+      "branch": "main",
+      "fields": {
+        "Take-Turns opening": "The brass gauge is broken."
+      },
+      "sha256": "c389915efcb501e44bbdb0a881fa06b4139b1f88364dec88bd957cd861c93a66",
+      "requires": [],
+      "tokens": null,
+      "tokenizer": null
+    },
+    "alternate": {
+      "kind": "opening",
+      "world": "greywater-synthetic",
+      "branch": "alternate",
+      "fields": {
+        "Take-Turns opening": "The brass gauge is broken."
+      },
+      "sha256": "c389915efcb501e44bbdb0a881fa06b4139b1f88364dec88bd957cd861c93a66",
+      "requires": [],
+      "tokens": null,
+      "tokenizer": null
+    }
+  },
+  "claims": [
+    {
+      "id": "established",
+      "resource": "primary",
+      "field": "Scenario setting",
+      "quote": "The brass gauge is intact.",
+      "subject": "brass gauge",
+      "property": "condition",
+      "epoch": "arrival",
+      "value": "intact",
+      "status": "fact",
+      "role": "primary"
+    },
+    {
+      "id": "projection",
+      "resource": "candidate",
+      "field": "Take-Turns opening",
+      "quote": "The brass gauge is broken.",
+      "subject": "brass gauge",
+      "property": "condition",
+      "epoch": "arrival",
+      "value": "broken",
+      "status": "fact",
+      "role": "projection"
+    },
+    {
+      "id": "alternate-fact",
+      "resource": "alternate",
+      "field": "Take-Turns opening",
+      "quote": "The brass gauge is broken.",
+      "subject": "brass gauge",
+      "property": "condition",
+      "epoch": "arrival",
+      "value": "broken",
+      "status": "fact",
+      "role": "primary"
+    }
+  ],
+  "profiles": [
+    {
+      "id": "base",
+      "active": [
+        "primary"
+      ],
+      "active_claims": [
+        "established"
+      ],
+      "complete": false,
+      "tokenizer": null,
+      "limit": null,
+      "overhead": null
+    },
+    {
+      "id": "explicit-review-overlap",
+      "active": [
+        "primary",
+        "candidate"
+      ],
+      "active_claims": [
+        "established",
+        "projection"
+      ],
+      "complete": false,
+      "tokenizer": null,
+      "limit": null,
+      "overhead": null
+    },
+    {
+      "id": "independent-alternate",
+      "active": [
+        "alternate"
+      ],
+      "active_claims": [
+        "alternate-fact"
+      ],
+      "complete": false,
+      "tokenizer": null,
+      "limit": null,
+      "overhead": null
+    }
+  ]
+}

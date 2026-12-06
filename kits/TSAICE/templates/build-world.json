@@ -1,0 +1,22 @@
+{
+  "entries": [
+    {
+      "name": "Port",
+      "keys": [
+        "port"
+      ],
+      "content": "A harbor.",
+      "enabled": true,
+      "order": 10
+    },
+    {
+      "name": "Gate",
+      "keys": [
+        "gate"
+      ],
+      "content": "A gate.",
+      "enabled": false,
+      "order": 20
+    }
+  ]
+}

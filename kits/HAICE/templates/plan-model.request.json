@@ -1,0 +1,16 @@
+{
+  "weights_bytes": 4500000000,
+  "overhead_bytes": 1000000000,
+  "context_tokens": 8192,
+  "model_max_context": 32768,
+  "layers": 32,
+  "kv_heads": 8,
+  "head_dim": 128,
+  "kv_bits": 16,
+  "sequences": 1,
+  "free_vram_bytes": 8000000000,
+  "free_ram_bytes": 12000000000,
+  "free_disk_bytes": 20000000000,
+  "gpu_supported": true,
+  "unified_memory": false
+}

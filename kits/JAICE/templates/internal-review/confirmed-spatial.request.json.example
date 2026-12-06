@@ -1,0 +1,311 @@
+{
+  "scope": {
+    "world": "w",
+    "branch": "main",
+    "actor": "hero",
+    "epoch": "e"
+  },
+  "initial": {
+    "minute": 0,
+    "resources": {
+      "food": {
+        "value": 10,
+        "capacity": 100,
+        "unit": "point"
+      },
+      "wallet": {
+        "value": 10,
+        "capacity": 100,
+        "unit": "coin"
+      },
+      "merchant": {
+        "value": 0,
+        "capacity": 100,
+        "unit": "coin"
+      },
+      "strength": {
+        "value": 5,
+        "capacity": 100,
+        "unit": "point"
+      }
+    },
+    "flags": [],
+    "quests": [],
+    "effects": [],
+    "deadlines": {},
+    "cooldowns": {},
+    "location": "town",
+    "seed": 42
+  },
+  "quests": {
+    "start": [],
+    "end": [
+      "start"
+    ]
+  },
+  "places": [
+    "town",
+    "forest"
+  ],
+  "links": [
+    {
+      "source": "town",
+      "target": "forest",
+      "minutes": 3,
+      "requires": {
+        "all": [
+          "key"
+        ],
+        "any": [],
+        "none": []
+      }
+    }
+  ],
+  "effects": {
+    "boost": {
+      "max_stacks": 2,
+      "excludes": []
+    }
+  },
+  "actions": {
+    "pay": {
+      "steps": [
+        {
+          "op": "transfer",
+          "source": "wallet",
+          "target": "merchant",
+          "amount": 4
+        }
+      ],
+      "requires": {
+        "all": [],
+        "any": [],
+        "none": []
+      },
+      "cooldown": 0
+    },
+    "wait": {
+      "steps": [
+        {
+          "op": "advance",
+          "minutes": 4
+        }
+      ],
+      "requires": {
+        "all": [],
+        "any": [],
+        "none": []
+      },
+      "cooldown": 0
+    },
+    "combo": {
+      "steps": [
+        {
+          "op": "roll",
+          "id": "die",
+          "sides": 6
+        },
+        {
+          "op": "resource",
+          "id": "food",
+          "delta": -99
+        }
+      ],
+      "requires": {
+        "all": [],
+        "any": [],
+        "none": []
+      },
+      "cooldown": 0
+    },
+    "roll": {
+      "steps": [
+        {
+          "op": "roll",
+          "id": "die",
+          "sides": 6
+        }
+      ],
+      "requires": {
+        "all": [],
+        "any": [],
+        "none": []
+      },
+      "cooldown": 0
+    },
+    "east": {
+      "steps": [
+        {
+          "op": "move",
+          "dx": 1,
+          "dy": 0
+        }
+      ],
+      "requires": {
+        "all": [],
+        "any": [],
+        "none": []
+      },
+      "cooldown": 0
+    },
+    "south": {
+      "steps": [
+        {
+          "op": "move",
+          "dx": 0,
+          "dy": 1
+        }
+      ],
+      "requires": {
+        "all": [],
+        "any": [],
+        "none": []
+      },
+      "cooldown": 0
+    },
+    "key": {
+      "steps": [
+        {
+          "op": "flag",
+          "id": "key"
+        }
+      ],
+      "requires": {
+        "all": [],
+        "any": [],
+        "none": []
+      },
+      "cooldown": 0
+    },
+    "travel": {
+      "steps": [
+        {
+          "op": "travel",
+          "target": "forest"
+        }
+      ],
+      "requires": {
+        "all": [],
+        "any": [],
+        "none": []
+      },
+      "cooldown": 0
+    },
+    "rollback": {
+      "steps": [
+        {
+          "op": "move",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "op": "resource",
+          "id": "food",
+          "delta": -99
+        }
+      ],
+      "requires": {
+        "all": [],
+        "any": [],
+        "none": []
+      },
+      "cooldown": 0
+    }
+  },
+  "events": [],
+  "dynamics": {
+    "recurring": {
+      "hunger": {
+        "first": 2,
+        "interval": 2,
+        "last": 6,
+        "resource": "food",
+        "delta": -3,
+        "policy": "clamp"
+      }
+    },
+    "modifiers": {
+      "boost": {
+        "strength": 2
+      }
+    },
+    "grids": {
+      "town": {
+        "width": 3,
+        "height": 2,
+        "blocked": [
+          [
+            1,
+            1
+          ]
+        ],
+        "terrain": [
+          {
+            "x": 1,
+            "y": 0,
+            "minutes": 2
+          }
+        ]
+      },
+      "forest": {
+        "width": 2,
+        "height": 2,
+        "blocked": [],
+        "terrain": []
+      }
+    },
+    "positions": {
+      "town": [
+        0,
+        0
+      ],
+      "forest": [
+        0,
+        0
+      ]
+    },
+    "owners": {
+      "wallet": "hero",
+      "merchant": "npc"
+    },
+    "objectives": {
+      "end": {
+        "success": {
+          "all": [],
+          "any": [
+            "key",
+            "bribe"
+          ],
+          "none": []
+        },
+        "failure": {
+          "all": [
+            "lost"
+          ],
+          "any": [],
+          "none": []
+        }
+      }
+    },
+    "failed": [],
+    "views": {
+      "hero": {
+        "resources": [
+          "wallet",
+          "food"
+        ],
+        "flags": [
+          "key"
+        ],
+        "quests": [
+          "start",
+          "end"
+        ],
+        "effects": [
+          "boost"
+        ],
+        "location": true
+      }
+    }
+  }
+}

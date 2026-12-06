@@ -1,0 +1,28 @@
+{
+  "schema": "vfaice.lorebook-structure/v1",
+  "source_sha256": "5113636e3d6d6186480f9b0a8f88aec92d1264842f7dea17ae74cf365fec4170",
+  "layout": [
+    {
+      "keep": 0
+    },
+    {
+      "add": {
+        "title": "Reading room",
+        "content": "The reading room closes at dusk.",
+        "activation": "auto",
+        "keys": [
+          "reading room"
+        ],
+        "probability": 100,
+        "minMessages": 0,
+        "priority": 3,
+        "revealMinCloseness": 0,
+        "enabled": true
+      }
+    }
+  ],
+  "remove": [],
+  "reindex": [
+    "write"
+  ]
+}

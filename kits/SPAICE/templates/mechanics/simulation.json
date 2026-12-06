@@ -1,0 +1,91 @@
+{
+  "id": "simulation",
+  "name": "World Simulation Baseline",
+  "adaptation": "AWSE; time, physical state and resource invariants",
+  "variables": [
+    {
+      "id": "story_day",
+      "name": "Story Day",
+      "type": "number",
+      "default": 1,
+      "min": 1,
+      "max": 100000,
+      "integer": true,
+      "hide_from_status": false
+    },
+    {
+      "id": "condition",
+      "name": "Condition Index",
+      "type": "number",
+      "default": 100,
+      "min": 0,
+      "max": 100,
+      "integer": true,
+      "hide_from_status": false
+    },
+    {
+      "id": "energy",
+      "name": "Energy Index",
+      "type": "number",
+      "default": 100,
+      "min": 0,
+      "max": 100,
+      "integer": true,
+      "hide_from_status": false
+    },
+    {
+      "id": "supplies",
+      "name": "Supply Units",
+      "type": "number",
+      "default": 0,
+      "min": 0,
+      "max": 100000,
+      "integer": true,
+      "hide_from_status": false
+    }
+  ],
+  "chapters": [
+    {
+      "key": "baseline",
+      "title": "Simulation — bounded abstract state",
+      "text": "When condition, energy or supply units affect a scene, interpret them according to the explicitly chosen game abstraction. These are not medical measurements, universal biological facts or automatic story outcomes. Values are absolute confirmed updates. Do not consume supplies, advance the day or impose recovery merely because a turn occurs.",
+      "default_enabled": true
+    },
+    {
+      "key": "low_energy",
+      "title": "Simulation — low energy",
+      "text": "When the abstract energy index is at most 25, portray appropriate limitations for the established character and circumstances. Offer rest or alternatives when plausible; do not dictate the player’s response or infer injury.",
+      "default_enabled": false,
+      "condition": {
+        "op": "lte",
+        "variable": "energy",
+        "value": 25
+      }
+    },
+    {
+      "key": "low_condition",
+      "title": "Simulation — poor condition",
+      "text": "When the abstract condition index is at most 25, respect established impairment and the setting’s available assistance. Do not convert the score into a diagnosis, compulsory outcome or invented injury.",
+      "default_enabled": false,
+      "condition": {
+        "op": "lte",
+        "variable": "condition",
+        "value": 25
+      }
+    },
+    {
+      "key": "supplies",
+      "title": "Simulation — inventory and shortages",
+      "text": "When supplies are exhausted, do not invent a reserve. Interpret supply units only if their meaning was established by the scenario. Distinguish available, committed and consumed resources in the narrative; do not subtract without a confirmed update.",
+      "default_enabled": false,
+      "condition": {
+        "op": "eq",
+        "variable": "supplies",
+        "value": 0
+      }
+    }
+  ],
+  "notes": [
+    "Abstract indices are optional game rules; remove the module for purely narrative stories. Initial zero supplies is a selected game default, not a claim about canon."
+  ]
+}

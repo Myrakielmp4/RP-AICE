@@ -1,0 +1,317 @@
+{
+  "schema": "rp-aice.universe-maintenance/v1",
+  "before": {
+    "resources": {
+      "world": {
+        "kind": "world",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Iona — office: warden.",
+          "role_label": "Canon charter"
+        },
+        "sha256": "9c853695b4bbc2a73d41b799d9a5efe93a8fca96b2e23bec0e43b1fc87bb1e26",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "book": {
+        "kind": "lorebook",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Consult the canonical source before revising this dependency.",
+          "role_label": "Character Book duties"
+        },
+        "sha256": "90067ca68eed669d1b7e906dfe82deebc950822cd90525fae6ab87e5163705e6",
+        "requires": [
+          "world"
+        ],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "card": {
+        "kind": "character",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Use the reviewed dependent resource; keep the individual voice.",
+          "role_label": "linked character"
+        },
+        "sha256": "d15775f241ac50310146b59d1168f58ec1ace7e1611cb528294b87b0ac22d964",
+        "requires": [
+          "book"
+        ],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "persona": {
+        "kind": "lorebook",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Iona — office: warden.",
+          "role_label": "Persona Book projection"
+        },
+        "sha256": "bb6de3fc5cab86589fefb9eef63f615e93ee7045cfbc19294777be6718cace46",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "other": {
+        "kind": "character",
+        "world": "harbor",
+        "branch": "alternate",
+        "fields": {
+          "text": "Iona — office: clerk.",
+          "role_label": "Independent alternate branch"
+        },
+        "sha256": "aa25ee1c162a169c3d8cf1c2f191746ce34d1ae9efa087186f3bdb36e966a9c8",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      }
+    },
+    "claims": [
+      {
+        "id": "a",
+        "resource": "world",
+        "field": "text",
+        "quote": "Iona — office: warden.",
+        "subject": "Iona",
+        "property": "office",
+        "epoch": "arrival",
+        "value": "warden",
+        "status": "fact",
+        "role": "primary"
+      },
+      {
+        "id": "b",
+        "resource": "persona",
+        "field": "text",
+        "quote": "Iona — office: warden.",
+        "subject": "Iona",
+        "property": "office",
+        "epoch": "arrival",
+        "value": "warden",
+        "status": "fact",
+        "role": "projection"
+      },
+      {
+        "id": "c",
+        "resource": "other",
+        "field": "text",
+        "quote": "Iona — office: clerk.",
+        "subject": "Iona",
+        "property": "office",
+        "epoch": "arrival",
+        "value": "clerk",
+        "status": "fact",
+        "role": "primary"
+      }
+    ],
+    "profiles": [
+      {
+        "id": "main",
+        "active": [
+          "world",
+          "book",
+          "card"
+        ],
+        "active_claims": [
+          "a"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      },
+      {
+        "id": "independent",
+        "active": [
+          "persona"
+        ],
+        "active_claims": [
+          "b"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      },
+      {
+        "id": "alt",
+        "active": [
+          "other"
+        ],
+        "active_claims": [
+          "c"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      }
+    ]
+  },
+  "after": {
+    "resources": {
+      "world": {
+        "kind": "world",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Iona — office: magistrate.",
+          "role_label": "Canon charter"
+        },
+        "sha256": "3ac987025423aa837f58dd250d1edb1066ada2cb8d57953a596fca7ed7840ed3",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "book": {
+        "kind": "lorebook",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Consult the canonical source before revising this dependency.",
+          "role_label": "Character Book duties"
+        },
+        "sha256": "90067ca68eed669d1b7e906dfe82deebc950822cd90525fae6ab87e5163705e6",
+        "requires": [
+          "world"
+        ],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "card": {
+        "kind": "character",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Use the reviewed dependent resource; keep the individual voice.",
+          "role_label": "linked character"
+        },
+        "sha256": "d15775f241ac50310146b59d1168f58ec1ace7e1611cb528294b87b0ac22d964",
+        "requires": [
+          "book"
+        ],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "persona": {
+        "kind": "lorebook",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Iona — office: warden.",
+          "role_label": "Persona Book projection"
+        },
+        "sha256": "bb6de3fc5cab86589fefb9eef63f615e93ee7045cfbc19294777be6718cace46",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "other": {
+        "kind": "character",
+        "world": "harbor",
+        "branch": "alternate",
+        "fields": {
+          "text": "Iona — office: clerk.",
+          "role_label": "Independent alternate branch"
+        },
+        "sha256": "aa25ee1c162a169c3d8cf1c2f191746ce34d1ae9efa087186f3bdb36e966a9c8",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      }
+    },
+    "claims": [
+      {
+        "id": "a",
+        "resource": "world",
+        "field": "text",
+        "quote": "Iona — office: magistrate.",
+        "subject": "Iona",
+        "property": "office",
+        "epoch": "arrival",
+        "value": "magistrate",
+        "status": "fact",
+        "role": "primary"
+      },
+      {
+        "id": "b",
+        "resource": "persona",
+        "field": "text",
+        "quote": "Iona — office: warden.",
+        "subject": "Iona",
+        "property": "office",
+        "epoch": "arrival",
+        "value": "warden",
+        "status": "fact",
+        "role": "projection"
+      },
+      {
+        "id": "c",
+        "resource": "other",
+        "field": "text",
+        "quote": "Iona — office: clerk.",
+        "subject": "Iona",
+        "property": "office",
+        "epoch": "arrival",
+        "value": "clerk",
+        "status": "fact",
+        "role": "primary"
+      }
+    ],
+    "profiles": [
+      {
+        "id": "main",
+        "active": [
+          "world",
+          "book",
+          "card"
+        ],
+        "active_claims": [
+          "a"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      },
+      {
+        "id": "independent",
+        "active": [
+          "persona"
+        ],
+        "active_claims": [
+          "b"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      },
+      {
+        "id": "alt",
+        "active": [
+          "other"
+        ],
+        "active_claims": [
+          "c"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      }
+    ]
+  },
+  "before_sha256": "a775ed6c2e0bc54d09f40fa51930389d93661f7fa8ef4b4fef698aeef9b1cde9",
+  "after_sha256": "aa0a5f7fac46c035ebb72a3f25ecd11714e4d4b7540a8c3a155d2155c41689dc",
+  "inventory_complete": {
+    "before": false,
+    "after": false
+  }
+}

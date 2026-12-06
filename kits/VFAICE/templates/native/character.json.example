@@ -1,0 +1,41 @@
+{
+  "schema": "vflip_character_v1",
+  "schema_version": 1,
+  "avatar": {
+    "name": "Example",
+    "chatName": "Example",
+    "bio": "",
+    "personality": "",
+    "definitionSections": {
+      "appearance": "",
+      "background": "",
+      "psychology": "",
+      "behavior": "",
+      "relationships": "",
+      "voice": "",
+      "guidance": "",
+      "sexuality": "",
+      "intimacy": ""
+    },
+    "scenario": "",
+    "greeting": "",
+    "greetingSetup": "",
+    "firstMessages": [],
+    "exampleDialogue": "",
+    "tags": [],
+    "contentRating": "limited",
+    "systemPrompt": "",
+    "postHistoryInstructions": "",
+    "characterNote": {
+      "text": "",
+      "position": "depth",
+      "depth": 4,
+      "role": "system",
+      "interval": 1
+    },
+    "elevenlabsVoiceId": null,
+    "soundcloudUrl": "",
+    "soundtrack": [],
+    "visibility": "private"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "entries": {
+    "0": {
+      "uid": 0,
+      "key": [],
+      "keysecondary": [],
+      "comment": "[Core setting rule]",
+      "content": "[Essential setting fact.]",
+      "constant": true,
+      "selective": false,
+      "selectiveLogic": 0,
+      "order": 100,
+      "position": 0,
+      "disable": false,
+      "addMemo": true,
+      "probability": 100,
+      "useProbability": true,
+      "excludeRecursion": true,
+      "preventRecursion": true
+    },
+    "1": {
+      "uid": 1,
+      "key": [
+        "[specific term]"
+      ],
+      "keysecondary": [],
+      "comment": "[Contextual lore]",
+      "content": "[Relevant fact.]",
+      "constant": false,
+      "selective": false,
+      "selectiveLogic": 0,
+      "order": 100,
+      "position": 1,
+      "disable": false,
+      "addMemo": true,
+      "probability": 100,
+      "useProbability": true,
+      "excludeRecursion": true,
+      "preventRecursion": true
+    }
+  }
+}

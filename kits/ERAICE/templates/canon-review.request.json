@@ -1,0 +1,29 @@
+{
+  "sources": {
+    "source-r1": "The river crossing failed in the alternate prose variant."
+  },
+  "facts": [
+    {
+      "id": "fact-001",
+      "source": "source-r1",
+      "quote": "The river crossing failed in the alternate prose variant.",
+      "continuity": "timeline.alternate.crossing",
+      "audience": "shared within selected continuity",
+      "placements": [
+        "timeline.alternate.crossing"
+      ]
+    }
+  ],
+  "destinations": {
+    "timeline.alternate.crossing": "In the alternate selected prose, the crossing was unsuccessful."
+  },
+  "observations": [
+    {
+      "fact": "fact-001",
+      "placement": "timeline.alternate.crossing",
+      "status": "paraphrased",
+      "quote": "In the alternate selected prose, the crossing was unsuccessful.",
+      "reason": "The explicitly scoped fact is retained in this synthetic worksheet."
+    }
+  ]
+}

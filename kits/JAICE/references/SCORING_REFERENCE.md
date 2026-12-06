@@ -1,0 +1,2 @@
+# Desloppify reference
+Source: user-provided desloppify-main.zip, README.md (How it works), docs/scoring.md. Desloppify combines mechanical detection and subjective LLM review, prioritizes findings, executes fixes and rescans; persistent state keeps unresolved and accepted findings visible and discourages score manipulation. JAICE adapts these principles through conversation-native instructions and the rubric in rules/SCORING.md. It does not import Desloppify, reproduce its exact scores, require a CLI or implement a standalone application.

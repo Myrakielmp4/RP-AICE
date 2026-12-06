@@ -1,0 +1,51 @@
+{
+  "spec": "lorebook_v3",
+  "data": {
+    "name": "Harbor",
+    "extensions": {},
+    "entries": [
+      {
+        "id": 7,
+        "name": "Pier",
+        "keys": [
+          "pier"
+        ],
+        "content": "The pier opens at dawn.",
+        "enabled": true,
+        "insertion_order": 10,
+        "extensions": {
+          "sticky": 2
+        },
+        "use_regex": false,
+        "selective": true,
+        "secondary_keys": [
+          "dawn"
+        ]
+      },
+      {
+        "id": 8,
+        "name": "Vault",
+        "keys": [
+          "vault"
+        ],
+        "content": "The vault has a private lock.",
+        "enabled": false,
+        "insertion_order": 20,
+        "extensions": {},
+        "use_regex": false
+      },
+      {
+        "id": 9,
+        "name": "Bell",
+        "keys": [
+          "bell.*night"
+        ],
+        "content": "The bell is rung at midnight.",
+        "enabled": true,
+        "insertion_order": 30,
+        "extensions": {},
+        "use_regex": true
+      }
+    ]
+  }
+}

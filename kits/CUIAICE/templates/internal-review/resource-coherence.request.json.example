@@ -1,0 +1,121 @@
+{
+  "resources": {
+    "primary": {
+      "kind": "character",
+      "world": "greywater-synthetic",
+      "branch": "main",
+      "fields": {
+        "Character description": "The clock’s fault is unknown."
+      },
+      "sha256": "f4a4a76a7ec1fd83abc1d20522bc381c7e39b0c9203328364e33ab657ee50dd2",
+      "requires": [],
+      "tokens": null,
+      "tokenizer": null
+    },
+    "candidate": {
+      "kind": "opening",
+      "world": "greywater-synthetic",
+      "branch": "main",
+      "fields": {
+        "First message": "The clock has a confirmed broken spring."
+      },
+      "sha256": "4922ef502b3a987dd476bc268f26bcf341da34d9a07c9c76458311e163f7e92d",
+      "requires": [],
+      "tokens": null,
+      "tokenizer": null
+    },
+    "alternate": {
+      "kind": "opening",
+      "world": "greywater-synthetic",
+      "branch": "alternate",
+      "fields": {
+        "First message": "The clock has a confirmed broken spring."
+      },
+      "sha256": "4922ef502b3a987dd476bc268f26bcf341da34d9a07c9c76458311e163f7e92d",
+      "requires": [],
+      "tokens": null,
+      "tokenizer": null
+    }
+  },
+  "claims": [
+    {
+      "id": "established",
+      "resource": "primary",
+      "field": "Character description",
+      "quote": "The clock’s fault is unknown.",
+      "subject": "stopped clock",
+      "property": "diagnosis",
+      "epoch": "arrival",
+      "value": "unknown",
+      "status": "fact",
+      "role": "primary"
+    },
+    {
+      "id": "projection",
+      "resource": "candidate",
+      "field": "First message",
+      "quote": "The clock has a confirmed broken spring.",
+      "subject": "stopped clock",
+      "property": "diagnosis",
+      "epoch": "arrival",
+      "value": "broken spring confirmed",
+      "status": "fact",
+      "role": "projection"
+    },
+    {
+      "id": "alternate-fact",
+      "resource": "alternate",
+      "field": "First message",
+      "quote": "The clock has a confirmed broken spring.",
+      "subject": "stopped clock",
+      "property": "diagnosis",
+      "epoch": "arrival",
+      "value": "broken spring confirmed",
+      "status": "fact",
+      "role": "primary"
+    }
+  ],
+  "profiles": [
+    {
+      "id": "base",
+      "active": [
+        "primary"
+      ],
+      "active_claims": [
+        "established"
+      ],
+      "complete": false,
+      "tokenizer": null,
+      "limit": null,
+      "overhead": null
+    },
+    {
+      "id": "explicit-review-overlap",
+      "active": [
+        "primary",
+        "candidate"
+      ],
+      "active_claims": [
+        "established",
+        "projection"
+      ],
+      "complete": false,
+      "tokenizer": null,
+      "limit": null,
+      "overhead": null
+    },
+    {
+      "id": "independent-alternate",
+      "active": [
+        "alternate"
+      ],
+      "active_claims": [
+        "alternate-fact"
+      ],
+      "complete": false,
+      "tokenizer": null,
+      "limit": null,
+      "overhead": null
+    }
+  ]
+}

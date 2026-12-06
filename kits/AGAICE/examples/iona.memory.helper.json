@@ -1,0 +1,18 @@
+{
+  "kind": "memory",
+  "name": "North Sluice reference",
+  "description": "Synthetic character-specific book",
+  "entries": [
+    {
+      "name": "Inspection procedure",
+      "entry": "North Sluice: the inspection key allows access to the external seal, not the sealed calibration log. A reading requires an observable gauge.",
+      "keywords": [
+        "North Sluice",
+        "inspection key"
+      ],
+      "priority": 20,
+      "weight": 10,
+      "enabled": true
+    }
+  ]
+}

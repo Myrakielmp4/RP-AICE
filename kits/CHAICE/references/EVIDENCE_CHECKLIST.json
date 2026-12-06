@@ -1,0 +1,560 @@
+{
+  "bot": {
+    "checklist": "CHAICE.evidence-review.1",
+    "kind": "bot",
+    "checks": [
+      {
+        "id": "compliance.format",
+        "dimension": "compliance",
+        "question": "Review the target representation and observed field contract; distinguish local and native evidence.",
+        "optional": false
+      },
+      {
+        "id": "compliance.limits",
+        "dimension": "compliance",
+        "question": "Review applicable limits and unknowns using dated evidence; avoid foreign limits.",
+        "optional": false
+      },
+      {
+        "id": "intent.canon",
+        "dimension": "intent",
+        "question": "Check established canon, author intent and intended audience against the artifact.",
+        "optional": false
+      },
+      {
+        "id": "intent.features",
+        "dimension": "intent",
+        "question": "Check the agreed feature inventory and distinguish omissions from optional choices.",
+        "optional": false
+      },
+      {
+        "id": "context.relevance",
+        "dimension": "context",
+        "question": "Review information placement, relevance and avoidable duplication.",
+        "optional": false
+      },
+      {
+        "id": "context.budget",
+        "dimension": "context",
+        "question": "Review actual or estimated context cost, distinguishing unknown quantities.",
+        "optional": false
+      },
+      {
+        "id": "maintenance.integrity",
+        "dimension": "maintenance",
+        "question": "Check stable identities, retained data and maintenance burden.",
+        "optional": false
+      },
+      {
+        "id": "maintenance.links",
+        "dimension": "maintenance",
+        "question": "Review external dependencies, optional services and references if used.",
+        "optional": true
+      },
+      {
+        "id": "presentation.clarity",
+        "dimension": "presentation",
+        "question": "Review clarity, readability and intended tone, without penalizing stylistic preferences.",
+        "optional": false
+      },
+      {
+        "id": "function.scope",
+        "dimension": "function",
+        "question": "Check active speaker/owner filtering, lorebook scope and public/downloadable creator notes; inspect actual privacy settings rather than treating inactive entries as private.",
+        "optional": false
+      },
+      {
+        "id": "function.agency",
+        "dimension": "function",
+        "question": "Inspect each opening and sample for unauthorized player decisions, speech, actions or emotions; respect the explicit narrative mode.",
+        "optional": false
+      },
+      {
+        "id": "function.behavior",
+        "dimension": "function",
+        "question": "Review identity, voice, goals, reactions to disagreement, changed circumstances, continuity and NPC initiative using concrete examples. Review natural narrative progression and consequences according to the agreed pace, even without configured mechanics.",
+        "optional": false
+      },
+      {
+        "id": "function.speaker",
+        "dimension": "function",
+        "question": "Review speaker identity, character-specific knowledge and macro bindings in single or multi-character scenarios where applicable.",
+        "optional": true
+      },
+      {
+        "id": "presentation.voice",
+        "dimension": "presentation",
+        "question": "Review dialogue voice, opening hook, clarity and narrative perspective without penalizing intentional style.",
+        "optional": false
+      },
+      {
+        "id": "maintenance.publication",
+        "dimension": "maintenance",
+        "question": "Review intended visibility, redistribution rights, attribution, warnings, tags, portrait and actual downloadable fields. Never publish or assume moderation approval.",
+        "optional": true
+      },
+      {
+        "id": "intent.import",
+        "dimension": "intent",
+        "question": "Compare original fields, alternate openings, lore, extensions and metadata with the intended destination candidate or observed readback; account for losses and preserve original bytes.",
+        "optional": true
+      },
+      {
+        "id": "compliance.version",
+        "dimension": "compliance",
+        "question": "Check text-only V2 subset, Use V2 Spec toggle, Character Book structure and documented editor fields; V3 and opaque extensions are not confirmed CHUB capabilities.",
+        "optional": false
+      },
+      {
+        "id": "function.activation",
+        "dimension": "function",
+        "question": "Review whole-word and case settings, secondary keys, enabled/constant entries, recursive candidate activation, scope, priority and measured budget; local policies are hypotheses, not native ordering.",
+        "optional": true
+      },
+      {
+        "id": "function.mechanics",
+        "dimension": "function",
+        "question": "Review V2 prompt overrides, original macro substitution, AGNAI mode and Stage lifecycle only when requested; inspect actual configuration, not assumed SDK behavior.",
+        "optional": true
+      },
+      {
+        "id": "function.stages",
+        "dimension": "function",
+        "question": "Review Stage dependencies, chat override, initialization/chat/message-state ownership, branch restoration and permission/network implications; never execute imported Stage code.",
+        "optional": true
+      },
+      {
+        "id": "context.aggregate",
+        "dimension": "context",
+        "question": "Review character, shared and persona lore, active responding character, effective V2 toggle, chat-level overrides, prompt template, history and output reserve; avoid double counting or assuming exact selection.",
+        "optional": false
+      }
+    ]
+  },
+  "script": {
+    "checklist": "CHAICE.evidence-review.1",
+    "kind": "script",
+    "checks": [
+      {
+        "id": "compliance.format",
+        "dimension": "compliance",
+        "question": "Review the target representation and observed field contract; distinguish local and native evidence.",
+        "optional": false
+      },
+      {
+        "id": "compliance.limits",
+        "dimension": "compliance",
+        "question": "Review applicable limits and unknowns using dated evidence; avoid foreign limits.",
+        "optional": false
+      },
+      {
+        "id": "intent.canon",
+        "dimension": "intent",
+        "question": "Check established canon, author intent and intended audience against the artifact.",
+        "optional": false
+      },
+      {
+        "id": "intent.features",
+        "dimension": "intent",
+        "question": "Check the agreed feature inventory and distinguish omissions from optional choices.",
+        "optional": false
+      },
+      {
+        "id": "context.relevance",
+        "dimension": "context",
+        "question": "Review information placement, relevance and avoidable duplication.",
+        "optional": false
+      },
+      {
+        "id": "context.budget",
+        "dimension": "context",
+        "question": "Review actual or estimated context cost, distinguishing unknown quantities.",
+        "optional": false
+      },
+      {
+        "id": "maintenance.integrity",
+        "dimension": "maintenance",
+        "question": "Check stable identities, retained data and maintenance burden.",
+        "optional": false
+      },
+      {
+        "id": "maintenance.links",
+        "dimension": "maintenance",
+        "question": "Review external dependencies, optional services and references if used.",
+        "optional": true
+      },
+      {
+        "id": "presentation.clarity",
+        "dimension": "presentation",
+        "question": "Review clarity, readability and intended tone, without penalizing stylistic preferences.",
+        "optional": false
+      },
+      {
+        "id": "function.scope",
+        "dimension": "function",
+        "question": "Check active speaker/owner filtering, lorebook scope and public/downloadable creator notes; inspect actual privacy settings rather than treating inactive entries as private.",
+        "optional": false
+      },
+      {
+        "id": "function.mechanics",
+        "dimension": "function",
+        "question": "Review V2 prompt overrides, original macro substitution, AGNAI mode and Stage lifecycle only when requested; inspect actual configuration, not assumed SDK behavior.",
+        "optional": true
+      },
+      {
+        "id": "function.activation",
+        "dimension": "function",
+        "question": "Review whole-word and case settings, secondary keys, enabled/constant entries, recursive candidate activation, scope, priority and measured budget; local policies are hypotheses, not native ordering.",
+        "optional": true
+      },
+      {
+        "id": "function.speaker",
+        "dimension": "function",
+        "question": "Review speaker identity, character-specific knowledge and macro bindings in single or multi-character scenarios where applicable.",
+        "optional": true
+      },
+      {
+        "id": "context.aggregate",
+        "dimension": "context",
+        "question": "Review character, shared and persona lore, active responding character, effective V2 toggle, chat-level overrides, prompt template, history and output reserve; avoid double counting or assuming exact selection.",
+        "optional": false
+      },
+      {
+        "id": "compliance.version",
+        "dimension": "compliance",
+        "question": "Check text-only V2 subset, Use V2 Spec toggle, Character Book structure and documented editor fields; V3 and opaque extensions are not confirmed CHUB capabilities.",
+        "optional": false
+      },
+      {
+        "id": "function.stages",
+        "dimension": "function",
+        "question": "Review Stage dependencies, chat override, initialization/chat/message-state ownership, branch restoration and permission/network implications; never execute imported Stage code.",
+        "optional": true
+      },
+      {
+        "id": "compliance.native_support",
+        "dimension": "compliance",
+        "question": "Verify evidence for the requested mechanism and its target representation; unsupported scripts are not native candidates.",
+        "optional": false
+      },
+      {
+        "id": "function.contract",
+        "dimension": "function",
+        "question": "Review actual supported behavior or supplied artifact, inputs, boundaries and failure cases.",
+        "optional": false
+      }
+    ]
+  },
+  "lorebook": {
+    "checklist": "CHAICE.evidence-review.1",
+    "kind": "lorebook",
+    "checks": [
+      {
+        "id": "compliance.format",
+        "dimension": "compliance",
+        "question": "Review the target representation and observed field contract; distinguish local and native evidence.",
+        "optional": false
+      },
+      {
+        "id": "compliance.limits",
+        "dimension": "compliance",
+        "question": "Review applicable limits and unknowns using dated evidence; avoid foreign limits.",
+        "optional": false
+      },
+      {
+        "id": "intent.canon",
+        "dimension": "intent",
+        "question": "Check established canon, author intent and intended audience against the artifact.",
+        "optional": false
+      },
+      {
+        "id": "intent.features",
+        "dimension": "intent",
+        "question": "Check the agreed feature inventory and distinguish omissions from optional choices.",
+        "optional": false
+      },
+      {
+        "id": "context.relevance",
+        "dimension": "context",
+        "question": "Review information placement, relevance and avoidable duplication.",
+        "optional": false
+      },
+      {
+        "id": "context.budget",
+        "dimension": "context",
+        "question": "Review actual or estimated context cost, distinguishing unknown quantities.",
+        "optional": false
+      },
+      {
+        "id": "maintenance.integrity",
+        "dimension": "maintenance",
+        "question": "Check stable identities, retained data and maintenance burden.",
+        "optional": false
+      },
+      {
+        "id": "maintenance.links",
+        "dimension": "maintenance",
+        "question": "Review external dependencies, optional services and references if used.",
+        "optional": true
+      },
+      {
+        "id": "presentation.clarity",
+        "dimension": "presentation",
+        "question": "Review clarity, readability and intended tone, without penalizing stylistic preferences.",
+        "optional": false
+      },
+      {
+        "id": "function.scope",
+        "dimension": "function",
+        "question": "Check active speaker/owner filtering, lorebook scope and public/downloadable creator notes; inspect actual privacy settings rather than treating inactive entries as private.",
+        "optional": false
+      },
+      {
+        "id": "function.activation",
+        "dimension": "function",
+        "question": "Review whole-word and case settings, secondary keys, enabled/constant entries, recursive candidate activation, scope, priority and measured budget; local policies are hypotheses, not native ordering.",
+        "optional": true
+      },
+      {
+        "id": "context.aggregate",
+        "dimension": "context",
+        "question": "Review character, shared and persona lore, active responding character, effective V2 toggle, chat-level overrides, prompt template, history and output reserve; avoid double counting or assuming exact selection.",
+        "optional": false
+      },
+      {
+        "id": "intent.import",
+        "dimension": "intent",
+        "question": "Compare original fields, alternate openings, lore, extensions and metadata with the intended destination candidate or observed readback; account for losses and preserve original bytes.",
+        "optional": true
+      },
+      {
+        "id": "compliance.version",
+        "dimension": "compliance",
+        "question": "Check text-only V2 subset, Use V2 Spec toggle, Character Book structure and documented editor fields; V3 and opaque extensions are not confirmed CHUB capabilities.",
+        "optional": false
+      },
+      {
+        "id": "function.speaker",
+        "dimension": "function",
+        "question": "Review speaker identity, character-specific knowledge and macro bindings in single or multi-character scenarios where applicable.",
+        "optional": true
+      },
+      {
+        "id": "maintenance.publication",
+        "dimension": "maintenance",
+        "question": "Review intended visibility, redistribution rights, attribution, warnings, tags, portrait and actual downloadable fields. Never publish or assume moderation approval.",
+        "optional": true
+      },
+      {
+        "id": "function.audience",
+        "dimension": "function",
+        "question": "Review facts, beliefs, secrets and intended audience against canon; activation is not access control.",
+        "optional": false
+      }
+    ]
+  },
+  "avatar": {
+    "checklist": "CHAICE.evidence-review.1",
+    "kind": "avatar",
+    "checks": [
+      {
+        "id": "compliance.format",
+        "dimension": "compliance",
+        "question": "Review the target representation and observed field contract; distinguish local and native evidence.",
+        "optional": false
+      },
+      {
+        "id": "compliance.limits",
+        "dimension": "compliance",
+        "question": "Review applicable limits and unknowns using dated evidence; avoid foreign limits.",
+        "optional": false
+      },
+      {
+        "id": "intent.canon",
+        "dimension": "intent",
+        "question": "Check established canon, author intent and intended audience against the artifact.",
+        "optional": false
+      },
+      {
+        "id": "intent.features",
+        "dimension": "intent",
+        "question": "Check the agreed feature inventory and distinguish omissions from optional choices.",
+        "optional": false
+      },
+      {
+        "id": "maintenance.integrity",
+        "dimension": "maintenance",
+        "question": "Check stable identities, retained data and maintenance burden.",
+        "optional": false
+      },
+      {
+        "id": "maintenance.links",
+        "dimension": "maintenance",
+        "question": "Review external dependencies, optional services and references if used.",
+        "optional": true
+      },
+      {
+        "id": "presentation.clarity",
+        "dimension": "presentation",
+        "question": "Review clarity, readability and intended tone, without penalizing stylistic preferences.",
+        "optional": false
+      },
+      {
+        "id": "intent.fidelity",
+        "dimension": "intent",
+        "question": "Review fidelity to approved identity, canon and style.",
+        "optional": false
+      },
+      {
+        "id": "presentation.composition",
+        "dimension": "presentation",
+        "question": "Review composition, legibility, anatomy and visual consistency.",
+        "optional": false
+      },
+      {
+        "id": "presentation.media",
+        "dimension": "presentation",
+        "question": "Review media quality at intended display size.",
+        "optional": false
+      },
+      {
+        "id": "maintenance.publication",
+        "dimension": "maintenance",
+        "question": "Review intended visibility, redistribution rights, attribution, warnings, tags, portrait and actual downloadable fields. Never publish or assume moderation approval.",
+        "optional": true
+      }
+    ]
+  },
+  "resource_set": {
+    "checklist": "CHAICE.evidence-review.1",
+    "kind": "resource_set",
+    "checks": [
+      {
+        "id": "compliance.format",
+        "dimension": "compliance",
+        "question": "Review the target representation and observed field contract; distinguish local and native evidence.",
+        "optional": false
+      },
+      {
+        "id": "compliance.limits",
+        "dimension": "compliance",
+        "question": "Review applicable limits and unknowns using dated evidence; avoid foreign limits.",
+        "optional": false
+      },
+      {
+        "id": "intent.canon",
+        "dimension": "intent",
+        "question": "Check established canon, author intent and intended audience against the artifact.",
+        "optional": false
+      },
+      {
+        "id": "intent.features",
+        "dimension": "intent",
+        "question": "Check the agreed feature inventory and distinguish omissions from optional choices.",
+        "optional": false
+      },
+      {
+        "id": "context.relevance",
+        "dimension": "context",
+        "question": "Review information placement, relevance and avoidable duplication.",
+        "optional": false
+      },
+      {
+        "id": "context.budget",
+        "dimension": "context",
+        "question": "Review actual or estimated context cost, distinguishing unknown quantities.",
+        "optional": false
+      },
+      {
+        "id": "maintenance.integrity",
+        "dimension": "maintenance",
+        "question": "Check stable identities, retained data and maintenance burden.",
+        "optional": false
+      },
+      {
+        "id": "maintenance.links",
+        "dimension": "maintenance",
+        "question": "Review external dependencies, optional services and references if used.",
+        "optional": true
+      },
+      {
+        "id": "presentation.clarity",
+        "dimension": "presentation",
+        "question": "Review clarity, readability and intended tone, without penalizing stylistic preferences.",
+        "optional": false
+      },
+      {
+        "id": "function.scope",
+        "dimension": "function",
+        "question": "Check active speaker/owner filtering, lorebook scope and public/downloadable creator notes; inspect actual privacy settings rather than treating inactive entries as private.",
+        "optional": false
+      },
+      {
+        "id": "function.agency",
+        "dimension": "function",
+        "question": "Inspect each opening and sample for unauthorized player decisions, speech, actions or emotions; respect the explicit narrative mode.",
+        "optional": false
+      },
+      {
+        "id": "function.behavior",
+        "dimension": "function",
+        "question": "Review identity, voice, goals, reactions to disagreement, changed circumstances, continuity and NPC initiative using concrete examples. Review natural narrative progression and consequences according to the agreed pace, even without configured mechanics.",
+        "optional": false
+      },
+      {
+        "id": "function.speaker",
+        "dimension": "function",
+        "question": "Review speaker identity, character-specific knowledge and macro bindings in single or multi-character scenarios where applicable.",
+        "optional": true
+      },
+      {
+        "id": "presentation.voice",
+        "dimension": "presentation",
+        "question": "Review dialogue voice, opening hook, clarity and narrative perspective without penalizing intentional style.",
+        "optional": false
+      },
+      {
+        "id": "maintenance.publication",
+        "dimension": "maintenance",
+        "question": "Review intended visibility, redistribution rights, attribution, warnings, tags, portrait and actual downloadable fields. Never publish or assume moderation approval.",
+        "optional": true
+      },
+      {
+        "id": "intent.import",
+        "dimension": "intent",
+        "question": "Compare original fields, alternate openings, lore, extensions and metadata with the intended destination candidate or observed readback; account for losses and preserve original bytes.",
+        "optional": true
+      },
+      {
+        "id": "compliance.version",
+        "dimension": "compliance",
+        "question": "Check text-only V2 subset, Use V2 Spec toggle, Character Book structure and documented editor fields; V3 and opaque extensions are not confirmed CHUB capabilities.",
+        "optional": false
+      },
+      {
+        "id": "function.activation",
+        "dimension": "function",
+        "question": "Review whole-word and case settings, secondary keys, enabled/constant entries, recursive candidate activation, scope, priority and measured budget; local policies are hypotheses, not native ordering.",
+        "optional": true
+      },
+      {
+        "id": "function.mechanics",
+        "dimension": "function",
+        "question": "Review V2 prompt overrides, original macro substitution, AGNAI mode and Stage lifecycle only when requested; inspect actual configuration, not assumed SDK behavior.",
+        "optional": true
+      },
+      {
+        "id": "function.stages",
+        "dimension": "function",
+        "question": "Review Stage dependencies, chat override, initialization/chat/message-state ownership, branch restoration and permission/network implications; never execute imported Stage code.",
+        "optional": true
+      },
+      {
+        "id": "context.aggregate",
+        "dimension": "context",
+        "question": "Review character, shared and persona lore, active responding character, effective V2 toggle, chat-level overrides, prompt template, history and output reserve; avoid double counting or assuming exact selection.",
+        "optional": false
+      }
+    ]
+  }
+}

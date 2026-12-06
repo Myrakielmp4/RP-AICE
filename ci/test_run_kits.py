@@ -2,39 +2,59 @@ import hashlib
 import tempfile
 import unittest
 from pathlib import Path
-from run_kits import git_digest, check_inventory, classify
+from run_kits import verify_kit, check_inventory, compare_manifests
 
-class KitRunnerTests(unittest.TestCase):
-    def test_digest_includes_git_header(self):
-        self.assertEqual(git_digest(b'abc'), hashlib.sha256(b'blob 3\0abc').hexdigest())
+class DirectoryKitTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name) / 'KIT'
+        self.root.mkdir()
+        (self.root / 'VERSION.txt').write_bytes(b'V 0.1.0\n')
+        (self.root / 'AGENT.md').write_bytes(b'Example\n')
+        (self.root / 'PROJECT_INSTRUCTIONS.txt').write_bytes(b'Instructions\n')
+        (self.root / 'README.md').write_bytes(b'Readme\n')
+        (self.root / 'tests').mkdir()
+        (self.root / 'tests/test_example.py').write_bytes(b'# test\n')
+        files = sorted(p for p in self.root.rglob('*') if p.is_file())
+        self.manifest = ''.join(f'{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.relative_to(self.root).as_posix()}\n' for p in files)
+        (self.root / 'MANIFEST.sha256').write_bytes(self.manifest.encode())
+        self.pin = {'version': 'V 0.1.0', 'members': 6, 'manifest_sha256': hashlib.sha256(self.manifest.encode()).hexdigest()}
 
-    def test_missing_kit(self):
-        with tempfile.TemporaryDirectory() as d:
-            with self.assertRaises(ValueError):
-                check_inventory(Path(d), {'A.zip':'0'*64})
+    def test_exact_unpacked_kit(self):
+        self.assertEqual(len(verify_kit(self.root, self.pin)), 5)
 
-    def test_untracked_kit(self):
-        with tempfile.TemporaryDirectory() as d:
-            p=Path(d); (p/'A.zip').touch(); (p/'B.zip').touch()
-            with self.assertRaises(ValueError):
-                check_inventory(p, {'A.zip':'0'*64})
+    def test_modified_file_rejected(self):
+        (self.root / 'AGENT.md').write_text('changed')
+        with self.assertRaises(ValueError):
+            verify_kit(self.root, self.pin)
 
-    def test_complete_inventory(self):
-        with tempfile.TemporaryDirectory() as d:
-            p=Path(d); (p/'A.zip').touch()
-            check_inventory(p, {'A.zip':'0'*64})
+    def test_unlisted_file_rejected(self):
+        (self.root / 'unexpected.txt').write_text('extra')
+        with self.assertRaises(ValueError):
+            verify_kit(self.root, self.pin)
 
-    def test_empty_suite_fails_closed(self):
-        self.assertEqual(classify(0, 'Ran 0 tests in 0.000s\n\nOK\n')[0], 'incomplete')
+    def test_zip_rejected(self):
+        (self.root / 'anything.zip').write_bytes(b'zip')
+        with self.assertRaises(ValueError):
+            verify_kit(self.root, self.pin)
 
-    def test_skip_not_counted_as_success(self):
-        self.assertEqual(classify(0, 'Ran 12 tests in 0.200s\n\nOK (skipped=1)\n')[0], 'incomplete')
+    def test_wrong_version_rejected(self):
+        with self.assertRaises(ValueError):
+            verify_kit(self.root, dict(self.pin, version='V 9.0.0'))
 
-    def test_failed_suite(self):
-        self.assertEqual(classify(1, 'Ran 12 tests in 0.200s\n\nFAILED (failures=1)\n'), ('failed',12))
+    def test_wrong_manifest_pin_rejected(self):
+        with self.assertRaises(ValueError):
+            verify_kit(self.root, dict(self.pin, manifest_sha256='0'*64))
 
-    def test_successful_suite(self):
-        self.assertEqual(classify(0, 'Ran 12 tests in 0.200s\n\nOK\n'), ('passed',12))
+    def test_symlink_rejected(self):
+        (self.root / 'link').symlink_to(self.root / 'AGENT.md')
+        with self.assertRaises(ValueError):
+            verify_kit(self.root, self.pin)
 
-    def test_missing_summary(self):
-        self.assertEqual(classify(0, 'unexpected output'), ('incomplete',0))
+    def test_inventory_mismatch_rejected(self):
+        with self.assertRaises(ValueError):
+            check_inventory(self.root.parent, {'OTHER': self.pin})
+
+    def test_compare_classifies_changed_added_removed(self):
+        self.assertEqual(compare_manifests({'a':'1','b':'2'}, {'a':'3','c':'4'}), [{'path':'a','before_sha256':'1','after_sha256':'3'}, {'path':'b','before_sha256':'2','after_sha256':None}, {'path':'c','before_sha256':None,'after_sha256':'4'}])

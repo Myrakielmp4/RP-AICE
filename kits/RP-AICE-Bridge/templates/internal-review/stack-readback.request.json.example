@@ -1,0 +1,1278 @@
+{
+  "build": {
+    "request": {
+      "inventory": {
+        "coverage": "partial",
+        "resources": [
+          {
+            "id": "a",
+            "kind": "character",
+            "source": {
+              "spec": "chara_card_v3",
+              "spec_version": "3.0",
+              "data": {
+                "name": "Ada",
+                "description": "Archivist at the coast.",
+                "personality": "",
+                "scenario": "",
+                "first_mes": "A bell rings.",
+                "mes_example": "",
+                "creator_notes": "Private editorial notes.",
+                "system_prompt": "",
+                "post_history_instructions": "",
+                "creator": "",
+                "character_version": "",
+                "alternate_greetings": [
+                  "The door opens."
+                ],
+                "tags": [],
+                "extensions": {},
+                "character_book": {
+                  "name": "Harbor",
+                  "extensions": {},
+                  "entries": [
+                    {
+                      "id": 7,
+                      "name": "Pier",
+                      "keys": [
+                        "pier"
+                      ],
+                      "content": "The pier opens at dawn.",
+                      "enabled": true,
+                      "insertion_order": 10,
+                      "extensions": {},
+                      "position": "after_char",
+                      "use_regex": false
+                    }
+                  ]
+                },
+                "group_only_greetings": [
+                  "A group arrives."
+                ],
+                "nickname": "Archivist"
+              }
+            },
+            "format": "ccv3-card",
+            "universe": "Harbor",
+            "branch": "main",
+            "scope": "character:a",
+            "depends_on": [
+              "customs",
+              "private"
+            ],
+            "embedded_book_id": "harbor",
+            "embedded_book_scope": "world"
+          },
+          {
+            "id": "b",
+            "kind": "character",
+            "source": {
+              "spec": "chara_card_v3",
+              "spec_version": "3.0",
+              "data": {
+                "name": "Bea",
+                "description": "Archivist at the coast.",
+                "personality": "",
+                "scenario": "",
+                "first_mes": "A bell rings.",
+                "mes_example": "",
+                "creator_notes": "Private editorial notes.",
+                "system_prompt": "",
+                "post_history_instructions": "",
+                "creator": "",
+                "character_version": "",
+                "alternate_greetings": [
+                  "The door opens."
+                ],
+                "tags": [],
+                "extensions": {},
+                "character_book": {
+                  "name": "Harbor",
+                  "extensions": {},
+                  "entries": [
+                    {
+                      "id": 7,
+                      "name": "Pier",
+                      "keys": [
+                        "pier"
+                      ],
+                      "content": "The pier opens at dawn.",
+                      "enabled": true,
+                      "insertion_order": 10,
+                      "extensions": {},
+                      "position": "after_char",
+                      "use_regex": false
+                    }
+                  ]
+                },
+                "group_only_greetings": [
+                  "A group arrives."
+                ],
+                "nickname": "Archivist"
+              }
+            },
+            "format": "ccv3-card",
+            "universe": "Harbor",
+            "branch": "main",
+            "scope": "character:b",
+            "depends_on": [
+              "customs"
+            ],
+            "embedded_book_id": "harbor",
+            "embedded_book_scope": "world"
+          },
+          {
+            "id": "harbor",
+            "kind": "lorebook",
+            "source": {
+              "name": "Harbor",
+              "extensions": {},
+              "entries": [
+                {
+                  "id": 7,
+                  "name": "Pier",
+                  "keys": [
+                    "pier"
+                  ],
+                  "content": "The pier opens at dawn.",
+                  "enabled": true,
+                  "insertion_order": 10,
+                  "extensions": {},
+                  "position": "after_char",
+                  "use_regex": false
+                }
+              ]
+            },
+            "format": "ccv3-book",
+            "universe": "Harbor",
+            "branch": "main",
+            "scope": "world",
+            "depends_on": []
+          },
+          {
+            "id": "world",
+            "kind": "world",
+            "source": {
+              "name": "Harbor"
+            },
+            "format": "opaque",
+            "universe": "Harbor",
+            "branch": "main",
+            "scope": "world",
+            "depends_on": [
+              "a",
+              "b"
+            ]
+          },
+          {
+            "id": "script",
+            "kind": "script",
+            "source": {
+              "code": "opaque"
+            },
+            "format": "opaque",
+            "universe": "Harbor",
+            "branch": "main",
+            "scope": "world",
+            "depends_on": [
+              "world"
+            ]
+          },
+          {
+            "id": "customs",
+            "kind": "lorebook",
+            "source": {
+              "name": "Customs",
+              "extensions": {},
+              "entries": [
+                {
+                  "id": 7,
+                  "name": "Pier",
+                  "keys": [
+                    "pier"
+                  ],
+                  "content": "Customs checks the pier.",
+                  "enabled": true,
+                  "insertion_order": 10,
+                  "extensions": {},
+                  "position": "after_char",
+                  "use_regex": false
+                }
+              ]
+            },
+            "format": "ccv3-book",
+            "universe": "Harbor",
+            "branch": "main",
+            "scope": "world",
+            "depends_on": []
+          },
+          {
+            "id": "private",
+            "kind": "lorebook",
+            "source": {
+              "name": "Private",
+              "extensions": {},
+              "entries": [
+                {
+                  "id": 7,
+                  "name": "Pier",
+                  "keys": [
+                    "pier"
+                  ],
+                  "content": "Ada knows the code.",
+                  "enabled": true,
+                  "insertion_order": 10,
+                  "extensions": {},
+                  "position": "after_char",
+                  "use_regex": false
+                }
+              ]
+            },
+            "format": "ccv3-book",
+            "universe": "Harbor",
+            "branch": "main",
+            "scope": "character:a",
+            "depends_on": []
+          }
+        ]
+      },
+      "target": "sillytavern",
+      "st_strategy": "sorted_evenly",
+      "stacks": [
+        {
+          "consumer": "a",
+          "primary": "harbor",
+          "books": [
+            {
+              "book_id": "harbor",
+              "carrier_id": "harbor",
+              "mode": "embedded"
+            },
+            {
+              "book_id": "customs",
+              "carrier_id": "customs",
+              "mode": "independent"
+            },
+            {
+              "book_id": "private",
+              "carrier_id": "private",
+              "mode": "independent"
+            }
+          ]
+        },
+        {
+          "consumer": "b",
+          "primary": "harbor",
+          "books": [
+            {
+              "book_id": "harbor",
+              "carrier_id": "harbor",
+              "mode": "embedded"
+            },
+            {
+              "book_id": "customs",
+              "carrier_id": "customs",
+              "mode": "independent"
+            }
+          ]
+        }
+      ]
+    },
+    "plan_sha256": "6e84f5aee5020d03e5e756974b920b2782d7e5ea2e3b046866c83a5a13e77af9",
+    "reviewed": true,
+    "classification_reviewed": true,
+    "group_reviews": {
+      "g001": {
+        "review": {
+          "accepted_losses": [
+            "/name"
+          ]
+        },
+        "association_reviews": {
+          "a": "Synthetic placement review",
+          "b": "Synthetic placement review"
+        }
+      },
+      "g002": {
+        "review": {},
+        "association_reviews": {
+          "a": "Synthetic placement review",
+          "b": "Synthetic placement review"
+        }
+      },
+      "g003": {
+        "review": {
+          "accepted_losses": [
+            "/name"
+          ]
+        },
+        "association_reviews": {
+          "a": "Synthetic placement review"
+        }
+      }
+    },
+    "stack_reviews": {
+      "a": "Synthetic overlap and scope review",
+      "b": "Synthetic overlap and scope review"
+    },
+    "context_ledgers": {
+      "a": {
+        "model": "synthetic",
+        "limit": {
+          "scope": "total_context",
+          "tokens": 4000,
+          "source": "Synthetic limit, not real entitlement"
+        },
+        "scenarios": {
+          "low": {
+            "components": [
+              {
+                "id": "character",
+                "category": "character",
+                "tokens": 100,
+                "basis": "estimate"
+              },
+              {
+                "id": "persona",
+                "category": "persona",
+                "tokens": 100,
+                "basis": "estimate"
+              },
+              {
+                "id": "world",
+                "category": "world",
+                "tokens": 100,
+                "basis": "estimate"
+              },
+              {
+                "id": "scenario",
+                "category": "scenario",
+                "tokens": 100,
+                "basis": "estimate"
+              },
+              {
+                "id": "opening",
+                "category": "opening",
+                "tokens": 100,
+                "basis": "estimate"
+              },
+              {
+                "id": "examples",
+                "category": "examples",
+                "tokens": 100,
+                "basis": "estimate"
+              },
+              {
+                "id": "memory",
+                "category": "memory",
+                "tokens": 100,
+                "basis": "estimate"
+              },
+              {
+                "id": "history",
+                "category": "history",
+                "tokens": 100,
+                "basis": "estimate"
+              },
+              {
+                "id": "overhead",
+                "category": "overhead",
+                "tokens": 100,
+                "basis": "estimate"
+              },
+              {
+                "id": "reserve",
+                "category": "reserve",
+                "tokens": 100,
+                "basis": "estimate"
+              },
+              {
+                "id": "book:harbor",
+                "category": "injections",
+                "tokens": 50,
+                "basis": "estimate"
+              },
+              {
+                "id": "book:customs",
+                "category": "injections",
+                "tokens": 100,
+                "basis": "estimate"
+              },
+              {
+                "id": "book:private",
+                "category": "injections",
+                "tokens": 150,
+                "basis": "estimate"
+              }
+            ]
+          },
+          "typical": {
+            "components": [
+              {
+                "id": "character",
+                "category": "character",
+                "tokens": 100,
+                "basis": "estimate"
+              },
+              {
+                "id": "persona",
+                "category": "persona",
+                "tokens": 100,
+                "basis": "estimate"
+              },
+              {
+                "id": "world",
+                "category": "world",
+                "tokens": 100,
+                "basis": "estimate"
+              },
+              {
+                "id": "scenario",
+                "category": "scenario",
+                "tokens": 100,
+                "basis": "estimate"
+              },
+              {
+                "id": "opening",
+                "category": "opening",
+                "tokens": 100,
+                "basis": "estimate"
+              },
+              {
+                "id": "examples",
+                "category": "examples",
+                "tokens": 100,
+                "basis": "estimate"
+              },
+              {
+                "id": "memory",
+                "category": "memory",
+                "tokens": 100,
+                "basis": "estimate"
+              },
+              {
+                "id": "history",
+                "category": "history",
+                "tokens": 100,
+                "basis": "estimate"
+              },
+              {
+                "id": "overhead",
+                "category": "overhead",
+                "tokens": 100,
+                "basis": "estimate"
+              },
+              {
+                "id": "reserve",
+                "category": "reserve",
+                "tokens": 100,
+                "basis": "estimate"
+              },
+              {
+                "id": "book:harbor",
+                "category": "injections",
+                "tokens": 50,
+                "basis": "estimate"
+              },
+              {
+                "id": "book:customs",
+                "category": "injections",
+                "tokens": 100,
+                "basis": "estimate"
+              },
+              {
+                "id": "book:private",
+                "category": "injections",
+                "tokens": 150,
+                "basis": "estimate"
+              }
+            ]
+          },
+          "worst": {
+            "components": [
+              {
+                "id": "character",
+                "category": "character",
+                "tokens": 100,
+                "basis": "estimate"
+              },
+              {
+                "id": "persona",
+                "category": "persona",
+                "tokens": 100,
+                "basis": "estimate"
+              },
+              {
+                "id": "world",
+                "category": "world",
+                "tokens": 100,
+                "basis": "estimate"
+              },
+              {
+                "id": "scenario",
+                "category": "scenario",
+                "tokens": 100,
+                "basis": "estimate"
+              },
+              {
+                "id": "opening",
+                "category": "opening",
+                "tokens": 100,
+                "basis": "estimate"
+              },
+              {
+                "id": "examples",
+                "category": "examples",
+                "tokens": 100,
+                "basis": "estimate"
+              },
+              {
+                "id": "memory",
+                "category": "memory",
+                "tokens": 100,
+                "basis": "estimate"
+              },
+              {
+                "id": "history",
+                "category": "history",
+                "tokens": 100,
+                "basis": "estimate"
+              },
+              {
+                "id": "overhead",
+                "category": "overhead",
+                "tokens": 100,
+                "basis": "estimate"
+              },
+              {
+                "id": "reserve",
+                "category": "reserve",
+                "tokens": 100,
+                "basis": "estimate"
+              },
+              {
+                "id": "book:harbor",
+                "category": "injections",
+                "tokens": 50,
+                "basis": "estimate"
+              },
+              {
+                "id": "book:customs",
+                "category": "injections",
+                "tokens": 100,
+                "basis": "estimate"
+              },
+              {
+                "id": "book:private",
+                "category": "injections",
+                "tokens": 150,
+                "basis": "estimate"
+              }
+            ]
+          }
+        }
+      },
+      "b": {
+        "model": "synthetic",
+        "limit": {
+          "scope": "total_context",
+          "tokens": 4000,
+          "source": "Synthetic limit, not real entitlement"
+        },
+        "scenarios": {
+          "low": {
+            "components": [
+              {
+                "id": "character",
+                "category": "character",
+                "tokens": 100,
+                "basis": "estimate"
+              },
+              {
+                "id": "persona",
+                "category": "persona",
+                "tokens": 100,
+                "basis": "estimate"
+              },
+              {
+                "id": "world",
+                "category": "world",
+                "tokens": 100,
+                "basis": "estimate"
+              },
+              {
+                "id": "scenario",
+                "category": "scenario",
+                "tokens": 100,
+                "basis": "estimate"
+              },
+              {
+                "id": "opening",
+                "category": "opening",
+                "tokens": 100,
+                "basis": "estimate"
+              },
+              {
+                "id": "examples",
+                "category": "examples",
+                "tokens": 100,
+                "basis": "estimate"
+              },
+              {
+                "id": "memory",
+                "category": "memory",
+                "tokens": 100,
+                "basis": "estimate"
+              },
+              {
+                "id": "history",
+                "category": "history",
+                "tokens": 100,
+                "basis": "estimate"
+              },
+              {
+                "id": "overhead",
+                "category": "overhead",
+                "tokens": 100,
+                "basis": "estimate"
+              },
+              {
+                "id": "reserve",
+                "category": "reserve",
+                "tokens": 100,
+                "basis": "estimate"
+              },
+              {
+                "id": "book:harbor",
+                "category": "injections",
+                "tokens": 50,
+                "basis": "estimate"
+              },
+              {
+                "id": "book:customs",
+                "category": "injections",
+                "tokens": 100,
+                "basis": "estimate"
+              }
+            ]
+          },
+          "typical": {
+            "components": [
+              {
+                "id": "character",
+                "category": "character",
+                "tokens": 100,
+                "basis": "estimate"
+              },
+              {
+                "id": "persona",
+                "category": "persona",
+                "tokens": 100,
+                "basis": "estimate"
+              },
+              {
+                "id": "world",
+                "category": "world",
+                "tokens": 100,
+                "basis": "estimate"
+              },
+              {
+                "id": "scenario",
+                "category": "scenario",
+                "tokens": 100,
+                "basis": "estimate"
+              },
+              {
+                "id": "opening",
+                "category": "opening",
+                "tokens": 100,
+                "basis": "estimate"
+              },
+              {
+                "id": "examples",
+                "category": "examples",
+                "tokens": 100,
+                "basis": "estimate"
+              },
+              {
+                "id": "memory",
+                "category": "memory",
+                "tokens": 100,
+                "basis": "estimate"
+              },
+              {
+                "id": "history",
+                "category": "history",
+                "tokens": 100,
+                "basis": "estimate"
+              },
+              {
+                "id": "overhead",
+                "category": "overhead",
+                "tokens": 100,
+                "basis": "estimate"
+              },
+              {
+                "id": "reserve",
+                "category": "reserve",
+                "tokens": 100,
+                "basis": "estimate"
+              },
+              {
+                "id": "book:harbor",
+                "category": "injections",
+                "tokens": 50,
+                "basis": "estimate"
+              },
+              {
+                "id": "book:customs",
+                "category": "injections",
+                "tokens": 100,
+                "basis": "estimate"
+              }
+            ]
+          },
+          "worst": {
+            "components": [
+              {
+                "id": "character",
+                "category": "character",
+                "tokens": 100,
+                "basis": "estimate"
+              },
+              {
+                "id": "persona",
+                "category": "persona",
+                "tokens": 100,
+                "basis": "estimate"
+              },
+              {
+                "id": "world",
+                "category": "world",
+                "tokens": 100,
+                "basis": "estimate"
+              },
+              {
+                "id": "scenario",
+                "category": "scenario",
+                "tokens": 100,
+                "basis": "estimate"
+              },
+              {
+                "id": "opening",
+                "category": "opening",
+                "tokens": 100,
+                "basis": "estimate"
+              },
+              {
+                "id": "examples",
+                "category": "examples",
+                "tokens": 100,
+                "basis": "estimate"
+              },
+              {
+                "id": "memory",
+                "category": "memory",
+                "tokens": 100,
+                "basis": "estimate"
+              },
+              {
+                "id": "history",
+                "category": "history",
+                "tokens": 100,
+                "basis": "estimate"
+              },
+              {
+                "id": "overhead",
+                "category": "overhead",
+                "tokens": 100,
+                "basis": "estimate"
+              },
+              {
+                "id": "reserve",
+                "category": "reserve",
+                "tokens": 100,
+                "basis": "estimate"
+              },
+              {
+                "id": "book:harbor",
+                "category": "injections",
+                "tokens": 50,
+                "basis": "estimate"
+              },
+              {
+                "id": "book:customs",
+                "category": "injections",
+                "tokens": 100,
+                "basis": "estimate"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "baseline_sha256": "edda3f122b1c602ce444c12654d976fddd13125a7d67515ad9e82ea1d2bde481",
+  "observation": {
+    "coverage": "complete",
+    "target": "sillytavern",
+    "st_strategy": "sorted_evenly",
+    "copies": [
+      {
+        "id": "observed-artifact-001",
+        "artifact_id": "artifact-001",
+        "payload": {
+          "entries": {
+            "7": {
+              "uid": 7,
+              "key": [
+                "pier"
+              ],
+              "keysecondary": [],
+              "comment": "Pier",
+              "content": "Customs checks the pier.",
+              "constant": false,
+              "selective": false,
+              "disable": false,
+              "order": 10,
+              "position": 1,
+              "addMemo": true
+            }
+          }
+        }
+      },
+      {
+        "id": "observed-artifact-002",
+        "artifact_id": "artifact-002",
+        "payload": {
+          "spec": "chara_card_v3",
+          "spec_version": "3.0",
+          "data": {
+            "name": "Ada",
+            "description": "Archivist at the coast.",
+            "personality": "",
+            "scenario": "",
+            "first_mes": "A bell rings.",
+            "mes_example": "",
+            "creator_notes": "Private editorial notes.",
+            "system_prompt": "",
+            "post_history_instructions": "",
+            "creator": "",
+            "character_version": "",
+            "alternate_greetings": [
+              "The door opens."
+            ],
+            "tags": [],
+            "extensions": {},
+            "character_book": {
+              "name": "Harbor",
+              "extensions": {},
+              "entries": [
+                {
+                  "id": 7,
+                  "name": "Pier",
+                  "keys": [
+                    "pier"
+                  ],
+                  "content": "The pier opens at dawn.",
+                  "enabled": false,
+                  "insertion_order": 10,
+                  "extensions": {},
+                  "position": "after_char",
+                  "use_regex": false
+                }
+              ]
+            },
+            "group_only_greetings": [
+              "A group arrives."
+            ],
+            "nickname": "Archivist"
+          }
+        }
+      },
+      {
+        "id": "observed-artifact-003",
+        "artifact_id": "artifact-003",
+        "payload": {
+          "spec": "chara_card_v3",
+          "spec_version": "3.0",
+          "data": {
+            "name": "Bea",
+            "description": "Archivist at the coast.",
+            "personality": "",
+            "scenario": "",
+            "first_mes": "A bell rings.",
+            "mes_example": "",
+            "creator_notes": "Private editorial notes.",
+            "system_prompt": "",
+            "post_history_instructions": "",
+            "creator": "",
+            "character_version": "",
+            "alternate_greetings": [
+              "The door opens."
+            ],
+            "tags": [],
+            "extensions": {},
+            "character_book": {
+              "name": "Harbor",
+              "extensions": {},
+              "entries": [
+                {
+                  "id": 7,
+                  "name": "Pier",
+                  "keys": [
+                    "pier"
+                  ],
+                  "content": "The pier opens at dawn.",
+                  "enabled": true,
+                  "insertion_order": 10,
+                  "extensions": {},
+                  "position": "after_char",
+                  "use_regex": false
+                }
+              ]
+            },
+            "group_only_greetings": [
+              "A group arrives."
+            ],
+            "nickname": "Archivist"
+          }
+        }
+      },
+      {
+        "id": "observed-artifact-004",
+        "artifact_id": "artifact-004",
+        "payload": {
+          "entries": {
+            "7": {
+              "uid": 7,
+              "key": [
+                "pier"
+              ],
+              "keysecondary": [],
+              "comment": "Pier",
+              "content": "Ada knows the code.",
+              "constant": false,
+              "selective": false,
+              "disable": false,
+              "order": 10,
+              "position": 1,
+              "addMemo": true
+            }
+          }
+        }
+      }
+    ],
+    "associations": [
+      {
+        "consumer": "a",
+        "book_id": "customs",
+        "copies": [
+          "observed-artifact-001"
+        ],
+        "binding": "character_additional"
+      },
+      {
+        "consumer": "b",
+        "book_id": "customs",
+        "copies": [
+          "observed-artifact-001"
+        ],
+        "binding": "character_additional"
+      },
+      {
+        "consumer": "a",
+        "book_id": "harbor",
+        "copies": [
+          "observed-artifact-002"
+        ],
+        "binding": "character_primary"
+      },
+      {
+        "consumer": "b",
+        "book_id": "harbor",
+        "copies": [
+          "observed-artifact-003"
+        ],
+        "binding": "character_primary"
+      },
+      {
+        "consumer": "a",
+        "book_id": "private",
+        "copies": [
+          "observed-artifact-004"
+        ],
+        "binding": "character_additional"
+      },
+      {
+        "consumer": "b",
+        "book_id": "private",
+        "copies": [
+          "observed-artifact-004"
+        ],
+        "binding": "character_additional"
+      }
+    ]
+  },
+  "context_reviews": {
+    "a": {
+      "observation_sha256": "d9d6d0efe1cd9f52086123c9031f7c7891f3b89dcde74a3c24f2617d3c230cfe",
+      "ledger": {
+        "model": "synthetic",
+        "limit": {
+          "scope": "total_context",
+          "tokens": 1000,
+          "source": "Synthetic limit, not real entitlement"
+        },
+        "scenarios": {
+          "low": {
+            "components": [
+              {
+                "id": "character",
+                "category": "character",
+                "tokens": 100,
+                "basis": "estimate"
+              },
+              {
+                "id": "persona",
+                "category": "persona",
+                "tokens": 100,
+                "basis": "estimate"
+              },
+              {
+                "id": "world",
+                "category": "world",
+                "tokens": 100,
+                "basis": "estimate"
+              },
+              {
+                "id": "scenario",
+                "category": "scenario",
+                "tokens": 100,
+                "basis": "estimate"
+              },
+              {
+                "id": "opening",
+                "category": "opening",
+                "tokens": 100,
+                "basis": "estimate"
+              },
+              {
+                "id": "examples",
+                "category": "examples",
+                "tokens": 100,
+                "basis": "estimate"
+              },
+              {
+                "id": "memory",
+                "category": "memory",
+                "tokens": 100,
+                "basis": "estimate"
+              },
+              {
+                "id": "history",
+                "category": "history",
+                "tokens": 100,
+                "basis": "estimate"
+              },
+              {
+                "id": "overhead",
+                "category": "overhead",
+                "tokens": 100,
+                "basis": "estimate"
+              },
+              {
+                "id": "reserve",
+                "category": "reserve",
+                "tokens": 100,
+                "basis": "estimate"
+              },
+              {
+                "id": "book:harbor",
+                "category": "injections",
+                "tokens": 50,
+                "basis": "estimate"
+              },
+              {
+                "id": "book:customs",
+                "category": "injections",
+                "tokens": 100,
+                "basis": "estimate"
+              },
+              {
+                "id": "book:private",
+                "category": "injections",
+                "tokens": 150,
+                "basis": "estimate"
+              }
+            ]
+          },
+          "typical": {
+            "components": [
+              {
+                "id": "character",
+                "category": "character",
+                "tokens": 100,
+                "basis": "estimate"
+              },
+              {
+                "id": "persona",
+                "category": "persona",
+                "tokens": 100,
+                "basis": "estimate"
+              },
+              {
+                "id": "world",
+                "category": "world",
+                "tokens": 100,
+                "basis": "estimate"
+              },
+              {
+                "id": "scenario",
+                "category": "scenario",
+                "tokens": 100,
+                "basis": "estimate"
+              },
+              {
+                "id": "opening",
+                "category": "opening",
+                "tokens": 100,
+                "basis": "estimate"
+              },
+              {
+                "id": "examples",
+                "category": "examples",
+                "tokens": 100,
+                "basis": "estimate"
+              },
+              {
+                "id": "memory",
+                "category": "memory",
+                "tokens": 100,
+                "basis": "estimate"
+              },
+              {
+                "id": "history",
+                "category": "history",
+                "tokens": 100,
+                "basis": "estimate"
+              },
+              {
+                "id": "overhead",
+                "category": "overhead",
+                "tokens": 100,
+                "basis": "estimate"
+              },
+              {
+                "id": "reserve",
+                "category": "reserve",
+                "tokens": 100,
+                "basis": "estimate"
+              },
+              {
+                "id": "book:harbor",
+                "category": "injections",
+                "tokens": 50,
+                "basis": "estimate"
+              },
+              {
+                "id": "book:customs",
+                "category": "injections",
+                "tokens": 100,
+                "basis": "estimate"
+              },
+              {
+                "id": "book:private",
+                "category": "injections",
+                "tokens": 150,
+                "basis": "estimate"
+              }
+            ]
+          },
+          "worst": {
+            "components": [
+              {
+                "id": "character",
+                "category": "character",
+                "tokens": 100,
+                "basis": "estimate"
+              },
+              {
+                "id": "persona",
+                "category": "persona",
+                "tokens": 100,
+                "basis": "estimate"
+              },
+              {
+                "id": "world",
+                "category": "world",
+                "tokens": 100,
+                "basis": "estimate"
+              },
+              {
+                "id": "scenario",
+                "category": "scenario",
+                "tokens": 100,
+                "basis": "estimate"
+              },
+              {
+                "id": "opening",
+                "category": "opening",
+                "tokens": 100,
+                "basis": "estimate"
+              },
+              {
+                "id": "examples",
+                "category": "examples",
+                "tokens": 100,
+                "basis": "estimate"
+              },
+              {
+                "id": "memory",
+                "category": "memory",
+                "tokens": 100,
+                "basis": "estimate"
+              },
+              {
+                "id": "history",
+                "category": "history",
+                "tokens": 100,
+                "basis": "estimate"
+              },
+              {
+                "id": "overhead",
+                "category": "overhead",
+                "tokens": 100,
+                "basis": "estimate"
+              },
+              {
+                "id": "reserve",
+                "category": "reserve",
+                "tokens": 100,
+                "basis": "estimate"
+              },
+              {
+                "id": "book:harbor",
+                "category": "injections",
+                "tokens": 50,
+                "basis": "estimate"
+              },
+              {
+                "id": "book:customs",
+                "category": "injections",
+                "tokens": 100,
+                "basis": "estimate"
+              },
+              {
+                "id": "book:private",
+                "category": "injections",
+                "tokens": 150,
+                "basis": "estimate"
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

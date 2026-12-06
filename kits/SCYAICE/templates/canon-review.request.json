@@ -1,0 +1,29 @@
+{
+  "sources": {
+    "source-r1": "The lighthouse remains dark until the signal is sent."
+  },
+  "facts": [
+    {
+      "id": "fact-001",
+      "source": "source-r1",
+      "quote": "The lighthouse remains dark until the signal is sent.",
+      "continuity": "world.lighthouse.entry",
+      "audience": "shared within selected continuity",
+      "placements": [
+        "world.lighthouse.entry"
+      ]
+    }
+  ],
+  "destinations": {
+    "world.lighthouse.entry": "Until the signal is sent, the lighthouse stays dark."
+  },
+  "observations": [
+    {
+      "fact": "fact-001",
+      "placement": "world.lighthouse.entry",
+      "status": "paraphrased",
+      "quote": "Until the signal is sent, the lighthouse stays dark.",
+      "reason": "The explicitly scoped fact is retained in this synthetic worksheet."
+    }
+  ]
+}

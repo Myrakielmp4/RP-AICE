@@ -1,0 +1,29 @@
+{
+  "scope": "SCYAICE-synthetic-correction",
+  "baseline_sha256": "c6ec612f489da627d28a2c12924acf3847b76c9558db0195bac34632b4098fcb",
+  "fields": {
+    "Greeting": "You unlock the locker and take the lens. No retrieval has occurred.",
+    "Scenario": "The beacon is lit. The spare lens is in a locked locker."
+  },
+  "edits": [
+    {
+      "field": "Greeting",
+      "start": 0,
+      "end": 40,
+      "before": "You unlock the locker and take the lens.",
+      "after": "Dara shields the gauge from the wind. \"The spare lens is in the locker.\"",
+      "issue": "opening-agency-1",
+      "reason": "Remove imposed player action while retaining NPC initiative."
+    }
+  ],
+  "guards": [
+    {
+      "field": "Greeting",
+      "quote": "No retrieval has occurred."
+    },
+    {
+      "field": "Scenario",
+      "quote": "The beacon is lit. The spare lens is in a locked locker."
+    }
+  ]
+}

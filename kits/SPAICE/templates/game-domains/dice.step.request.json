@@ -1,0 +1,9 @@
+{
+  "domain": "dice",
+  "state": {
+    "rng": 1,
+    "result": 0,
+    "seq": 0
+  },
+  "message": "[gd:dice=1:roll:2d6+3]"
+}

@@ -1,0 +1,29 @@
+{
+  "sources": {
+    "source-r1": "The pilot waits at the hangar."
+  },
+  "facts": [
+    {
+      "id": "fact-001",
+      "source": "source-r1",
+      "quote": "The pilot waits at the hangar.",
+      "continuity": "opening.hangar",
+      "audience": "opening A only",
+      "placements": [
+        "opening.hangar"
+      ]
+    }
+  ],
+  "destinations": {
+    "opening.hangar": "The pilot waits inside the hangar."
+  },
+  "observations": [
+    {
+      "fact": "fact-001",
+      "placement": "opening.hangar",
+      "status": "paraphrased",
+      "quote": "The pilot waits inside the hangar.",
+      "reason": "The explicitly scoped fact is retained in this synthetic worksheet."
+    }
+  ]
+}

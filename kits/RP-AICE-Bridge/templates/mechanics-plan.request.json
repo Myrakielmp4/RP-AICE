@@ -1,0 +1,30 @@
+{
+  "sources": {
+    "example.js": "context.character.scenario = context.character.scenario + \"\\nExample cue\";"
+  },
+  "revision": "38ef5e4d637f07865c977eddb7bfc9d7015bd8d745a80ada6d96045cbc72073e",
+  "reviewed": true,
+  "coverage": {
+    "example.js": "reviewed"
+  },
+  "mechanics": [
+    {
+      "id": "cue",
+      "source": "example.js",
+      "start": 1,
+      "end": 1,
+      "quote": "context.character.scenario = context.character.scenario + \"\\nExample cue\";",
+      "destination": "core",
+      "description": "Static cue",
+      "dependencies": [],
+      "budget": {
+        "variables": 0,
+        "rules": 0,
+        "scripts": 0,
+        "llm_rules": 0,
+        "lorebooks": 0
+      },
+      "limitations": "Permanent guidance differs from repeated scenario append; do not replicate unbounded accumulation."
+    }
+  ]
+}

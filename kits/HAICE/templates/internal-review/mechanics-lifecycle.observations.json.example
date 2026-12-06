@@ -1,0 +1,76 @@
+{
+  "plan_sha256": "780091a8901f79d5c99c34a9cf3e75d8bcad5430086352cb4c7dd01e563e39af",
+  "basis": "synthetic",
+  "cases": [
+    {
+      "id": "normal-and-recovery",
+      "initial": {
+        "review.chat.key_owned": false
+      },
+      "steps": [
+        {
+          "id": "confirm",
+          "state": {
+            "review.chat.key_owned": true
+          }
+        },
+        {
+          "id": "repeat",
+          "state": {
+            "review.chat.key_owned": true
+          }
+        },
+        {
+          "id": "decline",
+          "state": {
+            "review.chat.key_owned": true
+          }
+        },
+        {
+          "id": "checkpoint",
+          "state": {
+            "review.chat.key_owned": true
+          }
+        },
+        {
+          "id": "initial",
+          "state": {
+            "review.chat.key_owned": false
+          }
+        },
+        {
+          "id": "recover",
+          "state": {
+            "review.chat.key_owned": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "branch-guard",
+      "initial": {
+        "review.chat.key_owned": false
+      },
+      "steps": [
+        {
+          "id": "freeze",
+          "state": {
+            "review.chat.key_owned": false
+          }
+        },
+        {
+          "id": "display",
+          "state": {
+            "review.chat.key_owned": false
+          }
+        },
+        {
+          "id": "invalid",
+          "state": {
+            "review.chat.key_owned": false
+          }
+        }
+      ]
+    }
+  ]
+}

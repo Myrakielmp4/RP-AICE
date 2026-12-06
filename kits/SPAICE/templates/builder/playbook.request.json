@@ -1,0 +1,87 @@
+{
+  "draft": {
+    "name": "Harbor Readiness",
+    "description": "Demonstrates a boolean flag after ten messages and bounded numeric state.",
+    "short_description": "Bounded numeric state and flag.",
+    "user_instructions": "",
+    "fallback_user_instructions": "",
+    "access_level": "private",
+    "collaboration_type": "private",
+    "definition": {
+      "variables": [
+        {
+          "id": "counter",
+          "name": "Counter",
+          "hide_from_status": false,
+          "type": "number",
+          "default": 0,
+          "min": 0,
+          "max": 10,
+          "integer": true,
+          "status_tiers": [
+            {
+              "upper_bound": 5,
+              "description": "Low"
+            },
+            {
+              "description": "High"
+            }
+          ]
+        },
+        {
+          "id": "ready",
+          "name": "Ready",
+          "hide_from_status": false,
+          "type": "boolean",
+          "default": false,
+          "true_description": "Ready",
+          "false_description": "Not ready"
+        }
+      ],
+      "starting_context": {
+        "lorebooks": []
+      },
+      "rules": {
+        "phase_1": [
+          {
+            "type": "logic",
+            "id": "set_ready",
+            "label": "Ready after ten messages",
+            "condition": {
+              "type": "chat_length",
+              "comparison": "greater_than_or_equal",
+              "value": 10
+            },
+            "actions": [
+              {
+                "type": "set",
+                "variable_id": "ready",
+                "value": {
+                  "type": "boolean",
+                  "value": true
+                }
+              }
+            ]
+          }
+        ],
+        "phase_2": []
+      },
+      "starting_scenarios": [],
+      "status_template": null,
+      "prompt_template": null
+    },
+    "lorebooks": [],
+    "lorebook_ids": [],
+    "tags": [],
+    "fandom_tags": [],
+    "very_nsfw": false,
+    "hide_on_owner_profile": false,
+    "allow_use_as_template": false,
+    "definition_protection": "open",
+    "image_crop_zoom": null,
+    "image_crop_x": null,
+    "image_crop_y": null
+  },
+  "metadata": {},
+  "reviewed": false
+}

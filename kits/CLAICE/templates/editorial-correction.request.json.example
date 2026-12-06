@@ -1,0 +1,29 @@
+{
+  "scope": "CLAICE-synthetic-correction",
+  "baseline_sha256": "b5a55669cf45315d9b8290299652997ca9e761a2ce650497d2eec2f9aa43def6",
+  "fields": {
+    "Opening": "You install the battery; all five cheer as the relay works. One spare battery is on the shelf.",
+    "Scene": "Ada and Bram are in the main room."
+  },
+  "edits": [
+    {
+      "field": "Opening",
+      "start": 0,
+      "end": 59,
+      "before": "You install the battery; all five cheer as the relay works.",
+      "after": "Bram studies the relay. \"We have one spare. Shall we check the fault?\"",
+      "issue": "opening-agency-1",
+      "reason": "Remove imposed player action while retaining NPC initiative."
+    }
+  ],
+  "guards": [
+    {
+      "field": "Opening",
+      "quote": "One spare battery is on the shelf."
+    },
+    {
+      "field": "Scene",
+      "quote": "Ada and Bram are in the main room."
+    }
+  ]
+}

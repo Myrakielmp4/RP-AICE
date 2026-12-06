@@ -1,0 +1,76 @@
+{
+  "plan_sha256": "95c921bc26b6fc5ccb8c8667a337e76d905f8884047f2e0a603e6cd1df79a332",
+  "basis": "synthetic",
+  "cases": [
+    {
+      "id": "normal-and-recovery",
+      "initial": {
+        "review.roles.parcel_delivered": false
+      },
+      "steps": [
+        {
+          "id": "confirm",
+          "state": {
+            "review.roles.parcel_delivered": true
+          }
+        },
+        {
+          "id": "repeat",
+          "state": {
+            "review.roles.parcel_delivered": true
+          }
+        },
+        {
+          "id": "decline",
+          "state": {
+            "review.roles.parcel_delivered": true
+          }
+        },
+        {
+          "id": "checkpoint",
+          "state": {
+            "review.roles.parcel_delivered": true
+          }
+        },
+        {
+          "id": "initial",
+          "state": {
+            "review.roles.parcel_delivered": false
+          }
+        },
+        {
+          "id": "recover",
+          "state": {
+            "review.roles.parcel_delivered": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "branch-guard",
+      "initial": {
+        "review.roles.parcel_delivered": false
+      },
+      "steps": [
+        {
+          "id": "freeze",
+          "state": {
+            "review.roles.parcel_delivered": false
+          }
+        },
+        {
+          "id": "display",
+          "state": {
+            "review.roles.parcel_delivered": false
+          }
+        },
+        {
+          "id": "invalid",
+          "state": {
+            "review.roles.parcel_delivered": false
+          }
+        }
+      ]
+    }
+  ]
+}

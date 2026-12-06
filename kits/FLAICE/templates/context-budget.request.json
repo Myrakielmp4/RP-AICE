@@ -1,0 +1,14 @@
+{
+  "capacity": 32000,
+  "response_reserve": 1500,
+  "technical_reserve": 500,
+  "fixed": 2000,
+  "history": 10000,
+  "cards": [
+    {
+      "id": "port",
+      "tokens": 100,
+      "status": "unknown"
+    }
+  ]
+}

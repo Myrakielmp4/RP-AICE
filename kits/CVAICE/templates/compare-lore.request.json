@@ -1,0 +1,66 @@
+{
+  "before": {
+    "schema": "rp-aice.editor-draft/v1",
+    "target": "caveduck",
+    "kind": "lorebook",
+    "sections": {
+      "title": "Port records",
+      "entries": [
+        {
+          "name": "Harbor",
+          "keywords": [
+            "harbor",
+            "port",
+            "port maritime"
+          ],
+          "content": "The harbor closes at dusk."
+        },
+        {
+          "name": "Archive",
+          "keywords": [
+            "archive",
+            "ledger"
+          ],
+          "content": "The municipal archive houses tax records."
+        }
+      ],
+      "activation_plan": "[Verify registration order, literal triggers and retrieval limits]"
+    },
+    "review_only": {}
+  },
+  "after": {
+    "schema": "rp-aice.editor-draft/v1",
+    "target": "caveduck",
+    "kind": "lorebook",
+    "sections": {
+      "title": "Port records",
+      "entries": [
+        {
+          "name": "Harbor",
+          "keywords": [
+            "harbor",
+            "port",
+            "port maritime"
+          ],
+          "content": "The harbor closes at dusk."
+        },
+        {
+          "name": "Archive",
+          "keywords": [
+            "archive",
+            "ledger"
+          ],
+          "content": "The municipal archive houses tax records."
+        }
+      ],
+      "activation_plan": "[Verify registration order, literal triggers and retrieval limits]"
+    },
+    "review_only": {}
+  },
+  "cases": [
+    {
+      "previous": "",
+      "current": "port"
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "kind": "world",
+  "title": "The Greywater Coast",
+  "hook": "Explore a coastline where the charts are never quite right.",
+  "blocks": [
+    {
+      "id": "b1",
+      "role": "universe",
+      "heading": "The coast",
+      "text": "Isolated ports, tidal islands and weather-beaten watchtowers form an independent maritime setting."
+    },
+    {
+      "id": "b2",
+      "role": "locations",
+      "heading": "Greywater Harbor",
+      "text": "A busy port where crews can seek supplies and information."
+    },
+    {
+      "id": "b3",
+      "role": "locations",
+      "heading": "The Last Beacon",
+      "text": "A remote lighthouse with a failing signal."
+    },
+    {
+      "id": "b4",
+      "role": "factions",
+      "heading": "The Tideward Guild",
+      "text": "Independent navigators exchange route knowledge and dispute dangerous claims."
+    },
+    {
+      "id": "b5",
+      "role": "player_role",
+      "heading": "Playable roles",
+      "text": "Traveler, local, investigator, sailor or an original role."
+    },
+    {
+      "id": "b6",
+      "role": "scenario",
+      "heading": "Entry points",
+      "text": "Begin in the harbor or at the lighthouse; select only an opening supported by the actual bot."
+    },
+    {
+      "id": "b7",
+      "role": "play_style",
+      "heading": "Exploration",
+      "text": "Local mysteries, relationships and consequences of player choices."
+    },
+    {
+      "id": "b8",
+      "role": "warnings",
+      "heading": "Content warnings",
+      "text": "Storm peril and possible loss; no graphic detail."
+    },
+    {
+      "id": "b9",
+      "role": "credits",
+      "heading": "Credits",
+      "text": "Original fictional demonstration for RP-AICE."
+    }
+  ]
+}

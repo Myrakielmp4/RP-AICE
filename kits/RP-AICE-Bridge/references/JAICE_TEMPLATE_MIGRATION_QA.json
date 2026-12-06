@@ -1,0 +1,252 @@
+{
+  "all_templates": {
+    "schema": "rp-aice-bridge.mechanics-review/v1",
+    "revision": "91171c6a245f44075ad857272d2394baf667f126575d4d8dbf3ce38d99ae86a6",
+    "sources": [
+      {
+        "id": "01_UMWC_MEMORY_WORLD_TEMPLATE.js",
+        "sha256": "2495fae62cbe23012af5f3fd4d08a76eeb8286a8b377e610c6e687b9c6645ace",
+        "bytes": 85768,
+        "lines": 1164
+      },
+      {
+        "id": "02_LCSE_CHARACTERS_SOCIAL_TEMPLATE.js",
+        "sha256": "407383fe90e617a6b138f781da5a6f32ecad62907e99d1dae9ab271181955e70",
+        "bytes": 80699,
+        "lines": 1043
+      },
+      {
+        "id": "03_RINE_NARRATIVE_INTEGRITY_TEMPLATE.js",
+        "sha256": "26797e8330358cb6691ed125095d972c143b374058dcc010044f88797ec8a129",
+        "bytes": 61883,
+        "lines": 808
+      },
+      {
+        "id": "04_AWSE_WORLD_SIMULATION_TEMPLATE.js",
+        "sha256": "77553ffc0a97670cb08ee5cd07aedbdcfcbf7142ef5236ae97ae41bc883f012b",
+        "bytes": 93412,
+        "lines": 1125
+      },
+      {
+        "id": "base.js",
+        "sha256": "c1c99fbdfd9673fd6e84c0db1a85c0a914128147dc6c6027f814694a54fe66e7",
+        "bytes": 968,
+        "lines": 13
+      },
+      {
+        "id": "commands.js",
+        "sha256": "fbe805224982905ef0302cbb4ea4eecb247fa331635a12ca4993b1fac39c0d5e",
+        "bytes": 1176,
+        "lines": 17
+      },
+      {
+        "id": "events.js",
+        "sha256": "52fb9afcffa3b8ebd11ddac049e841a6ae36453c3af07d2b6a68374b32dd7fcf",
+        "bytes": 1024,
+        "lines": 17
+      },
+      {
+        "id": "memory.js",
+        "sha256": "b4256bcdc98fc1f8ccfe2f36effa986d3173503ea4e9d0519f1bf394a7cecb39",
+        "bytes": 2555,
+        "lines": 39
+      },
+      {
+        "id": "triggers.js",
+        "sha256": "a26aaf3638573b79251cb782068d1eb947d1f07c5c303320d759b8134abd61d4",
+        "bytes": 1240,
+        "lines": 17
+      }
+    ],
+    "destinations": [
+      "core",
+      "llm",
+      "logic",
+      "lorebook",
+      "luau",
+      "manual",
+      "unsupported"
+    ],
+    "native_verified": false,
+    "scope": "Inventory only. Review each source for semantics, dependencies, state, triggers, data and loss; no JavaScript executed."
+  },
+  "review_of_five_short_templates": {
+    "schema": "rp-aice-bridge.mechanics-plan/v1",
+    "revision": "907aa974b318c8413eac195023250aa45e2841883066741475ab198ed4f518da",
+    "ready": false,
+    "native_verified": false,
+    "components": [
+      {
+        "mechanics": [
+          "ambient"
+        ],
+        "budget": {
+          "variables": 0,
+          "rules": 0,
+          "scripts": 0,
+          "llm_rules": 0,
+          "lorebooks": 1
+        }
+      },
+      {
+        "mechanics": [
+          "commands"
+        ],
+        "budget": {
+          "variables": 1,
+          "rules": 1,
+          "scripts": 1,
+          "llm_rules": 0,
+          "lorebooks": 0
+        }
+      },
+      {
+        "mechanics": [
+          "cues"
+        ],
+        "budget": {
+          "variables": 0,
+          "rules": 0,
+          "scripts": 0,
+          "llm_rules": 0,
+          "lorebooks": 1
+        }
+      },
+      {
+        "mechanics": [
+          "facts"
+        ],
+        "budget": {
+          "variables": 0,
+          "rules": 0,
+          "scripts": 0,
+          "llm_rules": 0,
+          "lorebooks": 0
+        }
+      },
+      {
+        "mechanics": [
+          "greeting"
+        ],
+        "budget": {
+          "variables": 0,
+          "rules": 0,
+          "scripts": 0,
+          "llm_rules": 0,
+          "lorebooks": 0
+        }
+      }
+    ],
+    "groups": [
+      {
+        "mechanics": [
+          "ambient",
+          "commands",
+          "cues",
+          "facts",
+          "greeting"
+        ],
+        "budget": {
+          "variables": 1,
+          "rules": 1,
+          "scripts": 1,
+          "llm_rules": 0,
+          "lorebooks": 2
+        }
+      }
+    ],
+    "unallocated": [],
+    "manual_or_unsupported": [
+      "facts"
+    ],
+    "mechanics": [
+      {
+        "id": "greeting",
+        "source": "base.js",
+        "start": 3,
+        "end": 12,
+        "destination": "core",
+        "description": "Optional natural greeting acknowledgment without controlling player response.",
+        "dependencies": [],
+        "budget": {
+          "variables": 0,
+          "rules": 0,
+          "scripts": 0,
+          "llm_rules": 0,
+          "lorebooks": 0
+        },
+        "limitations": "Core guidance does not exactly reproduce regex or temporary overlay cleanup."
+      },
+      {
+        "id": "commands",
+        "source": "commands.js",
+        "start": 3,
+        "end": 16,
+        "destination": "luau",
+        "description": "Recognize exact status/recap/options commands and select temporary instruction mode.",
+        "dependencies": [],
+        "budget": {
+          "variables": 1,
+          "rules": 1,
+          "scripts": 1,
+          "llm_rules": 0,
+          "lorebooks": 0
+        },
+        "limitations": "Requires explicit reset on non-command; renderer and phase behavior unverified."
+      },
+      {
+        "id": "ambient",
+        "source": "events.js",
+        "start": 3,
+        "end": 16,
+        "destination": "lorebook",
+        "description": "Optional ambient event descriptions for relevant established location.",
+        "dependencies": [],
+        "budget": {
+          "variables": 0,
+          "rules": 0,
+          "scripts": 0,
+          "llm_rules": 0,
+          "lorebooks": 1
+        },
+        "limitations": "Semantic lore cannot reproduce 8 percent chance, message-count threshold, random choice or cleanup; these need a reviewed rule if essential."
+      },
+      {
+        "id": "facts",
+        "source": "memory.js",
+        "start": 4,
+        "end": 37,
+        "destination": "manual",
+        "description": "Maintain up to eight named facts, exact remember/forget commands, safe capsule parsing and no silent eviction.",
+        "dependencies": [],
+        "budget": {
+          "variables": 0,
+          "rules": 0,
+          "scripts": 0,
+          "llm_rules": 0,
+          "lorebooks": 0
+        },
+        "limitations": "Requires redesign with bounded text variables or external editorial memory; no equivalent JSON capsule persistence established."
+      },
+      {
+        "id": "cues",
+        "source": "triggers.js",
+        "start": 3,
+        "end": 16,
+        "destination": "lorebook",
+        "description": "Contextual weather, apology and trade guidance.",
+        "dependencies": [],
+        "budget": {
+          "variables": 0,
+          "rules": 0,
+          "scripts": 0,
+          "llm_rules": 0,
+          "lorebooks": 1
+        },
+        "limitations": "Semantic retrieval differs from first-match regex; no deterministic first-match guarantee."
+      }
+    ],
+    "scope": "Ready means reviewed evidence and one additive budget only, not equivalent behavior. Coverage is reviewer declared, not semantic proof. Dependency components are indivisible; groups are alternatives, not concurrent Playbooks. No target code generated."
+  },
+  "scope": "Editorial migration design only; the four large URE engines are inventoried, not exhaustively reviewed. No JavaScript or generated target code executed. Shared scenario writes require explicit migration review; no assumption of equivalent execution."
+}

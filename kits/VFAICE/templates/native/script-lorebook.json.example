@@ -1,0 +1,26 @@
+{
+  "schema": "vflip_lorebook_v1",
+  "schema_version": 1,
+  "name": "State probe (private test)",
+  "description": "Synthetic example; not a runtime certification.",
+  "scan_depth": null,
+  "token_budget": null,
+  "min_activations": null,
+  "max_recursion_steps": null,
+  "entries": [
+    {
+      "title": "Invocation probe",
+      "content": "",
+      "contentKind": "script",
+      "scriptSource": "function run(context) {\n  const previous = context.state;\n  const count = previous && Number.isSafeInteger(previous.count) && previous.count >= 0 && previous.count < 1000 ? previous.count + 1 : 1;\n  return { text: \"[PROBE] Invocation \" + count, state: { count: count } };\n}\n",
+      "activation": "constant",
+      "keys": [],
+      "probability": 100,
+      "minMessages": 0,
+      "priority": 3,
+      "revealMinCloseness": 0,
+      "position": 0,
+      "enabled": true
+    }
+  ]
+}

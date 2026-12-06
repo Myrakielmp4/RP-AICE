@@ -1,0 +1,23 @@
+{
+  "schema": "rp-aice.editor-draft/v1",
+  "target": "animegf",
+  "kind": "character",
+  "sections": {
+    "title": "[Name]",
+    "character_name": "[In-chat Name, distinct from public Title]",
+    "description": "[Identity, appearance, history]",
+    "personality": "[Motives, voice, behavior]",
+    "premise": "[Scene]",
+    "openings": [
+      "[NPC opening]"
+    ],
+    "examples": [
+      "[Dialogue style]"
+    ],
+    "publication": "[Public synopsis; classification reviewed separately]",
+    "lore": "[Stable world knowledge; verify placement]",
+    "tagline": "[Public hook]",
+    "visibility": "[Choose Public, Unlisted or Private]"
+  },
+  "review_only": {}
+}

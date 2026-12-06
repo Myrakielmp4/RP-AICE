@@ -1,0 +1,29 @@
+{
+  "sources": {
+    "source-r1": "The lighthouse is dark at dawn."
+  },
+  "facts": [
+    {
+      "id": "fact-001",
+      "source": "source-r1",
+      "quote": "The lighthouse is dark at dawn.",
+      "continuity": "opening.dawn",
+      "audience": "opening A only",
+      "placements": [
+        "opening.dawn"
+      ]
+    }
+  ],
+  "destinations": {
+    "opening.dawn": "At dawn the lighthouse remains unlit."
+  },
+  "observations": [
+    {
+      "fact": "fact-001",
+      "placement": "opening.dawn",
+      "status": "paraphrased",
+      "quote": "At dawn the lighthouse remains unlit.",
+      "reason": "The explicitly scoped fact is retained in this synthetic worksheet."
+    }
+  ]
+}

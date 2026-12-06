@@ -1,0 +1,1 @@
+{"source_format":"ccv2-book","source":{"name":"Harbor","description":"Synthetic example","extensions":{},"entries":[{"id":1,"name":"Port","keys":["port"],"content":"The harbor is closed at night.","enabled":true,"priority":50,"insertion_order":10,"extensions":{}}]}}

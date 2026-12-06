@@ -1,0 +1,76 @@
+{
+  "plan_sha256": "191ce122f8cea222e68d7561507be31963e51c90b6ffc398f7d8b5965877e82d",
+  "basis": "synthetic",
+  "cases": [
+    {
+      "id": "normal-and-recovery",
+      "initial": {
+        "review.group.custody": "keeper"
+      },
+      "steps": [
+        {
+          "id": "confirm",
+          "state": {
+            "review.group.custody": "visitor"
+          }
+        },
+        {
+          "id": "repeat",
+          "state": {
+            "review.group.custody": "visitor"
+          }
+        },
+        {
+          "id": "decline",
+          "state": {
+            "review.group.custody": "visitor"
+          }
+        },
+        {
+          "id": "checkpoint",
+          "state": {
+            "review.group.custody": "visitor"
+          }
+        },
+        {
+          "id": "initial",
+          "state": {
+            "review.group.custody": "keeper"
+          }
+        },
+        {
+          "id": "recover",
+          "state": {
+            "review.group.custody": "visitor"
+          }
+        }
+      ]
+    },
+    {
+      "id": "branch-guard",
+      "initial": {
+        "review.group.custody": "keeper"
+      },
+      "steps": [
+        {
+          "id": "freeze",
+          "state": {
+            "review.group.custody": "keeper"
+          }
+        },
+        {
+          "id": "display",
+          "state": {
+            "review.group.custody": "keeper"
+          }
+        },
+        {
+          "id": "invalid",
+          "state": {
+            "review.group.custody": "keeper"
+          }
+        }
+      ]
+    }
+  ]
+}

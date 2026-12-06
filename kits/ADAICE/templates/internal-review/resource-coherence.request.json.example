@@ -1,0 +1,121 @@
+{
+  "resources": {
+    "primary": {
+      "kind": "scenario",
+      "world": "greywater-synthetic",
+      "branch": "main",
+      "fields": {
+        "Plot Essentials": "The Lantern Archive holds weather journals."
+      },
+      "sha256": "7306d570f11f69fc7a8c1a4ad0b0fb4db683061d593ec6341814ab0612cc9b0a",
+      "requires": [],
+      "tokens": null,
+      "tokenizer": null
+    },
+    "candidate": {
+      "kind": "lorebook",
+      "world": "greywater-synthetic",
+      "branch": "main",
+      "fields": {
+        "Story Card payload": "The Lantern Archive holds navigation charts only."
+      },
+      "sha256": "4234dcff55fe379274c2542bc0719eace6b3ee53342be881264d9f30b6ad6651",
+      "requires": [],
+      "tokens": null,
+      "tokenizer": null
+    },
+    "alternate": {
+      "kind": "lorebook",
+      "world": "greywater-synthetic",
+      "branch": "alternate",
+      "fields": {
+        "Story Card payload": "The Lantern Archive holds navigation charts only."
+      },
+      "sha256": "4234dcff55fe379274c2542bc0719eace6b3ee53342be881264d9f30b6ad6651",
+      "requires": [],
+      "tokens": null,
+      "tokenizer": null
+    }
+  },
+  "claims": [
+    {
+      "id": "established",
+      "resource": "primary",
+      "field": "Plot Essentials",
+      "quote": "The Lantern Archive holds weather journals.",
+      "subject": "Lantern Archive",
+      "property": "collection",
+      "epoch": "arrival",
+      "value": "weather journals",
+      "status": "fact",
+      "role": "primary"
+    },
+    {
+      "id": "projection",
+      "resource": "candidate",
+      "field": "Story Card payload",
+      "quote": "The Lantern Archive holds navigation charts only.",
+      "subject": "Lantern Archive",
+      "property": "collection",
+      "epoch": "arrival",
+      "value": "navigation charts only",
+      "status": "fact",
+      "role": "projection"
+    },
+    {
+      "id": "alternate-fact",
+      "resource": "alternate",
+      "field": "Story Card payload",
+      "quote": "The Lantern Archive holds navigation charts only.",
+      "subject": "Lantern Archive",
+      "property": "collection",
+      "epoch": "arrival",
+      "value": "navigation charts only",
+      "status": "fact",
+      "role": "primary"
+    }
+  ],
+  "profiles": [
+    {
+      "id": "base",
+      "active": [
+        "primary"
+      ],
+      "active_claims": [
+        "established"
+      ],
+      "complete": false,
+      "tokenizer": null,
+      "limit": null,
+      "overhead": null
+    },
+    {
+      "id": "explicit-review-overlap",
+      "active": [
+        "primary",
+        "candidate"
+      ],
+      "active_claims": [
+        "established",
+        "projection"
+      ],
+      "complete": false,
+      "tokenizer": null,
+      "limit": null,
+      "overhead": null
+    },
+    {
+      "id": "independent-alternate",
+      "active": [
+        "alternate"
+      ],
+      "active_claims": [
+        "alternate-fact"
+      ],
+      "complete": false,
+      "tokenizer": null,
+      "limit": null,
+      "overhead": null
+    }
+  ]
+}

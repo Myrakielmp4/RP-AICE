@@ -1,0 +1,317 @@
+{
+  "schema": "rp-aice.universe-maintenance/v1",
+  "before": {
+    "resources": {
+      "world": {
+        "kind": "world",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Harbor festival — season: spring.",
+          "role_label": "Setting canon"
+        },
+        "sha256": "6a458fc53684c8951ac3597703f6c6b5ebb1b516f29bc8d0f5fc4be474f9473b",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "book": {
+        "kind": "scenario",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Consult the canonical source before revising this dependency.",
+          "role_label": "group scenario reference"
+        },
+        "sha256": "93a56b7ee3a73a2af78844f82786982d6be1fd37a0711dae1c9e61be80b80b09",
+        "requires": [
+          "world"
+        ],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "card": {
+        "kind": "character",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Use the reviewed dependent resource; keep the individual voice.",
+          "role_label": "role card"
+        },
+        "sha256": "6637cd0cc4c3b69206944120ca89ba35f96c77bfcc289f8bf1ffa3d62b295485",
+        "requires": [
+          "book"
+        ],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "persona": {
+        "kind": "character",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Harbor festival — season: spring.",
+          "role_label": "independent character projection"
+        },
+        "sha256": "bde65eb1ba615b4f05626140162675a125af720c1aed2792c5fb5b1b36cecbf5",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "other": {
+        "kind": "character",
+        "world": "harbor",
+        "branch": "alternate",
+        "fields": {
+          "text": "Harbor festival — season: winter.",
+          "role_label": "Independent alternate branch"
+        },
+        "sha256": "99f9c686fb3cadd2cdc1b63207dab6f53dde8b83d22fa4adf97c979f0246d436",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      }
+    },
+    "claims": [
+      {
+        "id": "a",
+        "resource": "world",
+        "field": "text",
+        "quote": "Harbor festival — season: spring.",
+        "subject": "Harbor festival",
+        "property": "season",
+        "epoch": "arrival",
+        "value": "spring",
+        "status": "fact",
+        "role": "primary"
+      },
+      {
+        "id": "b",
+        "resource": "persona",
+        "field": "text",
+        "quote": "Harbor festival — season: spring.",
+        "subject": "Harbor festival",
+        "property": "season",
+        "epoch": "arrival",
+        "value": "spring",
+        "status": "fact",
+        "role": "projection"
+      },
+      {
+        "id": "c",
+        "resource": "other",
+        "field": "text",
+        "quote": "Harbor festival — season: winter.",
+        "subject": "Harbor festival",
+        "property": "season",
+        "epoch": "arrival",
+        "value": "winter",
+        "status": "fact",
+        "role": "primary"
+      }
+    ],
+    "profiles": [
+      {
+        "id": "main",
+        "active": [
+          "world",
+          "book",
+          "card"
+        ],
+        "active_claims": [
+          "a"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      },
+      {
+        "id": "independent",
+        "active": [
+          "persona"
+        ],
+        "active_claims": [
+          "b"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      },
+      {
+        "id": "alt",
+        "active": [
+          "other"
+        ],
+        "active_claims": [
+          "c"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      }
+    ]
+  },
+  "after": {
+    "resources": {
+      "world": {
+        "kind": "world",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Harbor festival — season: autumn.",
+          "role_label": "Setting canon"
+        },
+        "sha256": "e8e32b855b94a28337deef4c0a7bbc37569d8549839f6d0a43d841131b9b24dd",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "book": {
+        "kind": "scenario",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Consult the canonical source before revising this dependency.",
+          "role_label": "group scenario reference"
+        },
+        "sha256": "93a56b7ee3a73a2af78844f82786982d6be1fd37a0711dae1c9e61be80b80b09",
+        "requires": [
+          "world"
+        ],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "card": {
+        "kind": "character",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Use the reviewed dependent resource; keep the individual voice.",
+          "role_label": "role card"
+        },
+        "sha256": "6637cd0cc4c3b69206944120ca89ba35f96c77bfcc289f8bf1ffa3d62b295485",
+        "requires": [
+          "book"
+        ],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "persona": {
+        "kind": "character",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Harbor festival — season: spring.",
+          "role_label": "independent character projection"
+        },
+        "sha256": "bde65eb1ba615b4f05626140162675a125af720c1aed2792c5fb5b1b36cecbf5",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "other": {
+        "kind": "character",
+        "world": "harbor",
+        "branch": "alternate",
+        "fields": {
+          "text": "Harbor festival — season: winter.",
+          "role_label": "Independent alternate branch"
+        },
+        "sha256": "99f9c686fb3cadd2cdc1b63207dab6f53dde8b83d22fa4adf97c979f0246d436",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      }
+    },
+    "claims": [
+      {
+        "id": "a",
+        "resource": "world",
+        "field": "text",
+        "quote": "Harbor festival — season: autumn.",
+        "subject": "Harbor festival",
+        "property": "season",
+        "epoch": "arrival",
+        "value": "autumn",
+        "status": "fact",
+        "role": "primary"
+      },
+      {
+        "id": "b",
+        "resource": "persona",
+        "field": "text",
+        "quote": "Harbor festival — season: spring.",
+        "subject": "Harbor festival",
+        "property": "season",
+        "epoch": "arrival",
+        "value": "spring",
+        "status": "fact",
+        "role": "projection"
+      },
+      {
+        "id": "c",
+        "resource": "other",
+        "field": "text",
+        "quote": "Harbor festival — season: winter.",
+        "subject": "Harbor festival",
+        "property": "season",
+        "epoch": "arrival",
+        "value": "winter",
+        "status": "fact",
+        "role": "primary"
+      }
+    ],
+    "profiles": [
+      {
+        "id": "main",
+        "active": [
+          "world",
+          "book",
+          "card"
+        ],
+        "active_claims": [
+          "a"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      },
+      {
+        "id": "independent",
+        "active": [
+          "persona"
+        ],
+        "active_claims": [
+          "b"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      },
+      {
+        "id": "alt",
+        "active": [
+          "other"
+        ],
+        "active_claims": [
+          "c"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      }
+    ]
+  },
+  "before_sha256": "b407acd5061c671744ecf7149c5bb8a577290fc9686353af93461618b809d8c9",
+  "after_sha256": "343c46a2e43d67d96b751bc9d63f1caa7d451ac60bd84035d18d7790d52c7571",
+  "inventory_complete": {
+    "before": false,
+    "after": false
+  }
+}

@@ -1,0 +1,315 @@
+{
+  "schema": "rp-aice.universe-maintenance/v1",
+  "before": {
+    "resources": {
+      "world": {
+        "kind": "world",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Mara is captain.",
+          "role_label": "Harbor setting canon"
+        },
+        "sha256": "02dbe08d0a9ba3633e9cf9607aaa323e69147c261c1247b9881831198fd94838",
+        "requires": [],
+        "tokens": 10,
+        "tokenizer": "synthetic"
+      },
+      "book": {
+        "kind": "lorebook",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Harbor customs.",
+          "role_label": "World Info"
+        },
+        "sha256": "d26177bb8e0309ab1d893feea29e415d892869ee88414abf5f8a48ecb076adfa",
+        "requires": [
+          "world"
+        ],
+        "tokens": 10,
+        "tokenizer": "synthetic"
+      },
+      "card": {
+        "kind": "character",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Mara is captain.",
+          "role_label": "Character Card"
+        },
+        "sha256": "21640d1b0aa9f9426982a2712e642223f2b9638fd74ea15e4f74aaa755377c35",
+        "requires": [
+          "book"
+        ],
+        "tokens": 10,
+        "tokenizer": "synthetic"
+      },
+      "persona": {
+        "kind": "persona",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Mara is captain.",
+          "role_label": "Harbor persona"
+        },
+        "sha256": "a8b9575ed8225b0bf581c44122d25d29881332c29c3a138a940ce9a181eb7daf",
+        "requires": [],
+        "tokens": 10,
+        "tokenizer": "synthetic"
+      },
+      "other": {
+        "kind": "character",
+        "world": "harbor",
+        "branch": "alternate",
+        "fields": {
+          "text": "Mara is guard."
+        },
+        "sha256": "b2c647f4b823111f37ec49ed4747379335468151ae4a23e5eea363f7727cc96c",
+        "requires": [],
+        "tokens": 10,
+        "tokenizer": "synthetic"
+      }
+    },
+    "claims": [
+      {
+        "id": "a",
+        "resource": "world",
+        "field": "text",
+        "quote": "Mara is captain.",
+        "subject": "Mara",
+        "property": "rank",
+        "epoch": "arrival",
+        "value": "captain",
+        "status": "fact",
+        "role": "primary"
+      },
+      {
+        "id": "b",
+        "resource": "persona",
+        "field": "text",
+        "quote": "Mara is captain.",
+        "subject": "Mara",
+        "property": "rank",
+        "epoch": "arrival",
+        "value": "captain",
+        "status": "fact",
+        "role": "projection"
+      },
+      {
+        "id": "c",
+        "resource": "other",
+        "field": "text",
+        "quote": "Mara is guard.",
+        "subject": "Mara",
+        "property": "rank",
+        "epoch": "arrival",
+        "value": "guard",
+        "status": "fact",
+        "role": "primary"
+      }
+    ],
+    "profiles": [
+      {
+        "id": "main",
+        "active": [
+          "world",
+          "book",
+          "card"
+        ],
+        "active_claims": [
+          "a"
+        ],
+        "complete": true,
+        "tokenizer": "synthetic",
+        "limit": 100,
+        "overhead": 5
+      },
+      {
+        "id": "independent",
+        "active": [
+          "persona"
+        ],
+        "active_claims": [
+          "b"
+        ],
+        "complete": true,
+        "tokenizer": "synthetic",
+        "limit": 100,
+        "overhead": 5
+      },
+      {
+        "id": "alt",
+        "active": [
+          "other"
+        ],
+        "active_claims": [
+          "c"
+        ],
+        "complete": true,
+        "tokenizer": "synthetic",
+        "limit": 100,
+        "overhead": 5
+      }
+    ]
+  },
+  "after": {
+    "resources": {
+      "world": {
+        "kind": "world",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Mara is admiral.",
+          "role_label": "Harbor setting canon"
+        },
+        "sha256": "156ccc8a6002bab536858d6cbf2e0a36f79e7468e76984234f86553e85c151af",
+        "requires": [],
+        "tokens": 10,
+        "tokenizer": "synthetic"
+      },
+      "book": {
+        "kind": "lorebook",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Harbor customs.",
+          "role_label": "World Info"
+        },
+        "sha256": "d26177bb8e0309ab1d893feea29e415d892869ee88414abf5f8a48ecb076adfa",
+        "requires": [
+          "world"
+        ],
+        "tokens": 10,
+        "tokenizer": "synthetic"
+      },
+      "card": {
+        "kind": "character",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Mara is captain.",
+          "role_label": "Character Card"
+        },
+        "sha256": "21640d1b0aa9f9426982a2712e642223f2b9638fd74ea15e4f74aaa755377c35",
+        "requires": [
+          "book"
+        ],
+        "tokens": 10,
+        "tokenizer": "synthetic"
+      },
+      "persona": {
+        "kind": "persona",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Mara is captain.",
+          "role_label": "Harbor persona"
+        },
+        "sha256": "a8b9575ed8225b0bf581c44122d25d29881332c29c3a138a940ce9a181eb7daf",
+        "requires": [],
+        "tokens": 10,
+        "tokenizer": "synthetic"
+      },
+      "other": {
+        "kind": "character",
+        "world": "harbor",
+        "branch": "alternate",
+        "fields": {
+          "text": "Mara is guard."
+        },
+        "sha256": "b2c647f4b823111f37ec49ed4747379335468151ae4a23e5eea363f7727cc96c",
+        "requires": [],
+        "tokens": 10,
+        "tokenizer": "synthetic"
+      }
+    },
+    "claims": [
+      {
+        "id": "a",
+        "resource": "world",
+        "field": "text",
+        "quote": "Mara is admiral.",
+        "subject": "Mara",
+        "property": "rank",
+        "epoch": "arrival",
+        "value": "admiral",
+        "status": "fact",
+        "role": "primary"
+      },
+      {
+        "id": "b",
+        "resource": "persona",
+        "field": "text",
+        "quote": "Mara is captain.",
+        "subject": "Mara",
+        "property": "rank",
+        "epoch": "arrival",
+        "value": "captain",
+        "status": "fact",
+        "role": "projection"
+      },
+      {
+        "id": "c",
+        "resource": "other",
+        "field": "text",
+        "quote": "Mara is guard.",
+        "subject": "Mara",
+        "property": "rank",
+        "epoch": "arrival",
+        "value": "guard",
+        "status": "fact",
+        "role": "primary"
+      }
+    ],
+    "profiles": [
+      {
+        "id": "main",
+        "active": [
+          "world",
+          "book",
+          "card"
+        ],
+        "active_claims": [
+          "a"
+        ],
+        "complete": true,
+        "tokenizer": "synthetic",
+        "limit": 100,
+        "overhead": 5
+      },
+      {
+        "id": "independent",
+        "active": [
+          "persona"
+        ],
+        "active_claims": [
+          "b"
+        ],
+        "complete": true,
+        "tokenizer": "synthetic",
+        "limit": 100,
+        "overhead": 5
+      },
+      {
+        "id": "alt",
+        "active": [
+          "other"
+        ],
+        "active_claims": [
+          "c"
+        ],
+        "complete": true,
+        "tokenizer": "synthetic",
+        "limit": 100,
+        "overhead": 5
+      }
+    ]
+  },
+  "before_sha256": "bc3fe1f9fb573b8a3990993bf6264991ca877175fe21b1a013b0794b40c91d66",
+  "after_sha256": "eb0db1eb37e717f9a9d10d1352f915c3c90113eb3a4c898a3479296536a2e5e0",
+  "inventory_complete": {
+    "before": false,
+    "after": false
+  }
+}

@@ -1,0 +1,506 @@
+{
+  "bot": {
+    "checklist": "TVAICE.evidence-review.1",
+    "kind": "bot",
+    "checks": [
+      {
+        "id": "compliance.format",
+        "dimension": "compliance",
+        "question": "Review the target representation and observed field contract; distinguish local and native evidence.",
+        "optional": false
+      },
+      {
+        "id": "compliance.limits",
+        "dimension": "compliance",
+        "question": "Review applicable limits and unknowns using dated evidence; avoid foreign limits.",
+        "optional": false
+      },
+      {
+        "id": "intent.canon",
+        "dimension": "intent",
+        "question": "Check established canon, author intent and intended audience against the artifact.",
+        "optional": false
+      },
+      {
+        "id": "intent.features",
+        "dimension": "intent",
+        "question": "Check the agreed feature inventory and distinguish omissions from optional choices.",
+        "optional": false
+      },
+      {
+        "id": "context.relevance",
+        "dimension": "context",
+        "question": "Review information placement, relevance and avoidable duplication.",
+        "optional": false
+      },
+      {
+        "id": "context.budget",
+        "dimension": "context",
+        "question": "Review actual or estimated context cost, distinguishing unknown quantities.",
+        "optional": false
+      },
+      {
+        "id": "maintenance.integrity",
+        "dimension": "maintenance",
+        "question": "Check stable identities, retained data and maintenance burden.",
+        "optional": false
+      },
+      {
+        "id": "maintenance.links",
+        "dimension": "maintenance",
+        "question": "Review external dependencies, optional services and references if used.",
+        "optional": true
+      },
+      {
+        "id": "presentation.clarity",
+        "dimension": "presentation",
+        "question": "Review clarity, readability and intended tone, without penalizing stylistic preferences.",
+        "optional": false
+      },
+      {
+        "id": "function.edition",
+        "dimension": "function",
+        "question": "Review actual edition and version evidence; distinguish legacy v1 from TavernAI 2 and do not assume compatible prompt assembly or pack support.",
+        "optional": false
+      },
+      {
+        "id": "function.rooms",
+        "dimension": "function",
+        "question": "Review room participants, actor turns, knowledge and agency; verify edition-specific room behavior only from observed evidence.",
+        "optional": true
+      },
+      {
+        "id": "compliance.version",
+        "dimension": "compliance",
+        "question": "Check legacy v1 versus TavernAI 2 representation and exact version; bounded V2 is a candidate, not a TAI pack.",
+        "optional": false
+      },
+      {
+        "id": "intent.import",
+        "dimension": "intent",
+        "question": "Compare source facts, metadata, alternate greetings and unsupported mechanics against retained fields.",
+        "optional": true
+      },
+      {
+        "id": "function.agency",
+        "dimension": "function",
+        "question": "Inspect openings and examples for unauthorized player decisions, speech, feelings or actions.",
+        "optional": false
+      },
+      {
+        "id": "function.behavior",
+        "dimension": "function",
+        "question": "Review motives, distinct cast voices and reactions to changed circumstances. Review natural narrative progression and consequences according to the agreed pace, even without configured mechanics.",
+        "optional": false
+      },
+      {
+        "id": "presentation.voice",
+        "dimension": "presentation",
+        "question": "Review dialogue and narrative craft across greeting and room variants.",
+        "optional": false
+      },
+      {
+        "id": "context.aggregate",
+        "dimension": "context",
+        "question": "Review combined character, room, story, prompt and history budget, distinguishing actual measurements from estimates and missing settings.",
+        "optional": false
+      },
+      {
+        "id": "function.world_info",
+        "dimension": "function",
+        "question": "Review World Info scope, keys, activation and duplicate facts only for the target edition; unknown fields or conditions remain unknown.",
+        "optional": true
+      },
+      {
+        "id": "function.story",
+        "dimension": "function",
+        "question": "Review story mode and memory scroll behavior when used; keep authored facts distinct from retained or generated history.",
+        "optional": true
+      }
+    ]
+  },
+  "script": {
+    "checklist": "TVAICE.evidence-review.1",
+    "kind": "script",
+    "checks": [
+      {
+        "id": "compliance.format",
+        "dimension": "compliance",
+        "question": "Review the target representation and observed field contract; distinguish local and native evidence.",
+        "optional": false
+      },
+      {
+        "id": "compliance.limits",
+        "dimension": "compliance",
+        "question": "Review applicable limits and unknowns using dated evidence; avoid foreign limits.",
+        "optional": false
+      },
+      {
+        "id": "intent.canon",
+        "dimension": "intent",
+        "question": "Check established canon, author intent and intended audience against the artifact.",
+        "optional": false
+      },
+      {
+        "id": "intent.features",
+        "dimension": "intent",
+        "question": "Check the agreed feature inventory and distinguish omissions from optional choices.",
+        "optional": false
+      },
+      {
+        "id": "context.relevance",
+        "dimension": "context",
+        "question": "Review information placement, relevance and avoidable duplication.",
+        "optional": false
+      },
+      {
+        "id": "context.budget",
+        "dimension": "context",
+        "question": "Review actual or estimated context cost, distinguishing unknown quantities.",
+        "optional": false
+      },
+      {
+        "id": "maintenance.integrity",
+        "dimension": "maintenance",
+        "question": "Check stable identities, retained data and maintenance burden.",
+        "optional": false
+      },
+      {
+        "id": "maintenance.links",
+        "dimension": "maintenance",
+        "question": "Review external dependencies, optional services and references if used.",
+        "optional": true
+      },
+      {
+        "id": "presentation.clarity",
+        "dimension": "presentation",
+        "question": "Review clarity, readability and intended tone, without penalizing stylistic preferences.",
+        "optional": false
+      },
+      {
+        "id": "function.edition",
+        "dimension": "function",
+        "question": "Review actual edition and version evidence; distinguish legacy v1 from TavernAI 2 and do not assume compatible prompt assembly or pack support.",
+        "optional": false
+      },
+      {
+        "id": "function.world_info",
+        "dimension": "function",
+        "question": "Review World Info scope, keys, activation and duplicate facts only for the target edition; unknown fields or conditions remain unknown.",
+        "optional": true
+      },
+      {
+        "id": "function.story",
+        "dimension": "function",
+        "question": "Review story mode and memory scroll behavior when used; keep authored facts distinct from retained or generated history.",
+        "optional": true
+      },
+      {
+        "id": "context.aggregate",
+        "dimension": "context",
+        "question": "Review combined character, room, story, prompt and history budget, distinguishing actual measurements from estimates and missing settings.",
+        "optional": false
+      },
+      {
+        "id": "compliance.version",
+        "dimension": "compliance",
+        "question": "Check legacy v1 versus TavernAI 2 representation and exact version; bounded V2 is a candidate, not a TAI pack.",
+        "optional": false
+      },
+      {
+        "id": "compliance.native_support",
+        "dimension": "compliance",
+        "question": "Verify evidence for the requested mechanism and its target representation; unsupported scripts are not native candidates.",
+        "optional": false
+      },
+      {
+        "id": "function.contract",
+        "dimension": "function",
+        "question": "Review actual supported behavior or supplied artifact, inputs, boundaries and failure cases.",
+        "optional": false
+      }
+    ]
+  },
+  "lorebook": {
+    "checklist": "TVAICE.evidence-review.1",
+    "kind": "lorebook",
+    "checks": [
+      {
+        "id": "compliance.format",
+        "dimension": "compliance",
+        "question": "Review the target representation and observed field contract; distinguish local and native evidence.",
+        "optional": false
+      },
+      {
+        "id": "compliance.limits",
+        "dimension": "compliance",
+        "question": "Review applicable limits and unknowns using dated evidence; avoid foreign limits.",
+        "optional": false
+      },
+      {
+        "id": "intent.canon",
+        "dimension": "intent",
+        "question": "Check established canon, author intent and intended audience against the artifact.",
+        "optional": false
+      },
+      {
+        "id": "intent.features",
+        "dimension": "intent",
+        "question": "Check the agreed feature inventory and distinguish omissions from optional choices.",
+        "optional": false
+      },
+      {
+        "id": "context.relevance",
+        "dimension": "context",
+        "question": "Review information placement, relevance and avoidable duplication.",
+        "optional": false
+      },
+      {
+        "id": "context.budget",
+        "dimension": "context",
+        "question": "Review actual or estimated context cost, distinguishing unknown quantities.",
+        "optional": false
+      },
+      {
+        "id": "maintenance.integrity",
+        "dimension": "maintenance",
+        "question": "Check stable identities, retained data and maintenance burden.",
+        "optional": false
+      },
+      {
+        "id": "maintenance.links",
+        "dimension": "maintenance",
+        "question": "Review external dependencies, optional services and references if used.",
+        "optional": true
+      },
+      {
+        "id": "presentation.clarity",
+        "dimension": "presentation",
+        "question": "Review clarity, readability and intended tone, without penalizing stylistic preferences.",
+        "optional": false
+      },
+      {
+        "id": "function.edition",
+        "dimension": "function",
+        "question": "Review actual edition and version evidence; distinguish legacy v1 from TavernAI 2 and do not assume compatible prompt assembly or pack support.",
+        "optional": false
+      },
+      {
+        "id": "function.world_info",
+        "dimension": "function",
+        "question": "Review World Info scope, keys, activation and duplicate facts only for the target edition; unknown fields or conditions remain unknown.",
+        "optional": true
+      },
+      {
+        "id": "context.aggregate",
+        "dimension": "context",
+        "question": "Review combined character, room, story, prompt and history budget, distinguishing actual measurements from estimates and missing settings.",
+        "optional": false
+      },
+      {
+        "id": "intent.import",
+        "dimension": "intent",
+        "question": "Compare source facts, metadata, alternate greetings and unsupported mechanics against retained fields.",
+        "optional": true
+      },
+      {
+        "id": "compliance.version",
+        "dimension": "compliance",
+        "question": "Check legacy v1 versus TavernAI 2 representation and exact version; bounded V2 is a candidate, not a TAI pack.",
+        "optional": false
+      },
+      {
+        "id": "function.audience",
+        "dimension": "function",
+        "question": "Review facts, beliefs, secrets and intended audience against canon; activation is not access control.",
+        "optional": false
+      }
+    ]
+  },
+  "avatar": {
+    "checklist": "TVAICE.evidence-review.1",
+    "kind": "avatar",
+    "checks": [
+      {
+        "id": "compliance.format",
+        "dimension": "compliance",
+        "question": "Review the target representation and observed field contract; distinguish local and native evidence.",
+        "optional": false
+      },
+      {
+        "id": "compliance.limits",
+        "dimension": "compliance",
+        "question": "Review applicable limits and unknowns using dated evidence; avoid foreign limits.",
+        "optional": false
+      },
+      {
+        "id": "intent.canon",
+        "dimension": "intent",
+        "question": "Check established canon, author intent and intended audience against the artifact.",
+        "optional": false
+      },
+      {
+        "id": "intent.features",
+        "dimension": "intent",
+        "question": "Check the agreed feature inventory and distinguish omissions from optional choices.",
+        "optional": false
+      },
+      {
+        "id": "maintenance.integrity",
+        "dimension": "maintenance",
+        "question": "Check stable identities, retained data and maintenance burden.",
+        "optional": false
+      },
+      {
+        "id": "maintenance.links",
+        "dimension": "maintenance",
+        "question": "Review external dependencies, optional services and references if used.",
+        "optional": true
+      },
+      {
+        "id": "presentation.clarity",
+        "dimension": "presentation",
+        "question": "Review clarity, readability and intended tone, without penalizing stylistic preferences.",
+        "optional": false
+      },
+      {
+        "id": "intent.fidelity",
+        "dimension": "intent",
+        "question": "Review fidelity to approved identity, canon and style.",
+        "optional": false
+      },
+      {
+        "id": "presentation.composition",
+        "dimension": "presentation",
+        "question": "Review composition, legibility, anatomy and visual consistency.",
+        "optional": false
+      },
+      {
+        "id": "presentation.media",
+        "dimension": "presentation",
+        "question": "Review media quality at intended display size.",
+        "optional": false
+      }
+    ]
+  },
+  "resource_set": {
+    "checklist": "TVAICE.evidence-review.1",
+    "kind": "resource_set",
+    "checks": [
+      {
+        "id": "compliance.format",
+        "dimension": "compliance",
+        "question": "Review the target representation and observed field contract; distinguish local and native evidence.",
+        "optional": false
+      },
+      {
+        "id": "compliance.limits",
+        "dimension": "compliance",
+        "question": "Review applicable limits and unknowns using dated evidence; avoid foreign limits.",
+        "optional": false
+      },
+      {
+        "id": "intent.canon",
+        "dimension": "intent",
+        "question": "Check established canon, author intent and intended audience against the artifact.",
+        "optional": false
+      },
+      {
+        "id": "intent.features",
+        "dimension": "intent",
+        "question": "Check the agreed feature inventory and distinguish omissions from optional choices.",
+        "optional": false
+      },
+      {
+        "id": "context.relevance",
+        "dimension": "context",
+        "question": "Review information placement, relevance and avoidable duplication.",
+        "optional": false
+      },
+      {
+        "id": "context.budget",
+        "dimension": "context",
+        "question": "Review actual or estimated context cost, distinguishing unknown quantities.",
+        "optional": false
+      },
+      {
+        "id": "maintenance.integrity",
+        "dimension": "maintenance",
+        "question": "Check stable identities, retained data and maintenance burden.",
+        "optional": false
+      },
+      {
+        "id": "maintenance.links",
+        "dimension": "maintenance",
+        "question": "Review external dependencies, optional services and references if used.",
+        "optional": true
+      },
+      {
+        "id": "presentation.clarity",
+        "dimension": "presentation",
+        "question": "Review clarity, readability and intended tone, without penalizing stylistic preferences.",
+        "optional": false
+      },
+      {
+        "id": "function.edition",
+        "dimension": "function",
+        "question": "Review actual edition and version evidence; distinguish legacy v1 from TavernAI 2 and do not assume compatible prompt assembly or pack support.",
+        "optional": false
+      },
+      {
+        "id": "function.rooms",
+        "dimension": "function",
+        "question": "Review room participants, actor turns, knowledge and agency; verify edition-specific room behavior only from observed evidence.",
+        "optional": true
+      },
+      {
+        "id": "function.world_info",
+        "dimension": "function",
+        "question": "Review World Info scope, keys, activation and duplicate facts only for the target edition; unknown fields or conditions remain unknown.",
+        "optional": true
+      },
+      {
+        "id": "context.aggregate",
+        "dimension": "context",
+        "question": "Review combined character, room, story, prompt and history budget, distinguishing actual measurements from estimates and missing settings.",
+        "optional": false
+      },
+      {
+        "id": "function.story",
+        "dimension": "function",
+        "question": "Review story mode and memory scroll behavior when used; keep authored facts distinct from retained or generated history.",
+        "optional": true
+      },
+      {
+        "id": "compliance.version",
+        "dimension": "compliance",
+        "question": "Check legacy v1 versus TavernAI 2 representation and exact version; bounded V2 is a candidate, not a TAI pack.",
+        "optional": false
+      },
+      {
+        "id": "intent.import",
+        "dimension": "intent",
+        "question": "Compare source facts, metadata, alternate greetings and unsupported mechanics against retained fields.",
+        "optional": true
+      },
+      {
+        "id": "function.agency",
+        "dimension": "function",
+        "question": "Inspect openings and examples for unauthorized player decisions, speech, feelings or actions.",
+        "optional": false
+      },
+      {
+        "id": "function.behavior",
+        "dimension": "function",
+        "question": "Review motives, distinct cast voices and reactions to changed circumstances. Review natural narrative progression and consequences according to the agreed pace, even without configured mechanics.",
+        "optional": false
+      },
+      {
+        "id": "presentation.voice",
+        "dimension": "presentation",
+        "question": "Review dialogue and narrative craft across greeting and room variants.",
+        "optional": false
+      }
+    ]
+  }
+}

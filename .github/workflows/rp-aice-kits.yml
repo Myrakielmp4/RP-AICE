@@ -1,33 +1,38 @@
-name: RP-AICE kit regressions
+name: RP-AICE kit validation
+
 on:
+  push:
+    paths:
+      - 'kits/**'
+      - 'ci/**'
+      - '.github/workflows/rp-aice-kits.yml'
   workflow_dispatch:
     inputs:
-      mode:
-        description: Integrity audit or full regression suites
-        type: choice
-        options:
-          - integrity
-          - full
-        default: integrity
+      full_regression:
+        description: Run every specialist's local regression tests
+        type: boolean
+        default: false
+
 permissions:
   contents: read
+
 jobs:
-  kits:
+  integrity:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-      - name: Test CI controllers
-        run: python3 -m unittest discover -s ci -v
-      - name: Audit all pinned archives
-        if: inputs.mode == 'integrity'
-        run: python3 ci/run_kits.py --integrity-only
-      - name: Run all specialist and Bridge suites
-        if: inputs.mode == 'full'
-        run: python3 ci/run_kits.py --workers 2 --timeout 180
-      - name: Print structured results
-        if: always()
-        run: |
-          if [ -f kit-report/results.json ]; then cat kit-report/results.json; fi
+      - run: python3 -m unittest discover -s ci -v
+      - run: python3 ci/run_kits.py --integrity-only
+  regression:
+    if: github.event_name == 'workflow_dispatch' && inputs.full_regression
+    needs: integrity
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python3 ci/run_kits.py --workers 2 --timeout 180

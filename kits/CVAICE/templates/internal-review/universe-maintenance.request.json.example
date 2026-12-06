@@ -1,0 +1,317 @@
+{
+  "schema": "rp-aice.universe-maintenance/v1",
+  "before": {
+    "resources": {
+      "world": {
+        "kind": "world",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Harbor gate — closing time: dusk.",
+          "role_label": "Worldview canon"
+        },
+        "sha256": "4e1c7744a7a1a8ed24184b459a3083be8364315daa12c8cf59b0f03fac951384",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "book": {
+        "kind": "lorebook",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Consult the canonical source before revising this dependency.",
+          "role_label": "Keyword Book reference"
+        },
+        "sha256": "c4316e5995c70dc0db82f45f1ab01d95dca5565fbe14b2df57cdf9d7c9a1b64a",
+        "requires": [
+          "world"
+        ],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "card": {
+        "kind": "scenario",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Use the reviewed dependent resource; keep the individual voice.",
+          "role_label": "episode scenario"
+        },
+        "sha256": "84e79d8ebc36a21b91402a61729e086f6782b7c723202945a2595681786c02a7",
+        "requires": [
+          "book"
+        ],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "persona": {
+        "kind": "character",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Harbor gate — closing time: dusk.",
+          "role_label": "independent character projection"
+        },
+        "sha256": "995781557829da55c37ebf129530a2f36ac1645b56bd5d5d8ee011014a590e52",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "other": {
+        "kind": "scenario",
+        "world": "harbor",
+        "branch": "alternate",
+        "fields": {
+          "text": "Harbor gate — closing time: noon.",
+          "role_label": "Independent alternate branch"
+        },
+        "sha256": "41bb33db5ca87c01fcd3ba5f31f5473b008540e9faf184fcbeee862443d3eda1",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      }
+    },
+    "claims": [
+      {
+        "id": "a",
+        "resource": "world",
+        "field": "text",
+        "quote": "Harbor gate — closing time: dusk.",
+        "subject": "Harbor gate",
+        "property": "closing time",
+        "epoch": "arrival",
+        "value": "dusk",
+        "status": "fact",
+        "role": "primary"
+      },
+      {
+        "id": "b",
+        "resource": "persona",
+        "field": "text",
+        "quote": "Harbor gate — closing time: dusk.",
+        "subject": "Harbor gate",
+        "property": "closing time",
+        "epoch": "arrival",
+        "value": "dusk",
+        "status": "fact",
+        "role": "projection"
+      },
+      {
+        "id": "c",
+        "resource": "other",
+        "field": "text",
+        "quote": "Harbor gate — closing time: noon.",
+        "subject": "Harbor gate",
+        "property": "closing time",
+        "epoch": "arrival",
+        "value": "noon",
+        "status": "fact",
+        "role": "primary"
+      }
+    ],
+    "profiles": [
+      {
+        "id": "main",
+        "active": [
+          "world",
+          "book",
+          "card"
+        ],
+        "active_claims": [
+          "a"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      },
+      {
+        "id": "independent",
+        "active": [
+          "persona"
+        ],
+        "active_claims": [
+          "b"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      },
+      {
+        "id": "alt",
+        "active": [
+          "other"
+        ],
+        "active_claims": [
+          "c"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      }
+    ]
+  },
+  "after": {
+    "resources": {
+      "world": {
+        "kind": "world",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Harbor gate — closing time: midnight.",
+          "role_label": "Worldview canon"
+        },
+        "sha256": "00fc8b17667d23e5c5da7e3089ad8e2a8d47670069ebbab25f1e9e4e2fe10e70",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "book": {
+        "kind": "lorebook",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Consult the canonical source before revising this dependency.",
+          "role_label": "Keyword Book reference"
+        },
+        "sha256": "c4316e5995c70dc0db82f45f1ab01d95dca5565fbe14b2df57cdf9d7c9a1b64a",
+        "requires": [
+          "world"
+        ],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "card": {
+        "kind": "scenario",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Use the reviewed dependent resource; keep the individual voice.",
+          "role_label": "episode scenario"
+        },
+        "sha256": "84e79d8ebc36a21b91402a61729e086f6782b7c723202945a2595681786c02a7",
+        "requires": [
+          "book"
+        ],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "persona": {
+        "kind": "character",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Harbor gate — closing time: dusk.",
+          "role_label": "independent character projection"
+        },
+        "sha256": "995781557829da55c37ebf129530a2f36ac1645b56bd5d5d8ee011014a590e52",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "other": {
+        "kind": "scenario",
+        "world": "harbor",
+        "branch": "alternate",
+        "fields": {
+          "text": "Harbor gate — closing time: noon.",
+          "role_label": "Independent alternate branch"
+        },
+        "sha256": "41bb33db5ca87c01fcd3ba5f31f5473b008540e9faf184fcbeee862443d3eda1",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      }
+    },
+    "claims": [
+      {
+        "id": "a",
+        "resource": "world",
+        "field": "text",
+        "quote": "Harbor gate — closing time: midnight.",
+        "subject": "Harbor gate",
+        "property": "closing time",
+        "epoch": "arrival",
+        "value": "midnight",
+        "status": "fact",
+        "role": "primary"
+      },
+      {
+        "id": "b",
+        "resource": "persona",
+        "field": "text",
+        "quote": "Harbor gate — closing time: dusk.",
+        "subject": "Harbor gate",
+        "property": "closing time",
+        "epoch": "arrival",
+        "value": "dusk",
+        "status": "fact",
+        "role": "projection"
+      },
+      {
+        "id": "c",
+        "resource": "other",
+        "field": "text",
+        "quote": "Harbor gate — closing time: noon.",
+        "subject": "Harbor gate",
+        "property": "closing time",
+        "epoch": "arrival",
+        "value": "noon",
+        "status": "fact",
+        "role": "primary"
+      }
+    ],
+    "profiles": [
+      {
+        "id": "main",
+        "active": [
+          "world",
+          "book",
+          "card"
+        ],
+        "active_claims": [
+          "a"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      },
+      {
+        "id": "independent",
+        "active": [
+          "persona"
+        ],
+        "active_claims": [
+          "b"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      },
+      {
+        "id": "alt",
+        "active": [
+          "other"
+        ],
+        "active_claims": [
+          "c"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      }
+    ]
+  },
+  "before_sha256": "ec9e494cb7afc33a98c72acbf129834b1de754242e9b5262fba6ca84afd1f17f",
+  "after_sha256": "44c7621d1528c8bc8103a63216404e8121b8addf2d85f800afec8e13130aa0be",
+  "inventory_complete": {
+    "before": false,
+    "after": false
+  }
+}

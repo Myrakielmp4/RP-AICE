@@ -1,0 +1,18 @@
+{
+  "capacity": 8192,
+  "fixed": 1200,
+  "response": 512,
+  "overhead": 250,
+  "costs": {
+    "archive": 20,
+    "map": 15
+  },
+  "active": [
+    "archive"
+  ],
+  "history": [
+    2000,
+    1800,
+    1000
+  ]
+}

@@ -1,0 +1,7 @@
+# Policy and free evidence — SpicyChat
+
+Consulted 2026-11-28. PARTIAL/UNVERIFIED; dates of last successful full policy checks not established. Cached/indexed evidence does not satisfy daily freshness gate.
+
+PARTIAL indexed official guide: https://docs.spicychat.ai/advanced/tokens-and-context uses a 4k free context example; https://docs.spicychat.ai/product-guides/premium-features separately advertises 4K memory and response upgrade from 180 to 300. These are not a reconciled current total window. https://docs.spicychat.ai/product-guides/lorebook cites about 740 free lore tokens; https://docs.spicychat.ai/product-guides/creating-chatbots recommends 900–1100 core tokens (not hard maximum). https://docs.spicychat.ai/product-guides/group-chat distinguishes free manual next speaker from premium automatic. Indexed 8–9 months old; direct Markdown fetch failed. Current actual total context, response cap, attachment access and UI counts unresolved. Policy https://docs.spicychat.ai/community-guidelines and https://support.spicychat.ai/support/solutions/articles/153000260680-what-isn-t-allowed-the-short-version inaccessible in current retrieval; no clause invented.
+
+Review current source, exact applicable scope and effective date; inspect text, images, publication, rights, age, privacy and provider policies separately. Apply stricter applicable rule; report gaps without inventing restrictions. Do not equate technical docs with policy. Follow GUIDELINE_FRESHNESS.md.

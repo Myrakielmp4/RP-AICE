@@ -1,0 +1,131 @@
+{
+  "scope": {
+    "world": "test",
+    "branch": "main",
+    "actor": "scout",
+    "epoch": "start"
+  },
+  "initial": {
+    "minute": 0,
+    "resources": {
+      "mana": {
+        "value": 20,
+        "capacity": 20,
+        "unit": "points"
+      },
+      "gold": {
+        "value": 10,
+        "capacity": 50,
+        "unit": "coins"
+      }
+    },
+    "flags": []
+  },
+  "actions": {
+    "cast": {
+      "duration": 2,
+      "changes": {
+        "mana": -5
+      },
+      "requires": [],
+      "grants": [],
+      "cooldown": 4,
+      "effect": {
+        "id": "ward",
+        "duration": 5
+      }
+    },
+    "rest": {
+      "duration": 5,
+      "changes": {
+        "mana": 3
+      },
+      "requires": [],
+      "grants": [],
+      "cooldown": 0,
+      "effect": null
+    },
+    "key": {
+      "duration": 0,
+      "changes": {
+        "gold": -4
+      },
+      "requires": [],
+      "grants": [
+        "key"
+      ],
+      "cooldown": 0,
+      "effect": null
+    },
+    "gate": {
+      "duration": 0,
+      "changes": {
+        "gold": -3
+      },
+      "requires": [
+        "key"
+      ],
+      "grants": [
+        "open"
+      ],
+      "cooldown": 0,
+      "effect": null
+    },
+    "costly": {
+      "duration": 0,
+      "changes": {
+        "gold": -11,
+        "mana": -1
+      },
+      "requires": [],
+      "grants": [],
+      "cooldown": 0,
+      "effect": null
+    },
+    "wait": {
+      "duration": 1,
+      "changes": {},
+      "requires": [],
+      "grants": [],
+      "cooldown": 0,
+      "effect": null
+    }
+  },
+  "events": [
+    {
+      "id": "cast1",
+      "action": "cast",
+      "revision": 0
+    },
+    {
+      "id": "cast1",
+      "action": "cast",
+      "revision": 0
+    },
+    {
+      "id": "cast2",
+      "action": "cast",
+      "revision": 1
+    },
+    {
+      "id": "rest1",
+      "action": "rest",
+      "revision": 1
+    },
+    {
+      "id": "gate1",
+      "action": "gate",
+      "revision": 2
+    },
+    {
+      "id": "key1",
+      "action": "key",
+      "revision": 2
+    },
+    {
+      "id": "gate2",
+      "action": "gate",
+      "revision": 3
+    }
+  ]
+}

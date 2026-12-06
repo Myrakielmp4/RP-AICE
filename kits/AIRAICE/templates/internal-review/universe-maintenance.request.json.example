@@ -1,0 +1,317 @@
+{
+  "schema": "rp-aice.universe-maintenance/v1",
+  "before": {
+    "resources": {
+      "world": {
+        "kind": "world",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Harbor pilot — rank: lieutenant.",
+          "role_label": "Authoring canon"
+        },
+        "sha256": "3525aa5e04bbace8c7df644edb32612d6ec2a89f02cf5db80993a4b07850cca4",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "book": {
+        "kind": "lorebook",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Consult the canonical source before revising this dependency.",
+          "role_label": "internal lore reference"
+        },
+        "sha256": "3377d95c6988413529020360be9f666cd123ecd56382fb94454ced24355378bb",
+        "requires": [
+          "world"
+        ],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "card": {
+        "kind": "persona",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Use the reviewed dependent resource; keep the individual voice.",
+          "role_label": "compiled persona candidate"
+        },
+        "sha256": "0849b7c08ff89efb2c0118d064101d301a827735228df3f17101ab86229fb0f0",
+        "requires": [
+          "book"
+        ],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "persona": {
+        "kind": "persona",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Harbor pilot — rank: lieutenant.",
+          "role_label": "independent persona projection"
+        },
+        "sha256": "6c787d096e1f4dc15c5b7694fd1764d4068b23a0945252d7a22ff81f79763838",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "other": {
+        "kind": "persona",
+        "world": "harbor",
+        "branch": "alternate",
+        "fields": {
+          "text": "Harbor pilot — rank: ensign.",
+          "role_label": "Independent alternate branch"
+        },
+        "sha256": "28f908442132237c286e89a508f622c73924b8d118a065fbed9796a18379f6d0",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      }
+    },
+    "claims": [
+      {
+        "id": "a",
+        "resource": "world",
+        "field": "text",
+        "quote": "Harbor pilot — rank: lieutenant.",
+        "subject": "Harbor pilot",
+        "property": "rank",
+        "epoch": "arrival",
+        "value": "lieutenant",
+        "status": "fact",
+        "role": "primary"
+      },
+      {
+        "id": "b",
+        "resource": "persona",
+        "field": "text",
+        "quote": "Harbor pilot — rank: lieutenant.",
+        "subject": "Harbor pilot",
+        "property": "rank",
+        "epoch": "arrival",
+        "value": "lieutenant",
+        "status": "fact",
+        "role": "projection"
+      },
+      {
+        "id": "c",
+        "resource": "other",
+        "field": "text",
+        "quote": "Harbor pilot — rank: ensign.",
+        "subject": "Harbor pilot",
+        "property": "rank",
+        "epoch": "arrival",
+        "value": "ensign",
+        "status": "fact",
+        "role": "primary"
+      }
+    ],
+    "profiles": [
+      {
+        "id": "main",
+        "active": [
+          "world",
+          "book",
+          "card"
+        ],
+        "active_claims": [
+          "a"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      },
+      {
+        "id": "independent",
+        "active": [
+          "persona"
+        ],
+        "active_claims": [
+          "b"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      },
+      {
+        "id": "alt",
+        "active": [
+          "other"
+        ],
+        "active_claims": [
+          "c"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      }
+    ]
+  },
+  "after": {
+    "resources": {
+      "world": {
+        "kind": "world",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Harbor pilot — rank: captain.",
+          "role_label": "Authoring canon"
+        },
+        "sha256": "43a221a5576c8ab9842fd438fb78f7a7a5492175fb35b3bb2b991f22ed81400e",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "book": {
+        "kind": "lorebook",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Consult the canonical source before revising this dependency.",
+          "role_label": "internal lore reference"
+        },
+        "sha256": "3377d95c6988413529020360be9f666cd123ecd56382fb94454ced24355378bb",
+        "requires": [
+          "world"
+        ],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "card": {
+        "kind": "persona",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Use the reviewed dependent resource; keep the individual voice.",
+          "role_label": "compiled persona candidate"
+        },
+        "sha256": "0849b7c08ff89efb2c0118d064101d301a827735228df3f17101ab86229fb0f0",
+        "requires": [
+          "book"
+        ],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "persona": {
+        "kind": "persona",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Harbor pilot — rank: lieutenant.",
+          "role_label": "independent persona projection"
+        },
+        "sha256": "6c787d096e1f4dc15c5b7694fd1764d4068b23a0945252d7a22ff81f79763838",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "other": {
+        "kind": "persona",
+        "world": "harbor",
+        "branch": "alternate",
+        "fields": {
+          "text": "Harbor pilot — rank: ensign.",
+          "role_label": "Independent alternate branch"
+        },
+        "sha256": "28f908442132237c286e89a508f622c73924b8d118a065fbed9796a18379f6d0",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      }
+    },
+    "claims": [
+      {
+        "id": "a",
+        "resource": "world",
+        "field": "text",
+        "quote": "Harbor pilot — rank: captain.",
+        "subject": "Harbor pilot",
+        "property": "rank",
+        "epoch": "arrival",
+        "value": "captain",
+        "status": "fact",
+        "role": "primary"
+      },
+      {
+        "id": "b",
+        "resource": "persona",
+        "field": "text",
+        "quote": "Harbor pilot — rank: lieutenant.",
+        "subject": "Harbor pilot",
+        "property": "rank",
+        "epoch": "arrival",
+        "value": "lieutenant",
+        "status": "fact",
+        "role": "projection"
+      },
+      {
+        "id": "c",
+        "resource": "other",
+        "field": "text",
+        "quote": "Harbor pilot — rank: ensign.",
+        "subject": "Harbor pilot",
+        "property": "rank",
+        "epoch": "arrival",
+        "value": "ensign",
+        "status": "fact",
+        "role": "primary"
+      }
+    ],
+    "profiles": [
+      {
+        "id": "main",
+        "active": [
+          "world",
+          "book",
+          "card"
+        ],
+        "active_claims": [
+          "a"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      },
+      {
+        "id": "independent",
+        "active": [
+          "persona"
+        ],
+        "active_claims": [
+          "b"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      },
+      {
+        "id": "alt",
+        "active": [
+          "other"
+        ],
+        "active_claims": [
+          "c"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      }
+    ]
+  },
+  "before_sha256": "d5f8fe6caafe019f7e8962a419844192c2643699666daf3f5ee830a0afc847c1",
+  "after_sha256": "17d972695f3048f10048008183b6b771592efb7a8774de72de7356ce83f7d097",
+  "inventory_complete": {
+    "before": false,
+    "after": false
+  }
+}

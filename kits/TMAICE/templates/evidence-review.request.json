@@ -1,0 +1,19 @@
+{
+  "plan": {
+    "kind": "resource_set",
+    "scope": "example-scene",
+    "revision": "r1",
+    "features": [
+      "episode-a",
+      "private-context"
+    ],
+    "checks": {
+      "function.audience": {
+        "status": "reviewed",
+        "basis": "editorial",
+        "evidence": "Example only: compare NPC knowledge with explicit audience list."
+      }
+    },
+    "issues": []
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "schema": "rp-aice.editor-draft/v1",
+  "target": "caveduck",
+  "kind": "lorebook",
+  "sections": {
+    "title": "[Lorebook title]",
+    "entries": [
+      {
+        "name": "[Entry title]",
+        "keywords": [
+          "[Literal trigger]"
+        ],
+        "content": "[Canonical facts]"
+      }
+    ],
+    "activation_plan": "[Verify registration order, literal triggers and retrieval limits]"
+  },
+  "review_only": {}
+}

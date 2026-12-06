@@ -1,0 +1,76 @@
+{
+  "plan_sha256": "d9cce85ad95dfb536a715b3d2688ec44c5687f7b7d71448c93c6c3454aa46203",
+  "basis": "synthetic",
+  "cases": [
+    {
+      "id": "normal-and-recovery",
+      "initial": {
+        "review.branch.arrival": "quay"
+      },
+      "steps": [
+        {
+          "id": "confirm",
+          "state": {
+            "review.branch.arrival": "market"
+          }
+        },
+        {
+          "id": "repeat",
+          "state": {
+            "review.branch.arrival": "market"
+          }
+        },
+        {
+          "id": "decline",
+          "state": {
+            "review.branch.arrival": "market"
+          }
+        },
+        {
+          "id": "checkpoint",
+          "state": {
+            "review.branch.arrival": "market"
+          }
+        },
+        {
+          "id": "initial",
+          "state": {
+            "review.branch.arrival": "quay"
+          }
+        },
+        {
+          "id": "recover",
+          "state": {
+            "review.branch.arrival": "market"
+          }
+        }
+      ]
+    },
+    {
+      "id": "branch-guard",
+      "initial": {
+        "review.branch.arrival": "quay"
+      },
+      "steps": [
+        {
+          "id": "freeze",
+          "state": {
+            "review.branch.arrival": "quay"
+          }
+        },
+        {
+          "id": "display",
+          "state": {
+            "review.branch.arrival": "quay"
+          }
+        },
+        {
+          "id": "invalid",
+          "state": {
+            "review.branch.arrival": "quay"
+          }
+        }
+      ]
+    }
+  ]
+}

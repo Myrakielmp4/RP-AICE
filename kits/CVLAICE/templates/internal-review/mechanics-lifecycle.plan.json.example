@@ -1,0 +1,123 @@
+{
+  "schema": "rp-aice.mechanics-lifecycle/v1",
+  "scope": {
+    "world": "Greywater Coast (synthetic)",
+    "branch": "selected review branch",
+    "consumer": "CVLAICE Archived card / external destination"
+  },
+  "artifacts": [
+    {
+      "id": "downstream-rule",
+      "text": "A supplied downstream scene may confirm the lamp is lit once; importing or editing an archived card does not execute this rule.\nSynthetic editorial design; no native execution or import implied.",
+      "sha256": "5c98efae0366e9f3816dbe3c01c19eef431cdf630a01171590226e0f1c69b923"
+    }
+  ],
+  "states": [
+    {
+      "id": "review.downstream.lamp",
+      "owner": "downstream-rule",
+      "kind": "bool",
+      "initial": false
+    }
+  ],
+  "cases": [
+    {
+      "id": "normal-and-recovery",
+      "kind": "normal",
+      "steps": [
+        {
+          "id": "confirm",
+          "operation": "commit",
+          "actor": "downstream-rule",
+          "input": "Confirmed event in selected scope",
+          "expected": {
+            "review.downstream.lamp": true
+          },
+          "event": "confirmed-1"
+        },
+        {
+          "id": "repeat",
+          "operation": "replay",
+          "actor": "downstream-rule",
+          "input": "Same accepted event presented again",
+          "expected": {
+            "review.downstream.lamp": true
+          },
+          "event": "confirmed-1"
+        },
+        {
+          "id": "decline",
+          "operation": "blocked",
+          "actor": "downstream-rule",
+          "input": "A different proposed event is not authorized",
+          "expected": {
+            "review.downstream.lamp": true
+          },
+          "event": "refused-2"
+        },
+        {
+          "id": "checkpoint",
+          "operation": "save",
+          "actor": "downstream-rule",
+          "input": "Record manual reference snapshot",
+          "expected": {
+            "review.downstream.lamp": true
+          },
+          "checkpoint": "review-snapshot"
+        },
+        {
+          "id": "initial",
+          "operation": "reset",
+          "actor": "downstream-rule",
+          "input": "Reset independent test to initial values",
+          "expected": {
+            "review.downstream.lamp": false
+          }
+        },
+        {
+          "id": "recover",
+          "operation": "restore",
+          "actor": "downstream-rule",
+          "input": "Restore reference snapshot in the synthetic review",
+          "expected": {
+            "review.downstream.lamp": true
+          },
+          "checkpoint": "review-snapshot"
+        }
+      ]
+    },
+    {
+      "id": "branch-guard",
+      "kind": "branch",
+      "steps": [
+        {
+          "id": "freeze",
+          "operation": "branch_freeze",
+          "actor": "downstream-rule",
+          "input": "Branch changed; freeze until reconciliation",
+          "expected": {
+            "review.downstream.lamp": false
+          }
+        },
+        {
+          "id": "display",
+          "operation": "render",
+          "actor": "downstream-rule",
+          "input": "Read state without mutation",
+          "expected": {
+            "review.downstream.lamp": false
+          }
+        },
+        {
+          "id": "invalid",
+          "operation": "failure",
+          "actor": "downstream-rule",
+          "input": "Malformed input rejected",
+          "expected": {
+            "review.downstream.lamp": false
+          }
+        }
+      ]
+    }
+  ]
+}

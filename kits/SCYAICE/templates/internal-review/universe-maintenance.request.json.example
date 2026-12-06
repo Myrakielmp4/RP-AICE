@@ -1,0 +1,317 @@
+{
+  "schema": "rp-aice.universe-maintenance/v1",
+  "before": {
+    "resources": {
+      "world": {
+        "kind": "world",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Harbor beacon — signal: three flashes.",
+          "role_label": "Setting canon"
+        },
+        "sha256": "f4c59d579d5823557c690df70624194b8562c57762dbb8abc9af75415eb7ab2d",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "book": {
+        "kind": "lorebook",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Consult the canonical source before revising this dependency.",
+          "role_label": "lorebook reference"
+        },
+        "sha256": "ff50e3f1b3ec5c89ea0f6dd7d2c9e2316284662e09c1d723c139c8bb3eebd3ad",
+        "requires": [
+          "world"
+        ],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "card": {
+        "kind": "character",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Use the reviewed dependent resource; keep the individual voice.",
+          "role_label": "pipeline character"
+        },
+        "sha256": "a10f4644ee1e6a8cb770e10e2b62ea640d3b00ef05e40db88e353c0b98a223b7",
+        "requires": [
+          "book"
+        ],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "persona": {
+        "kind": "character",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Harbor beacon — signal: three flashes.",
+          "role_label": "independent card projection"
+        },
+        "sha256": "91ddc22baa7df27a3f60b2572a85b0b19bdfb6f05c8541ea86d1a6b49c1ba1a5",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "other": {
+        "kind": "character",
+        "world": "harbor",
+        "branch": "alternate",
+        "fields": {
+          "text": "Harbor beacon — signal: one flash.",
+          "role_label": "Independent alternate branch"
+        },
+        "sha256": "dec886c510169a4af6853f7f07493176182688531f37cfa541a25d4e165260a7",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      }
+    },
+    "claims": [
+      {
+        "id": "a",
+        "resource": "world",
+        "field": "text",
+        "quote": "Harbor beacon — signal: three flashes.",
+        "subject": "Harbor beacon",
+        "property": "signal",
+        "epoch": "arrival",
+        "value": "three flashes",
+        "status": "fact",
+        "role": "primary"
+      },
+      {
+        "id": "b",
+        "resource": "persona",
+        "field": "text",
+        "quote": "Harbor beacon — signal: three flashes.",
+        "subject": "Harbor beacon",
+        "property": "signal",
+        "epoch": "arrival",
+        "value": "three flashes",
+        "status": "fact",
+        "role": "projection"
+      },
+      {
+        "id": "c",
+        "resource": "other",
+        "field": "text",
+        "quote": "Harbor beacon — signal: one flash.",
+        "subject": "Harbor beacon",
+        "property": "signal",
+        "epoch": "arrival",
+        "value": "one flash",
+        "status": "fact",
+        "role": "primary"
+      }
+    ],
+    "profiles": [
+      {
+        "id": "main",
+        "active": [
+          "world",
+          "book",
+          "card"
+        ],
+        "active_claims": [
+          "a"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      },
+      {
+        "id": "independent",
+        "active": [
+          "persona"
+        ],
+        "active_claims": [
+          "b"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      },
+      {
+        "id": "alt",
+        "active": [
+          "other"
+        ],
+        "active_claims": [
+          "c"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      }
+    ]
+  },
+  "after": {
+    "resources": {
+      "world": {
+        "kind": "world",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Harbor beacon — signal: two flashes.",
+          "role_label": "Setting canon"
+        },
+        "sha256": "d98bdfcbbcd9193c1402333ada9b2c61cc1aadb4f20f38d0f92972604cfe3640",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "book": {
+        "kind": "lorebook",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Consult the canonical source before revising this dependency.",
+          "role_label": "lorebook reference"
+        },
+        "sha256": "ff50e3f1b3ec5c89ea0f6dd7d2c9e2316284662e09c1d723c139c8bb3eebd3ad",
+        "requires": [
+          "world"
+        ],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "card": {
+        "kind": "character",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Use the reviewed dependent resource; keep the individual voice.",
+          "role_label": "pipeline character"
+        },
+        "sha256": "a10f4644ee1e6a8cb770e10e2b62ea640d3b00ef05e40db88e353c0b98a223b7",
+        "requires": [
+          "book"
+        ],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "persona": {
+        "kind": "character",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Harbor beacon — signal: three flashes.",
+          "role_label": "independent card projection"
+        },
+        "sha256": "91ddc22baa7df27a3f60b2572a85b0b19bdfb6f05c8541ea86d1a6b49c1ba1a5",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "other": {
+        "kind": "character",
+        "world": "harbor",
+        "branch": "alternate",
+        "fields": {
+          "text": "Harbor beacon — signal: one flash.",
+          "role_label": "Independent alternate branch"
+        },
+        "sha256": "dec886c510169a4af6853f7f07493176182688531f37cfa541a25d4e165260a7",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      }
+    },
+    "claims": [
+      {
+        "id": "a",
+        "resource": "world",
+        "field": "text",
+        "quote": "Harbor beacon — signal: two flashes.",
+        "subject": "Harbor beacon",
+        "property": "signal",
+        "epoch": "arrival",
+        "value": "two flashes",
+        "status": "fact",
+        "role": "primary"
+      },
+      {
+        "id": "b",
+        "resource": "persona",
+        "field": "text",
+        "quote": "Harbor beacon — signal: three flashes.",
+        "subject": "Harbor beacon",
+        "property": "signal",
+        "epoch": "arrival",
+        "value": "three flashes",
+        "status": "fact",
+        "role": "projection"
+      },
+      {
+        "id": "c",
+        "resource": "other",
+        "field": "text",
+        "quote": "Harbor beacon — signal: one flash.",
+        "subject": "Harbor beacon",
+        "property": "signal",
+        "epoch": "arrival",
+        "value": "one flash",
+        "status": "fact",
+        "role": "primary"
+      }
+    ],
+    "profiles": [
+      {
+        "id": "main",
+        "active": [
+          "world",
+          "book",
+          "card"
+        ],
+        "active_claims": [
+          "a"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      },
+      {
+        "id": "independent",
+        "active": [
+          "persona"
+        ],
+        "active_claims": [
+          "b"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      },
+      {
+        "id": "alt",
+        "active": [
+          "other"
+        ],
+        "active_claims": [
+          "c"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      }
+    ]
+  },
+  "before_sha256": "a1d2d28334e971c152627a6b9bc7b14c76a3af83e44cd302ae912bdae27cfca1",
+  "after_sha256": "8a6e70b5d77e4c3dd798415e3314654e7805df3c5f6d5c8965cab112d75f7bd1",
+  "inventory_complete": {
+    "before": false,
+    "after": false
+  }
+}

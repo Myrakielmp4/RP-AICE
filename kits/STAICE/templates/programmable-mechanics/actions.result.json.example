@@ -1,0 +1,132 @@
+{
+  "mode": "confirmed_action_simulation",
+  "scope": {
+    "world": "test",
+    "branch": "main",
+    "actor": "scout",
+    "epoch": "start"
+  },
+  "snapshot": {
+    "minute": 7,
+    "resources": {
+      "mana": {
+        "value": 18,
+        "capacity": 20,
+        "unit": "points"
+      },
+      "gold": {
+        "value": 3,
+        "capacity": 50,
+        "unit": "coins"
+      }
+    },
+    "flags": [
+      "key",
+      "open"
+    ],
+    "effects": {},
+    "cooldowns": {},
+    "revision": 4
+  },
+  "events": [
+    {
+      "id": "cast1",
+      "status": "committed",
+      "revision": 1,
+      "minute": 2
+    },
+    {
+      "id": "cast1",
+      "status": "replayed",
+      "original_status": "committed",
+      "reason": null,
+      "revision": 1,
+      "minute": 2
+    },
+    {
+      "id": "cast2",
+      "status": "blocked",
+      "reason": "cooldown",
+      "revision": 1,
+      "minute": 2
+    },
+    {
+      "id": "rest1",
+      "status": "committed",
+      "revision": 2,
+      "minute": 7
+    },
+    {
+      "id": "gate1",
+      "status": "blocked",
+      "reason": "prerequisite",
+      "revision": 2,
+      "minute": 7
+    },
+    {
+      "id": "key1",
+      "status": "committed",
+      "revision": 3,
+      "minute": 7
+    },
+    {
+      "id": "gate2",
+      "status": "committed",
+      "revision": 4,
+      "minute": 7
+    }
+  ],
+  "checkpoints": [
+    {
+      "prefix": 0,
+      "baseline_sha256": "6f1181e78a29bb7a4e680d476ba9e2c06937515c97acea25a56fecbe5fb62d54",
+      "journal_sha256": "6f1181e78a29bb7a4e680d476ba9e2c06937515c97acea25a56fecbe5fb62d54",
+      "snapshot_sha256": "abc5d1734b78584e5e67b88623518b3bf18ffeb949aa26e6b988f08ea5b44da9"
+    },
+    {
+      "prefix": 1,
+      "baseline_sha256": "6f1181e78a29bb7a4e680d476ba9e2c06937515c97acea25a56fecbe5fb62d54",
+      "journal_sha256": "8803010d964270975b6478489cd7b21b6da348a322f23aaf4b0be1c5aa3201b6",
+      "snapshot_sha256": "433a9095f0013baa1f7610e9a11927ed41bef14a6a470854872ee95a5de928a5"
+    },
+    {
+      "prefix": 2,
+      "baseline_sha256": "6f1181e78a29bb7a4e680d476ba9e2c06937515c97acea25a56fecbe5fb62d54",
+      "journal_sha256": "0a51fff04513d9c6fb6e42a4d4753d5882f2aeac561a4fffb832f137f8d3290e",
+      "snapshot_sha256": "433a9095f0013baa1f7610e9a11927ed41bef14a6a470854872ee95a5de928a5"
+    },
+    {
+      "prefix": 3,
+      "baseline_sha256": "6f1181e78a29bb7a4e680d476ba9e2c06937515c97acea25a56fecbe5fb62d54",
+      "journal_sha256": "a8d3df8b90c9419f3fc64d4c8c5099e8a3bf5c7ad68b3b0fa5691d0dd289fe65",
+      "snapshot_sha256": "433a9095f0013baa1f7610e9a11927ed41bef14a6a470854872ee95a5de928a5"
+    },
+    {
+      "prefix": 4,
+      "baseline_sha256": "6f1181e78a29bb7a4e680d476ba9e2c06937515c97acea25a56fecbe5fb62d54",
+      "journal_sha256": "a9070b95c6320b07dc391ba51605431985df70983d29c0564c76909c5df24715",
+      "snapshot_sha256": "cfc0f04cd9ac086f1b3785a60425365b3124247a5950a6b0b2ab48d560846fc4"
+    },
+    {
+      "prefix": 5,
+      "baseline_sha256": "6f1181e78a29bb7a4e680d476ba9e2c06937515c97acea25a56fecbe5fb62d54",
+      "journal_sha256": "d435cafd7d3fbbd83f68d6cda7d12f27aa7f702ad87ed90784373d2b1732ab04",
+      "snapshot_sha256": "cfc0f04cd9ac086f1b3785a60425365b3124247a5950a6b0b2ab48d560846fc4"
+    },
+    {
+      "prefix": 6,
+      "baseline_sha256": "6f1181e78a29bb7a4e680d476ba9e2c06937515c97acea25a56fecbe5fb62d54",
+      "journal_sha256": "3c57ece65438b9fbec0f5b46962115ee89c60f2d024ac6c8a87ee624aefcdfc7",
+      "snapshot_sha256": "9db726a1a95ed70ec9fcc3bf6e90007c3ce4fabbbfdac57d95a0fa2b5333c891"
+    },
+    {
+      "prefix": 7,
+      "baseline_sha256": "6f1181e78a29bb7a4e680d476ba9e2c06937515c97acea25a56fecbe5fb62d54",
+      "journal_sha256": "81c8d39c0e44f1e2e0bd96290ba60a76a7602a9f0e034397e75eda2dee449a72",
+      "snapshot_sha256": "20727e77e98a198df35acf294a67fb535102519cb908b553be934af660c8f169"
+    }
+  ],
+  "native_verified": false,
+  "free_release_certified": false,
+  "auto_commit": false
+}

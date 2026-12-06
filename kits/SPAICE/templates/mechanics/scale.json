@@ -1,0 +1,59 @@
+{
+  "id": "scale",
+  "name": "Physical Scale and Access",
+  "adaptation": "AWSE physical scale and uncertainty",
+  "variables": [
+    {
+      "id": "actor_height_cm",
+      "name": "Actor Height (cm)",
+      "type": "number",
+      "default": 0,
+      "min": 0,
+      "max": 1000000,
+      "integer": true,
+      "hide_from_status": false
+    },
+    {
+      "id": "object_height_cm",
+      "name": "Reference Height (cm)",
+      "type": "number",
+      "default": 0,
+      "min": 0,
+      "max": 1000000,
+      "integer": true,
+      "hide_from_status": false
+    }
+  ],
+  "chapters": [
+    {
+      "key": "scale",
+      "title": "Scale — compare known dimensions",
+      "text": "When relative size or physical access matters, distinguish height from reach, mass, grip, leverage, strength and mobility. Zero means unknown in this module. Do not assume geometric similarity or calculate mass from height alone. Describe obstacles and alternatives using established dimensions.",
+      "default_enabled": true
+    },
+    {
+      "key": "known",
+      "title": "Scale — known reference heights",
+      "text": "When both reference heights are known and positive, compare the two dimensions as a simple ratio if relevant. A ratio alone does not establish lifting capacity, survivability, speed or ability to use a tool. Apply species and setting-specific physics only when supplied.",
+      "default_enabled": false,
+      "condition": {
+        "op": "all",
+        "conditions": [
+          {
+            "op": "gt",
+            "variable": "actor_height_cm",
+            "value": 0
+          },
+          {
+            "op": "gt",
+            "variable": "object_height_cm",
+            "value": 0
+          }
+        ]
+      }
+    }
+  ],
+  "notes": [
+    "Heights are integer centimetres; zero is unknown. No automatic mass or force computation."
+  ]
+}

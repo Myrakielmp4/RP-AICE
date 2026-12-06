@@ -1,0 +1,53 @@
+{
+  "characters": [
+    {
+      "schema": "rp-aice.editor-draft/v1",
+      "target": "moescape",
+      "kind": "character",
+      "sections": {
+        "title": "Ada",
+        "character_name": "Ada",
+        "description": "Archivist",
+        "personality": "Curious and direct",
+        "premise": "At the port",
+        "openings": [
+          "Ada opens the door.",
+          "Ada examines a map."
+        ],
+        "publication": "An archivist."
+      },
+      "review_only": {
+        "creator_notes": "PRIVATE AUTHOR",
+        "system_prompt": "Remain in character",
+        "mes_example": "Ada: Welcome."
+      }
+    },
+    {
+      "schema": "rp-aice.editor-draft/v1",
+      "target": "moescape",
+      "kind": "character",
+      "sections": {
+        "title": "Béa",
+        "character_name": "Béa",
+        "description": "Archivist",
+        "personality": "Curious and direct",
+        "premise": "At the port",
+        "openings": [
+          "Ada opens the door.",
+          "Ada examines a map."
+        ],
+        "publication": "An archivist."
+      },
+      "review_only": {
+        "creator_notes": "PRIVATE AUTHOR",
+        "system_prompt": "Remain in character",
+        "mes_example": "Ada: Welcome."
+      }
+    }
+  ],
+  "main_index": 0,
+  "messages": [
+    "@Béa hello",
+    "@Ada hello"
+  ]
+}

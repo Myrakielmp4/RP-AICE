@@ -1,0 +1,317 @@
+{
+  "schema": "rp-aice.universe-maintenance/v1",
+  "before": {
+    "resources": {
+      "world": {
+        "kind": "world",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Harbor council — seat: East tower.",
+          "role_label": "Setting canon"
+        },
+        "sha256": "d521229c5186cb72951f405ae44f7d093fc5de0df4945a3e3271f5e6f450eb10",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "book": {
+        "kind": "lorebook",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Consult the canonical source before revising this dependency.",
+          "role_label": "setting component"
+        },
+        "sha256": "9208b6e9ff281aa4a0bab156ea74fef89fb1bab0a6b060b1e70b291e12438852",
+        "requires": [
+          "world"
+        ],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "card": {
+        "kind": "character",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Use the reviewed dependent resource; keep the individual voice.",
+          "role_label": "scenario character"
+        },
+        "sha256": "638079efb3140a65a6e3deedce9f13b094ab2c17d25ecfb5d5429b086b6a158e",
+        "requires": [
+          "book"
+        ],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "persona": {
+        "kind": "scenario",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Harbor council — seat: East tower.",
+          "role_label": "independent scenario projection"
+        },
+        "sha256": "570506522acffb51495b8b97fb75b6385618f5dc6578f8663b316075914e3528",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "other": {
+        "kind": "character",
+        "world": "harbor",
+        "branch": "alternate",
+        "fields": {
+          "text": "Harbor council — seat: North tower.",
+          "role_label": "Independent alternate branch"
+        },
+        "sha256": "47319df3745d5fe61253f000c26928d6f7ebd69b737dbfc0468c34660b5a8fa0",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      }
+    },
+    "claims": [
+      {
+        "id": "a",
+        "resource": "world",
+        "field": "text",
+        "quote": "Harbor council — seat: East tower.",
+        "subject": "Harbor council",
+        "property": "seat",
+        "epoch": "arrival",
+        "value": "East tower",
+        "status": "fact",
+        "role": "primary"
+      },
+      {
+        "id": "b",
+        "resource": "persona",
+        "field": "text",
+        "quote": "Harbor council — seat: East tower.",
+        "subject": "Harbor council",
+        "property": "seat",
+        "epoch": "arrival",
+        "value": "East tower",
+        "status": "fact",
+        "role": "projection"
+      },
+      {
+        "id": "c",
+        "resource": "other",
+        "field": "text",
+        "quote": "Harbor council — seat: North tower.",
+        "subject": "Harbor council",
+        "property": "seat",
+        "epoch": "arrival",
+        "value": "North tower",
+        "status": "fact",
+        "role": "primary"
+      }
+    ],
+    "profiles": [
+      {
+        "id": "main",
+        "active": [
+          "world",
+          "book",
+          "card"
+        ],
+        "active_claims": [
+          "a"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      },
+      {
+        "id": "independent",
+        "active": [
+          "persona"
+        ],
+        "active_claims": [
+          "b"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      },
+      {
+        "id": "alt",
+        "active": [
+          "other"
+        ],
+        "active_claims": [
+          "c"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      }
+    ]
+  },
+  "after": {
+    "resources": {
+      "world": {
+        "kind": "world",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Harbor council — seat: West tower.",
+          "role_label": "Setting canon"
+        },
+        "sha256": "934820f36a69cc71cb89ee31fe0c96ccf1c11239ea4888a2592f81ff76de1416",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "book": {
+        "kind": "lorebook",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Consult the canonical source before revising this dependency.",
+          "role_label": "setting component"
+        },
+        "sha256": "9208b6e9ff281aa4a0bab156ea74fef89fb1bab0a6b060b1e70b291e12438852",
+        "requires": [
+          "world"
+        ],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "card": {
+        "kind": "character",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Use the reviewed dependent resource; keep the individual voice.",
+          "role_label": "scenario character"
+        },
+        "sha256": "638079efb3140a65a6e3deedce9f13b094ab2c17d25ecfb5d5429b086b6a158e",
+        "requires": [
+          "book"
+        ],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "persona": {
+        "kind": "scenario",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Harbor council — seat: East tower.",
+          "role_label": "independent scenario projection"
+        },
+        "sha256": "570506522acffb51495b8b97fb75b6385618f5dc6578f8663b316075914e3528",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "other": {
+        "kind": "character",
+        "world": "harbor",
+        "branch": "alternate",
+        "fields": {
+          "text": "Harbor council — seat: North tower.",
+          "role_label": "Independent alternate branch"
+        },
+        "sha256": "47319df3745d5fe61253f000c26928d6f7ebd69b737dbfc0468c34660b5a8fa0",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      }
+    },
+    "claims": [
+      {
+        "id": "a",
+        "resource": "world",
+        "field": "text",
+        "quote": "Harbor council — seat: West tower.",
+        "subject": "Harbor council",
+        "property": "seat",
+        "epoch": "arrival",
+        "value": "West tower",
+        "status": "fact",
+        "role": "primary"
+      },
+      {
+        "id": "b",
+        "resource": "persona",
+        "field": "text",
+        "quote": "Harbor council — seat: East tower.",
+        "subject": "Harbor council",
+        "property": "seat",
+        "epoch": "arrival",
+        "value": "East tower",
+        "status": "fact",
+        "role": "projection"
+      },
+      {
+        "id": "c",
+        "resource": "other",
+        "field": "text",
+        "quote": "Harbor council — seat: North tower.",
+        "subject": "Harbor council",
+        "property": "seat",
+        "epoch": "arrival",
+        "value": "North tower",
+        "status": "fact",
+        "role": "primary"
+      }
+    ],
+    "profiles": [
+      {
+        "id": "main",
+        "active": [
+          "world",
+          "book",
+          "card"
+        ],
+        "active_claims": [
+          "a"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      },
+      {
+        "id": "independent",
+        "active": [
+          "persona"
+        ],
+        "active_claims": [
+          "b"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      },
+      {
+        "id": "alt",
+        "active": [
+          "other"
+        ],
+        "active_claims": [
+          "c"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      }
+    ]
+  },
+  "before_sha256": "a0d49dffc3bcdd67b57cd294ddb2b8fb2c75f63e1760ca5527d00ac7130c0ca5",
+  "after_sha256": "7f67458514913090fb787675fff59f8105c7d02a15a25ca3739897155975897c",
+  "inventory_complete": {
+    "before": false,
+    "after": false
+  }
+}

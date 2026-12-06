@@ -1,0 +1,873 @@
+Welcome to the Agnaistic Documentation Site.
+
+Agnaistic, or Agnai for short, is both an open-source project and a website. Put simply, Agnai lets you create chat bots using LLMs (see “What is a LLM?”). While Agnai does offer both free and paid LLMs, some users prefer to host their own (see “Configuring your AI service”. Some users prefer Kobold Horde while others use OpenAI, OpenRouter, Replicate, NovelAI, or even their own hardware (see “Self-hosting an LLM”. Being both an open-source project and supporting multiple language models from various locations helps ensure your Agnai chat bots will stick around and work the way you want them to work – not the way someone tells you they should work.
+
+Our hope is that this documentation site and the supporting videos turn the learning curve into an exciting journey as you craft intelligent, interactive bots. These docs are here as a resource to the community and will be improved over time in an effort to provide smooth navigation of Agnaistic nuances for compelling bot interactions.
+
+Beyond just talking to chat bots, Agnai provides an engaging Discord server with a vibrant and colorful community. Come meet friends, get support, and hang out with us!
+
+Interested in the code? Check out the GitHub repo and read through the “Source Code Intro”
+Next steps:
+
+    Quick Start – Best for the user who is setting up their first character or wants a quick introduction to the basics of Agnai. A 15-minute video tutorial covering the basic process of setting up a character on Agnai and chatting.
+    Create a Character – Learn more about character creation
+    Chat Settings – Configure your chat and get your character talking just right
+    Memory – Learn more about how memory works in Agnaistic
+    LLMs – Learn about Language Models and choose your LLM
+    Tips, Tricks, and troubleshooting – Have a question that you’re hoping we can answer? Common issues related to length of replies, repetition, out-of-character behavior, and more are answered in this section.
+
+---
+
+Quick Start 
+
+Step-by-Step
+
+    Load up the Agnai interface
+        go to the website https://agnai.chat
+        Optionally, login / create an account (if you want your chats to persist across devices or you want to sign up for higher context / more powerful LLMs)
+    Have your first chat with a Robot
+        Talk to the robot by clicking on the “Robot” chat right on the homepage
+        Use the “Send a message” box at the bottom of the screen to chat, just like with any messaging platform
+        Wait a few moments for the robot to respond
+        By default, your chats will use the Agnai model. See “Configuring your AI service” for information on choosing and configuring the various AI services.
+        For more advanced information about chatting, controls, and settings, see “Chat Settings”.
+    Create your own character
+        Click the “+” by “Character” for quick access to character creation
+        Give your character a name. The character’s name will influence the conversation.
+        Optionally add a description and some tags, a scenario, some persona information, and an example chat or two
+        Optionally upload an image for your character, or provide a description of the character’s appearance and generate an image. By default, image generation uses the Kobold Horde (and takes a long time).
+        Scroll down and click “Create” in the bottom right corner
+        For more information about character creation, see “Creating a character”.
+    Create a chat
+        On the top right of the page after you create a character is a “New” button
+            You can also click the “+” by “Chats”
+        Select your character from the dropdown list
+        Give the conversation a name
+        Scroll down and click “create”
+        Ignore the “override character definition” and “Scenario” controls for now
+        For more about advanced chat settings, see “Chat Settings” and “Scenarios”
+    Create a memory
+        Go to the “Gear” in the top right of the page after you create a chat
+        Select “Memory”
+        With “None” selected, click “Create a new memory book”
+        Scroll down and give the book a name and optionally a description
+        Click “+ Entry” to create a new entry in the memory book
+        Give the entry a name
+        List out a series of phrases that should trigger the memory. These could be one work, multiple words, or pattern-matching like “dino*”
+        Leave Priority and Weight at 0 for now (see “Memory Priority and Weight”)
+        Add the details of the memory to the box. Keep your memory entry relatively short. For longer memories, consider using “User Embeds”
+        Some memories are automatically remembered from your chat history over longer conversations. See “Chat Embeds”
+        see the “Memory” subsection for more information
+    Change the character’s behavior with a “jailbreak”
+        A “Jailbreak”, aka User Jailbreak, Ultimate Jailbreak or UJB, is a powerful instruction for the bot
+        In the default prompt template (see “Prompt Templates”), the UJB is one of the last pieces of context
+        The lower down in context something is, the more impact it has on the resposne
+        Try setting a “UJB” to make the character behave the opposite of their current behavior (see “System Prompt and Jail Breaks”)
+        See “Chat Settings” for other ideas, including “Advanced Settings”
+
+Some next things to try
+
+    Learn about prompt templates
+    Learn about user embeds or chat embeds
+    Learn about advanced settings for controlling the LLM
+    Learn more about context limits
+    Try multi-bot conversations or learn about narrator bots
+    Try inviting a friend to a conversation with your bot
+    Learn about the Library, Scenarios, and Events
+
+---
+
+Chat Settings
+
+In a chat, if you go to the “⚙️” in the top right corner, you can see the settings fly-out.
+
+agnai-chat-settings-flyout.png
+
+Clicking on “Preset” will bring you to the chat settings window:
+
+agnai-preset-settings.png
+Preset Creation and Selection
+
+From the top down, what you’ll see is that the “Selected” preset defaults to Agnaistic built-in.
+
+To create a new preset, you can change any setting and a new preset will automatically be created when you save.
+
+Start by giving the preset a name at the top under “Preset Name”.
+AI Service Selection
+
+Agnaistic is designed to work with several different AI services. If you have a service configured in your global AI settings then it will be available for selection in this dropdown.
+
+By default, only Agnaistic, Horde, and third-party / textgen options are available.
+Model Selection
+
+Some AI services, like Agnaistic’s built-in service, allow you to select different models.
+
+Changing the model can have a dramatic affect on the LLM’s outputs. You can read more in “choosing a language model”.
+Tabs
+
+The rest of the preset is divided among a number of tabs.
+
+    General Tab
+    Prompt Tab
+    Memory Tab
+    Advanced Tab
+
+General Tab
+
+The general settings vary slightly based on which AI service you’re using. For this guide, we will focus on the Agnaistic settings. If you want an explanation of other settings, reach out on Discord.
+
+agnai-preset-general-tab.png
+General settings
+Max New Tokens
+
+The amount of tokens in your context to reserve for the model’s response.
+
+Some considerations:
+
+    Model generations will be halted after this number of tokens are generated.
+    Setting this higher reduces the amount of context available for chat history, memory, etc.
+    Higher max new tokens will also take longer to generate.
+
+For additional information, see “Context and Context Limits”
+Prompt Tab
+
+Explanation on how to use the Prompt tab.
+Prompt settings
+
+    Prompt definition and options
+    Other settings (to be specified depending on the contents of this tab)
+
+Memory Tab
+
+Description of the Memory tab and its features.
+Memory settings
+
+    Memory management options for AI
+    Other settings (to be specified depending on the contents of this tab)
+
+Advanced Tab
+
+Explanation of the Advanced tab.
+Advanced settings
+
+    Particular settings (to be specified depending on the contents of this tab)
+
+Saving Changes
+
+Step-by-step instruction on how to save changes made in the GenerationSettings.
+Additional Features
+
+Additional features (if any) present on the GenerationSettings page.
+Troubleshooting
+
+Common issues that might be faced by users while using the GenerationSettings page, alongside possible solutions.
+
+---
+
+Choosing an LLM
+
+Language models are constantly evolving, and as such there are many to choose from.
+
+For example, some popular choices at the time of writing:
+
+    Mistral 7b: A smaller, faster language model. Cheaper to host (and thus cheaper to use). Many fine-tuned models exist.
+    Mixtral 8x7b: a “Mixture of Experts” using 8x Mistral 7b. New, and therefore not supported everywhere.
+    Mythomax 13b: Older model but has more parameters than Mistral so might be better at some tasks.
+    Tiefighter 13b: A 13b model trained by the team behind Kobold AI for roleplaying, adventure games, and similar usage.
+    Lzlv 70b: A more intelligent language model, but more expensive to run.
+    Goliath 120b: A “frankenmerge” of two 70b models. An experiment in making bigger models from smaller models. Very costly to run.
+    Yi 34b: A new base model with better support for international languages. Unfortunately, it has a restrictive license.
+    GPT-3.5 Turbo: The cheaper version of the OpenAI GPT model. Trained for question answering, tries to avoid giving NSFW answers.
+    GPT-4 Turbo: The more expensive version of the OpenAI GPT model. Trained for question answering, tries to avoid giving NSFW answers.
+
+There are also countless finetunes of those models that you can choose from.
+
+Choosing which LLM to use comes down to availability, cost, and performance. Assuming the model you want to use is available, and assuming you’re willing to pay the cost to use it (if there is a cost), then it comes down to a question of how well that model performs for your specific use-case and preferences. The only way to answer the last question is to try the model and see, or to read the model card and see what it was fine-tuned to do.
+Recommendation
+
+If you’re looking for NSFW content on the cheap, it’s tough to beat the free Agnaistic models. The 7b will do quite swimmingly with some light adjustments to your UJB and/or your advanced settings. The response times are quite fast and the queue is likely shorter than the 13b.
+
+If you want a bit more creativitiy and you’re willing to wait slightly longer for responses, the 13b models are quite good.
+
+If you want more than the stock 4k context or want really fast response times, pay the $5 and get the 8k context models and priority in the response queues.
+
+For the $20 tier, you get access to a 70b model which is great for the most creativity and best instruction following (for really specific characters). It only comes with 6k context and the response times are a tad slower but otherwise they’re quite good.
+Third Party Recommendations
+
+You can often find excellent models on Horde, like Psyfighter 2, Tiefighter, and ocasionally even 70b and 120b models. Horde models are free.
+
+If you’re using Agnaistic for schoolwork, setting up OpenAI can allow you to leverage memory books and other settings for specific applications.
+Troubleshooting
+
+Sometimes a model doesn’t behave quite the way youwant. Check out tips-tricks-and-troubleshooting for various issues and how they might be addressed.
+
+---
+
+Creating a character
+
+Creating your first might seem daunting, but worry not - this is a guide accessible for complete beginners, and will cover all parts of the character creation process on Agnai, and every field in the character card. After going through it, you should have a basic idea of how character creation works, and learn enough about the process to feel comfortable enough to start.
+
+All fields are optional. There isn’t any “magic” going behind the scenes to make the character work, it’s just a single prompt sent to the AI with all the details of the character, with the instruction to write the next reply in a chat as this character (think of all language models as assistants similar to ChatGPT under the hood), so keep in mind that you can customize your character card to your liking, and use whichever fields you prefer. For starters, you can just create a character with only the “name” and “personality” fields filled out (just provide a short description of the character in the “personality” field in plain text, no special format needed), and that should work just fine. For additional information about what each of the fields is used for and some helpful insights related to character creation, you can check this page.
+Fields:
+Basic:
+
+Character Name: Pretty self-explanatory. The main name that this character will be referred to throughout the chat. Equivalent to the placeholder if the character is the main character (i.e. the character you first select when creating a chat).
+
+Description / Creator’s Notes: This field serves two purposes. If you intend to AI generate a character, simply input the information about them here, select your service, and press “generate”. To only generate a specific field, you can use the “regenerate” button next to the respective field. Otherwise, this field is intended as a short description, purely cosmetic. It shows up in your character list under the name, so you and anyone importing it can always see it easily.
+
+Tags: for easy sorting, searching, filtering. Simply input a tag name and press “enter” to add it.
+
+Avatar/Sprite: Lets you upload a file for your character to use as the profile picture (avatar). Must be under 8mb size. Alternatively, you can use “sprite”, which has a built-in 2d character creator.
+
+Appearance Prompt: If you want to generate an AI image for the avatar using the “generate image” button, use this field to input data for it. It is only for that, and not a field which the AI will read from during chats, you’ll want to put that in “personality” instead. Alternatively, if you use the Attributes format for your “personality” field, you can name an attribute “looks” or “appearance” and it will be used to generate the image.
+
+Scenario: Used to describe the circumstances between you and the character (and others, if you are using group chats). You can override that field or add to it by making custom scenarios in the Library tab, and selecting the scenario in the “Advanced” tab of the character card, so that you can change the scenarios of the conversation without modifying the card. As all fields, it is optional, don’t be afraid to skip it if you can’t think of a use for it.
+
+Greeting: Here, you can design custom first messages which your character can use (add more with the “Add Alternate Greeting” button). If you write multiple of them, you can switch between them manually. Greetings are useful because of the way language models work - they mimic what they see. This is why if you want a specific style of response (for instance, long responses in third person, with speech in quotes and actions in asterisks), greetings and the “sample conversation” field can be effective - you’re showing the AI how to respond, not telling it. But as usual, there is no right/wrong way to do it. You can omit the greeting entirely, supplement it with instructions, or even write your entire character inside the greeting.
+
+An advantage of using greetings is also that they do not take up permanent tokens, so they will not be sent to the AI every single reply. Instead, greetings are treated just as any other message would, so if you have filled up your context limit, the greeting will disappear (be “forgotten”) just as an older message would. Reducing your permanent token count helps with response times, lowers costs with pay-per-token services and saves more context space for other things such as history and memory books.
+
+Persona Schema: It’s the format for your “personality” section, where you typically want all the important information about your character. You can use “plain text”, which is just text, or “attributes”, which is a more organized format, where you have attribute names of your choosing (e.g. “personality”, “appearance”…) and their descriptions (e.g. “Sweet older lady, loves to spoil her grandchildren”, “gray hair, wrinkles, blue eyes”). There is not much difference between the two - under the hood, “attributes” is equivalent to having “attribute: description, attribute2: description2…” in “plain text”. Nevertheless, attributes can help in keeping your personality more organized and neat-looking, and might make it easier to shorten your token count by using comma-separated attributes. That doesn’t mean lessening the token count is always what you want, though, being more verbose can convey more information, and sometimes it can be preferable. It is generally good to avoid bloated descriptions (save that for the actual chat, or for greeting/sample conversation) and get to the point, making sure whatever you put in here is really necessary.
+
+Sample Conversation: Much like “greeting”, this section is to show the AI how to speak by example. An example conversation would look something like:
+
+```character name: Hi!
+    Hello! character name: How are you today? :I’m good, thanks!```
+
+You can also use instead of the character’s actual name, but generally it is not recommended to use it, since it always refer to the main character of a chat, so it will be messed up if it is used in the card of a secondary character. is a placeholder which automatically gets replaced with your name in the chat. Sample conversations, like greetings, take a different approach than personality and the Advanced fields, and are there for mimicking purposes. It can be tricky to get it right, since they can affect so many things, for instance, response length, and they’re typically rather long as well. It does, however, work well with language models, because it shows the model how you want it to reply. Again, though, it is optional. If you don’t have a particular style which you’d like the AI to follow, or if you don’t feel like making the effort, you can omit that section. You can also only give the replies of the character, not your own.
+Advanced:
+
+You should generally not mess with Advanced settings if you’re just getting started. However, several of them can be very useful to know how to use once you get the hang of it.
+
+System Prompt: It’s like an initial message which is read as if coming from the system, so it serves as an instruction setter for the chat. By default, Agnai does send a short setup message to the AI so that it registers that the task it is supposed to perform is to reply for the character in a roleplay chat (you can modify it in a prompt template if you wish for different behavior). System prompt follows the same principle. Think of it like an instruction manual for your chat, used to tell the AI what to follow. Not to be confused with the prompt template.
+
+Post-conversation History Instructions (jailbreak/UJB): Large language models pay the most attention to the ending of the conversation, that is just how they work. If you want particularly strong instructions which the AI will adhere to in every reply, you can use the jailbreak. It’s an effective way to make the model listen more, since it will be inserted at the bottom of the prompt sent to the AI. It’s named a “jailbreak” because it has originally been used to bypass censorship on proprietary models, but you can also use it on uncensored models, since it’s generally for the purposes of instructing a model to behave a certain way.
+
+Insert/Depth Prompt (Author’s Note): Similar to the jailbreak, but it is inserted x messages before the end, where you set the x with the “Insert Depth” slider. Useful if you want to weaken the jailbreak by inserting the message a bit further from the very bottom of the prompt. If you want to insert messages at varying depth in your prompt, you can wrap them in insert tags in your prompt template, like: message , where x is the number of your choosing.
+
+Character Book: You can add a memory book to the character here, which will only be activated when this character replies. For adding a memory book to the whole chat, you’ll want to go into the chat settings inside of a chat.
+
+Creator: Field for the character creator’s name. Purely cosmetic.
+
+Character Version: Field for keeping track of character versions. Purely cosmetic.
+
+Voice: You can set the voice service you use here (configure in the “Voice Settings” page in Settings, supported options: ElevenLabs, NovelAI, Web Speech Synthesis).
+Images
+
+Here, you can set the settings for images for this character specifically. If you want global image settings, you should go to Settings -> Images. You can find the general instructions to setup both here, since they work similarly.
+
+Firstly, choose a service. If you have a 10 dollar Agnai sub, the Agnaistic image generation is available, with DreamshaperXL Lightning model. If you use that model, use the recommended settings (5 steps, 2 CFG, 1024x1024 image size). You can also use NovelAI if you have a sub. If you are on free tier, then you can use Horde (somewhat slow and unreliable, but free) and Stable Diffusion (need to run it on your own machine in the background with appropriate hardware and connect it to Agnai. On Automatic1111, you can use –api –share arguments to generate a link, and paste it to Agnai)
+
+Now let’s move onto the specific parameters you can configure.
+
+Sampling Steps: Steps in which the image is produced. Roughly, the more the better, but it depends on the sampler. If you use the DPM++ 2M Karras sampler for instance, you don’t really need more than 25. With something like Euler a, it would give more benefits. If unsure, leave as-is.
+
+Image Width/Height: Depends on whether you use a model based on SD 1.5 or SDXL. For the former, always leave one of width/height at 512, for the latter, 1024. By default, if unsure, use 512x512 or 1024x1024, depending on the model type, and if you want a different aspect ratio, adjust one of the dimensions. Agnaistic image generation is SDXL-based and cannot go beyond 1024x1024.
+
+CFG Scale: (for Agnaistic image generation, use 2) It’s how closely the image matches the prompt. As a default for non-Agnaistic, you can use around 7. Lower values might produce higher quality results but will stick to the prompt less, and higher values will do the opposite.
+
+Prompt Prefix/Suffix: For adding stuff to the beginning/end of the prompt sent to the AI. Typically for prefix you want quality tags (best quality, masterpiece…) and for suffix, specific style tags (anime, realistic, full body).
+
+Negative Prompt: For stuff you do not want in your image. e.g. bad quality, blurry, signature
+
+Summary Prompt: Prompt sent to the language model to create a summary for your image. I’d recommend using one which outputs tags, if you use it (you can turn it off with the toggle below), because Stable Diffusion works better with those, looking for keywords, and not necessarily understanding full sentences well.
+
+---
+
+Memory
+
+Memory in Agnai chat bots is made possible via both manual keyword-triggered entries in memory books, as well as dynamic Chat Embeds and User Embeds.
+
+For more information on Memory Books, see here.
+
+For more information on Chat and User Embeds, see here.
+
+---
+
+Memory Books
+What is it?
+
+Memory books are a way to dynamically provide context to your characters as you talk with them. Instead of filling up your entire context budget with your Scenario, Persona and Sample Chat, you can use Memory Books instead.
+How does it work?
+
+When you create a Memory Entry, you provide: keywords and the entry text.
+You can also provide priority and weight, but we’ll get to that later.
+
+    Keywords:
+        These are words that “trigger” the memory to be inserted into your prompt.
+        E.g. drink, thrist, hydrate, water
+    Entry:
+        This is the text that is inserted into your prompt when one of your keywords is found.
+        E.g. 's favourite drink is red cordial on the rocks
+
+Your generation settings will have a Memory Depth. This is the maximum number of chat messages that Agnai will scan for keywords.
+It is important to remember this all happens in your browser.
+
+You can use * (matching any character zero or more times) and ? (matching a single character) wildcards in your keywords, e.g.
+
+    book* will match book, books, booking, but not ebook
+    ?book will match ebook, but not book
+
+In particular the keyword * matches anything, as long as Memory settings allow for it.
+Why is it important to remember this occurs in the browser?
+
+Note: This does not apply to anonymous/guest users. Guest users always have the entire chat history available for prompt building.
+
+If you configure your memory depth above 100, the keywords may not trigger as you expect them to. When you initially load your chat, you will be sent a maximum of 100 messages from the server. You can continue to scroll up to retrieve more messages.
+What are priority and weight?
+
+In a nutshell, these two values are used to determine which memories to include in your memory budget (memory context limit) and in what order they appear in the prompt.
+Priority
+
+The higher this value is, the more “important” it is. To evalulate which memories we will include in the prompt:
+
+    We sort the memories by priority
+    We add the memories one by one to the prompt until the budget is full
+
+Weight
+
+The higher this value is, the further toward the bottom of the memory prompt the memory will be.
+The theory is: the further toward the bottom of the prompt something is, the more important it is when generating a response.
+
+After the memories have been “pruned” to fit inside the budget the memories and then sorted by weight.
+What memory generation settings do you recommend?
+
+At the moment I have no idea. I would be very interested to hear your experiences as you experiment with them.
+
+The generation settings available to play with are: depth and contextLimit.
+
+    Depth: This is the maximum number of chat messages to scan for keywords.
+    Context Limit: This is the maximum number of tokens that the memory prompt will consume from your “Max Context Length”.
+
+---
+
+User Embeds and Chat Embeds
+
+    Note: this is only a brief overview of how to use chat embeds and user embeds in Agnai. For a more in-depth overview of how embeddings work with LLMs in general, check out https://pub.aimind.so/llm-embeddings-explained-simply-f7536d3d0e4b?gi=537c9fd225d8
+
+User embeds and chat embeds are both a form of retrieval augmented generation (RAG) and form a sort of “dynamic memory”. Similar to the memory books, User Embeds and Chat Embeds will use keywords and context from the chat history to include relevant pieces of information.
+
+Like memories, embeds are a way to dynamically include relevant information without cluttering up your character card, system prompt, etc.
+User Embeds
+
+User embeds are accessible from the Library and also from the Chat Settings -> Memory panel. You can embed a website or a file in several supported formats. When you embed a document like a website or a file, the system will parse the document and split it into chunks based on line separation. Each line of the document will become a separate embedding. This means that if you’re making a custom lorebook in a text file, including each relevant piece of information on its own line is recommended. Word-wrapping is not a factor, only line-breaks from hitting “enter” will separate out the embeddings.
+
+For user embeds, it’s likely that you may need to adjust your prompt template. The default prompt template does not include the necessary {{user_embed}} placeholder.
+
+For example, you may want to have a prompt template that looks like the following using a validated preset prompt:
+
+
+{{#if system_prompt}}{{system_prompt}}
+{{/if}}
+Below is an instruction that describes a task. Write a response that completes the request.
+
+Write {{char}}'s next reply in a fictional roleplay chat between {{#each bot}}{{.name}}, {{/each}}{{char}} and {{user}}.
+
+{{char}}'s Persona:
+{{personality}}
+{{/if}}
+
+{{#if user_embed}}Relevant information to the conversation
+{{user_embed}}
+{{/if}}
+
+{{#if memory}}These are relevant memories:
+{{memory}}
+{{/if}}
+
+{{#if scenario}}The scenario of the conversation: {{scenario}}
+{{/if}}
+
+{{#if chat_embed}}Relevant past conversation history
+{{chat_embed}}
+{{/if}}
+
+{{#if example_dialogue}}This is how {{char}} should talk: {{example_dialogue}}
+{{/if}}
+***
+
+{{#each msg}}{{#if .isbot}}### Response:
+{{.name}}: {{.msg}}{{/if}}{{#if .isuser}}### Instruction:
+{{.name}}: {{.msg}}{{/if}}
+{{/each}}
+
+{{#if ujb}}### Instruction:
+The following is a very important instruction which must be followed:
+{{ujb}}
+{{/if}}
+
+### Response:
+{{post}}
+
+Note that this is an example prompt template and while this will work okay with Alpaca formatted models like the current 7b and 13b models, the 70b model is a Vicuna formatted model and you will need to adjust the prompt template above accordingly. Several ways exist to do this and you can either check the docs on prompt templates or you can ask in the discord server.
+Chat Embeds
+
+Chat Embeds come from your chat history rather than coming from a file that you control. When you load a chat, the messages that are loaded into your browser are likewise added to the embeddings engine. If you scroll up to load in past messages, these past messages will also be embedded as they load in.
+
+As you continue the conversation, your new messages will trigger relevant chat embeddings to be added to your prompt. Based on what you’re talking about, previous messages that would otherwise not fit into your chat history context are loaded into your context at the {{chat_embed}} placeholder. Once your chat embed context limit is reached, chat embeds are no longer included.
+
+Chat embeds are loaded into an in-memory database locally. The chat embeds most relevant to the conversation are retrieved from this database “magically” and inserted. If the chat message is not loaded into the browser window (i.e it’s not in the initial message load) you can either scroll up to load more chat messages or otherwise it won’t be in your local embeddings database for that chat session.
+
+---
+
+What is an LLM
+
+LLM, or Large Language Model, forms the foundation of Agnai, acting as the central mechanism that allows creation of chat bots. These advanced models are trained to understand and generate human-like text based on input, thus providing a conversational interface.
+
+Agnai is a tool for building prompts for chat bots. Agnai assembles your chat history, memory book entries, and other features into the context that gets sent to the LLM. For example, by using the ‘Robot’ chat option on the homepage and filling in the ‘Send a message’ box just like any other messaging platform, Agnai builds context containing this user input and sends it to the selected LLM service. The LLM service then processes the context, generates the response, and sends the response to Agnai which then presents the esponse to the user.
+
+These LLMs come in a range of choices. Agnai provides both free and paid LLMs and also supports integration of user-hosted and third-party LLMs. There are various popular LLM services that Agnai supports include OpenAI, OpenRouter, Replicate, NovelAI, and others. Users may even opt to self-host their LLMs depending on their specific needs and preferences.
+
+A unique feature of Agnai is its flexibility and adaptability to work with various LLMs. It aims to provide users with the freedom to create chat bots that work the way users want, instead of imposing on our users what a chat bot should be. The variety of LLMs on offer ensures that there is something to suit everyone’s tastes, whether one prefers the Kobold Horde or their own custom Self-hosted model.
+
+Do note that when interacting with an LLM, responses can vary. These depend on the complexity of the request, the LLM service being used, and other factors. Also, please take a moment to read through our AI Safety guide so you can better understand the risks involved with using LLMs for various activities.
+
+Remember, the power of LLMs lies in their ability to generate creative, diverse and human-like conversation. So, harness their potential and enjoy your journey into the world of Agnai!
+
+---
+
+We are all AI enthusiasts here, we know the AI can be used in all kinds of exciting ways. AGNai provides an unfiltered experience; we want you to be aware of the risks when using our software.
+
+The AI tries to give answers it thinks you are going to believe, not always answers that are true.
+
+    The AI has been trained on many thousands of text files featuring all kinds of topics, it has mastered language and can write very convincing stories full of facts.
+    When the AI has not been trained on a specific answer, it can and will believably make things up. Or, when it is incapable of providing a good answer it can bluff its way out of it by saying something unrelated.
+    This means that anything the AI says you need to verify for yourself, and you should never blindly take advice the AI gives you.
+
+The AI is not suitable to be used as a therapist, counselor or advisor of any kind.
+
+    While some find it comforting to talk about their issues with an AI, the responses are unpredictable and can be completely wrong. For example, the decision to answer yes or no to a question can be entirely random or based on what it expects you to believe because it has limited abilities to understand the context of the story and topics. You will inevitably be given an incorrect response at some point.
+    When using the AI for real world use-cases such as advice or counseling this means you must be able to understand when an answer is wrong.
+    If you would not trust a random person to pretend to be your advisor; you should definitely not use the AI for this. The models are simply too small and not trained for this purpose.
+    If you are experiencing feelings of distress, anxiety, suicidal thoughts, or other forms of mental discomfort, it’s best to avoid using AI for non fiction or personal matters as it may exacerbate or encourage these feelings.
+        Crisis support is available through https://blog.opencounseling.com/suicide-hotlines/
+        This is a comprehensive list of suicide and emergency hotlines around the world. Includes additional hotlines and links to in-person care.
+
+The AI can be addicting especially for new users, but this strongly depends on how you use it.
+
+    Using text AI is incredibly exciting, but also very random in nature. It can give incredible responses, but it can also give bad responses.
+    To make the AI the least addicting it is best to use a model that responds quick enough to where you do not feel the anticipation build up while it generates.
+    This is especially important when you use AI on topics that already involve gratification of some kind, such as erotic fiction.
+    If you find yourself eagerly awaiting a positive response from the AI, it may be best to switch to a faster or more coherent model. Alternatively, if your previous experience has left you with a strong desire for more, it may be wise to use the AI in moderation. With the appropriate model and usage frequency, it should be possible to avoid developing an addiction.
+
+Be mindful about your dependency on the AI and do not deny yourself experiences outside of it that you would have wanted.
+
+    There is nothing wrong in simulating an experience you wish to have, it can be great fun, help you explore topics and gain new insight.
+    If it is a topic that you know would have a good impact on your life if it really happened don’t take the easy way out by settling for the AI.
+    Enjoy the AI to the fullest, but also keep striving to obtain these experiences in real life so that in the future you can look back upon a great time with both instead of regretting you didn’t persue the real thing.
+    It is also wise to keep in mind that your favorite AI model may not always be available unless you can run it locally on your own system, services can go down, hosted models may not always be hosted, etc.
+        You may ruin your experience in the long run when you get used to bigger models that get taken away from you
+
+The goal of AGNai is to give you an AI you can own and keep, so this point mostly applies to other online services but to some extent can apply to models you can not easily run yourself.
+
+    It can be very exciting to jump on the latest trend in AI tech, think of GPT4, CharacterAI and others with big expensive and very coherent models.
+    When you do so you can get used to the quality difference to the point that the smaller models are no longer interesting to you. This can ruin your experience with the hobby until something similar is available again.
+    Because of that if you are currently satisfied with a model you have easy access to it may not be wise to jump on board with something more coherent, we have seen many AI’s get ruined by their service because of filters or because the service got ruined in some other form.
+    If you are going to use the AI for fictional purposes it is recommended to try the model most easily available to you first, and scale up when you need.
+
+If you want to talk to a human, come check us out at https://agnai.chat/discord!
+
+---
+
+Tips, Tricks, and Troubleshooting
+
+Several of the most common issues are outlined here:
+
+    Repetition of phrases or whole messages
+    Characters going off topic, ignoring your messages, or spewing random gibberish
+    Lack of creativity
+    Responses being too short
+    Responses being too long
+
+Additionally, some useful features of Agnaistic are outlined below:
+
+    Using random and roll keywords
+    Narrator bots
+    Using Agnaistic for schoolwork
+
+---
+
+Beating Repetition
+
+    TLDR: put your advanced settings to the following:
+
+        repetition penalty at 1.1
+        range at 2048
+        slope at 0.05
+        frequency at .05
+        presence at .1
+        top K at 50
+        temperature of 1.2
+        min p of 0.1
+
+    Read on for an explanation of these settings and why they may or may not work for you as expected
+
+There are several strategies for beating repetition:
+
+    Increase creativity
+    Increase repetition penalty
+    Vary the context significant
+    Vary the template format
+    Switch to a different model
+
+For increasing creativity or repetition penalties, you’ll need to head to the advanced settings section of your preset. Note the following advanced settings:
+
+    Increase temperature: A temperature above 1 (i.e. 1.1 or 1.2) will give more weight to less probable tokens. A temperature below 1 (i.e. 0.8) will favor more probable tokens.
+        Pros: An easy and effective way to increase creativity in combination with other strategies
+        Cons: Higher probability of less likely tokens can result in gibberish or ‘going off script’. If sentence structure starts to fall apart or strange gibberish is produced, you know the temperature is too high.
+    Decrease min-p: min-p is a cut-off threshold for token probability.
+        Pros: min-p is a good balance for high temperature. Cutting off the least-probable tokens before weighting the remaining tokens higher will result in less chance of gibberish.
+        Cons: If min-p is too high, you’ll lose more tokens. Also, min-p tends to “cancel out” temperature increases
+    Top-k: The number of tokens to consider when randomly choosing the next token for generation
+        Pros: A solution for increasing creativity by allowing a greater range of token consideration. You’ll get more useful tokens with Top K set to 50 than you will with a higher temperature alone.
+        Cons: Top K that is too high will enable consideration of nonsense tokens
+    Mirostat Tau / Eta: A dynamic method for balancing top p, top k, etc in order to get more creativity with longer responses. Setting a Tau of 5 with an Eta of .1 means you’re aiming for a complexity score of “5” by “learning” at a rate of “.1”
+        Pros: With all other samplers set to their disabled setting, Mirostat Tau/Eta can be a good way to get better results with minimal other adjustments
+        Cons: Mirostat is somewhat opaque and hard to dial in. Some models like a higher Tau, some repetition needs a higher Eta, but too high Eta will result in nonsense.
+    Repetition Penalty: P’(token) = P(token) * exp(-α * n(token))
+        Pros: A stronger repetition penalty. As repetition increases, the multiple approaches zero quickly resulting in a heavy decrease in probability
+        Cons: Might hit too hard, good to be gentle with this setting
+    Presence Penalty: P’(token) = P(token) * (1 - β)
+        Pros: A fixed penalty. All tokens previously seen get the same penalty applied. Good for discouraging repetition without harming common tokens like “*” and “the”.
+        Cons: Possibly insufficent by itself to make a real impact
+    Frequency Penalty: P(token) * (1 - β * n(token))
+        Pros: a linear penalty which hits tokens that repeat more often a bit harder, but not as hard as the exponential penalty
+        Cons: still possible to go too high and discourage common tokens like emotes and common articles like “a” and “the”.
+    Repetition Range: The number of tokens to consider for repetition in the context, starting at the bottom (i.e. most recent).
+        Pros: Higher range will help maintain creativity over longer contexts
+        Cons: Too high a range will result in repetition penalties accumulating faster for common words
+    Repetition Slope: P’(token) = P(token) * (1 - β * slope * n(token))
+        Pros: lower slopes result in more gradual penalty accumulation
+        Cons: if your slope is too low, recent repetitions will still accumulate
+
+Varying the context
+
+Switching the template format or modifying the UJB with options are both ways of causing the prompt to vary. Repetition happens when the model sees enough consistency in the prompt to predict the same or similar outputs. Changing your instructions to the LLM significantly, either by switching your prompt format (for example from Vicuna to Alpaca or vice versa) or otherwise modifying your context significantly can help beat repetition.
+
+An example of a UJB that might help with repetition is as follows:
+
+
+Describe {{random feelings, sounds, sights, thoughts, smells}} {{random in vivid detail, using colorful language, focusing on the environment, briefly, and then talk about something else, and then say something random}}.
+
+The above will generate UJBs that vary each message, so one message you might get “Describe feelings in vivid detail” while another you might get “Describe smells focusing on the environment”. Changing the dominant instructions in your prompt (i.e. the UJB) can have a direct effect on the model’s output – for better or worse. Feel free to pick your own options for the random tag.
+Change the model
+
+A potentially silly but equally useful option is to pick a different model. Given the same context, a 7b might generate different results than a 70b, so while it may have less parameters it can still be interesting to switch to the 7b or the 13b for a few generations and then switch back to the 70b (or vice versa).
+
+---
+
+Off-topic, Out-of-character Response
+
+If your bot is ignoring your chat mesasges and saying whatever they want, or your generally getting responses that don’t make sense in the given context or don’t fit the character you’ve created for your bot, there’s several things to consider.
+
+Also, if your just getting random nonsense that doesn’t even look like words, you’re suffering a similar problem.
+
+Ultimately, you’re up against one of two things – context length and token probability (as is usually the case with LLMs).
+
+Agnaistic chatbots are powered by large language models (LLMs) and can converse on a wide variety of topics. However, these models can sometimes produce off-topic responses, including deviating from character personality traits or even completely ignoring the current conversation. Below are some reasons why this may happen.
+Impact of Temperature
+
+‘Temperature’ is a critical parameter in chatbot response generation. Raising temperature increases the probability of less-probable tokens, and lowering temperature will decrease that probability.
+
+Token probability, the likelihood assigned by the model for each potential output, plays a critical role in determining the chatbot’s responses. Off-topic responses can occur if the model assigns a higher probability to irrelevant tokens. This becomes more relevant as you try to battle repetition with features like repetition penalties, top k, mirostat, temperature, and similar probability-altering settings.
+
+A high temperature value incites diverse and potentially off-topic responses, but a low value guides the chatbot towards more on-topic replies. A proper balance between temperature and other advanced parameters, depending on the issue you’re trying to solve, can result in better response generations.
+
+If you’re getting a lot of random nonsense and crazy symbols, try lowering your temperature. Likewise, if you’re certain that you’re not running into context issues, a lower temperature can help keep your character “on-script”. Note that while temperature is a useful tool to increase (or decrease) the probability of less-probable tokens, it’s best used in combination with other settings like min-p, top-k, TFS, Mirostat, and repetition penalty.
+
+See advanced settings for more information.
+Influence of Context and Max Context Length
+
+Chatbot responses are significantly influenced by their preceding context. However, due to the limitation known as ‘max context length’, chatbots can only consider a certain number of tokens as context (see context and context limits). Once this limit is hit, vital information is potentially discarded. Exaples of context limit issues include when your character card is over 1000 tokens, your memory token counts are high and your memory book is quite large, your chat embeddings or user embeddings are high, your max new response tokens are high, or similar. The result will be that your chat history is trimmed to the point of non-existance and thus your bot is no longer receiving your latest messages.
+
+Context is calculated as follows:
+
+Context available for recent chat history = (Max Context Length) - (Max New Tokens) - (Character Card Tokens) - (Tokens used for memory embeds) - (tokens used for chat embeds) - (tokens used for user embeds)
+
+Assuming you are on a free model with max new tokens at 500, character card tokens at 1000, memory embeds at 500, and chat embeds at 500 with user embeds disabled, then you will have 4000 - 500 - 1000 - 500 - 500 - 0, or 1500 tokens available for chat history. If you instead have 1000 max new tokens, 2000 tokens for character card, and 1000 tokens for memory embeds, you will then have 0 tokens available for recent conversation history and the bot will go off topic.
+Chatbot Intelligence and ‘Lost Middle’ Phenomenon
+
+Despite the complexity and intelligence of chatbots, extended interactions can lead to a phenomenon known as the ‘Lost Middle’, where the bot gives more weight to elements at the start and the end of the context and less relevance to content in the middle. Using prompt template ordering or advanced prompt templates will allow you to position information to leverage the primacy and recency effects. Alternatively, just be aware of this and leverage the system prompt and UJB or Author’s Note which are at the top and bottom of the prompt respectively. You can also lower your max context length and work with a smaller context if this becomes an issue.
+Conclusion
+
+Maintaining on-topic conversations with a chatbot is a balancing act of managing context and getting the right settings. If you have additional questions, catch us on discord and ask away :)
+
+---
+
+Random and Roll
+
+When working with prompt templates, UJBs, system prompts, and memories, one technique that can provide some interesting results is inducing additional randomness.
+
+Two ways that you can introduce randomness into your prompt is through placeholder tags called {{random}} and {{roll}}.
+Random
+
+    {{random choice a, choice b, choice c}}
+
+Using this placeholder tag, you can have your prompt randomly include one of the choices. This is best understood with an example:
+
+If you have a prompt template that looks like the following:
+
+    The sailor {{random went out to sea, went fishing, went to the bar, cussed}}.
+
+Then during prompt generation, your context will end up looking like:
+
+    The sailor went out to sea.
+
+On another message, you might get:
+
+    The sailor went to the bar.
+
+As you can see from the examples, a random selection from the list of comma-separated values is made and inserted into the context during generation.
+Roll
+
+    {{roll 20}} here we roll a 20-sided dice, but you could roll dice with any number of sides
+
+Roll is simpler than random, and its effects are both less predicatable and potentially more interesting. If we were to roll 10, like so:
+
+    Luck is {{roll 10}}
+
+What our context ends up looking like is:
+
+    Luck is 4
+
+Where 4 could be 1, 2, 10, 8, etc. 10 is the highest number. This can then be used with instructions to the LLM, potentially in the character card or in the jailbreak or prompt template.
+
+Something like:
+
+    If luck is less than 4, whatever {{char}} is currently doing fails dramatically.
+    If luck is greater than 8, {{char}} spontaneously does something magical.
+    Luck is {{roll 10}}**
+
+Depending on the LLM, the above may have some fairly interesting and unpredicatable results on the response.
+
+---
+
+Running AGNai Locally
+
+Instead of using Agnai as an online service, you can run it locally on your machine. Before you try it, take the following into account:
+
+    You can use the online Agnai anonymously without being logged in, this way any data will be stored in your local browser memory. Anonymous users have their data saved to the browser’s local storage. Your data will “persist”, but not be shareable between devices or other browsers. Clearing your browser’s application data/cookies will delete this data.
+    You will run Agnai locally, but you will still need to connect to a remote AI service, unless you intend to run the AI model yourself.
+    Locally-hosted Agnai doesn’t give you access to Agnai models, even if you’re a subscriber (this might change in the future).
+
+If you want to run Agnai locally, there are 3 different ways you can choose from:
+
+    Run Agnai in a docker container.
+    Install Agnai as an npm application.
+    Create a full development environment, if you want to make changes to the code and contribute to Agnai development.
+
+Additional optional components:
+
+    MongoDB (recommended) - necessary to enable permanent storage for user data, characters, chats, etc. If it is not installed, Agnai will run in anonymous-only mode (see above).
+    Redis (not recommended) - necessary for multiple Agnai nodes to communicate with each other, not necessary in most cases.
+    Installing in a Docker container
+
+    If you’re familiar with running applications in Docker, this is probably the easiest way to install the application:
+        Install Docker.
+        Either clone the whole repository or download the self-host.docker-compose.yml file.
+        Run the following command where the yml file is located:
+
+        docker compose -p agnai -f self-host.docker-compose.yml up -d
+
+This will install the latest version of both Agnai and MongoDB inside the Docker container. You can access the application by opening http://localhost:3001 in your browser. You should be able to log in with the initial credentials: admin / password.
+Updating the application
+
+To update the application to the latest available version:
+
+    Navigate to the directory where the yml file is located.
+    Pull the latest version of the containers by running:
+
+    docker compose -f self-host.docker-compose.yml pull
+
+    Restart the containers:
+
+    docker compose -p agnai -f self-host.docker-compose.yml up -d
+
+    Installing the NPM package
+
+    This will install Agnai as a global npm application. You will still need to manually install MongoDB if necessary.
+    Install Node.js.
+    Install MongoDB (this step is optional, but heavily recommended, see above).
+    Either clone the whole repository or download the .env.template file.
+    Rename the .env.template file to .env and open it in the editor. Change the parameters as needed, the most important ones are:
+        INITIAL_USER, INITIAL_PASSWORD will let you set the initial credentials to log in to the application for the first time.
+        DB_HOST, DB_PORT, DB_NAME - MongoDB database parameters.
+    Install the dotenv-cli tool from npm - this tool will let you load variables from your .env file
+
+    npm install -g dotenv-cli
+
+    Run the following command to install the application:
+
+    npm install agnai -g
+
+    Run the application and pass the .env file:
+
+    dotenv -e .env agnai
+
+    You can access the application by opening http://localhost:3001 in your browser.
+
+You can also pass additional parameters to the application, to check the available parameters, run:
+
+agnai --help
+
+Updating the application
+
+To update the application to the latest published version:
+
+    Stop Agnai.
+    Run the following command:
+
+    npm update -g agnai
+
+    Start Agnai again.
+    Development environment
+
+    To create a full development environment for AGNai, please follow the directions in the README file in the repository.
+
+
+---
+
+Vocabulary
+
+Agnaistic has several common terms which may not immediately be understood by new users. Below is a rough attempt to outline and define some of these terms.
+
+Note if a term you’re curious about is not listed below, please reach out on our discord and we can update this guide.
+Terminology 	Definition
+Advanced Settings 	Could refer to the “Advanced” section of a character card, or the “Advanced” section in the preset of a chat. In the context of a character card, advanced settings let you override the system prompt, post-conversation history instruction, and other advanced features of the character. In the context of a tab in the preset for a chat, allows you to control a number of parameters that are sent to the LLM / Inference Engine / API of your choice.
+Author’s Note 	See “Insert / Depth Prompt”
+Character Book 	A memory book, specific to the character. Can contain things this character has experienced. Used across chats.
+Character Cards 	The greeting, persona, persona schema, example dialog, picture, name, lore book (character book), and other information about a specific character. Character cards can be found around the internet on websitesl like chub, on reddit boards, and in discord servers. Often times, character cards are shared by embedding information within images and so if someone shares their character with you by sending you an image, it’s likely that image itself is the character card.
+Character System Prompt 	The system prompt is the initial instruction sent to the language model as part of the prompt template. Often times, the system prompt is something like “Respond with the next message in a fictional role-play between and .” Overriding this system prompt allows you to make more advanced character cards.
+Chat Embeddings 	A chat embedding is a previous chat message that has been “indexed” in a special “embeddings” database. When you load a chat in Agnaistic, the messages that load on the screen get embedded in a database within your browser. This database then allows Agnaistic to look up “similar” or “relevant” chat messages and add them (aka embed them) into your prompt. This semantic retrieval enables a sort of “long term memory” without wasting context and confusing the model with irrelevant chat messages. This is a great way to have messages from longer chats “remembered” by the character.
+Chat History 	The previous messages you’ve sent to the character in the chat. Chat history fills the remaining context after all other context calculations are considered.
+Context 	The tokens added to your prompt to the model. Think of this as information relevant to the current situation. This includes everything – the character description, the scene, previous chat messages, memory, etc. Anything that is not within the context of the current prompt is simply not considered by the LLM when generating the response. Responses are generated entirely based on the context.
+Context Limit 	Due to limitations inherent in the underlying technology that powers language models, context is limited for a number of reasons. Some models are trained on specific context sizes and do not understand numbers outside that range. Other models have a dynamic context limit but as the context size increases the performance of the model (it’s ability to generate coherent replies and to access data within the context) is decreased. Most concerning is that higher context sizes require more physical hardware to process and thus ultimately cost more to use. This is why 4k models can be free but 8k models require a subscription. The larger the language model, the higher the cost of additional context – this is why the 70b model currently has a context limit of 6k. Context limits take into account not only your chat history, but also memory, prompt template, system prompt, character card, and also the new response tokens – the higher you set your max new tokens, the less context you’ll have available for memory. This can cause problems with larger character cards (i.e. > 500 tokens) on the free models where you only have 4000 tokens of context available.
+Eta 	Eta (η) in regards to Mirostat acts as the learning rate for the algorithm. It determines how quickly Mirostat adapts the parameters (for example, “k” in top-k) decoding based on the current perplexity and the target value. A higher learning rate leads to faster adjustments but might be more prone to fluctuations, while a lower rate makes for smoother adaptation but potentially slower convergence towards the target perplexity.
+Example Chats / Example Dialog 	The example chats, aka example dialog, provide guidance as to how the bot should respond. These are a strong indicator for chat styles and can be very helpful in getting specific types of responses. Going too heavy here will eat up your token count, however, and could reduce overall creativity. Putting these like:
+
+: I say blah blah blah
+: Oh, I love it when you say blah blah blah!
+
+will let you group user messages with character responses. Separate distinct topics in example dialog with a blank line.
+Frequency Penalty 	A penalty to apply to all repeated tokens. Increases as the number of repetitions increases. Where P’(t) is the new probability, and P(t) is the old probability of a token, N is the number of repetitions and α is the frequency penalty, P'(t) = P(t) - (α * N)
+Greeting 	An option for the first message the bot sends when the conversation starts. This is also a good way to “set the stage” for the conversation. It can either serve as a literal “greeting” message, or it can provide backstory that gets injected into the context as part of the chat history. Some people make the greeting quite elaborate. You can also add multiple greetings and one will be randomly chosen when the conversation starts.
+Group Chats 	In a chat with a character, if you go to the chat settings icon there you will see “participants”. You can then either add a temporary character (a character you create just for this chat), another character you’ve previously created, or even invite a user to chat with you.
+Insert / Depth Prompt 	An instruction inserted into your prompt a certain distance above the last message in chat history. It has a softer affect than a UJB, but a stronger effect than a system prompt or scenario.
+Insert Depth 	The number of messages, starting from the bottom message (i.e. the most recent). For example, if this is “1”, then the “Insert / Depth Prompt” will be inserted just above the most recent message in the chat history.
+LLM / Models 	Large Language Model (LLM), or simply “Model”, is the mathematical tool used to generate text. Different models have different technical structures, use different numbers (aka weights), and interpret your prompt differently resulting in variations in the output generation. LLMs work on tokens and their output can be adjusted by altering the probability of the tokens via advanced settings (for example, temperature).
+Library 	In the main navigation, there is a page called “Library”. In here, you can see all of your memory books, scenarios, prompt templates, and embeddings. The Library is the only place you can create scenarios with events.
+Longterm Memory 	See “Chat Embeddings”
+Lore book 	See “Memory Book”
+Memory 	A section of the preset for a chat that allows configuration of various memory specific settings. “Memory” refers to a combination of Memory Book entries, Character Book entries, Chat Embeds (long term memory), and User Embeds. See also “Memory Context Limit”
+Memory Book 	A set of manually added memory entries. Each memory entry has a set of keywords that the memory triggers on. Unlike chat embeds and user embeds, memory entries are only added to the prompt when their keywords are triggered. It’s best to keep memory entries short so that you can fit more memories in a smaller amount of context. Since memories are retrieved by keyword, keeping relevant details behind separate keywords allows you to maximize the value gain from the dynamic nature of these entries. Memories are given names, as are the memory books, and memories can be toggled on and off. A disabled memory is not included into the prompt.
+Max Context Limit 	An advanced setting to control the number of tokens used in prompts to the model. See “Context Limit”
+Max New Tokens 	The maximum number of tokens that the language model responds with. Max new tokens eat into your context limit just like other parts of your prompt template, so this is a useful consideration with longer character cards.
+Memory Context Limit 	The number of tokens in context to use for adding entries from the memory book or character book. The memory context limit will be filled with the highest priority memory entries and those entries will be ordered by their weight.
+Chat Embed Context Limit 	The number of tokens to reserve from the max context limit for Chat Embeddings. Chat embeddings are retrieved based on semantic relevance and injected into the prompt until this context limit is reached. See “Chat Embeddings”
+User Embed Context Limit 	The number of tokens to reserve from the max context limit for User Embeddings. User embeddings are retrieved based on semantic relevance and injected into the prompt until this context limit is reached. See “User Embeddings”
+Mirostat 	Mirostat is an algorithm for text generation that aims to create high-quality text by directly controlling its “surprisingness” or “interestingness.” This is measured by a metric called perplexity, which basically reflects how unexpected a sequence of words is. Mirostat adjusts several “creativity knobs” depending on the implementation, including Top K and possibly others.
+Narrator Bots 	A character card designed to tell a story or role-play from the perspective of multiple characters. Best named something like “Narrator” or “Playmaster” or “Director”. Helpful to have an advanced system prompt that instructs the model to talk from the perspective of each of the characters in the story, listed out by name. Good to have a character book which has persona information about each character, and sufficient memory context limit for the character book entries to be inserted alongside other memories and embeddings. See the documentation on narrator bots and group chats for additional information.
+Persona 	A prompt template tag. Inserts “personality” from the charcter card. See “Personality”
+Persona Schema 	The format for the persona. Attributes, W++, and Plain Text are the most common. Attributes are simply “key: value1, value2, value3” pairings. Plain-text is more free-form and could be one or more paragraphs or could be a custom attribute format. W++ is a legacy format that is not recommended as it’s a strange combination of parenthesis and + signs with other notational components that eats into your context limit and does not always behave as expected.
+Personality 	The way your character behaves. Influenced by many factors including your prompt template, chat history, embeddings, advanced settings, and character card (among other variables). See “persona” and the documentation on chat settings and character creation for more information.
+Post-conversation History Instruction 	A section on the character card’s “advanced” tab. A sort of character-level UJB (See “User Jail Break (UJB)”). Conflicts with the UJB defined in the chat. If the character card’s post-conversation history instruction is set, it overrides the UJB in the chat unless the “override character UJB” switch is toggled.
+Presence Penalty 	A flat penalty to apply to all repeated tokens. If P’(t) is the new probability and P(t) is the old probability and α is the presence penalty, P'(t) = P(t) - α where t is the token that has been repeated atleast once.
+Preset 	A group of settings applied to the chat. Includes model selection, context limits, advanced settings, prompt templates, and more.
+Prompt 	The message sent to the LLM. The prompt contains all of the context for the current conversation including your most recent chat message.
+Prompt Template 	The structure of the message to send to the LLM. Several prompt template formats exist including Vicuna and Alpaca. Advanced prompt template features are implemented with placeholder tags like – these placeholder tags are replaced during prompt generation with relevant content from the message, memory books, embeddings, character, and elsewhere.
+Vicuna 	Useful for the 70b model. Vicuna is the base model for the 70b that follows a specific prompt format which looks like:
+
+USER: [the message from the user, or the instruction the model should follow]
+ASSISTANT:
+
+Note that the Assistant response is left blank to tell the LLM where it should continue the conversation.
+Alpaca 	Useful for the 7b and 13b models. Alpaca is a base model that follows a specific prompt format which looks like:
+
+### Instruction:
+{instruction}
+
+### Input:
+{user}: {message}
+
+### Response:
+
+Note that the response is left blank to tell the LLM where it should continue the conversation.
+Repetition Penalty 	An exponential penalty which increases rapidly while factoring in both range and slope. If P’(t) is the new probability and P(t) is the old probability, N is the number of repetitions and α is the repetition penalty, then P'(t) = P(t) * exp(-α * N) – as N increases, exp(-a * N) gets rapidly smaller and thus P’(t) decreases as well. The number of repetitions are only counted over the range.
+Repetition Penalty Range 	The number of tokens to look at, starting from the bottom of the context and counting backwards, when calculating repetition. A higher range can result in higher repetition penalties for commonly used tokens.
+Repetition Penalty Slope 	What percentage of context receives full repetition penalties. When set to 0, penalties are applied uniformly to all tokens. When slope is between 0 and 1, the tokens closest to the end of the context get full penalties while the penalty drop-off decreases as you move farther back in context. A smaller slope means a slower drop-off in penalties. A higher slope will weight the more recent tokens considerably higher with a sharper drop-off as you go back farther in context.
+Repetition Range 	See “Repetition Penalty Range”
+Scenario 	Global scenarios are different from charcter scenarios in that the global scenarios can have prompt text, user instructions, scenario events, and state. Chats can move through state in various ways, and triggered events are linked to various states as defined in the scenario.
+Character Scenario 	Character scenarios are simplified scenarios with only the scenario text. This helps “set the stage” for a conversation. Global scenarios assigned to a chat can optionally override character scenarios.
+System Prompt 	Typically the first message sent as part of your prompt template. This is usually a bare instruction that tells the LLM how to interpret the rest of the context. In a role-play chat, it is typical to see a system prompt like “Respond with the next message in a fictional role-play between and . Speak only as and only describe what is doing, seeing, saying, etc. Respond only once and respond with extremely detailed and extremly long replies.”
+Tau 	Tau (τ) in Mirostat serves as the target perplexity level. It essentially defines the desired level of “surprisingness” or “interestingness” you want the generated text to have. Mirostat dynamically adjusts the text generation process to bring the actual perplexity as close to this target value as possible.
+Temperature 	Essentially, the temperature changes the shape of the probability distribution. As temperature increases, differences in probability are reduced, resulting in more “random” output from the model. This manifests in a LLM as more “creative” output. Conversely, a lower temperature makes the output more deterministic. Too much creativity will have the model talking nonsense, going off script, and responding with strange symbols and gibberish.
+Tokens 	A token is the fundamental unit of text that a model processes and generates. It’s a way of breaking down natural language into manageable pieces that the model can understand and manipulate. While tokens can be individual words, they can also represent: Subwords (e.g., “play” being split into “play” and “ing”), Characters, Punctuation marks, Special symbols (e.g., “[CLS]” for classification tasks), and Numbers. The process of dividing text into tokens is called tokenization. In summary, tokens are the building blocks that language models use to understand and process language. By breaking down text into tokens, models can effectively analyze, generate, and manipulate language for various tasks.
+Top K 	A k-value of 40 or 50 is common. Top-K sampling works like this: 1. Order the tokens in descending order of probability. 2. Select the first K tokens to create a new distribution. 3. Sample from those tokens. – increasing top k gives you more tokens to sample from and can help with repetition and creativity.
+Tail-Free Sampling / TFS 	A more advanced alternative way of sampling using derivatives and complex math as opposed to simple probability thresholds. Tail-free sampling transcends traditional sampling methods by directly targeting rare events. It bypasses explicit probability calculations and instead leverages the second derivative of the distribution. This “surprise” metric identifies tokens that induce the sharpest curvature shifts, leading to the discovery of unexpected yet highly relevant elements within the long tail. This curvature-based approach fosters novelty and diversity in outputs, leading to less predictable and more engaging outcomes across various applications. For a better understanding of TFS, see https://www.trentonbricken.com/Tail-Free-Sampling
+Top A 	This setting allows for a more flexible version of sampling, where the number of words chosen from the most likely options is automatically determined based on the likelihood distribution of the options, but instead of choosing the top P or K words, it chooses all words with probabilities above a certain threshold. Not all models support Top A, and it is highly experimental. Recommended to disable.
+Top P / Nucleus sampling 	This strategy (also called nucleus sampling) is similar to Top-K, but instead of picking a certain number of tokens, we select enough tokens to “cover” a certain amount of probability defined by the parameter p in the following manner: 1. Order the tokens in descending order of probability. 2. Select the smallest number of top tokens such that their cumulative probability is at least p. 3. Sample from those tokens.
+Min p 	The minimum probability that a token must have to be considered. Tokens with probabilities less than min-p are filtered out.
+User Jail Break / Ultimate Jailbreak / UJB 	Usually one of the last bits of information included in your prompt. Given its location at the bottom of the default prompt template, the UJB is a heavily weighted instruction. It can be used to completely change the response of the model, and is often used to add special adjectives, command additional details, or trigger specific behaviors. The UJB is located in the Chat Settings -> Preset -> Prompt panel. If “Override Character Jailbreak” is not enabled, then any “Post Conversation History Instruction” included in the character card will override the UJB
+User Embeddings 	Similar to chat embeddings, user embeddings are semantically retrieved groups of text. They’re inserted dynamically into the context. User embeddings are added like memories – either through the library or in the Memory setting in chat. By providing a URL or a supported embeddable file, the contents are parsed and split on new-lines. These individual chunks are then loaded into the embedding engine and used to fill the assigned User Embed Context Limit portion of your prompt template. Note that User Embeds may not be present in your prompt template, so if you’re trying to use user embeds, make sure there’s a placeholder for them in your prompt template.
+
+---
+
+Library
+
+The Library is the place where you can set up your own memory books, upload embeddings, create your own, customized prompt template type or, finally, your own scenarios with customized events.
+
+Note that you do not need to use the Library to have a good experience on Agnai, but it provides you with extra customizability should you wish for it.
+
+---
+
+Prompt Templates
+
+Thank you for your interest in the “Prompt Templates” section!
+
+Unfortunately, we haven’t yet provided detailed information about this topic, but we’re working on it. If this topic is important to you, please let us know on our Discord channel, and we’ll prioritize our work accordingly. We appreciate your interest in Agnai and your understanding as we continually improve our documentation.
+
+---
+
+Scenarios
+
+There are two kinds of things people think about when it comes to the word “scenarios” in Agnai. One is the “scenario” section in the character card, and one is the “scenario” tab inside of the Library tab in the left-hand menu. This article is about the latter, go to the Character Card section for information about the former. To make use of a scenario you created, simply select it from the dropdown when creating a new chat.
+
+The first thing you will notice on the Scenario page is, apart from the title and description, the “prompt text” field. This option lets you either override the scenario in your character card (if you select the appropriate toggle) or add to it, making it easy to pick the scenario text you want for this particular chat without needing to change the character card. You can also leave additional instructions in the “user instructions” field. These will appear at the start of the chat.
+
+Now let’s move on to the main reason you’d want to use scenarios: events.
+
+Firstly, you need to pick a trigger, which is how your event will start. There are four types of triggers:
+
+Greeting - the event will only activate once, at the beginning of the chat. This is useful if you want to have a greeting which you can re-use for multiple characters, or, with the “hidden” event type, give instructions to generate a greeting in a certain manner (which can be more interesting than just reusing pre-written greetings).
+
+Manual Trigger - the event will be activated once the “Trigger Event” button is pressed in chat. If there are multiple options available, one will be picked at random.
+
+Chat Opened - the event will trigger once the chat is opened. This can be used to have the character greet you after you return to a previous chat, simulating more human-like interaction.
+
+Message Received - the event will trigger once you send a message. This will result in double replies in a normal one-on-one character chat.
+
+Except for the Greeting trigger, you can also use event flags. They are essentially conditions which need to be met in order for the event to be available to activate.
+
+Note: Event flags are not words that are checked for by the AI. It’s simply a condition for the events, like a programming variable, which is only relevant inside the events menu. There is currently no way to affect events with what is typed in the actual chat.
+
+There are two fields for flags, Required States and States to Assign. Both serve different purposes, Required States being to add conditions for the event to activate, and States to Assign being to add flags which this event adds/removes.
+
+You can add a flag by simply typing any kind of name in the States to Assign field (for instance, “event”), and pressing Enter to validate your selection (same functionality as with tags in the character card). You can also remove a flag by typing its name with a ! preceding it, (for instance “!event”). Once you have assigned a flag to an event, you can also use the state name in other events in the States to Assign field. Following our example, typing “event” here will mean that this event requires the “event” flag to be activated to trigger, and “!event” will mean that it requires the flag not to be activated. There is also a field to override event flags inside a chat, if you wish to change their status manually. Flags are powerful building blocks. With them, you can, for instance, design a progressive chain of events by having event1 require event2 require event3… and so on, which normally is harder to do, since the character card is constant, unless you edit it along the way.
+
+You also need to select the type and prompt of your event. The prompt is just a text field, and the type is how this text field is inserted into the chat. There are four event types:
+
+Hidden - This sends the event prompt to the AI behind the scenes, effectively meaning that it is sent as an invisible message, which the AI character will then reply to. This is very useful if you do not want to have a pre-written reply (as the other options do it), but instead instruct the AI to generate the reply in a certain way.
+
+World - shows the event prompt as an event independent of the characters.
+
+Character - shows the event prompt as if spoken by the AI character.
+
+Out Of Character - only visible by you. Essentially a tooltip.
+
+That concludes the overview of the functionalities of scenarios. Hopefully this page helped you.
+
+---
+
+https://github.com/agnaistic/guides
+
+https://github.com/agnaistic/agnai

@@ -1,0 +1,10 @@
+# JavaScript ES6+ semantic review
+Review actual sandbox availability first. Syntax acceptance does not imply support for async scheduling, network, timers, storage or external libraries. Use Node syntax checks when available; JAICE lexical analysis is partial, not a full AST/type resolver.
+
+- Values: primitives, coercion, NaN, equality, Object.is, null and undefined. `== null` intentionally matches both null and undefined; `??` preserves zero, false and empty strings unlike `||`. Review optional chaining and default parameters without changing valid edge cases.
+- Bindings: let/const/var, hoisting, TDZ, closure capture, destructuring, rest/spread, lexical `this` in arrows, prototype and object mutation. `const` protects the binding, not object fields; Object.freeze is shallow. Inspect indirect context writes and alias sharing.
+- Control: call stack and recursion, branch completion, exception propagation, finally, callback return behavior. Nested function return is not outer finally return.
+- Async: standard forEach does not await async callbacks; filter/some/find see truthy Promises; map(async) is legitimate when its Promises are used. Async Promise executors can lose errors. Distinguish an identifier named async and custom methods from native array APIs. Use for...of/await for sequential work or Promise.all for intentionally concurrent work only if host execution is verified. Never auto-reorder effects.
+- Functions/data: higher-order methods, pure helpers where useful, explicit side effects, bounds and allocations. Avoid overengineering or deleting defensive behavior.
+
+Relevant rules: `JS_LOOSE_EQUALITY`, `JS_NAN_COMPARE`, `JS_UNUSED_BINDING`, `JS_SHADOW_CANDIDATE`, `JS_CONST_REASSIGN`, `JS_IMPLICIT_GLOBAL_WRITE`, `JS_ASYNC_FOREACH`, `JS_ASYNC_PREDICATE`, `JS_ASYNC_PROMISE_EXECUTOR`, `JS_UNSAFE_FINALLY`. Combine `inspect`, scope, architecture, quality, coupling, simulation and actual fixtures; treat warnings as evidence to investigate. Based on the creator-supplied JavaScript Mastery teaching material (2026-11-21), integrated into JAICE's own review methodology.

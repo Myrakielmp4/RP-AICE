@@ -1,0 +1,9 @@
+{
+  "source": {"original": {"name": "Iris", "private_note": "The gate is sealed.", "logic": "state += 1"}},
+  "target": {"character": {"name": "Iris"}, "lore": {"private": "The gate remains sealed."}},
+  "rows": [
+    {"source": ["/original/name"], "target": ["/character/name"], "mode": "exact"},
+    {"source": ["/original/private_note"], "target": ["/lore/private"], "mode": "adapted", "reason": "Rephrased; verify visibility and meaning."},
+    {"source": ["/original/logic"], "target": [], "mode": "retained", "reason": "No equivalent runtime established; retain original and request loss approval."}
+  ]
+}

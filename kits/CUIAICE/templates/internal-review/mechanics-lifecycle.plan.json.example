@@ -1,0 +1,123 @@
+{
+  "schema": "rp-aice.mechanics-lifecycle/v1",
+  "scope": {
+    "world": "Greywater Coast (synthetic)",
+    "branch": "selected review branch",
+    "consumer": "CUIAICE Selected card and backend / manual rule"
+  },
+  "artifacts": [
+    {
+      "id": "manual-access-rule",
+      "text": "A confirmed authorized gate opening changes the scene state; lore retrieval, TTS or prompt preview cannot open the gate.\nSynthetic editorial design; no native execution or import implied.",
+      "sha256": "d900bf72e8e86d2d380cf65fe8119de3e0a4a8a5d71cf759184565b9a99eb3c1"
+    }
+  ],
+  "states": [
+    {
+      "id": "review.chat.gate_open",
+      "owner": "manual-access-rule",
+      "kind": "bool",
+      "initial": false
+    }
+  ],
+  "cases": [
+    {
+      "id": "normal-and-recovery",
+      "kind": "normal",
+      "steps": [
+        {
+          "id": "confirm",
+          "operation": "commit",
+          "actor": "manual-access-rule",
+          "input": "Confirmed event in selected scope",
+          "expected": {
+            "review.chat.gate_open": true
+          },
+          "event": "confirmed-1"
+        },
+        {
+          "id": "repeat",
+          "operation": "replay",
+          "actor": "manual-access-rule",
+          "input": "Same accepted event presented again",
+          "expected": {
+            "review.chat.gate_open": true
+          },
+          "event": "confirmed-1"
+        },
+        {
+          "id": "decline",
+          "operation": "blocked",
+          "actor": "manual-access-rule",
+          "input": "A different proposed event is not authorized",
+          "expected": {
+            "review.chat.gate_open": true
+          },
+          "event": "refused-2"
+        },
+        {
+          "id": "checkpoint",
+          "operation": "save",
+          "actor": "manual-access-rule",
+          "input": "Record manual reference snapshot",
+          "expected": {
+            "review.chat.gate_open": true
+          },
+          "checkpoint": "review-snapshot"
+        },
+        {
+          "id": "initial",
+          "operation": "reset",
+          "actor": "manual-access-rule",
+          "input": "Reset independent test to initial values",
+          "expected": {
+            "review.chat.gate_open": false
+          }
+        },
+        {
+          "id": "recover",
+          "operation": "restore",
+          "actor": "manual-access-rule",
+          "input": "Restore reference snapshot in the synthetic review",
+          "expected": {
+            "review.chat.gate_open": true
+          },
+          "checkpoint": "review-snapshot"
+        }
+      ]
+    },
+    {
+      "id": "branch-guard",
+      "kind": "branch",
+      "steps": [
+        {
+          "id": "freeze",
+          "operation": "branch_freeze",
+          "actor": "manual-access-rule",
+          "input": "Branch changed; freeze until reconciliation",
+          "expected": {
+            "review.chat.gate_open": false
+          }
+        },
+        {
+          "id": "display",
+          "operation": "render",
+          "actor": "manual-access-rule",
+          "input": "Read state without mutation",
+          "expected": {
+            "review.chat.gate_open": false
+          }
+        },
+        {
+          "id": "invalid",
+          "operation": "failure",
+          "actor": "manual-access-rule",
+          "input": "Malformed input rejected",
+          "expected": {
+            "review.chat.gate_open": false
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+[
+  {
+    "keys": "Lantern Archive,Lantern Archivist",
+    "value": "The Lantern Archive stores weather journals. Its archivist catalogs new records at dusk.",
+    "type": "location",
+    "title": "Lantern Archive",
+    "description": "Synthetic import fixture; not user canon.",
+    "useForCharacterCreation": false
+  }
+]

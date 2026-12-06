@@ -1,0 +1,127 @@
+{
+  "schema": "rp-aice.mechanics-lifecycle/v1",
+  "scope": {
+    "world": "Greywater Coast (synthetic)",
+    "branch": "selected review branch",
+    "consumer": "TSAICE World Book / selected card"
+  },
+  "artifacts": [
+    {
+      "id": "manual-route-rule",
+      "text": "Only a confirmed arrival changes the scene location; an attempted move and retrieved world rule are not arrivals.\nSynthetic editorial design; no native execution or import implied.",
+      "sha256": "4adf983267471a21349b091cbbb17f0ae0573bbe2d2326332ee035447b73f1c9"
+    }
+  ],
+  "states": [
+    {
+      "id": "review.branch.arrival",
+      "owner": "manual-route-rule",
+      "kind": "enum",
+      "initial": "quay",
+      "values": [
+        "quay",
+        "market"
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "normal-and-recovery",
+      "kind": "normal",
+      "steps": [
+        {
+          "id": "confirm",
+          "operation": "commit",
+          "actor": "manual-route-rule",
+          "input": "Confirmed event in selected scope",
+          "expected": {
+            "review.branch.arrival": "market"
+          },
+          "event": "confirmed-1"
+        },
+        {
+          "id": "repeat",
+          "operation": "replay",
+          "actor": "manual-route-rule",
+          "input": "Same accepted event presented again",
+          "expected": {
+            "review.branch.arrival": "market"
+          },
+          "event": "confirmed-1"
+        },
+        {
+          "id": "decline",
+          "operation": "blocked",
+          "actor": "manual-route-rule",
+          "input": "A different proposed event is not authorized",
+          "expected": {
+            "review.branch.arrival": "market"
+          },
+          "event": "refused-2"
+        },
+        {
+          "id": "checkpoint",
+          "operation": "save",
+          "actor": "manual-route-rule",
+          "input": "Record manual reference snapshot",
+          "expected": {
+            "review.branch.arrival": "market"
+          },
+          "checkpoint": "review-snapshot"
+        },
+        {
+          "id": "initial",
+          "operation": "reset",
+          "actor": "manual-route-rule",
+          "input": "Reset independent test to initial values",
+          "expected": {
+            "review.branch.arrival": "quay"
+          }
+        },
+        {
+          "id": "recover",
+          "operation": "restore",
+          "actor": "manual-route-rule",
+          "input": "Restore reference snapshot in the synthetic review",
+          "expected": {
+            "review.branch.arrival": "market"
+          },
+          "checkpoint": "review-snapshot"
+        }
+      ]
+    },
+    {
+      "id": "branch-guard",
+      "kind": "branch",
+      "steps": [
+        {
+          "id": "freeze",
+          "operation": "branch_freeze",
+          "actor": "manual-route-rule",
+          "input": "Branch changed; freeze until reconciliation",
+          "expected": {
+            "review.branch.arrival": "quay"
+          }
+        },
+        {
+          "id": "display",
+          "operation": "render",
+          "actor": "manual-route-rule",
+          "input": "Read state without mutation",
+          "expected": {
+            "review.branch.arrival": "quay"
+          }
+        },
+        {
+          "id": "invalid",
+          "operation": "failure",
+          "actor": "manual-route-rule",
+          "input": "Malformed input rejected",
+          "expected": {
+            "review.branch.arrival": "quay"
+          }
+        }
+      ]
+    }
+  ]
+}

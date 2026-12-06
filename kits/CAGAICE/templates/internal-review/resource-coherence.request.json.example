@@ -1,0 +1,121 @@
+{
+  "resources": {
+    "primary": {
+      "kind": "lorebook",
+      "world": "greywater-synthetic",
+      "branch": "main",
+      "fields": {
+        "Character Book entry": "Charts are sealed pending inspection."
+      },
+      "sha256": "03f274d61716a7429890db09cfcbf9f5e6add88fb7f3c9eeee83b13e3bdd1282",
+      "requires": [],
+      "tokens": null,
+      "tokenizer": null
+    },
+    "candidate": {
+      "kind": "opening",
+      "world": "greywater-synthetic",
+      "branch": "main",
+      "fields": {
+        "Harbor launcher opening": "Anyone may open the charts immediately."
+      },
+      "sha256": "3c90edaf11af364d51ef58edc40c9a459b70c7fcb52e3e167a275ceb6236082d",
+      "requires": [],
+      "tokens": null,
+      "tokenizer": null
+    },
+    "alternate": {
+      "kind": "opening",
+      "world": "greywater-synthetic",
+      "branch": "alternate",
+      "fields": {
+        "Harbor launcher opening": "Anyone may open the charts immediately."
+      },
+      "sha256": "3c90edaf11af364d51ef58edc40c9a459b70c7fcb52e3e167a275ceb6236082d",
+      "requires": [],
+      "tokens": null,
+      "tokenizer": null
+    }
+  },
+  "claims": [
+    {
+      "id": "established",
+      "resource": "primary",
+      "field": "Character Book entry",
+      "quote": "Charts are sealed pending inspection.",
+      "subject": "chart",
+      "property": "access",
+      "epoch": "arrival",
+      "value": "inspection required",
+      "status": "fact",
+      "role": "primary"
+    },
+    {
+      "id": "projection",
+      "resource": "candidate",
+      "field": "Harbor launcher opening",
+      "quote": "Anyone may open the charts immediately.",
+      "subject": "chart",
+      "property": "access",
+      "epoch": "arrival",
+      "value": "unrestricted",
+      "status": "fact",
+      "role": "projection"
+    },
+    {
+      "id": "alternate-fact",
+      "resource": "alternate",
+      "field": "Harbor launcher opening",
+      "quote": "Anyone may open the charts immediately.",
+      "subject": "chart",
+      "property": "access",
+      "epoch": "arrival",
+      "value": "unrestricted",
+      "status": "fact",
+      "role": "primary"
+    }
+  ],
+  "profiles": [
+    {
+      "id": "base",
+      "active": [
+        "primary"
+      ],
+      "active_claims": [
+        "established"
+      ],
+      "complete": false,
+      "tokenizer": null,
+      "limit": null,
+      "overhead": null
+    },
+    {
+      "id": "explicit-review-overlap",
+      "active": [
+        "primary",
+        "candidate"
+      ],
+      "active_claims": [
+        "established",
+        "projection"
+      ],
+      "complete": false,
+      "tokenizer": null,
+      "limit": null,
+      "overhead": null
+    },
+    {
+      "id": "independent-alternate",
+      "active": [
+        "alternate"
+      ],
+      "active_claims": [
+        "alternate-fact"
+      ],
+      "complete": false,
+      "tokenizer": null,
+      "limit": null,
+      "overhead": null
+    }
+  ]
+}

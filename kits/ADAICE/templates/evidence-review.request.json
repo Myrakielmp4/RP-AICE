@@ -1,0 +1,19 @@
+{
+  "plan": {
+    "kind": "resource_set",
+    "scope": "example-resource",
+    "revision": "r1",
+    "features": [
+      "independent-opening",
+      "restricted-knowledge"
+    ],
+    "checks": {
+      "function.scope": {
+        "status": "reviewed",
+        "basis": "editorial",
+        "evidence": "Synthetic example only: Review player/GM role, public synopsis, spoiler and creator-only information; Story Card notes may be visible in character creation and spoiler labels are not access control."
+      }
+    },
+    "issues": []
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "source": [
+    {
+      "keys": "Archive",
+      "value": "The Archive closes at dusk.",
+      "title": "Archive",
+      "type": "location",
+      "useForCharacterCreation": false
+    }
+  ]
+}

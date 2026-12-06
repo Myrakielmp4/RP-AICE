@@ -1,0 +1,19 @@
+{
+  "scope": "TIAICE-synthetic-projection",
+  "baseline_sha256": "1da5a9b58530ccc71579a0bd8de4aca24582d1b8f2d2ddcbb32cccfcf912c2c9",
+  "fields": {
+    "Opening 1": "The trays are damaged."
+  },
+  "edits": [
+    {
+      "field": "Opening 1",
+      "start": 0,
+      "end": 22,
+      "before": "The trays are damaged.",
+      "after": "Trays remain undamaged.",
+      "issue": "coherence-1",
+      "reason": "Align the candidate with the established fact in this exact branch and epoch."
+    }
+  ],
+  "guards": []
+}

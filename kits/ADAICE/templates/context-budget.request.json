@@ -1,0 +1,12 @@
+{
+  "capacity": 4096,
+  "required": {
+    "last_action": 100,
+    "front_memory": 0,
+    "authors_note": 40,
+    "plot_essentials": 250,
+    "ai_instructions": 100,
+    "story_summary": 100
+  },
+  "memory_bank": true
+}

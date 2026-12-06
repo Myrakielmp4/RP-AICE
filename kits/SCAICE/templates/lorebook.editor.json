@@ -1,0 +1,20 @@
+{
+  "schema": "rp-aice.editor-draft/v1",
+  "target": "spicychat",
+  "kind": "lorebook",
+  "sections": {
+    "title": "[Lorebook title]",
+    "entries": [
+      {
+        "name": "[Entry name]",
+        "keywords": [
+          "[Specific trigger]"
+        ],
+        "content": "[Static canon]"
+      }
+    ],
+    "activation_plan": "[Positive/negative trigger checks and context budget]",
+    "publication": "[Visibility and description]"
+  },
+  "review_only": {}
+}

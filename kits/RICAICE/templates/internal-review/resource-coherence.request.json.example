@@ -1,0 +1,121 @@
+{
+  "resources": {
+    "primary": {
+      "kind": "character",
+      "world": "greywater-synthetic",
+      "branch": "main",
+      "fields": {
+        "Character definition": "The visitor’s role and access are unknown."
+      },
+      "sha256": "599d5febcc31b0c4282d7235a8ace84f4d45226e2e1cbd4ae643ac632c9fe7cb",
+      "requires": [],
+      "tokens": null,
+      "tokenizer": null
+    },
+    "candidate": {
+      "kind": "opening",
+      "world": "greywater-synthetic",
+      "branch": "main",
+      "fields": {
+        "first_mes": "The visitor is the confirmed keeper."
+      },
+      "sha256": "648111a4ec10dac20241e7044bb09837a48e842f74deb7742e17d50d938e436a",
+      "requires": [],
+      "tokens": null,
+      "tokenizer": null
+    },
+    "alternate": {
+      "kind": "opening",
+      "world": "greywater-synthetic",
+      "branch": "alternate",
+      "fields": {
+        "first_mes": "The visitor is the confirmed keeper."
+      },
+      "sha256": "648111a4ec10dac20241e7044bb09837a48e842f74deb7742e17d50d938e436a",
+      "requires": [],
+      "tokens": null,
+      "tokenizer": null
+    }
+  },
+  "claims": [
+    {
+      "id": "established",
+      "resource": "primary",
+      "field": "Character definition",
+      "quote": "The visitor’s role and access are unknown.",
+      "subject": "visitor role",
+      "property": "identity status",
+      "epoch": "arrival",
+      "value": "unknown",
+      "status": "fact",
+      "role": "primary"
+    },
+    {
+      "id": "projection",
+      "resource": "candidate",
+      "field": "first_mes",
+      "quote": "The visitor is the confirmed keeper.",
+      "subject": "visitor role",
+      "property": "identity status",
+      "epoch": "arrival",
+      "value": "keeper confirmed",
+      "status": "fact",
+      "role": "projection"
+    },
+    {
+      "id": "alternate-fact",
+      "resource": "alternate",
+      "field": "first_mes",
+      "quote": "The visitor is the confirmed keeper.",
+      "subject": "visitor role",
+      "property": "identity status",
+      "epoch": "arrival",
+      "value": "keeper confirmed",
+      "status": "fact",
+      "role": "primary"
+    }
+  ],
+  "profiles": [
+    {
+      "id": "base",
+      "active": [
+        "primary"
+      ],
+      "active_claims": [
+        "established"
+      ],
+      "complete": false,
+      "tokenizer": null,
+      "limit": null,
+      "overhead": null
+    },
+    {
+      "id": "explicit-review-overlap",
+      "active": [
+        "primary",
+        "candidate"
+      ],
+      "active_claims": [
+        "established",
+        "projection"
+      ],
+      "complete": false,
+      "tokenizer": null,
+      "limit": null,
+      "overhead": null
+    },
+    {
+      "id": "independent-alternate",
+      "active": [
+        "alternate"
+      ],
+      "active_claims": [
+        "alternate-fact"
+      ],
+      "complete": false,
+      "tokenizer": null,
+      "limit": null,
+      "overhead": null
+    }
+  ]
+}

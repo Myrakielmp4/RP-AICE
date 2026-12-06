@@ -1,0 +1,6 @@
+{
+  "source": {"name": "Guide", "display_name": "The Guide", "card": "An independent adult guide.", "full_description": "A quiet forest journey.", "example_dialogue": "", "starting_scenarios": [{"title": "Dawn", "message": "The forest gate creaks open."}], "tags": ["oc"]},
+  "universe": "Forest",
+  "tag_map": {},
+  "cw_tags": []
+}

@@ -1,0 +1,36 @@
+{
+  "kind": "character",
+  "name": "Unit",
+  "description": "Public note",
+  "persona": {
+    "kind": "text",
+    "attributes": {
+      "text": [
+        "Stable facts."
+      ]
+    }
+  },
+  "appearance": "Visual cue",
+  "scenario": "Scene",
+  "greeting": "Hello",
+  "sampleChat": "Unit: Hi",
+  "alternateGreetings": [
+    "Other"
+  ],
+  "prefill": "Lead",
+  "insert": {
+    "prompt": "Depth",
+    "depth": 3
+  },
+  "voiceDisabled": false,
+  "voice": {},
+  "sprite": null,
+  "json": {},
+  "culture": "en-us",
+  "visualType": "avatar",
+  "tags": [
+    "tag"
+  ],
+  "creator": "Creator",
+  "characterVersion": "1"
+}

@@ -1,0 +1,19 @@
+{
+  "scope": "RICAICE-synthetic-projection",
+  "baseline_sha256": "648111a4ec10dac20241e7044bb09837a48e842f74deb7742e17d50d938e436a",
+  "fields": {
+    "first_mes": "The visitor is the confirmed keeper."
+  },
+  "edits": [
+    {
+      "field": "first_mes",
+      "start": 0,
+      "end": 36,
+      "before": "The visitor is the confirmed keeper.",
+      "after": "The visitor’s role and access are unknown.",
+      "issue": "coherence-1",
+      "reason": "Align the candidate with the established fact in this exact branch and epoch."
+    }
+  ],
+  "guards": []
+}

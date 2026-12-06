@@ -1,0 +1,125 @@
+{
+  "schema": "rp-aice.mechanics-lifecycle/v1",
+  "scope": {
+    "world": "Greywater Coast (synthetic)",
+    "branch": "selected review branch",
+    "consumer": "MUAICE Core Data / selected conversation"
+  },
+  "artifacts": [
+    {
+      "id": "state-rule",
+      "text": "A confirmed placement of one crate leaves one free slot in the cart. Look Like, image rendering and proposals do not change capacity; Core Data states the physical constraint.\nSynthetic editorial design; no native execution or import implied.",
+      "sha256": "b66c405c69123853729657e468bfc015631e5164afd2ab9f5db1942240ab64b5"
+    }
+  ],
+  "states": [
+    {
+      "id": "review.core.lift_capacity",
+      "owner": "state-rule",
+      "initial": 2,
+      "kind": "int",
+      "min": 0,
+      "max": 2
+    }
+  ],
+  "cases": [
+    {
+      "id": "normal-and-recovery",
+      "kind": "normal",
+      "steps": [
+        {
+          "id": "confirm",
+          "operation": "commit",
+          "actor": "state-rule",
+          "input": "A confirmed placement of one crate leaves one free slot in the cart. Look Like, image rendering and proposals do not change capacity; Core Data states the physical constraint.",
+          "expected": {
+            "review.core.lift_capacity": 1
+          },
+          "event": "confirmed-1"
+        },
+        {
+          "id": "repeat",
+          "operation": "replay",
+          "actor": "state-rule",
+          "input": "Same accepted event presented again",
+          "expected": {
+            "review.core.lift_capacity": 1
+          },
+          "event": "confirmed-1"
+        },
+        {
+          "id": "decline",
+          "operation": "blocked",
+          "actor": "state-rule",
+          "input": "A different proposed event is not authorized",
+          "expected": {
+            "review.core.lift_capacity": 1
+          },
+          "event": "refused-2"
+        },
+        {
+          "id": "checkpoint",
+          "operation": "save",
+          "actor": "state-rule",
+          "input": "Record manual reference snapshot",
+          "expected": {
+            "review.core.lift_capacity": 1
+          },
+          "checkpoint": "review-snapshot"
+        },
+        {
+          "id": "initial",
+          "operation": "reset",
+          "actor": "state-rule",
+          "input": "Reset independent test to initial values",
+          "expected": {
+            "review.core.lift_capacity": 2
+          }
+        },
+        {
+          "id": "recover",
+          "operation": "restore",
+          "actor": "state-rule",
+          "input": "Restore reference snapshot in the synthetic review",
+          "expected": {
+            "review.core.lift_capacity": 1
+          },
+          "checkpoint": "review-snapshot"
+        }
+      ]
+    },
+    {
+      "id": "branch-guard",
+      "kind": "branch",
+      "steps": [
+        {
+          "id": "freeze",
+          "operation": "branch_freeze",
+          "actor": "state-rule",
+          "input": "Branch changed; freeze until reconciliation",
+          "expected": {
+            "review.core.lift_capacity": 2
+          }
+        },
+        {
+          "id": "display",
+          "operation": "render",
+          "actor": "state-rule",
+          "input": "Read state without mutation",
+          "expected": {
+            "review.core.lift_capacity": 2
+          }
+        },
+        {
+          "id": "invalid",
+          "operation": "failure",
+          "actor": "state-rule",
+          "input": "Malformed input rejected",
+          "expected": {
+            "review.core.lift_capacity": 2
+          }
+        }
+      ]
+    }
+  ]
+}

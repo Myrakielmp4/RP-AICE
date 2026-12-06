@@ -1,0 +1,76 @@
+{
+  "plan_sha256": "98c3fa78610c21cd0ff840cfabe41d31d8f1941119a067b4f5b8ae47d20e596a",
+  "basis": "synthetic",
+  "cases": [
+    {
+      "id": "normal-and-recovery",
+      "initial": {
+        "review.scene.spare_batteries": 2
+      },
+      "steps": [
+        {
+          "id": "confirm",
+          "state": {
+            "review.scene.spare_batteries": 1
+          }
+        },
+        {
+          "id": "repeat",
+          "state": {
+            "review.scene.spare_batteries": 1
+          }
+        },
+        {
+          "id": "decline",
+          "state": {
+            "review.scene.spare_batteries": 1
+          }
+        },
+        {
+          "id": "checkpoint",
+          "state": {
+            "review.scene.spare_batteries": 1
+          }
+        },
+        {
+          "id": "initial",
+          "state": {
+            "review.scene.spare_batteries": 2
+          }
+        },
+        {
+          "id": "recover",
+          "state": {
+            "review.scene.spare_batteries": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "branch-guard",
+      "initial": {
+        "review.scene.spare_batteries": 2
+      },
+      "steps": [
+        {
+          "id": "freeze",
+          "state": {
+            "review.scene.spare_batteries": 2
+          }
+        },
+        {
+          "id": "display",
+          "state": {
+            "review.scene.spare_batteries": 2
+          }
+        },
+        {
+          "id": "invalid",
+          "state": {
+            "review.scene.spare_batteries": 2
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "plan": {
+    "kind": "resource_set",
+    "scope": "example-resource",
+    "revision": "r1",
+    "features": [
+      "independent-opening",
+      "restricted-knowledge"
+    ],
+    "checks": {
+      "function.scope": {
+        "status": "reviewed",
+        "basis": "editorial",
+        "evidence": "Synthetic example only: Inspect public preview, card image metadata, downloadable fields, embedded lore and creator notes; private worksheet fields must not be copied into distribution by default."
+      }
+    },
+    "issues": []
+  }
+}

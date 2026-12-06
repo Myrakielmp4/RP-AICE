@@ -1,0 +1,167 @@
+{
+  "scope": {
+    "world": "w",
+    "branch": "b",
+    "actor": "a",
+    "epoch": "e"
+  },
+  "initial": {
+    "minute": 0,
+    "resources": {
+      "gold": {
+        "value": 10,
+        "capacity": 20,
+        "unit": "coin"
+      }
+    },
+    "flags": [],
+    "quests": [],
+    "effects": [],
+    "deadlines": {},
+    "cooldowns": {},
+    "location": "town",
+    "seed": 42
+  },
+  "quests": {
+    "key": [],
+    "gate": [
+      "key"
+    ]
+  },
+  "places": [
+    "town",
+    "gate",
+    "road"
+  ],
+  "links": [
+    {
+      "source": "town",
+      "target": "gate",
+      "minutes": 1,
+      "requires": {
+        "all": [
+          "pass"
+        ],
+        "any": [],
+        "none": []
+      }
+    },
+    {
+      "source": "town",
+      "target": "road",
+      "minutes": 2,
+      "requires": {
+        "all": [],
+        "any": [],
+        "none": []
+      }
+    },
+    {
+      "source": "road",
+      "target": "gate",
+      "minutes": 3,
+      "requires": {
+        "all": [],
+        "any": [],
+        "none": []
+      }
+    }
+  ],
+  "effects": {
+    "ward": {
+      "max_stacks": 2,
+      "excludes": [
+        "curse"
+      ]
+    },
+    "curse": {
+      "max_stacks": 1,
+      "excludes": []
+    }
+  },
+  "actions": {
+    "key": {
+      "steps": [
+        {
+          "op": "resource",
+          "id": "gold",
+          "delta": -2
+        },
+        {
+          "op": "quest",
+          "id": "key"
+        },
+        {
+          "op": "flag",
+          "id": "pass"
+        }
+      ],
+      "requires": {
+        "all": [],
+        "any": [],
+        "none": []
+      },
+      "cooldown": 0
+    },
+    "go": {
+      "steps": [
+        {
+          "op": "travel",
+          "target": "gate"
+        },
+        {
+          "op": "quest",
+          "id": "gate"
+        }
+      ],
+      "requires": {
+        "all": [],
+        "any": [],
+        "none": []
+      },
+      "cooldown": 0
+    },
+    "cast": {
+      "steps": [
+        {
+          "op": "effect",
+          "id": "ward",
+          "duration": 5
+        },
+        {
+          "op": "roll",
+          "id": "loot",
+          "sides": 6
+        },
+        {
+          "op": "deadline",
+          "id": "return",
+          "duration": 10
+        }
+      ],
+      "requires": {
+        "all": [],
+        "any": [],
+        "none": []
+      },
+      "cooldown": 0
+    }
+  },
+  "events": [
+    {
+      "id": "e0",
+      "action": "key",
+      "revision": 0
+    },
+    {
+      "id": "e1",
+      "action": "go",
+      "revision": 1
+    },
+    {
+      "id": "e2",
+      "action": "cast",
+      "revision": 2
+    }
+  ]
+}

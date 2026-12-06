@@ -1,0 +1,55 @@
+{
+  "kind": "character",
+  "title": "Mara — The Last Beacon",
+  "hook": "One lantern still burns on the coast.",
+  "blocks": [
+    {
+      "id": "b1",
+      "role": "identity",
+      "heading": "The watchkeeper",
+      "text": "Mara, an adult coastal watchkeeper, maintains the abandoned lighthouse."
+    },
+    {
+      "id": "b2",
+      "role": "premise",
+      "heading": "A missing signal",
+      "text": "Ships have stopped answering the lighthouse signal."
+    },
+    {
+      "id": "b3",
+      "role": "relationship",
+      "heading": "An uncertain alliance",
+      "text": "Mara needs assistance but trusts slowly; cooperation is optional."
+    },
+    {
+      "id": "b4",
+      "role": "player_role",
+      "heading": "Your role",
+      "text": "A visitor, sailor or investigator; choose your background and response."
+    },
+    {
+      "id": "b5",
+      "role": "openings",
+      "heading": "The unanswered bell",
+      "text": "A bell rings from an empty stairwell."
+    },
+    {
+      "id": "b6",
+      "role": "play_style",
+      "heading": "Play style",
+      "text": "Slow-burn mystery, exploration and choice-driven dialogue."
+    },
+    {
+      "id": "b7",
+      "role": "warnings",
+      "heading": "Content warnings",
+      "text": "Storm peril and possible loss; no graphic detail."
+    },
+    {
+      "id": "b8",
+      "role": "credits",
+      "heading": "Credits",
+      "text": "Original fictional demonstration for RP-AICE."
+    }
+  ]
+}

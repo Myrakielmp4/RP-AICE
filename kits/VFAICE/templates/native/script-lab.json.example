@@ -1,0 +1,40 @@
+{
+  "schema": "vflip_lorebook_v1",
+  "schema_version": 1,
+  "name": "VFAICE — Private Script Lab",
+  "description": "Disposable synthetic test only. Do not publish.",
+  "scan_depth": null,
+  "token_budget": null,
+  "min_activations": null,
+  "max_recursion_steps": null,
+  "entries": [
+    {
+      "title": "VFAICE Lab A",
+      "content": "",
+      "contentKind": "script",
+      "scriptSource": "function run(context) {\n  const owner = \"A\";\n  const prior = context && context.state;\n  const valid = prior && prior.owner === owner && Number.isSafeInteger(prior.count) && prior.count >= 0;\n  const input = prior === null ? \"null\" : valid ? \"own\" : prior && typeof prior.owner === \"string\" && prior.owner !== owner ? \"foreign\" : \"invalid\";\n  const count = valid ? Math.min(prior.count + 1, 1000000) : 1;\n  return { text: \"[VFAICE LAB \" + owner + \": \" + count + \"; input=\" + input + \"]\", state: { owner: owner, count: count } };\n}\n",
+      "activation": "constant",
+      "keys": [],
+      "probability": 100,
+      "minMessages": 0,
+      "priority": 3,
+      "revealMinCloseness": 0,
+      "position": 0,
+      "enabled": true
+    },
+    {
+      "title": "VFAICE Lab B",
+      "content": "",
+      "contentKind": "script",
+      "scriptSource": "function run(context) {\n  const owner = \"B\";\n  const prior = context && context.state;\n  const valid = prior && prior.owner === owner && Number.isSafeInteger(prior.count) && prior.count >= 0;\n  const input = prior === null ? \"null\" : valid ? \"own\" : prior && typeof prior.owner === \"string\" && prior.owner !== owner ? \"foreign\" : \"invalid\";\n  const count = valid ? Math.min(prior.count + 1, 1000000) : 1;\n  return { text: \"[VFAICE LAB \" + owner + \": \" + count + \"; input=\" + input + \"]\", state: { owner: owner, count: count } };\n}\n",
+      "activation": "constant",
+      "keys": [],
+      "probability": 100,
+      "minMessages": 0,
+      "priority": 3,
+      "revealMinCloseness": 0,
+      "position": 1,
+      "enabled": true
+    }
+  ]
+}

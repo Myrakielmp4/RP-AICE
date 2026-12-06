@@ -1,18 +1,206 @@
-# RP-AICE
+# RP-AICE Suite
 
-Suite de spécialistes conversationnels autonomes pour la création, la révision, la correction, la notation, l'optimisation et la conversion de contenus de roleplay destinés aux plateformes existantes. Lire impérativement [AGENTS.md](AGENTS.md) avant toute intervention de développement. Le contrat commun actuel est [V 0.34.0](docs/RP-AICE_COMMON_CONTRACT%20V%200.34.0.2026.12.01.md).
+![RP-AICE Suite logo](assets/logo.png)
 
-## Utilisation
+**Roleplay AI Content Enhancer — a free, open-source collection of AI-assisted content creation, editing, quality review and conversion specialists.**
 
-Charger le ZIP du spécialiste correspondant à la plateforme dans une conversation ou un projet LLM capable de lire ses ressources. Fournir le contenu ou la demande créative. Suivre AGENT.md et les références natives pertinentes. Bridge gère les conversions interplateformes. Aucune application, API, installation, service payant ou annexe de développement n'est nécessaire.
+RP-AICE is for creators of roleplay characters, bots, personas, worlds, scenarios, lorebooks, and native mechanics. It works with a compatible language model as an editorial assistant, not as a roleplay platform, model, game engine, or hosted API. Each specialist contains the instructions, platform references, templates, skills and optional validation tools needed for its target platform.
 
-## Dépôt
+The suite itself is free to use, modify and redistribute under the [MIT License](LICENSE), subject to third-party rights. The model or roleplay service you choose may have its own costs, terms and content restrictions.
 
-- `kits/` : 36 spécialistes et Bridge, autonomes.
-- `docs/` : contrat commun, référentiel de plateformes et historique de validation.
-- `ci/` et `qa/` : contrôles internes du développeur portant directement sur les kits et leur capacité à livrer des ressources natives. Pas des produits à distribuer ni des dépendances de création.
-- `archives/kits/` et `candidates/` : références de versions et candidats de spécialistes nécessaires à leur validation, distincts des kits actifs.
+## What it can do
 
-[Distribution Google Drive](https://drive.google.com/drive/folders/1V6ywv5PhoRuEfgMZLHxDxfWAzz-1ae9y) · [Contrôles de développement](ci/README.md).
+- **Create:** turn a brief into coherent native-ready content while preserving player agency.
+- **Review and score:** evaluate narrative quality, consistency, behavior, context efficiency, and platform compatibility using the selected kit's criteria.
+- **Correct and optimize:** fix contradictions, redundancy, formatting, and mechanical problems without silently deleting unique information.
+- **Convert:** use RP-AICE Bridge to map content between platforms, identify unsupported fields and preserve original material.
+- **Validate:** distinguish editorial review, structural validation, simulation, actual import, and live-model evidence.
 
-Les tests locaux ou simulés ne prouvent pas le comportement d'un LLM réel, une exécution native, une importation ou l'éligibilité gratuite. Toute affirmation de qualité doit reposer sur le livrable réel et les preuves correspondantes.
+The assistant must not invent missing canon, pretend to have read unavailable files, or claim that a simulated test proves native execution.
+
+## Quick start — hosted LLM chat
+
+No RP-AICE installation is required.
+
+1. Choose a specialist from the platform table below. Open its directory and read its `README.md`.
+2. Retrieve that **entire specialist directory**, keeping the original relative paths. Clone the repository using the command in the local section or download individual files from GitHub. Do not mix different specialist versions.
+3. Start a new conversation or project in a compatible hosted LLM that can read uploaded files or a connected repository. Add the selected kit's resources. Set `PROJECT_INSTRUCTIONS.txt` as project instructions when the host supports this; otherwise provide its contents as the initial instruction message.
+4. Tell the assistant to read `AGENT.md` first, then the relevant references, skills, rules and templates. If it cannot access a required file, supply that file or let it explicitly mark the result provisional. A URL alone does not guarantee repository access.
+5. Provide your source material or creative brief, specify the target platform and desired content type, and select creation, review, optimization, or conversion. Keep originals separate from generated output.
+6. Review the result, ask for exact native fields or files, and import or paste only the relevant output into the target platform. Retain the source and verify the actual editor/import behavior.
+
+For hosts with attachment or context limits, use the entry-point instructions and only the applicable references and templates, loading additional files as needed. Do not silently substitute a generic prompt for a specialist. If the host cannot read the necessary files, use a compatible file-aware host or a local agent instead.
+
+### Example first message
+
+```text
+Use the supplied JAICE specialist for JanitorAI.
+Read PROJECT_INSTRUCTIONS.txt and AGENT.md, then the relevant native
+references, rules, skills and templates.
+Create a character from the brief below, with complete native fields.
+Preserve player agency and distinguish verified constraints from assumptions.
+Return only the requested content and clearly report any validation limits.
+[Insert brief or attach source files.]
+```
+
+Examples of possible hosts include ChatGPT, Claude and Gemini in configurations that support the necessary file access and context. This is not a claim that every account tier, model or configuration supports the entire workflow. A host without code execution can use manual checks; optional scripts require an appropriate execution environment.
+
+## Local use — local model + file-aware assistant
+
+RP-AICE does not require a separate server or paid service. You need your own local LLM runtime and a chat or coding agent capable of reading the kit's files. A text-only model can work with manually supplied relevant resources, but cannot independently access files or run validators.
+
+### 1. Get the source
+
+Install Git if needed, then run in a terminal (Windows, macOS or Linux):
+
+```sh
+git clone https://github.com/Myrakielmp4/RP-AICE.git
+cd RP-AICE
+```
+
+For a single kit, Git sparse checkout is optional:
+
+```sh
+git clone --filter=blob:none --sparse https://github.com/Myrakielmp4/RP-AICE.git
+cd RP-AICE
+git sparse-checkout set kits/JAICE
+```
+
+Replace JAICE with the specialist directory you need.
+
+### 2. Connect your local model
+
+Choose a locally installed instruction-following model and a compatible runtime such as llama.cpp or Ollama. A file-aware client or coding agent (for example OpenCode configured with a compatible local provider) can expose the working directory to the model. Follow the runtime/client's own installation and provider configuration instructions; RP-AICE does not bundle model weights, a runtime, provider configuration or a separate local agent.
+
+Choose a context window large enough for the relevant references and your source. Model size, quantization, RAM and VRAM determine feasibility; a smaller model may miss instructions or make unreliable judgments. Use a new chat for each task or a well-maintained project context. Avoid loading all 37 kits into a single prompt.
+
+### 3. Start the specialist
+
+Open the repository or selected kit directory in the local assistant. Give it read access to that kit and a separate writable workspace for your own material. Copy `PROJECT_INSTRUCTIONS.txt` into the assistant's project/system instructions if supported, then instruct it to read `AGENT.md` and the applicable resources. For example:
+
+```text
+Work as the RP-AICE specialist in kits/SPAICE.
+Read kits/SPAICE/PROJECT_INSTRUCTIONS.txt and kits/SPAICE/AGENT.md.
+Use the applicable native references, skills and templates.
+Review the companion in my separate workspace, preserve the original,
+and write only the requested revised native content to my output folder.
+Run relevant local validators if available; report unverified native behavior.
+```
+
+Never grant an agent broader filesystem or network access than needed. Disable remote providers, telemetry and cloud sync if fully offline use is required. A file-aware local agent may support shell tools; review any commands before approving them.
+
+### 4. Optional local validation
+
+The kits include optional tools and tests, where provided. Consult the specialist's README and its documented commands rather than guessing a common CLI. Python 3.10+ and, for relevant JavaScript simulation, Node.js may be required. They are **not prerequisites for the editorial chat workflow**.
+
+From the repository root:
+
+```sh
+python -m unittest discover -s ci -v
+python ci/run_kits.py --integrity-only
+python ci/run_kits.py --only JAICE --only SPAICE
+```
+
+These commands check the suite and run available local tests; they do not prove a specific model's behavior, native platform execution, or a successful import. For developer controls, see [ci/README.md](ci/README.md).
+
+### 5. Deliver and import
+
+Ask the assistant to produce the requested native fields/files, keep incompatible information separately, and check the final delivered files. Do not import the kit itself into the roleplay platform. Check that the actual platform supports the requested resource type and verify retained content after import. Keep your personal content outside this repository unless you deliberately intend to share it.
+
+## Platform specialists
+
+**Available** means a specialist is included in this repository. It does not imply that every feature, version, account tier, import/export route or live behavior has been verified. Each linked kit contains its own more detailed instructions and versioned references; use these rather than extrapolating capabilities from other platforms.
+
+| Target platform | Specialist | Content focus |
+| --- | --- | --- |
+| JanitorAI | [JAICE](kits/JAICE/README.md) | Character and scenario definitions, personas, lorebooks, and native JavaScript script content; optional analyzers and simulator. |
+| Saucepan | [SPAICE](kits/SPAICE/README.md) | Companions, lorebooks, Playbooks, native prompt fields, and evidence-based import preparation. |
+| vFlip | [VFAICE](kits/VFAICE/README.md) | Characters, personas, Worlds, lorebooks, relationship and AI guidance fields; native editor-aware preparation. |
+| SillyTavern | [STAICE](kits/STAICE/README.md) | Character cards (including V2/V3), World Info, prompts, and Quick Replies; optional native-format tools. |
+| AICharacterCards | [ACCAICE](kits/ACCAICE/README.md) | Portable character cards, catalog metadata, public previews, and submission review. |
+| AI Dungeon | [ADAICE](kits/ADAICE/README.md) | Scenarios, openings, AI Instructions, Plot Essentials, Author's Notes, Story Cards, and documented script hooks. |
+| Agnai Chat | [AGAICE](kits/AGAICE/README.md) | Characters, Memory Books, Library Scenarios, scope, triggers, and context budgets. |
+| AI Revival | [AIRAICE](kits/AIRAICE/README.md) | Character authoring, supported editor fields, and platform-specific content review. |
+| anime.gf | [ANAICE](kits/ANAICE/README.md) | Character profiles, openings, tags, visibility, and editor field mapping. |
+| Character Agent | [CAGAICE](kits/CAGAICE/README.md) | Character/persona content, supported card formats, lore scopes, greetings, and launcher content planning. |
+| CHUB | [CHAICE](kits/CHAICE/README.md) | Character cards, Character Books, lore activation, public descriptions, and documented Stage content. |
+| Clank World | [CLAICE](kits/CLAICE/README.md) | Platform-specific character authoring, native editor mapping, and review. |
+| CrushOn | [COAICE](kits/COAICE/README.md) | Characters and World Cards, including documented entry scopes and activation conditions. |
+| CharSnap | [CSAICE](kits/CSAICE/README.md) | Character descriptions, openings, tags, and supported editor fields. |
+| Character Tavern | [CTAICE](kits/CTAICE/README.md) | Character cards, Character Books, public metadata, and supported writing-style and memory prompts. |
+| CharTale | [CTLAICE](kits/CTLAICE/README.md) | Character definitions, reusable world lore, retrieval hints, and source-linked import review. |
+| ChatterUI | [CUIAICE](kits/CUIAICE/README.md) | Character cards, greetings, voices, and linked lore, according to client-version evidence. |
+| Caveduck | [CVAICE](kits/CVAICE/README.md) | Characters, Keyword Books, episodes, variables, dice rules, and documented widget content. |
+| CharacterVault | [CVLAICE](kits/CVLAICE/README.md) | Character-card and linked lore preparation, public metadata, rights, and private-note separation. |
+| DreamGen | [DGAICE](kits/DGAICE/README.md) | Plots, settings, character and scenario elements, styles, openings, and examples. |
+| Errata | [ERAICE](kits/ERAICE/README.md) | Character, Knowledge, Guideline, Prose and Marker fragments; narrative and timeline continuity. |
+| FictionLab | [FLAICE](kits/FLAICE/README.md) | Characters, scenario content, public presentation, and documented native fields. |
+| HammerAI | [HAICE](kits/HAICE/README.md) | Character definitions, openings, public descriptions, and platform-specific content preparation. |
+| Harpy | [HARPAICE](kits/HARPAICE/README.md) | Character profiles, scenarios, manual titles and descriptions, and native field review. |
+| Moescape | [MOAICE](kits/MOAICE/README.md) | Character content, supported native fields, public presentation, and conversion review. |
+| MuahAI | [MUAICE](kits/MUAICE/README.md) | Character configuration, public descriptions, and separation of visual and behavioral instructions. |
+| RinChat | [RICAICE](kits/RICAICE/README.md) | Character and story content, titles, synopses, and editor-aware review. |
+| RisuAI | [RISAICE](kits/RISAICE/README.md) | Character cards, lore and supported native content, RisuRealm presentation, and format review. |
+| SpicyChat | [SCAICE](kits/SCAICE/README.md) | Character definitions, public descriptions, greetings, and supported editor fields. |
+| ScyllaChat | [SCYAICE](kits/SCYAICE/README.md) | Character content, local library metadata, and portable creator notes. |
+| Tipsy | [TIAICE](kits/TIAICE/README.md) | Character-specific instructions, scenarios, opening variants, and public presentation. |
+| Talemate | [TMAICE](kits/TMAICE/README.md) | Scenes, cast, knowledge, episodes, game-state context, and player-role separation. |
+| Tavern Studio | [TSAICE](kits/TSAICE/README.md) | Platform-specific character and narrative content authoring and native field review. |
+| TavernAI | [TVAICE](kits/TVAICE/README.md) | Legacy/current character formats, room participants, World Info, and supported prompts. |
+| Wyvern | [WYAICE](kits/WYAICE/README.md) | Characters, worlds, parties, Lexicon, lore, and documented StoryEngine content. |
+| Xchar | [XAICE](kits/XAICE/README.md) | Profiles, advanced definitions, greetings, tags, and OOC instruction review. |
+
+### Cross-platform conversions
+
+[**RP-AICE Bridge**](kits/RP-AICE-Bridge/README.md) is a separate specialist, not an additional roleplay platform. Give it the source content, source platform, destination platform and intended output. It identifies native equivalents, incompatible mechanics, omitted fields and manual adjustments; use the destination specialist for final native authoring and validation. Keep an independent source and never assume a lossless conversion where formats differ.
+
+### Registered platforms — upcoming updates
+
+These platforms do **not** have an active specialist in this release. Their inclusion records research or intended work, not a promise of a release date or compatibility.
+
+| Platform | Status |
+| --- | --- |
+| Afterglowchat | Next update / research pending — no current creation contract verified. |
+| Pinkerton AI | Next update / research pending — creation contract not sufficiently verified. |
+| DarluxAI | Next update / research pending — creation contract not sufficiently verified. |
+| DarLink | Next update / research pending — creation contract not sufficiently verified. |
+| RedLine | Next update / research pending — registered for future specialist development; no published kit. |
+| Backyard | Historical migration research only; closure was recorded in the source register but has not been reverified. No active specialist; a future update is conditional on availability. |
+
+## Repository structure
+
+```text
+RP-AICE/
+  README.md                 Public manual
+  LICENSE                   MIT license
+  AGENTS.md                 Development scope and instructions
+  assets/                   Suite branding
+  docs/                     Common contract and platform reference register
+  kits/
+    JAICE/
+    SPAICE/
+    VFAICE/
+    STAICE/
+    ...                     Other independent specialists
+    RP-AICE-Bridge/
+  ci/                       Developer-only validation and regression controls
+  .github/workflows/         Optional GitHub Actions checks
+```
+
+Each specialist normally contains `AGENT.md`, `PROJECT_INSTRUCTIONS.txt`, `README.md`, `VERSION.txt`, `MANIFEST.sha256`, and the applicable templates, skills, references and tools. Version numbers are independent. The active files are distributed directly as source directories; there are no committed ZIP packages in the current tree. Git history retains earlier distributions.
+
+The [common contract](docs/RP-AICE_COMMON_CONTRACT%20V%200.34.0.2026.12.01.md) and [platform guidelines register](docs/RP-AICE_GUIDELINES_REGISTER%20V%200.75.16.2026.12.01.md) are shared development references. They are versioned snapshots, not a substitute for checking current platform documentation. Historical release instructions that mention archive packaging describe earlier distribution workflows, not the current public repository format.
+
+## Public distribution and limitations
+
+This repository publishes the suite, its original templates, tests, and technical references, not the maintainer's personal character roster, personas, worlds, or exported roleplay content. Source references to private materials are evidence notes, not downloadable user content. The public distribution omits private folder links and identifies certain private test sources generically. Earlier Git history may contain former release packages and references from before public distribution.
+
+RP-AICE does not bypass platform rules, model restrictions, access requirements, or content policies. Generated files may require manual review; native import, live-model evaluation and real-world compatibility must be established separately. Keep personal data and credentials out of prompts and public commits.
+
+## Contributing
+
+Read [AGENTS.md](AGENTS.md) before changing a specialist. Preserve the native format, relevant references, unique source information, player agency, versioning and reproducible validation. Include focused evidence and tests for behavioral changes. Report the affected kit version, model/host, target platform version where known, reproduction steps and expected behavior. Do not post private source content or tokens in public issues.
+
+## License and credits
+
+Copyright (c) 2026 Myrakiel (Myrakielmp4). Original RP-AICE Suite material is released under the [MIT License](LICENSE). Third-party platform names, trademarks, documentation excerpts, specifications, and independently licensed components remain subject to their respective rights and licenses; references do not imply affiliation or endorsement. The license does not grant rights to third-party or user-provided content. Respect applicable platform terms and the rights of original creators.

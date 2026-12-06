@@ -1,0 +1,317 @@
+{
+  "schema": "rp-aice.universe-maintenance/v1",
+  "before": {
+    "resources": {
+      "world": {
+        "kind": "world",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Atlas station — jurisdiction: city.",
+          "role_label": "Setting canon"
+        },
+        "sha256": "3f0beda59bb0b8adcc38acf472f65d1147af68d5ac84af8da9e847e8bc59e226",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "book": {
+        "kind": "lorebook",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Consult the canonical source before revising this dependency.",
+          "role_label": "world context pin"
+        },
+        "sha256": "39f718edd7479d46722780f50191dba0477e3dfd6ae1b8d9f01c18b76ddd4a66",
+        "requires": [
+          "world"
+        ],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "card": {
+        "kind": "scenario",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Use the reviewed dependent resource; keep the individual voice.",
+          "role_label": "scene consumer"
+        },
+        "sha256": "ca0d7f2da3bbc18808db430c55986b78e02e13eae7473509bfa076eea51b11ed",
+        "requires": [
+          "book"
+        ],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "persona": {
+        "kind": "scenario",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Atlas station — jurisdiction: city.",
+          "role_label": "independent episode projection"
+        },
+        "sha256": "3266cb7cbf30fc24d401b4aaf0566bdf6f2b9462fd032db771ecb0a6126d9f72",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "other": {
+        "kind": "scenario",
+        "world": "harbor",
+        "branch": "alternate",
+        "fields": {
+          "text": "Atlas station — jurisdiction: federation.",
+          "role_label": "Independent alternate branch"
+        },
+        "sha256": "8e4350cc3da633a3012745ab7e2ef18c83a3066e5026818f1dbf34eebf09ffe0",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      }
+    },
+    "claims": [
+      {
+        "id": "a",
+        "resource": "world",
+        "field": "text",
+        "quote": "Atlas station — jurisdiction: city.",
+        "subject": "Atlas station",
+        "property": "jurisdiction",
+        "epoch": "arrival",
+        "value": "city",
+        "status": "fact",
+        "role": "primary"
+      },
+      {
+        "id": "b",
+        "resource": "persona",
+        "field": "text",
+        "quote": "Atlas station — jurisdiction: city.",
+        "subject": "Atlas station",
+        "property": "jurisdiction",
+        "epoch": "arrival",
+        "value": "city",
+        "status": "fact",
+        "role": "projection"
+      },
+      {
+        "id": "c",
+        "resource": "other",
+        "field": "text",
+        "quote": "Atlas station — jurisdiction: federation.",
+        "subject": "Atlas station",
+        "property": "jurisdiction",
+        "epoch": "arrival",
+        "value": "federation",
+        "status": "fact",
+        "role": "primary"
+      }
+    ],
+    "profiles": [
+      {
+        "id": "main",
+        "active": [
+          "world",
+          "book",
+          "card"
+        ],
+        "active_claims": [
+          "a"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      },
+      {
+        "id": "independent",
+        "active": [
+          "persona"
+        ],
+        "active_claims": [
+          "b"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      },
+      {
+        "id": "alt",
+        "active": [
+          "other"
+        ],
+        "active_claims": [
+          "c"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      }
+    ]
+  },
+  "after": {
+    "resources": {
+      "world": {
+        "kind": "world",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Atlas station — jurisdiction: province.",
+          "role_label": "Setting canon"
+        },
+        "sha256": "d41033150c794d76ab7e43e75404b2bf193c483f5b12f3e2a4e1b24400dab65d",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "book": {
+        "kind": "lorebook",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Consult the canonical source before revising this dependency.",
+          "role_label": "world context pin"
+        },
+        "sha256": "39f718edd7479d46722780f50191dba0477e3dfd6ae1b8d9f01c18b76ddd4a66",
+        "requires": [
+          "world"
+        ],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "card": {
+        "kind": "scenario",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Use the reviewed dependent resource; keep the individual voice.",
+          "role_label": "scene consumer"
+        },
+        "sha256": "ca0d7f2da3bbc18808db430c55986b78e02e13eae7473509bfa076eea51b11ed",
+        "requires": [
+          "book"
+        ],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "persona": {
+        "kind": "scenario",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Atlas station — jurisdiction: city.",
+          "role_label": "independent episode projection"
+        },
+        "sha256": "3266cb7cbf30fc24d401b4aaf0566bdf6f2b9462fd032db771ecb0a6126d9f72",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "other": {
+        "kind": "scenario",
+        "world": "harbor",
+        "branch": "alternate",
+        "fields": {
+          "text": "Atlas station — jurisdiction: federation.",
+          "role_label": "Independent alternate branch"
+        },
+        "sha256": "8e4350cc3da633a3012745ab7e2ef18c83a3066e5026818f1dbf34eebf09ffe0",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      }
+    },
+    "claims": [
+      {
+        "id": "a",
+        "resource": "world",
+        "field": "text",
+        "quote": "Atlas station — jurisdiction: province.",
+        "subject": "Atlas station",
+        "property": "jurisdiction",
+        "epoch": "arrival",
+        "value": "province",
+        "status": "fact",
+        "role": "primary"
+      },
+      {
+        "id": "b",
+        "resource": "persona",
+        "field": "text",
+        "quote": "Atlas station — jurisdiction: city.",
+        "subject": "Atlas station",
+        "property": "jurisdiction",
+        "epoch": "arrival",
+        "value": "city",
+        "status": "fact",
+        "role": "projection"
+      },
+      {
+        "id": "c",
+        "resource": "other",
+        "field": "text",
+        "quote": "Atlas station — jurisdiction: federation.",
+        "subject": "Atlas station",
+        "property": "jurisdiction",
+        "epoch": "arrival",
+        "value": "federation",
+        "status": "fact",
+        "role": "primary"
+      }
+    ],
+    "profiles": [
+      {
+        "id": "main",
+        "active": [
+          "world",
+          "book",
+          "card"
+        ],
+        "active_claims": [
+          "a"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      },
+      {
+        "id": "independent",
+        "active": [
+          "persona"
+        ],
+        "active_claims": [
+          "b"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      },
+      {
+        "id": "alt",
+        "active": [
+          "other"
+        ],
+        "active_claims": [
+          "c"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      }
+    ]
+  },
+  "before_sha256": "0489ff179159cd9d8e10475a8212d78a7e25d0a6d2c826c471544f3217a10c26",
+  "after_sha256": "ec14560ab5399667ecde8e449aef30975dc783b81d702e288b0a27339d55e4e4",
+  "inventory_complete": {
+    "before": false,
+    "after": false
+  }
+}

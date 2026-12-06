@@ -1,0 +1,317 @@
+{
+  "schema": "rp-aice.universe-maintenance/v1",
+  "before": {
+    "resources": {
+      "world": {
+        "kind": "world",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Harbor pilot — uniform color: blue.",
+          "role_label": "Setting canon"
+        },
+        "sha256": "9f8229093709ea6275152ecbb83726a5d4fa1d9a9d847facb7e10038d40579b7",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "book": {
+        "kind": "lorebook",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Consult the canonical source before revising this dependency.",
+          "role_label": "Core Data reference"
+        },
+        "sha256": "0a250ae8a9813662f6a0968d9848c906bdf32e5e6f376009396f61f2e5207e66",
+        "requires": [
+          "world"
+        ],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "card": {
+        "kind": "character",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Use the reviewed dependent resource; keep the individual voice.",
+          "role_label": "character core"
+        },
+        "sha256": "6b52fd00ba9b7dc376493805cc5aa48b89d3d874ff69193e484767a92da7ed0b",
+        "requires": [
+          "book"
+        ],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "persona": {
+        "kind": "character",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Harbor pilot — uniform color: blue.",
+          "role_label": "independent character projection"
+        },
+        "sha256": "f9af1ffb589f4821a76a5f514ce953499c1ae38f04152be7f3d70d883f578aea",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "other": {
+        "kind": "character",
+        "world": "harbor",
+        "branch": "alternate",
+        "fields": {
+          "text": "Harbor pilot — uniform color: grey.",
+          "role_label": "Independent alternate branch"
+        },
+        "sha256": "61d1a71acc5b3d50477c8ea90ad3757bc983feedf1fb112cc8c1deb4f13b6cda",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      }
+    },
+    "claims": [
+      {
+        "id": "a",
+        "resource": "world",
+        "field": "text",
+        "quote": "Harbor pilot — uniform color: blue.",
+        "subject": "Harbor pilot",
+        "property": "uniform color",
+        "epoch": "arrival",
+        "value": "blue",
+        "status": "fact",
+        "role": "primary"
+      },
+      {
+        "id": "b",
+        "resource": "persona",
+        "field": "text",
+        "quote": "Harbor pilot — uniform color: blue.",
+        "subject": "Harbor pilot",
+        "property": "uniform color",
+        "epoch": "arrival",
+        "value": "blue",
+        "status": "fact",
+        "role": "projection"
+      },
+      {
+        "id": "c",
+        "resource": "other",
+        "field": "text",
+        "quote": "Harbor pilot — uniform color: grey.",
+        "subject": "Harbor pilot",
+        "property": "uniform color",
+        "epoch": "arrival",
+        "value": "grey",
+        "status": "fact",
+        "role": "primary"
+      }
+    ],
+    "profiles": [
+      {
+        "id": "main",
+        "active": [
+          "world",
+          "book",
+          "card"
+        ],
+        "active_claims": [
+          "a"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      },
+      {
+        "id": "independent",
+        "active": [
+          "persona"
+        ],
+        "active_claims": [
+          "b"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      },
+      {
+        "id": "alt",
+        "active": [
+          "other"
+        ],
+        "active_claims": [
+          "c"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      }
+    ]
+  },
+  "after": {
+    "resources": {
+      "world": {
+        "kind": "world",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Harbor pilot — uniform color: green.",
+          "role_label": "Setting canon"
+        },
+        "sha256": "d9e1526e1b80a21195cfef5ffe6145de0e36b04246dfc8c99ece7976804d0850",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "book": {
+        "kind": "lorebook",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Consult the canonical source before revising this dependency.",
+          "role_label": "Core Data reference"
+        },
+        "sha256": "0a250ae8a9813662f6a0968d9848c906bdf32e5e6f376009396f61f2e5207e66",
+        "requires": [
+          "world"
+        ],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "card": {
+        "kind": "character",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Use the reviewed dependent resource; keep the individual voice.",
+          "role_label": "character core"
+        },
+        "sha256": "6b52fd00ba9b7dc376493805cc5aa48b89d3d874ff69193e484767a92da7ed0b",
+        "requires": [
+          "book"
+        ],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "persona": {
+        "kind": "character",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Harbor pilot — uniform color: blue.",
+          "role_label": "independent character projection"
+        },
+        "sha256": "f9af1ffb589f4821a76a5f514ce953499c1ae38f04152be7f3d70d883f578aea",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "other": {
+        "kind": "character",
+        "world": "harbor",
+        "branch": "alternate",
+        "fields": {
+          "text": "Harbor pilot — uniform color: grey.",
+          "role_label": "Independent alternate branch"
+        },
+        "sha256": "61d1a71acc5b3d50477c8ea90ad3757bc983feedf1fb112cc8c1deb4f13b6cda",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      }
+    },
+    "claims": [
+      {
+        "id": "a",
+        "resource": "world",
+        "field": "text",
+        "quote": "Harbor pilot — uniform color: green.",
+        "subject": "Harbor pilot",
+        "property": "uniform color",
+        "epoch": "arrival",
+        "value": "green",
+        "status": "fact",
+        "role": "primary"
+      },
+      {
+        "id": "b",
+        "resource": "persona",
+        "field": "text",
+        "quote": "Harbor pilot — uniform color: blue.",
+        "subject": "Harbor pilot",
+        "property": "uniform color",
+        "epoch": "arrival",
+        "value": "blue",
+        "status": "fact",
+        "role": "projection"
+      },
+      {
+        "id": "c",
+        "resource": "other",
+        "field": "text",
+        "quote": "Harbor pilot — uniform color: grey.",
+        "subject": "Harbor pilot",
+        "property": "uniform color",
+        "epoch": "arrival",
+        "value": "grey",
+        "status": "fact",
+        "role": "primary"
+      }
+    ],
+    "profiles": [
+      {
+        "id": "main",
+        "active": [
+          "world",
+          "book",
+          "card"
+        ],
+        "active_claims": [
+          "a"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      },
+      {
+        "id": "independent",
+        "active": [
+          "persona"
+        ],
+        "active_claims": [
+          "b"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      },
+      {
+        "id": "alt",
+        "active": [
+          "other"
+        ],
+        "active_claims": [
+          "c"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      }
+    ]
+  },
+  "before_sha256": "8a3d14af971d55692ba2109c1586cff875f9b44589b8d06fe1ca1e02fe23a7b8",
+  "after_sha256": "624939746df6781c7e565f5f04f92c1efd5a81cc516ea530ab9d77043a2addb4",
+  "inventory_complete": {
+    "before": false,
+    "after": false
+  }
+}

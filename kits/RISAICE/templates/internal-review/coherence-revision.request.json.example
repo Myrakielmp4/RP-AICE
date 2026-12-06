@@ -1,0 +1,19 @@
+{
+  "scope": "RISAICE-synthetic-projection",
+  "baseline_sha256": "3166462203f9a029442a24b32c895648989e954f28cf151bdd7b681bd2eff594",
+  "fields": {
+    "Lorebook entry": "The iron gate is unlocked."
+  },
+  "edits": [
+    {
+      "field": "Lorebook entry",
+      "start": 0,
+      "end": 26,
+      "before": "The iron gate is unlocked.",
+      "after": "The iron gate remains locked.",
+      "issue": "coherence-1",
+      "reason": "Align the candidate with the established fact in this exact branch and epoch."
+    }
+  ],
+  "guards": []
+}

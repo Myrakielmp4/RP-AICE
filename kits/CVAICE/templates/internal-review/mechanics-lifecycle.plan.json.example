@@ -1,0 +1,125 @@
+{
+  "schema": "rp-aice.mechanics-lifecycle/v1",
+  "scope": {
+    "world": "Greywater Coast (synthetic)",
+    "branch": "selected review branch",
+    "consumer": "CVAICE Selected episode / variable review"
+  },
+  "artifacts": [
+    {
+      "id": "episode-rule",
+      "text": "A confirmed climb with a successful eligible outcome costs three stamina. Merely rendering a widget or narrating a roll does not change it.\nSynthetic editorial design; no native execution or import implied.",
+      "sha256": "bea0a4658b91ecf21fe7de7d1e3f8ff301143d5327273ec65f75295c10a31c1e"
+    }
+  ],
+  "states": [
+    {
+      "id": "review.episode.stamina",
+      "owner": "episode-rule",
+      "kind": "int",
+      "initial": 10,
+      "min": 0,
+      "max": 10
+    }
+  ],
+  "cases": [
+    {
+      "id": "normal-and-recovery",
+      "kind": "normal",
+      "steps": [
+        {
+          "id": "confirm",
+          "operation": "commit",
+          "actor": "episode-rule",
+          "input": "A confirmed climb with a successful eligible outcome costs three stamina. Merely rendering a widget or narrating a roll does not change it.",
+          "expected": {
+            "review.episode.stamina": 7
+          },
+          "event": "confirmed-1"
+        },
+        {
+          "id": "repeat",
+          "operation": "replay",
+          "actor": "episode-rule",
+          "input": "Same accepted event presented again",
+          "expected": {
+            "review.episode.stamina": 7
+          },
+          "event": "confirmed-1"
+        },
+        {
+          "id": "decline",
+          "operation": "blocked",
+          "actor": "episode-rule",
+          "input": "A different proposed event is not authorized",
+          "expected": {
+            "review.episode.stamina": 7
+          },
+          "event": "refused-2"
+        },
+        {
+          "id": "checkpoint",
+          "operation": "save",
+          "actor": "episode-rule",
+          "input": "Record manual reference snapshot",
+          "expected": {
+            "review.episode.stamina": 7
+          },
+          "checkpoint": "review-snapshot"
+        },
+        {
+          "id": "initial",
+          "operation": "reset",
+          "actor": "episode-rule",
+          "input": "Reset independent test to initial values",
+          "expected": {
+            "review.episode.stamina": 10
+          }
+        },
+        {
+          "id": "recover",
+          "operation": "restore",
+          "actor": "episode-rule",
+          "input": "Restore reference snapshot in the synthetic review",
+          "expected": {
+            "review.episode.stamina": 7
+          },
+          "checkpoint": "review-snapshot"
+        }
+      ]
+    },
+    {
+      "id": "branch-guard",
+      "kind": "branch",
+      "steps": [
+        {
+          "id": "freeze",
+          "operation": "branch_freeze",
+          "actor": "episode-rule",
+          "input": "Branch changed; freeze until reconciliation",
+          "expected": {
+            "review.episode.stamina": 10
+          }
+        },
+        {
+          "id": "display",
+          "operation": "render",
+          "actor": "episode-rule",
+          "input": "Read state without mutation",
+          "expected": {
+            "review.episode.stamina": 10
+          }
+        },
+        {
+          "id": "invalid",
+          "operation": "failure",
+          "actor": "episode-rule",
+          "input": "Malformed input rejected",
+          "expected": {
+            "review.episode.stamina": 10
+          }
+        }
+      ]
+    }
+  ]
+}

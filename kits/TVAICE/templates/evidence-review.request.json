@@ -1,0 +1,19 @@
+{
+  "plan": {
+    "kind": "resource_set",
+    "scope": "example-resource",
+    "revision": "r1",
+    "features": [
+      "independent-opening",
+      "restricted-knowledge"
+    ],
+    "checks": {
+      "function.edition": {
+        "status": "reviewed",
+        "basis": "editorial",
+        "evidence": "Synthetic example only: Review actual edition and version evidence; distinguish legacy v1 from TavernAI 2 and do not assume compatible prompt assembly or pack support."
+      }
+    },
+    "issues": []
+  }
+}

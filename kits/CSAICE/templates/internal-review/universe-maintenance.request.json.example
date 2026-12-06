@@ -1,0 +1,317 @@
+{
+  "schema": "rp-aice.universe-maintenance/v1",
+  "before": {
+    "resources": {
+      "world": {
+        "kind": "world",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Harbor ferry — departure: dawn.",
+          "role_label": "Setting canon"
+        },
+        "sha256": "43ef18426c1ce08dc4e5852ad00f4707e79bb6848e94b1ad44000241c1c01c53",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "book": {
+        "kind": "lorebook",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Consult the canonical source before revising this dependency.",
+          "role_label": "attached lorebook reference"
+        },
+        "sha256": "f9d46d1ef035688495751000e4588776d8822dcee1ff9388bd2cc44f40786672",
+        "requires": [
+          "world"
+        ],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "card": {
+        "kind": "character",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Use the reviewed dependent resource; keep the individual voice.",
+          "role_label": "character definition"
+        },
+        "sha256": "a1fc94ba69e8933a0109e3cda0211beaa8bd0ff8203af8fb378da27118b5eee2",
+        "requires": [
+          "book"
+        ],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "persona": {
+        "kind": "character",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Harbor ferry — departure: dawn.",
+          "role_label": "independent character projection"
+        },
+        "sha256": "cdd4fda7ebebc00a80a466a88a167c95a9bbe6a32b9c136b9215f70f8f69f535",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "other": {
+        "kind": "character",
+        "world": "harbor",
+        "branch": "alternate",
+        "fields": {
+          "text": "Harbor ferry — departure: dusk.",
+          "role_label": "Independent alternate branch"
+        },
+        "sha256": "6eb6513646d14043a45eb98f83fd9bb18d06a82253063c3e28ad3d902ba6d452",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      }
+    },
+    "claims": [
+      {
+        "id": "a",
+        "resource": "world",
+        "field": "text",
+        "quote": "Harbor ferry — departure: dawn.",
+        "subject": "Harbor ferry",
+        "property": "departure",
+        "epoch": "arrival",
+        "value": "dawn",
+        "status": "fact",
+        "role": "primary"
+      },
+      {
+        "id": "b",
+        "resource": "persona",
+        "field": "text",
+        "quote": "Harbor ferry — departure: dawn.",
+        "subject": "Harbor ferry",
+        "property": "departure",
+        "epoch": "arrival",
+        "value": "dawn",
+        "status": "fact",
+        "role": "projection"
+      },
+      {
+        "id": "c",
+        "resource": "other",
+        "field": "text",
+        "quote": "Harbor ferry — departure: dusk.",
+        "subject": "Harbor ferry",
+        "property": "departure",
+        "epoch": "arrival",
+        "value": "dusk",
+        "status": "fact",
+        "role": "primary"
+      }
+    ],
+    "profiles": [
+      {
+        "id": "main",
+        "active": [
+          "world",
+          "book",
+          "card"
+        ],
+        "active_claims": [
+          "a"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      },
+      {
+        "id": "independent",
+        "active": [
+          "persona"
+        ],
+        "active_claims": [
+          "b"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      },
+      {
+        "id": "alt",
+        "active": [
+          "other"
+        ],
+        "active_claims": [
+          "c"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      }
+    ]
+  },
+  "after": {
+    "resources": {
+      "world": {
+        "kind": "world",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Harbor ferry — departure: noon.",
+          "role_label": "Setting canon"
+        },
+        "sha256": "9629cca323bdea3327d0bd8974cc6bec8b3b3dadd0111557f882110112ea8dcd",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "book": {
+        "kind": "lorebook",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Consult the canonical source before revising this dependency.",
+          "role_label": "attached lorebook reference"
+        },
+        "sha256": "f9d46d1ef035688495751000e4588776d8822dcee1ff9388bd2cc44f40786672",
+        "requires": [
+          "world"
+        ],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "card": {
+        "kind": "character",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Use the reviewed dependent resource; keep the individual voice.",
+          "role_label": "character definition"
+        },
+        "sha256": "a1fc94ba69e8933a0109e3cda0211beaa8bd0ff8203af8fb378da27118b5eee2",
+        "requires": [
+          "book"
+        ],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "persona": {
+        "kind": "character",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Harbor ferry — departure: dawn.",
+          "role_label": "independent character projection"
+        },
+        "sha256": "cdd4fda7ebebc00a80a466a88a167c95a9bbe6a32b9c136b9215f70f8f69f535",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "other": {
+        "kind": "character",
+        "world": "harbor",
+        "branch": "alternate",
+        "fields": {
+          "text": "Harbor ferry — departure: dusk.",
+          "role_label": "Independent alternate branch"
+        },
+        "sha256": "6eb6513646d14043a45eb98f83fd9bb18d06a82253063c3e28ad3d902ba6d452",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      }
+    },
+    "claims": [
+      {
+        "id": "a",
+        "resource": "world",
+        "field": "text",
+        "quote": "Harbor ferry — departure: noon.",
+        "subject": "Harbor ferry",
+        "property": "departure",
+        "epoch": "arrival",
+        "value": "noon",
+        "status": "fact",
+        "role": "primary"
+      },
+      {
+        "id": "b",
+        "resource": "persona",
+        "field": "text",
+        "quote": "Harbor ferry — departure: dawn.",
+        "subject": "Harbor ferry",
+        "property": "departure",
+        "epoch": "arrival",
+        "value": "dawn",
+        "status": "fact",
+        "role": "projection"
+      },
+      {
+        "id": "c",
+        "resource": "other",
+        "field": "text",
+        "quote": "Harbor ferry — departure: dusk.",
+        "subject": "Harbor ferry",
+        "property": "departure",
+        "epoch": "arrival",
+        "value": "dusk",
+        "status": "fact",
+        "role": "primary"
+      }
+    ],
+    "profiles": [
+      {
+        "id": "main",
+        "active": [
+          "world",
+          "book",
+          "card"
+        ],
+        "active_claims": [
+          "a"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      },
+      {
+        "id": "independent",
+        "active": [
+          "persona"
+        ],
+        "active_claims": [
+          "b"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      },
+      {
+        "id": "alt",
+        "active": [
+          "other"
+        ],
+        "active_claims": [
+          "c"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      }
+    ]
+  },
+  "before_sha256": "d389563c7dcb77ae352dcb4bb4e2259a28364688a5f032e2a72acea622fe97e6",
+  "after_sha256": "e5965b750907cc8e4a5ffd6dea5be771c3fcc72ae33c41f113ad6fad2add7924",
+  "inventory_complete": {
+    "before": false,
+    "after": false
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "plan_sha256": "6380b98f2335b7958a6562f92528d855543b970b861ee6def7c35c974934212f",
+  "basis": "synthetic",
+  "cases": [
+    {
+      "id": "normal-and-recovery",
+      "initial": {
+        "scenario.chat.flag.bridge_open": false
+      },
+      "steps": [
+        {
+          "id": "confirm",
+          "state": {
+            "scenario.chat.flag.bridge_open": true
+          }
+        },
+        {
+          "id": "repeat",
+          "state": {
+            "scenario.chat.flag.bridge_open": true
+          }
+        },
+        {
+          "id": "decline",
+          "state": {
+            "scenario.chat.flag.bridge_open": true
+          }
+        },
+        {
+          "id": "checkpoint",
+          "state": {
+            "scenario.chat.flag.bridge_open": true
+          }
+        },
+        {
+          "id": "initial",
+          "state": {
+            "scenario.chat.flag.bridge_open": false
+          }
+        },
+        {
+          "id": "recover",
+          "state": {
+            "scenario.chat.flag.bridge_open": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "branch-guard",
+      "initial": {
+        "scenario.chat.flag.bridge_open": false
+      },
+      "steps": [
+        {
+          "id": "freeze",
+          "state": {
+            "scenario.chat.flag.bridge_open": false
+          }
+        },
+        {
+          "id": "display",
+          "state": {
+            "scenario.chat.flag.bridge_open": false
+          }
+        },
+        {
+          "id": "invalid",
+          "state": {
+            "scenario.chat.flag.bridge_open": false
+          }
+        }
+      ]
+    }
+  ]
+}

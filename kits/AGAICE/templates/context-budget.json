@@ -1,0 +1,9 @@
+{
+  "capacity": 8192,
+  "core": 1500,
+  "response": 512,
+  "reserve": 200,
+  "memory": 500,
+  "chat_embeds": 300,
+  "user_embeds": 300
+}

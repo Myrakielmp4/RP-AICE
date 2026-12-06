@@ -1,0 +1,2 @@
+# Bio class review contract
+`bio_class_audit` inventories class names in supplied HTML; no assumption that hashed or current site selectors are valid. `bio_class_migrate` accepts an explicitly supplied mapping file and previews class substitutions, with no changes to prose, unrelated attributes, inline CSS/JS content or native bot fields. Inspect the actual diff and verify selector compatibility before applying; use expected SHA and rollback. No automatic site scraping or selector inference. Consult the registry for accepted mapping shape and arguments.

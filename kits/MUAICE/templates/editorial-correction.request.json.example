@@ -1,0 +1,29 @@
+{
+  "scope": "MUAICE-synthetic-correction",
+  "baseline_sha256": "875407bbfe25bf6854e085ca13a15973cd44c28762eb0ed61fa1f735077310d6",
+  "fields": {
+    "Opening 1": "You hand over a broken clock and she repairs it instantly. Her left hand is stiff after an old injury.",
+    "Public description": "A meticulous clockmaker with dry humor; conversation or a small repair scene."
+  },
+  "edits": [
+    {
+      "field": "Opening 1",
+      "start": 0,
+      "end": 58,
+      "before": "You hand over a broken clock and she repairs it instantly.",
+      "after": "Sera adjusts the vise. \"May I inspect the clock?\"",
+      "issue": "opening-agency-1",
+      "reason": "Remove imposed player action while retaining NPC initiative."
+    }
+  ],
+  "guards": [
+    {
+      "field": "Opening 1",
+      "quote": "Her left hand is stiff after an old injury."
+    },
+    {
+      "field": "Public description",
+      "quote": "A meticulous clockmaker with dry humor; conversation or a small repair scene."
+    }
+  ]
+}

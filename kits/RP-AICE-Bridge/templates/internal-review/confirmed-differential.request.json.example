@@ -1,0 +1,691 @@
+{
+  "plan": {
+    "scope": {
+      "world": "w",
+      "branch": "main",
+      "actor": "hero",
+      "epoch": "e"
+    },
+    "initial": {
+      "minute": 0,
+      "resources": {
+        "food": {
+          "value": 10,
+          "capacity": 100,
+          "unit": "point"
+        },
+        "wallet": {
+          "value": 10,
+          "capacity": 100,
+          "unit": "coin"
+        },
+        "merchant": {
+          "value": 0,
+          "capacity": 100,
+          "unit": "coin"
+        },
+        "strength": {
+          "value": 5,
+          "capacity": 100,
+          "unit": "point"
+        }
+      },
+      "flags": [],
+      "quests": [],
+      "effects": [],
+      "deadlines": {},
+      "cooldowns": {},
+      "location": "town",
+      "seed": 42
+    },
+    "quests": {},
+    "places": [
+      "town"
+    ],
+    "links": [],
+    "effects": {},
+    "actions": {
+      "pay": {
+        "steps": [
+          {
+            "op": "transfer",
+            "source": "wallet",
+            "target": "merchant",
+            "amount": 4
+          }
+        ],
+        "requires": {
+          "all": [],
+          "any": [],
+          "none": []
+        },
+        "cooldown": 0
+      },
+      "wait": {
+        "steps": [
+          {
+            "op": "advance",
+            "minutes": 4
+          }
+        ],
+        "requires": {
+          "all": [],
+          "any": [],
+          "none": []
+        },
+        "cooldown": 0
+      },
+      "roll": {
+        "steps": [
+          {
+            "op": "roll",
+            "id": "die",
+            "sides": 6
+          }
+        ],
+        "requires": {
+          "all": [],
+          "any": [],
+          "none": []
+        },
+        "cooldown": 0
+      },
+      "fail": {
+        "steps": [
+          {
+            "op": "roll",
+            "id": "die",
+            "sides": 20
+          },
+          {
+            "op": "advance",
+            "minutes": 2
+          },
+          {
+            "op": "resource",
+            "id": "wallet",
+            "delta": -100
+          }
+        ],
+        "requires": {
+          "all": [],
+          "any": [],
+          "none": []
+        },
+        "cooldown": 0
+      }
+    },
+    "events": [
+      {
+        "id": "e1",
+        "action": "pay",
+        "revision": 0
+      },
+      {
+        "id": "e2",
+        "action": "fail",
+        "revision": 1
+      },
+      {
+        "id": "e3",
+        "action": "wait",
+        "revision": 1
+      },
+      {
+        "id": "e4",
+        "action": "roll",
+        "revision": 2
+      },
+      {
+        "id": "e5",
+        "action": "pay",
+        "revision": 1
+      }
+    ],
+    "dynamics": {
+      "recurring": {
+        "hunger": {
+          "first": 2,
+          "interval": 2,
+          "last": 6,
+          "resource": "food",
+          "delta": -3,
+          "policy": "clamp"
+        }
+      },
+      "modifiers": {},
+      "grids": {},
+      "positions": {},
+      "owners": {
+        "wallet": "hero",
+        "merchant": "npc"
+      },
+      "objectives": {},
+      "failed": [],
+      "views": {}
+    }
+  },
+  "observations": [
+    {
+      "tool": "JAICE",
+      "basis": "local_simulation",
+      "plan_sha256": "42881fa5d1d5f6ad1018bf5c3d78f62b9b11530034e31de1c8d8c1a2f244e335",
+      "observations": [
+        {
+          "prefix": 0,
+          "payload": {
+            "status": "initialized",
+            "reason": null,
+            "revision": 0,
+            "minute": 0,
+            "resources": {
+              "food": 10,
+              "merchant": 0,
+              "strength": 5,
+              "wallet": 10
+            },
+            "flags": [],
+            "quests": [],
+            "failed": [],
+            "effects": [],
+            "effective": {
+              "food": 10,
+              "merchant": 0,
+              "strength": 5,
+              "wallet": 10
+            },
+            "deadlines": {},
+            "overdue": [],
+            "cooldowns": {},
+            "draws": []
+          }
+        },
+        {
+          "prefix": 1,
+          "payload": {
+            "status": "committed",
+            "reason": null,
+            "revision": 1,
+            "minute": 0,
+            "resources": {
+              "food": 10,
+              "merchant": 4,
+              "strength": 5,
+              "wallet": 6
+            },
+            "flags": [],
+            "quests": [],
+            "failed": [],
+            "effects": [],
+            "effective": {
+              "food": 10,
+              "merchant": 4,
+              "strength": 5,
+              "wallet": 6
+            },
+            "deadlines": {},
+            "overdue": [],
+            "cooldowns": {},
+            "draws": []
+          }
+        },
+        {
+          "prefix": 2,
+          "payload": {
+            "status": "blocked",
+            "reason": "resource_bounds",
+            "revision": 1,
+            "minute": 0,
+            "resources": {
+              "food": 10,
+              "merchant": 4,
+              "strength": 5,
+              "wallet": 6
+            },
+            "flags": [],
+            "quests": [],
+            "failed": [],
+            "effects": [],
+            "effective": {
+              "food": 10,
+              "merchant": 4,
+              "strength": 5,
+              "wallet": 6
+            },
+            "deadlines": {},
+            "overdue": [],
+            "cooldowns": {},
+            "draws": []
+          }
+        },
+        {
+          "prefix": 3,
+          "payload": {
+            "status": "committed",
+            "reason": null,
+            "revision": 2,
+            "minute": 4,
+            "resources": {
+              "food": 4,
+              "merchant": 4,
+              "strength": 5,
+              "wallet": 6
+            },
+            "flags": [],
+            "quests": [],
+            "failed": [],
+            "effects": [],
+            "effective": {
+              "food": 4,
+              "merchant": 4,
+              "strength": 5,
+              "wallet": 6
+            },
+            "deadlines": {},
+            "overdue": [],
+            "cooldowns": {},
+            "draws": []
+          }
+        },
+        {
+          "prefix": 4,
+          "payload": {
+            "status": "committed",
+            "reason": null,
+            "revision": 3,
+            "minute": 4,
+            "resources": {
+              "food": 4,
+              "merchant": 4,
+              "strength": 5,
+              "wallet": 6
+            },
+            "flags": [],
+            "quests": [],
+            "failed": [],
+            "effects": [],
+            "effective": {
+              "food": 4,
+              "merchant": 4,
+              "strength": 5,
+              "wallet": 6
+            },
+            "deadlines": {},
+            "overdue": [],
+            "cooldowns": {},
+            "draws": [
+              {
+                "event": "e4",
+                "id": "die",
+                "sides": 6,
+                "value": 6
+              }
+            ]
+          }
+        },
+        {
+          "prefix": 5,
+          "payload": {
+            "status": "blocked",
+            "reason": "stale_revision",
+            "revision": 3,
+            "minute": 4,
+            "resources": {
+              "food": 4,
+              "merchant": 4,
+              "strength": 5,
+              "wallet": 6
+            },
+            "flags": [],
+            "quests": [],
+            "failed": [],
+            "effects": [],
+            "effective": {
+              "food": 4,
+              "merchant": 4,
+              "strength": 5,
+              "wallet": 6
+            },
+            "deadlines": {},
+            "overdue": [],
+            "cooldowns": {},
+            "draws": [
+              {
+                "event": "e4",
+                "id": "die",
+                "sides": 6,
+                "value": 6
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool": "SPAICE",
+      "basis": "local_simulation",
+      "plan_sha256": "42881fa5d1d5f6ad1018bf5c3d78f62b9b11530034e31de1c8d8c1a2f244e335",
+      "observations": [
+        {
+          "prefix": 0,
+          "payload": "v2|ccaf20fbd0566299028fea02|0|0|0|i|10,0,5,10|42|0"
+        },
+        {
+          "prefix": 1,
+          "payload": "v2|ccaf20fbd0566299028fea02|1|1|0|c|10,4,5,6|42|0"
+        },
+        {
+          "prefix": 2,
+          "payload": "v2|ccaf20fbd0566299028fea02|2|1|0|b|10,4,5,6|42|0"
+        },
+        {
+          "prefix": 3,
+          "payload": "v2|ccaf20fbd0566299028fea02|3|2|4|c|4,4,5,6|42|0"
+        },
+        {
+          "prefix": 4,
+          "payload": "v2|ccaf20fbd0566299028fea02|4|3|4|c|4,4,5,6|2027382|6"
+        },
+        {
+          "prefix": 5,
+          "payload": "v2|ccaf20fbd0566299028fea02|5|3|4|b|4,4,5,6|2027382|6"
+        }
+      ]
+    },
+    {
+      "tool": "VFAICE",
+      "basis": "local_simulation",
+      "plan_sha256": "42881fa5d1d5f6ad1018bf5c3d78f62b9b11530034e31de1c8d8c1a2f244e335",
+      "observations": [
+        {
+          "prefix": 0,
+          "payload": {
+            "mode": "confirmed_projection",
+            "scope": {
+              "actor": "hero",
+              "branch": "main",
+              "epoch": "e",
+              "world": "w"
+            },
+            "revision": 0,
+            "minute": 0,
+            "location": "town",
+            "position": null,
+            "resources": {
+              "food": 10,
+              "merchant": 0,
+              "strength": 5,
+              "wallet": 10
+            },
+            "effective": {
+              "food": 10,
+              "merchant": 0,
+              "strength": 5,
+              "wallet": 10
+            },
+            "flags": [],
+            "quests": [],
+            "failed": [],
+            "effects": [],
+            "deadlines": {},
+            "overdue": [],
+            "cooldowns": {},
+            "last_draw": null,
+            "last_event": null
+          }
+        },
+        {
+          "prefix": 1,
+          "payload": {
+            "mode": "confirmed_projection",
+            "scope": {
+              "actor": "hero",
+              "branch": "main",
+              "epoch": "e",
+              "world": "w"
+            },
+            "revision": 1,
+            "minute": 0,
+            "location": "town",
+            "position": null,
+            "resources": {
+              "food": 10,
+              "merchant": 4,
+              "strength": 5,
+              "wallet": 6
+            },
+            "effective": {
+              "food": 10,
+              "merchant": 4,
+              "strength": 5,
+              "wallet": 6
+            },
+            "flags": [],
+            "quests": [],
+            "failed": [],
+            "effects": [],
+            "deadlines": {},
+            "overdue": [],
+            "cooldowns": {},
+            "last_draw": null,
+            "last_event": {
+              "id": "e1",
+              "status": "committed",
+              "revision": 1,
+              "minute": 0
+            }
+          }
+        },
+        {
+          "prefix": 2,
+          "payload": {
+            "mode": "confirmed_projection",
+            "scope": {
+              "actor": "hero",
+              "branch": "main",
+              "epoch": "e",
+              "world": "w"
+            },
+            "revision": 1,
+            "minute": 0,
+            "location": "town",
+            "position": null,
+            "resources": {
+              "food": 10,
+              "merchant": 4,
+              "strength": 5,
+              "wallet": 6
+            },
+            "effective": {
+              "food": 10,
+              "merchant": 4,
+              "strength": 5,
+              "wallet": 6
+            },
+            "flags": [],
+            "quests": [],
+            "failed": [],
+            "effects": [],
+            "deadlines": {},
+            "overdue": [],
+            "cooldowns": {},
+            "last_draw": null,
+            "last_event": {
+              "id": "e2",
+              "status": "blocked",
+              "revision": 1,
+              "minute": 0
+            }
+          }
+        },
+        {
+          "prefix": 3,
+          "payload": {
+            "mode": "confirmed_projection",
+            "scope": {
+              "actor": "hero",
+              "branch": "main",
+              "epoch": "e",
+              "world": "w"
+            },
+            "revision": 2,
+            "minute": 4,
+            "location": "town",
+            "position": null,
+            "resources": {
+              "food": 4,
+              "merchant": 4,
+              "strength": 5,
+              "wallet": 6
+            },
+            "effective": {
+              "food": 4,
+              "merchant": 4,
+              "strength": 5,
+              "wallet": 6
+            },
+            "flags": [],
+            "quests": [],
+            "failed": [],
+            "effects": [],
+            "deadlines": {},
+            "overdue": [],
+            "cooldowns": {},
+            "last_draw": null,
+            "last_event": {
+              "id": "e3",
+              "status": "committed",
+              "revision": 2,
+              "minute": 4
+            }
+          }
+        },
+        {
+          "prefix": 4,
+          "payload": {
+            "mode": "confirmed_projection",
+            "scope": {
+              "actor": "hero",
+              "branch": "main",
+              "epoch": "e",
+              "world": "w"
+            },
+            "revision": 3,
+            "minute": 4,
+            "location": "town",
+            "position": null,
+            "resources": {
+              "food": 4,
+              "merchant": 4,
+              "strength": 5,
+              "wallet": 6
+            },
+            "effective": {
+              "food": 4,
+              "merchant": 4,
+              "strength": 5,
+              "wallet": 6
+            },
+            "flags": [],
+            "quests": [],
+            "failed": [],
+            "effects": [],
+            "deadlines": {},
+            "overdue": [],
+            "cooldowns": {},
+            "last_draw": {
+              "event": "e4",
+              "id": "die",
+              "sides": 6,
+              "value": 6
+            },
+            "last_event": {
+              "id": "e4",
+              "status": "committed",
+              "revision": 3,
+              "minute": 4
+            }
+          }
+        },
+        {
+          "prefix": 5,
+          "payload": {
+            "mode": "confirmed_projection",
+            "scope": {
+              "actor": "hero",
+              "branch": "main",
+              "epoch": "e",
+              "world": "w"
+            },
+            "revision": 3,
+            "minute": 4,
+            "location": "town",
+            "position": null,
+            "resources": {
+              "food": 4,
+              "merchant": 4,
+              "strength": 5,
+              "wallet": 6
+            },
+            "effective": {
+              "food": 4,
+              "merchant": 4,
+              "strength": 5,
+              "wallet": 6
+            },
+            "flags": [],
+            "quests": [],
+            "failed": [],
+            "effects": [],
+            "deadlines": {},
+            "overdue": [],
+            "cooldowns": {},
+            "last_draw": {
+              "event": "e4",
+              "id": "die",
+              "sides": 6,
+              "value": 6
+            },
+            "last_event": {
+              "id": "e5",
+              "status": "blocked",
+              "revision": 3,
+              "minute": 4
+            }
+          }
+        }
+      ]
+    },
+    {
+      "tool": "STAICE",
+      "basis": "local_simulation",
+      "plan_sha256": "42881fa5d1d5f6ad1018bf5c3d78f62b9b11530034e31de1c8d8c1a2f244e335",
+      "observations": [
+        {
+          "prefix": 0,
+          "payload": "rpa.v1.0.22b6da4da8907c6dcb8d51a7b3e0d7f889d79de972746b1712d20471ed0e8327.22b6da4da8907c6dcb8d51a7b3e0d7f889d79de972746b1712d20471ed0e8327.cf315981e7ad32a2c26de3451078978e53a0d744c483d6a9e809e4037e25222c"
+        },
+        {
+          "prefix": 1,
+          "payload": "rpa.v1.1.22b6da4da8907c6dcb8d51a7b3e0d7f889d79de972746b1712d20471ed0e8327.adf80a7fac2b365b06300a274213e5034b4d388fab0fac63f5327b8c2cabb5bb.afaec46b7b221ca79f2983e85101f7162bbd183981bd46ab153009c5445419ca"
+        },
+        {
+          "prefix": 2,
+          "payload": "rpa.v1.2.22b6da4da8907c6dcb8d51a7b3e0d7f889d79de972746b1712d20471ed0e8327.b4c9b8095effb488aa790dd1c2f2790efec29526add61607d1405e89ed49f810.afaec46b7b221ca79f2983e85101f7162bbd183981bd46ab153009c5445419ca"
+        },
+        {
+          "prefix": 3,
+          "payload": "rpa.v1.3.22b6da4da8907c6dcb8d51a7b3e0d7f889d79de972746b1712d20471ed0e8327.b5159a8a6d75bbbe7464bfd3ce45d4f23efce32dfa8c89cad60d5ee575c7a8a8.7cb46d7fee4d7ac489bc9e894041127c3e1096dea074bfeafe2a71831d8bebc9"
+        },
+        {
+          "prefix": 4,
+          "payload": "rpa.v1.4.22b6da4da8907c6dcb8d51a7b3e0d7f889d79de972746b1712d20471ed0e8327.5cfbf5c91f47ea16f9916ad6b9f281e6db06bab538c1a2ca40f529b072fe2dc9.a066855e681c6c7ffadd39c15683b380db425989d0068943a5df2108fdc92f93"
+        },
+        {
+          "prefix": 5,
+          "payload": "rpa.v1.5.22b6da4da8907c6dcb8d51a7b3e0d7f889d79de972746b1712d20471ed0e8327.36e595e3e7df370f5dfa868d45d3548af9c38f123d40b8f6a389fbde7533d51a.a066855e681c6c7ffadd39c15683b380db425989d0068943a5df2108fdc92f93"
+        }
+      ]
+    }
+  ]
+}

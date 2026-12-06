@@ -1,0 +1,15 @@
+# Specialized game domains (0.24.0-alpha)
+
+Original templates inspired by the patterns in creator-supplied Story Calendar, Dice Roll and Living Cast NPC UI excerpts. No third-party code was copied or executed. Use `python spaice.py game-domain-pack calendar|dice|inventory` to produce an independent editor plan and a reviewed-candidate request, `game-domain-step FILE` to compute exact local updates, and `game-save-portfolio` for a three-owner RPS1 demonstration. The generated code uses only primitive persistent fields and temporary Lua tables. No paid LLM rule or native host RNG required. One domain per Playbook, no shared data. Commands must be standalone, with the next local sequence number (1–1,000,000); rejected commands change no state. Do not stack with an existing owner of the same semantic fact.
+
+| Domain | State | Command |
+|---|---|---|
+| Calendar | day 1–99,999; minute 0–1439; seq | `[gd:calendar=1:advance:30]` |
+| Dice | rng 1–2,147,483,646; result -1000–3000; seq | `[gd:dice=1:roll:2d6+3]` |
+| Inventory | items (canonical ASCII <=200 bytes); seq | `[gd:inventory=1:add:potion:2]`, `[gd:inventory=2:take:potion:1]` |
+
+Calendar advances by 1–10,080 fictional minutes and rejects day overflow. Day 1 minute 480 is 08:00; no implied calendar epoch, fixed per-turn time or weather automation. Dice supports 1–20 dice of 1–100 sides and optional signed nonzero modifier up to 1000; no spaces, no leading zero. Park–Miller multiplier 48271/modulus 2147483647, rejection sampling with bounded retries; not cryptographic randomness, not anti-cheat. Integer products remain exactly representable below 2^53. Default seed 1 is illustrative; customize before the first roll. Result is only the last total, not per-die history. Inventory IDs are lowercase ASCII `[a-z][a-z0-9_]{0,15}`, quantities 1–999, sorted distinct keys separated by commas, with zero removed. Reject duplicate/unsorted/noncanonical rows, insufficient quantities, overflow and malformed commands. No automatic item acquisition, price, equipment, weight, ownership inference or cross-domain effects. Item definitions belong in canonical Lorebooks.
+
+## RPS1 integration
+
+Each pack exposes primitive `save_fields`. `game-save-portfolio` uses the common demo profile and generates three owner-specific candidates containing the gameplay script, validated load and capture rules, with 3 scripts (reported cap), 3 rules and 3–4 variables. The additional `rps1_export` is a transport field, not part of the saved state. All owners validate the entire primitive checkpoint plus canonical inventory semantics before accepting it. Capture validates local inventory semantics, returns an explicit error on overflow, and never truncates. A full-length 200-byte inventory may not fit its capture row (header/checkpoint/checksum overhead); shorten or shard state using an explicitly redesigned profile, not by discarding items. For new games, change profile and regenerate compatible adapters rather than reusing the example's fingerprint. The game-domain standalone packs do not contain save/load rules; only the demo portfolio does.

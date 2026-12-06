@@ -1,0 +1,13 @@
+{
+  "domain":"creature",
+  "variables":[
+    {"id":"bond_stage","type":"number","default":0,"min":0,"max":3,"integer":true},
+    {"id":"recruited","type":"boolean","default":false},
+    {"id":"status","type":"text","default":"unmet"}
+  ],
+  "mode":"exact",
+  "terms":[
+    {"term":"[rp:creature:met]","set":{"status":"met"}},
+    {"term":"[rp:creature:confirmed_partner]","set":{"recruited":true,"status":"partner","bond_stage":1}}
+  ]
+}

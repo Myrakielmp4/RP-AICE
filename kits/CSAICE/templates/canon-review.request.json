@@ -1,0 +1,29 @@
+{
+  "sources": {
+    "source-r1": "Only the guide knows the shortcut."
+  },
+  "facts": [
+    {
+      "id": "fact-001",
+      "source": "source-r1",
+      "quote": "Only the guide knows the shortcut.",
+      "continuity": "lore.shortcut",
+      "audience": "guide only",
+      "placements": [
+        "lore.shortcut"
+      ]
+    }
+  ],
+  "destinations": {
+    "lore.shortcut": "The guide alone knows the shortcut."
+  },
+  "observations": [
+    {
+      "fact": "fact-001",
+      "placement": "lore.shortcut",
+      "status": "paraphrased",
+      "quote": "The guide alone knows the shortcut.",
+      "reason": "The explicitly scoped fact is retained in this synthetic worksheet."
+    }
+  ]
+}

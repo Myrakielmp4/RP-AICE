@@ -1,0 +1,123 @@
+{
+  "schema": "rp-aice.mechanics-lifecycle/v1",
+  "scope": {
+    "world": "Greywater Coast (synthetic)",
+    "branch": "selected review branch",
+    "consumer": "AGAICE Library Scenario / manual event"
+  },
+  "artifacts": [
+    {
+      "id": "event-review",
+      "text": "A confirmed manual Library Scenario event opens the bridge once; blocked or repeated events do not change the declared flag.\nSynthetic editorial design; no native execution or import implied.",
+      "sha256": "ebc6ef3ef54c0a66a94592d831c266c12ddb4dd2fa3f70b9fc90127841f9d21a"
+    }
+  ],
+  "states": [
+    {
+      "id": "scenario.chat.flag.bridge_open",
+      "owner": "event-review",
+      "kind": "bool",
+      "initial": false
+    }
+  ],
+  "cases": [
+    {
+      "id": "normal-and-recovery",
+      "kind": "normal",
+      "steps": [
+        {
+          "id": "confirm",
+          "operation": "commit",
+          "actor": "event-review",
+          "input": "Confirmed event in selected scope",
+          "expected": {
+            "scenario.chat.flag.bridge_open": true
+          },
+          "event": "confirmed-1"
+        },
+        {
+          "id": "repeat",
+          "operation": "replay",
+          "actor": "event-review",
+          "input": "Same accepted event presented again",
+          "expected": {
+            "scenario.chat.flag.bridge_open": true
+          },
+          "event": "confirmed-1"
+        },
+        {
+          "id": "decline",
+          "operation": "blocked",
+          "actor": "event-review",
+          "input": "A different proposed event is not authorized",
+          "expected": {
+            "scenario.chat.flag.bridge_open": true
+          },
+          "event": "refused-2"
+        },
+        {
+          "id": "checkpoint",
+          "operation": "save",
+          "actor": "event-review",
+          "input": "Record manual reference snapshot",
+          "expected": {
+            "scenario.chat.flag.bridge_open": true
+          },
+          "checkpoint": "review-snapshot"
+        },
+        {
+          "id": "initial",
+          "operation": "reset",
+          "actor": "event-review",
+          "input": "Reset independent test to initial values",
+          "expected": {
+            "scenario.chat.flag.bridge_open": false
+          }
+        },
+        {
+          "id": "recover",
+          "operation": "restore",
+          "actor": "event-review",
+          "input": "Restore reference snapshot in the synthetic review",
+          "expected": {
+            "scenario.chat.flag.bridge_open": true
+          },
+          "checkpoint": "review-snapshot"
+        }
+      ]
+    },
+    {
+      "id": "branch-guard",
+      "kind": "branch",
+      "steps": [
+        {
+          "id": "freeze",
+          "operation": "branch_freeze",
+          "actor": "event-review",
+          "input": "Branch changed; freeze until reconciliation",
+          "expected": {
+            "scenario.chat.flag.bridge_open": false
+          }
+        },
+        {
+          "id": "display",
+          "operation": "render",
+          "actor": "event-review",
+          "input": "Read state without mutation",
+          "expected": {
+            "scenario.chat.flag.bridge_open": false
+          }
+        },
+        {
+          "id": "invalid",
+          "operation": "failure",
+          "actor": "event-review",
+          "input": "Malformed input rejected",
+          "expected": {
+            "scenario.chat.flag.bridge_open": false
+          }
+        }
+      ]
+    }
+  ]
+}

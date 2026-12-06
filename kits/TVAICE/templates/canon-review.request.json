@@ -1,0 +1,29 @@
+{
+  "sources": {
+    "source-r1": "The train has arrived in room B."
+  },
+  "facts": [
+    {
+      "id": "fact-001",
+      "source": "source-r1",
+      "quote": "The train has arrived in room B.",
+      "continuity": "room.b.greeting",
+      "audience": "shared within room B",
+      "placements": [
+        "room.b.greeting"
+      ]
+    }
+  ],
+  "destinations": {
+    "room.b.greeting": "Room B begins after the train has arrived."
+  },
+  "observations": [
+    {
+      "fact": "fact-001",
+      "placement": "room.b.greeting",
+      "status": "paraphrased",
+      "quote": "Room B begins after the train has arrived.",
+      "reason": "The explicitly scoped fact is retained in this synthetic worksheet."
+    }
+  ]
+}

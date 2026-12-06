@@ -1,0 +1,317 @@
+{
+  "schema": "rp-aice.universe-maintenance/v1",
+  "before": {
+    "resources": {
+      "world": {
+        "kind": "world",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Harbor guild — emblem: silver gull.",
+          "role_label": "Setting canon"
+        },
+        "sha256": "959a75915ac531d0ee97f5bf7baa272bbe18e3e7faaf5115efcb5c376aaedfc5",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "book": {
+        "kind": "lorebook",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Consult the canonical source before revising this dependency.",
+          "role_label": "Studio lore reference"
+        },
+        "sha256": "77bdb602630aa57bfc5b859962c9d09abbd8aafb0d84128a2ca165325c98c703",
+        "requires": [
+          "world"
+        ],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "card": {
+        "kind": "character",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Use the reviewed dependent resource; keep the individual voice.",
+          "role_label": "Studio character"
+        },
+        "sha256": "1f5fb0892cfe44f035db50e6da1c1c8f334dc0a874c5da4dd6b8d77e5bc471c6",
+        "requires": [
+          "book"
+        ],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "persona": {
+        "kind": "character",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Harbor guild — emblem: silver gull.",
+          "role_label": "independent character projection"
+        },
+        "sha256": "ad110557cbdec8bb390667ab89834d46b67088e244f96ec81d5b1017b1a042ba",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "other": {
+        "kind": "character",
+        "world": "harbor",
+        "branch": "alternate",
+        "fields": {
+          "text": "Harbor guild — emblem: red lantern.",
+          "role_label": "Independent alternate branch"
+        },
+        "sha256": "9f39e4a8a4e2ddf4dde58b586196e1393a84995bcb11682fa1996ecb80255df0",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      }
+    },
+    "claims": [
+      {
+        "id": "a",
+        "resource": "world",
+        "field": "text",
+        "quote": "Harbor guild — emblem: silver gull.",
+        "subject": "Harbor guild",
+        "property": "emblem",
+        "epoch": "arrival",
+        "value": "silver gull",
+        "status": "fact",
+        "role": "primary"
+      },
+      {
+        "id": "b",
+        "resource": "persona",
+        "field": "text",
+        "quote": "Harbor guild — emblem: silver gull.",
+        "subject": "Harbor guild",
+        "property": "emblem",
+        "epoch": "arrival",
+        "value": "silver gull",
+        "status": "fact",
+        "role": "projection"
+      },
+      {
+        "id": "c",
+        "resource": "other",
+        "field": "text",
+        "quote": "Harbor guild — emblem: red lantern.",
+        "subject": "Harbor guild",
+        "property": "emblem",
+        "epoch": "arrival",
+        "value": "red lantern",
+        "status": "fact",
+        "role": "primary"
+      }
+    ],
+    "profiles": [
+      {
+        "id": "main",
+        "active": [
+          "world",
+          "book",
+          "card"
+        ],
+        "active_claims": [
+          "a"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      },
+      {
+        "id": "independent",
+        "active": [
+          "persona"
+        ],
+        "active_claims": [
+          "b"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      },
+      {
+        "id": "alt",
+        "active": [
+          "other"
+        ],
+        "active_claims": [
+          "c"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      }
+    ]
+  },
+  "after": {
+    "resources": {
+      "world": {
+        "kind": "world",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Harbor guild — emblem: gold anchor.",
+          "role_label": "Setting canon"
+        },
+        "sha256": "42b287634b59cc322ad0a87fe6279af2911ee4850668f412dd51b79354953b36",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "book": {
+        "kind": "lorebook",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Consult the canonical source before revising this dependency.",
+          "role_label": "Studio lore reference"
+        },
+        "sha256": "77bdb602630aa57bfc5b859962c9d09abbd8aafb0d84128a2ca165325c98c703",
+        "requires": [
+          "world"
+        ],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "card": {
+        "kind": "character",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Use the reviewed dependent resource; keep the individual voice.",
+          "role_label": "Studio character"
+        },
+        "sha256": "1f5fb0892cfe44f035db50e6da1c1c8f334dc0a874c5da4dd6b8d77e5bc471c6",
+        "requires": [
+          "book"
+        ],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "persona": {
+        "kind": "character",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Harbor guild — emblem: silver gull.",
+          "role_label": "independent character projection"
+        },
+        "sha256": "ad110557cbdec8bb390667ab89834d46b67088e244f96ec81d5b1017b1a042ba",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "other": {
+        "kind": "character",
+        "world": "harbor",
+        "branch": "alternate",
+        "fields": {
+          "text": "Harbor guild — emblem: red lantern.",
+          "role_label": "Independent alternate branch"
+        },
+        "sha256": "9f39e4a8a4e2ddf4dde58b586196e1393a84995bcb11682fa1996ecb80255df0",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      }
+    },
+    "claims": [
+      {
+        "id": "a",
+        "resource": "world",
+        "field": "text",
+        "quote": "Harbor guild — emblem: gold anchor.",
+        "subject": "Harbor guild",
+        "property": "emblem",
+        "epoch": "arrival",
+        "value": "gold anchor",
+        "status": "fact",
+        "role": "primary"
+      },
+      {
+        "id": "b",
+        "resource": "persona",
+        "field": "text",
+        "quote": "Harbor guild — emblem: silver gull.",
+        "subject": "Harbor guild",
+        "property": "emblem",
+        "epoch": "arrival",
+        "value": "silver gull",
+        "status": "fact",
+        "role": "projection"
+      },
+      {
+        "id": "c",
+        "resource": "other",
+        "field": "text",
+        "quote": "Harbor guild — emblem: red lantern.",
+        "subject": "Harbor guild",
+        "property": "emblem",
+        "epoch": "arrival",
+        "value": "red lantern",
+        "status": "fact",
+        "role": "primary"
+      }
+    ],
+    "profiles": [
+      {
+        "id": "main",
+        "active": [
+          "world",
+          "book",
+          "card"
+        ],
+        "active_claims": [
+          "a"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      },
+      {
+        "id": "independent",
+        "active": [
+          "persona"
+        ],
+        "active_claims": [
+          "b"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      },
+      {
+        "id": "alt",
+        "active": [
+          "other"
+        ],
+        "active_claims": [
+          "c"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      }
+    ]
+  },
+  "before_sha256": "f2fba65e1ab5e1e1f3eb2089c16937cd89d0e1cd5731572e2717ebf16f69c2a3",
+  "after_sha256": "ae70c38237859e9898e72e58cc24866807dc0aa7eb808746474a2dd15b06e3a3",
+  "inventory_complete": {
+    "before": false,
+    "after": false
+  }
+}

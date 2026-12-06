@@ -1,0 +1,42 @@
+{
+  "worlds": [
+    {
+      "id": "north",
+      "book": {
+        "name": "North",
+        "description": "Shared setting",
+        "entries": {
+          "0": {
+            "uid": 0,
+            "key": [
+              "port",
+              "harbor"
+            ],
+            "keysecondary": [],
+            "comment": "Port",
+            "content": "The lighthouse marks the harbor.",
+            "constant": true,
+            "disable": false,
+            "order": 100,
+            "position": 0,
+            "selective": false
+          }
+        }
+      }
+    }
+  ],
+  "characters": [
+    {
+      "id": "ada",
+      "world_ids": [
+        "north"
+      ]
+    },
+    {
+      "id": "bryn",
+      "world_ids": [
+        "north"
+      ]
+    }
+  ]
+}

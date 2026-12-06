@@ -1,0 +1,29 @@
+{
+  "sources": {
+    "source-r1": "Episode A starts with Trust 20."
+  },
+  "facts": [
+    {
+      "id": "fact-001",
+      "source": "source-r1",
+      "quote": "Episode A starts with Trust 20.",
+      "continuity": "episode.a.initial_state",
+      "audience": "shared within selected continuity",
+      "placements": [
+        "episode.a.initial_state"
+      ]
+    }
+  ],
+  "destinations": {
+    "episode.a.initial_state": "Trust is initially 20 in episode A."
+  },
+  "observations": [
+    {
+      "fact": "fact-001",
+      "placement": "episode.a.initial_state",
+      "status": "paraphrased",
+      "quote": "Trust is initially 20 in episode A.",
+      "reason": "The explicitly scoped fact is retained in this synthetic worksheet."
+    }
+  ]
+}

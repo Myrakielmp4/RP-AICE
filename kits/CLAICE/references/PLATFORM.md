@@ -1,0 +1,13 @@
+# Platform evidence — Clank World, 2026-11-28
+
+**Publisher listing:** https://apps.apple.com/us/app/clank-world/id6759280064 — character and scene creation/sharing, player personas and switching them, response-style settings, scenes with up to four AI characters. Four AI characters is the published limit for multi-character scenes, not a general prompt limit; confirm actual app behavior before asserting acceptance. The listing is not a native file spec.
+
+**Creator guidance, community (not official):** https://www.reddit.com/r/ClankWorld/comments/1rcnpb2/does_anyone_have_a_guide_for_bot_creation/ — describes personality/character prompt, scene prompt, first messages, dialogue examples and public-facing About. Treat labels, formatting and claimed effects as community evidence, subject to current editor readback. 
+
+**Third-party developer guide:** https://github.com/IonutRoscan/Daedalus-Clank-Character-Forge — indexed README describes a creator workspace with prompt, dialogue, scene, independent openings and prompt-based RP systems. It reports a 25,000-character character-prompt limit; treat that as a third-party reported value only, confirm the editor counter before enforcement. The project states its systems emit prompt text, not a separate simulation runtime. Its JSON backup is not established as a Clank import format. No requirement to install or use it.
+
+**Unknown**: native import/export format, exact field types, required values, macro substitutions, context budget, lorebook activation, state persistence and scripts. Do not promote community observations to official contracts or invent missing fields. Confirm the editor before final field mapping. No native test was performed during this research.
+
+The publisher listing also documents a narrator for atmosphere and scenes. Treat narrator use as optional: distinguish narrator prose from configured AI-character participants and the player persona. The maximum remains four configured AI characters; whether the narrator occupies one of those slots, its controls and free availability are unverified. For a four-character scene with a narrator requested, retain the whole cast and narrator material, but leave narrator placement pending actual editor confirmation. Never silently remove a character, assume a fifth AI slot or require premium access. A narrator may describe observable environment and NPC actions, not decide the player’s actions or thoughts.
+
+2026-12-02 — indexed publisher listing (Google Play): https://play.google.com/store/apps/details?id=com.world.clank ; App Store: https://apps.apple.com/us/app/clank-world/id6759280064 . Direct Google Play retrieval failed. No exact native field labels, narrator limits, free entitlement or policy certification established.

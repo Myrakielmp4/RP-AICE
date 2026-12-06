@@ -1,0 +1,29 @@
+{
+  "sources": {
+    "source-r1": "Only the mapmaker knows the hidden dock location."
+  },
+  "facts": [
+    {
+      "id": "fact-001",
+      "source": "source-r1",
+      "quote": "Only the mapmaker knows the hidden dock location.",
+      "continuity": "book.mapmaker.secret",
+      "audience": "mapmaker only",
+      "placements": [
+        "book.mapmaker.secret"
+      ]
+    }
+  ],
+  "destinations": {
+    "book.mapmaker.secret": "The mapmaker alone knows the hidden dock location."
+  },
+  "observations": [
+    {
+      "fact": "fact-001",
+      "placement": "book.mapmaker.secret",
+      "status": "paraphrased",
+      "quote": "The mapmaker alone knows the hidden dock location.",
+      "reason": "The explicitly scoped fact is retained in this synthetic worksheet."
+    }
+  ]
+}

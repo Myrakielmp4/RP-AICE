@@ -1,0 +1,20 @@
+{
+  "history": [
+    {
+      "id": "m1",
+      "role": "user",
+      "text": "Ask Ada."
+    },
+    {
+      "id": "m2",
+      "role": "assistant",
+      "text": "Ada opens the door."
+    },
+    {
+      "id": "m3",
+      "role": "user",
+      "text": "Enter the archive."
+    }
+  ],
+  "count": 2
+}

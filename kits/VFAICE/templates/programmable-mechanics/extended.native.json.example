@@ -1,0 +1,26 @@
+{
+  "schema": "vflip_lorebook_v1",
+  "schema_version": 1,
+  "name": "RP-AICE confirmed snapshot calculations",
+  "description": "Disabled candidate. Update inputs only after confirmed events; never auto-commit.",
+  "scan_depth": null,
+  "token_budget": null,
+  "min_activations": null,
+  "max_recursion_steps": null,
+  "entries": [
+    {
+      "title": "Confirmed snapshot calculations",
+      "content": "",
+      "contentKind": "script",
+      "scriptSource": "function run(context) {\n  const out = [];\n  let n;\n  n = (1190) + (30);\n  n = (n) % (1200);\n  out.push(\"Minute of custom day: \" + n + \" min\");\n  n = (365) * (2);\n  n = (n) - (359);\n  n = (n) / (720);\n  n = Math.round(n);\n  n = (n) + (1);\n  out.push(\"Calendar year: \" + n + \" year\");\n  n = (359) * (2);\n  n = (n) - (29);\n  n = (n) / (60);\n  n = Math.round(n);\n  n = (n) % (12);\n  n = (n) + (1);\n  out.push(\"Calendar month: \" + n + \" month\");\n  n = (359) % (30);\n  n = (n) + (1);\n  out.push(\"Calendar day: \" + n + \" day\");\n  n = (120) - (125);\n  n = Math.max(n, 0);\n  out.push(\"Time until deadline: \" + n + \" min\");\n  n = (1501) * (2);\n  n = (n) + (99);\n  n = (n) / (200);\n  n = Math.round(n);\n  out.push(\"Rounded-up travel duration: \" + n + \" min\");\n  n = (3) + (4);\n  n = (n) + (2);\n  out.push(\"Orthogonal grid distance: \" + n + \" cells\");\n  n = (200) * (3);\n  n = (n) * (3);\n  out.push(\"Scaled area: \" + n + \" cm2\");\n  n = (200) * (3);\n  n = (n) * (3);\n  n = (n) * (3);\n  out.push(\"Scaled volume: \" + n + \" cm3\");\n  n = (250) * (1000);\n  out.push(\"Mass at supplied density: \" + n + \" mg\");\n  n = (40) - (15);\n  out.push(\"Mana after spell cost: \" + n + \" points\");\n  n = (4) + (5);\n  n = (n) + (-2);\n  out.push(\"Confirmed two-die total: \" + n + \" points\");\n  n = (2500) - (2500);\n  n = (n) + (1);\n  n = Math.max(n, 0);\n  n = Math.min(n, 1);\n  out.push(\"Confirmed probability outcome: \" + n + \" 0 or 1\");\n  n = (18) - (20);\n  out.push(\"Action resolution margin: \" + n + \" points\");\n  n = (999) * (2);\n  n = (n) - (249);\n  n = (n) / (500);\n  n = Math.round(n);\n  n = (n) + (1);\n  out.push(\"Level with fixed XP interval: \" + n + \" level\");\n  n = (7) - (3);\n  out.push(\"Remaining quest objectives: \" + n + \" objectives\");\n  return { text: \"[Confirmed snapshot; not a new event] \" + out.join(\"; \"), state: context && typeof context.state !== \"undefined\" ? context.state : null };\n}\n",
+      "activation": "constant",
+      "keys": [],
+      "probability": 100,
+      "minMessages": 0,
+      "priority": 3,
+      "revealMinCloseness": 0,
+      "position": 0,
+      "enabled": false
+    }
+  ]
+}

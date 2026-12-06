@@ -1,0 +1,170 @@
+{
+  "scope": {
+    "world": "test",
+    "branch": "main",
+    "actor": "scout",
+    "epoch": "turn-17"
+  },
+  "recipes": [
+    {
+      "key": "trip",
+      "id": "travel_ceil",
+      "inputs": {
+        "distance": 1501,
+        "speed": 100
+      }
+    },
+    {
+      "key": "drain",
+      "id": "resource_drain",
+      "inputs": {
+        "minutes": {
+          "ref": "trip"
+        },
+        "rate": 2
+      }
+    },
+    {
+      "key": "energy",
+      "id": "needs",
+      "inputs": {
+        "available": 50,
+        "used": {
+          "ref": "drain"
+        }
+      }
+    },
+    {
+      "key": "rest",
+      "id": "resource_recovery",
+      "inputs": {
+        "available": {
+          "ref": "energy"
+        },
+        "gain": 10,
+        "capacity": 50
+      }
+    },
+    {
+      "key": "body",
+      "id": "scale_volume",
+      "inputs": {
+        "volume": 100,
+        "factor": 2
+      }
+    },
+    {
+      "key": "space",
+      "id": "body_capacity",
+      "inputs": {
+        "volume": {
+          "ref": "body"
+        },
+        "basis_points": 2500
+      }
+    },
+    {
+      "key": "mass",
+      "id": "mass",
+      "inputs": {
+        "volume": {
+          "ref": "body"
+        },
+        "density": 1000
+      }
+    },
+    {
+      "key": "weight",
+      "id": "weight",
+      "inputs": {
+        "mass": {
+          "ref": "mass"
+        },
+        "gravity": 10
+      }
+    },
+    {
+      "key": "cast",
+      "id": "mana",
+      "inputs": {
+        "available": 40,
+        "cost": 15
+      }
+    },
+    {
+      "key": "regen",
+      "id": "mana_recovery",
+      "inputs": {
+        "available": {
+          "ref": "cast"
+        },
+        "gain": 8,
+        "capacity": 40
+      }
+    },
+    {
+      "key": "bonus",
+      "id": "skill_modifier",
+      "inputs": {
+        "base": 2,
+        "skill": 3,
+        "equipment": -1
+      }
+    },
+    {
+      "key": "roll",
+      "id": "dice_total",
+      "inputs": {
+        "sides": 6,
+        "first": 4,
+        "second": 5,
+        "modifier": {
+          "ref": "bonus"
+        }
+      }
+    },
+    {
+      "key": "margin",
+      "id": "action_margin",
+      "inputs": {
+        "total": {
+          "ref": "roll"
+        },
+        "difficulty": 12
+      }
+    },
+    {
+      "key": "left",
+      "id": "quest_remaining",
+      "inputs": {
+        "total": 3,
+        "completed": 3
+      }
+    },
+    {
+      "key": "ready",
+      "id": "quest_gate",
+      "inputs": {
+        "remaining": {
+          "ref": "left"
+        }
+      }
+    },
+    {
+      "key": "mix",
+      "id": "concentration",
+      "inputs": {
+        "solute": 90,
+        "volume": 30
+      }
+    },
+    {
+      "key": "ambient",
+      "id": "temperature_delta",
+      "inputs": {
+        "ambient": -5,
+        "reference": 20
+      }
+    }
+  ]
+}

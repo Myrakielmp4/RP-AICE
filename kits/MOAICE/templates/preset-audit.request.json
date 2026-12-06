@@ -1,0 +1,23 @@
+{
+  "preset": {
+    "schema": "rp-aice.editor-draft/v1",
+    "target": "moescape",
+    "kind": "preset",
+    "sections": {
+      "title": "Draft",
+      "purpose": "Consistent scene",
+      "test_cases": [
+        "Repeat same opening"
+      ]
+    },
+    "review_only": {}
+  },
+  "parameters": {
+    "max_new_tokens": 256,
+    "temperature": 0.8,
+    "top_p": 0.9,
+    "top_k": 40,
+    "repetition_penalty": 1.1
+  },
+  "context_tokens": 4096
+}

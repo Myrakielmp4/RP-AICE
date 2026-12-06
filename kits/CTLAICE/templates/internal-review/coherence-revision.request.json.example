@@ -1,0 +1,19 @@
+{
+  "scope": "CTLAICE-synthetic-projection",
+  "baseline_sha256": "06bbd7fc2a219c2b3b2193de842d84078454bb2f237e894e36916aa3e0f4e2f7",
+  "fields": {
+    "Sera character definition": "Any visitor may verify the seal."
+  },
+  "edits": [
+    {
+      "field": "Sera character definition",
+      "start": 0,
+      "end": 32,
+      "before": "Any visitor may verify the seal.",
+      "after": "Only authorized inspectors may verify the seal.",
+      "issue": "coherence-1",
+      "reason": "Align the candidate with the established fact in this exact branch and epoch."
+    }
+  ],
+  "guards": []
+}

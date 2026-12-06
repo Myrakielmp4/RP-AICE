@@ -1,0 +1,70 @@
+{
+  "draft": {
+    "schema": "rp-aice.editor-draft/v1",
+    "target": "fictionlab",
+    "kind": "scenario",
+    "sections": {
+      "title": "Archives",
+      "premise": "[Stakes]",
+      "setting": "[World]",
+      "player_role": "character",
+      "cast": [
+        "Ada, archivist"
+      ],
+      "openings": [
+        "The door opens.",
+        "A bell sounds."
+      ],
+      "instructions": "[Custom scenario instructions: interaction, tone, continuity]",
+      "style": "[Narrative voice]",
+      "story_cards": [
+        "Old draft lore"
+      ],
+      "memory_plan": "[Dynamic recap; not immutable lore]",
+      "tags": [
+        "Drama"
+      ],
+      "publication": "A mystery"
+    },
+    "review_only": {
+      "creator_notes": "SECRET NOTE",
+      "tags": [
+        "SourceTag"
+      ]
+    }
+  },
+  "opening_index": 1,
+  "story_cards": [
+    {
+      "id": "port",
+      "name": "Port",
+      "content": "A harbor.",
+      "triggers": [
+        "port"
+      ],
+      "pinned": true
+    },
+    {
+      "id": "guild",
+      "name": "Guild",
+      "content": "A guild.",
+      "triggers": [
+        "guild",
+        "port"
+      ],
+      "pinned": false
+    }
+  ],
+  "chat": {
+    "plan": "free",
+    "instructions": "Follow the clues.",
+    "user_character": "An investigator"
+  },
+  "private_markers": [
+    "SECRET NOTE"
+  ],
+  "tag_options": [
+    "Drama",
+    "Mystery"
+  ]
+}

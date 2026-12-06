@@ -1,0 +1,10 @@
+{
+  "schema": "rp-aice.editor-draft/v1",
+  "target": "moescape",
+  "kind": "persona",
+  "sections": {
+    "title": "[Persona name]",
+    "description": "[Player-controlled identity]"
+  },
+  "review_only": {}
+}

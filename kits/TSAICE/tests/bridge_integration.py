@@ -1,0 +1,14 @@
+import json,subprocess,tempfile,sys
+from pathlib import Path
+tsa=Path(__file__).resolve().parents[1]
+if len(sys.argv)!=2:raise SystemExit('Usage: python tests/bridge_integration.py /path/to/RP-AICE-Bridge')
+bridge=Path(sys.argv[1]).resolve()
+def cli(script,cmd,arg,out=None):
+    p=subprocess.run([sys.executable,str(script),cmd,str(arg)]+(['--output',str(out)] if out else []),capture_output=True,text=True,check=True)
+    return json.loads(p.stdout)
+def write(p,d):p.write_text(json.dumps(d));return p
+with tempfile.TemporaryDirectory() as t:
+    t=Path(t);card=cli(tsa/'tool.py','build',tsa/'templates/card-fields.json',t/'card.json');card['data']['alternate_greetings']=['Alternate scene.'];card['data']['creator_notes']='Private review metadata.'
+    req={'target':'tavernstudio','source':card};p=cli(bridge/'bridge.py','plan-portable-character',write(t/'req.json',req));req.update(source_sha256=p['source_sha256'],reviewed=True,classification_reviewed=True,resolutions={x['path']:'Reviewed synthetic fixture only' for x in p['review']},data=p['draft']);r=cli(bridge/'bridge.py','build-portable-character',write(t/'build.json',req));assert r['ready'] and r['payload']==card
+    out=write(t/'relay.json',r['payload']);assert cli(tsa/'tool.py','audit',out)['valid'];fp=cli(tsa/'tool.py','fingerprint-asset',write(t/'fp.json',{'kind':'card','payload':r['payload']}));assert 'Private review metadata' not in str(fp)
+    world=cli(tsa/'tool.py','build-world',tsa/'templates/build-world.json');lr={'source':world,'source_format':'st-world-info','target_format':'ccv2-book','target_profile':'sillytavern'};lp=cli(bridge/'bridge.py','plan-lore-profile',write(t/'lore-plan.json',lr));lr.update(source_sha256=lp['source_sha256'],candidate_sha256=lp['candidate_sha256'],reviewed=True,classification_reviewed=True,accepted_losses=[e['path'] for e in lp['losses']]);book=cli(bridge/'bridge.py','build-lore-profile',write(t/'lore-build.json',lr))['payload'];lr={'source':book,'source_format':'ccv2-book','target_format':'st-world-info','target_profile':'sillytavern'};lp=cli(bridge/'bridge.py','plan-lore-profile',write(t/'back-plan.json',lr));lr.update(source_sha256=lp['source_sha256'],candidate_sha256=lp['candidate_sha256'],reviewed=True,classification_reviewed=True,accepted_losses=[e['path'] for e in lp['losses']]);world2=cli(bridge/'bridge.py','build-lore-profile',write(t/'back-build.json',lr))['payload'];assert all(world2['entries'][k]['content']==e['content'] and world2['entries'][k]['disable']==e['disable'] for k,e in world['entries'].items());pr=cli(tsa/'tool.py','probe-world',write(t/'probe.json',{'world':world2,'bound':True,'messages':['Port and gate.'],'match':'substring'}));assert pr['candidates']==['0'] and not pr['indeterminate'];print('Bridge 0.26.0 actual CLI card relay and World Info -> V2 -> World Info -> TSAICE: PASS')

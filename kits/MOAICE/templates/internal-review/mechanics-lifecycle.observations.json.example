@@ -1,0 +1,76 @@
+{
+  "plan_sha256": "98e04c1ba1d692ce863af587424a82fb8e17ddf95cc21dd5dd2cf200c56901a0",
+  "basis": "synthetic",
+  "cases": [
+    {
+      "id": "normal-and-recovery",
+      "initial": {
+        "review.chat.meeting": false
+      },
+      "steps": [
+        {
+          "id": "confirm",
+          "state": {
+            "review.chat.meeting": true
+          }
+        },
+        {
+          "id": "repeat",
+          "state": {
+            "review.chat.meeting": true
+          }
+        },
+        {
+          "id": "decline",
+          "state": {
+            "review.chat.meeting": true
+          }
+        },
+        {
+          "id": "checkpoint",
+          "state": {
+            "review.chat.meeting": true
+          }
+        },
+        {
+          "id": "initial",
+          "state": {
+            "review.chat.meeting": false
+          }
+        },
+        {
+          "id": "recover",
+          "state": {
+            "review.chat.meeting": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "branch-guard",
+      "initial": {
+        "review.chat.meeting": false
+      },
+      "steps": [
+        {
+          "id": "freeze",
+          "state": {
+            "review.chat.meeting": false
+          }
+        },
+        {
+          "id": "display",
+          "state": {
+            "review.chat.meeting": false
+          }
+        },
+        {
+          "id": "invalid",
+          "state": {
+            "review.chat.meeting": false
+          }
+        }
+      ]
+    }
+  ]
+}

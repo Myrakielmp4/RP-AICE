@@ -1,0 +1,15 @@
+{
+  "target": "caveduck",
+  "name": "Port lore",
+  "source": {
+    "entries": {
+      "0": {
+        "key": [
+          "port"
+        ],
+        "comment": "Port",
+        "content": "A harbor"
+      }
+    }
+  }
+}

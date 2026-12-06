@@ -1,0 +1,29 @@
+{
+  "scope": "MOAICE-synthetic-correction",
+  "baseline_sha256": "27c6241e401996a33bfdba708e98e8570db9fe577ef74b61e13361823a2c044b",
+  "fields": {
+    "Greeting": "You show your appointment letter and take a seat. No appointment or visit history is established.",
+    "Public synopsis": "A fictional clinic reception."
+  },
+  "edits": [
+    {
+      "field": "Greeting",
+      "start": 0,
+      "end": 49,
+      "before": "You show your appointment letter and take a seat.",
+      "after": "Tess looks up from the reception desk. \"How may I help?\"",
+      "issue": "opening-agency-1",
+      "reason": "Remove imposed player action while retaining NPC initiative."
+    }
+  ],
+  "guards": [
+    {
+      "field": "Greeting",
+      "quote": "No appointment or visit history is established."
+    },
+    {
+      "field": "Public synopsis",
+      "quote": "A fictional clinic reception."
+    }
+  ]
+}

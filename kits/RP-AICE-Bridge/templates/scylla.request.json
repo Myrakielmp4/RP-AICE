@@ -1,0 +1,37 @@
+{
+  "kind": "ccv3-book",
+  "source": {
+    "name": "Port",
+    "extensions": {},
+    "entries": [
+      {
+        "id": 0,
+        "keys": [
+          "port"
+        ],
+        "content": "The port has a lighthouse.",
+        "extensions": {
+          "sticky": 2,
+          "cooldown": 1,
+          "delay": 1
+        },
+        "enabled": true,
+        "insertion_order": 20,
+        "position": "before_char",
+        "use_regex": false
+      },
+      {
+        "id": 1,
+        "keys": [
+          "lighthouse"
+        ],
+        "content": "The lighthouse guides incoming vessels.",
+        "extensions": {},
+        "enabled": true,
+        "insertion_order": 10,
+        "position": "after_char",
+        "use_regex": false
+      }
+    ]
+  }
+}

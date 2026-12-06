@@ -1,0 +1,107 @@
+{
+  "s": {
+    "characters": [
+      {
+        "id": "ada",
+        "name": "Ada",
+        "player": false
+      },
+      {
+        "id": "sam",
+        "name": "Sam",
+        "player": true
+      }
+    ],
+    "perspectives": true,
+    "entries": [
+      {
+        "id": "secret",
+        "text": "Hidden map",
+        "known_by": [
+          "ada"
+        ],
+        "tokens": 20
+      },
+      {
+        "id": "weather",
+        "text": "It rains",
+        "known_by": null,
+        "tokens": 15
+      }
+    ],
+    "pins": [
+      {
+        "entry": "secret",
+        "mode": "game",
+        "groups": [
+          {
+            "operator": "AND",
+            "conditions": [
+              {
+                "path": "quest/stage",
+                "op": ">=",
+                "value": 2
+              },
+              {
+                "path": "flags/open",
+                "op": "is_true"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "entry": "weather",
+        "mode": "manual",
+        "active": true
+      }
+    ],
+    "tracked_states": [
+      {
+        "id": "location",
+        "owner": "ada",
+        "method": "conversation",
+        "tokens": 10,
+        "value": "port"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "state": {},
+      "audience": "ada",
+      "expected": [
+        "weather"
+      ]
+    },
+    {
+      "state": {
+        "quest": {
+          "stage": 2
+        },
+        "flags": {
+          "open": true
+        }
+      },
+      "audience": "ada",
+      "expected": [
+        "secret",
+        "weather"
+      ]
+    },
+    {
+      "state": {
+        "quest": {
+          "stage": 2
+        },
+        "flags": {
+          "open": true
+        }
+      },
+      "audience": "sam",
+      "expected": [
+        "weather"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "kind": "post",
+  "title": "Greywater Coast — Dispatch",
+  "hook": "A new route is opening along the coast.",
+  "blocks": [
+    {
+      "id": "b1",
+      "role": "updates",
+      "heading": "New stories",
+      "text": "The demonstration introduces the watchkeeper, crew and signal scenario."
+    },
+    {
+      "id": "b2",
+      "role": "items",
+      "heading": "Next in the series",
+      "text": "A harbor-focused story is proposed, not announced as published."
+    },
+    {
+      "id": "b3",
+      "role": "call_to_action",
+      "heading": "Community question",
+      "text": "Which location or character would you like to explore next?"
+    },
+    {
+      "id": "b4",
+      "role": "warnings",
+      "heading": "Content warnings",
+      "text": "Storm peril and possible loss; no graphic detail."
+    },
+    {
+      "id": "b5",
+      "role": "credits",
+      "heading": "Credits",
+      "text": "Original fictional demonstration for RP-AICE."
+    }
+  ]
+}

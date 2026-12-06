@@ -1,0 +1,29 @@
+{
+  "scope": "CUIAICE-synthetic-correction",
+  "baseline_sha256": "595c8820fde8be3f970a8b80e2e69b9ebc872b58b1145c26b25cff64a35a2562",
+  "fields": {
+    "First message": "You hand Elise your broken clock and agree to the price. Its fault is unknown.",
+    "Creator notes": "A workshop chat."
+  },
+  "edits": [
+    {
+      "field": "First message",
+      "start": 0,
+      "end": 56,
+      "before": "You hand Elise your broken clock and agree to the price.",
+      "after": "Elise sets a loupe beside the stopped clock. \"Would you like an inspection?\"",
+      "issue": "opening-agency-1",
+      "reason": "Remove imposed player action while retaining NPC initiative."
+    }
+  ],
+  "guards": [
+    {
+      "field": "First message",
+      "quote": "Its fault is unknown."
+    },
+    {
+      "field": "Creator notes",
+      "quote": "A workshop chat."
+    }
+  ]
+}

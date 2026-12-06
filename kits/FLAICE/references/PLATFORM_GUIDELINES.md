@@ -1,0 +1,2 @@
+# FictionLab policies — PARTIAL discovery only
+2026-11-28: official Terms https://fictionlab.ai/terms-of-service/ direct retrieval failed. Indexed text indicates optional recurring subscriptions and rights/publicity clauses; full content scope, moderation and image rules not established. Verify current full terms, public scenario policy, rights, metadata and visual restrictions before publication. Do not certify. Creator-authored scenario pages are not platform policy. No premium requirement, and do not infer allowed themes from marketing.

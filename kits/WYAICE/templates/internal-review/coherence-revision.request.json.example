@@ -1,0 +1,19 @@
+{
+  "scope": "WYAICE-synthetic-projection",
+  "baseline_sha256": "05e68d49e6d20524603684efae821a1c3f0ae5efbfd8550da9eeb86e1397fd1b",
+  "fields": {
+    "StoryEngine state candidate": "The lantern starts with one charge."
+  },
+  "edits": [
+    {
+      "field": "StoryEngine state candidate",
+      "start": 0,
+      "end": 35,
+      "before": "The lantern starts with one charge.",
+      "after": "The lantern starts with three charges.",
+      "issue": "coherence-1",
+      "reason": "Align the candidate with the established fact in this exact branch and epoch."
+    }
+  ],
+  "guards": []
+}

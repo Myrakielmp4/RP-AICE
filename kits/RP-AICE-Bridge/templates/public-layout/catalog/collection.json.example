@@ -1,0 +1,49 @@
+{
+  "kind": "collection",
+  "title": "Greywater Coast — Stories",
+  "hook": "A connected set of coastal mysteries.",
+  "blocks": [
+    {
+      "id": "b1",
+      "role": "universe",
+      "heading": "Shared world",
+      "text": "All listed stories take place along the Greywater Coast."
+    },
+    {
+      "id": "b2",
+      "role": "items",
+      "heading": "The Last Beacon",
+      "text": "A watchkeeper character and her missing signal."
+    },
+    {
+      "id": "b3",
+      "role": "items",
+      "heading": "The Beacon Crew",
+      "text": "A multi-character lighthouse investigation."
+    },
+    {
+      "id": "b4",
+      "role": "items",
+      "heading": "The Uncharted Signal",
+      "text": "A scenario centered on an unexplained signal."
+    },
+    {
+      "id": "b5",
+      "role": "navigation",
+      "heading": "Reading order",
+      "text": "Each entry can stand alone. Add actual platform links only after verifying them."
+    },
+    {
+      "id": "b6",
+      "role": "warnings",
+      "heading": "Content warnings",
+      "text": "Storm peril and possible loss; no graphic detail."
+    },
+    {
+      "id": "b7",
+      "role": "credits",
+      "heading": "Credits",
+      "text": "Original fictional demonstration for RP-AICE."
+    }
+  ]
+}

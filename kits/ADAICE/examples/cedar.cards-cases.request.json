@@ -1,0 +1,54 @@
+{
+  "cards": [
+    {
+      "keys": "Cedar Signal Tower,Cedar beacon",
+      "value": "Cedar Signal Tower maintains a public tide board. Operator Leena may inspect the visible board but cannot verify the sealed weather record without access.",
+      "type": "location",
+      "title": "Cedar Signal Tower",
+      "description": "Synthetic example; no creator-only secret.",
+      "useForCharacterCreation": false
+    }
+  ],
+  "cases": [
+    {
+      "actions": [
+        "The Cedar Signal Tower bell rings."
+      ],
+      "card_budget": 100,
+      "costs": [
+        36
+      ],
+      "expect_candidates": [
+        0
+      ],
+      "expect_selected": [
+        0
+      ]
+    },
+    {
+      "actions": [
+        "The radio signal is weak."
+      ],
+      "card_budget": 100,
+      "costs": [
+        36
+      ],
+      "expect_candidates": []
+    },
+    {
+      "actions": [
+        "The Cedar beacon is visible."
+      ],
+      "card_budget": 100,
+      "costs": [
+        36
+      ],
+      "expect_candidates": [
+        0
+      ],
+      "expect_selected": [
+        0
+      ]
+    }
+  ]
+}

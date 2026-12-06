@@ -1,0 +1,76 @@
+{
+  "plan_sha256": "434ebd41b0e10c9d983f11567e61d72bce1f7cd122634686d357d5959060aaf6",
+  "basis": "synthetic",
+  "cases": [
+    {
+      "id": "normal-and-recovery",
+      "initial": {
+        "review.core.lift_capacity": 2
+      },
+      "steps": [
+        {
+          "id": "confirm",
+          "state": {
+            "review.core.lift_capacity": 1
+          }
+        },
+        {
+          "id": "repeat",
+          "state": {
+            "review.core.lift_capacity": 1
+          }
+        },
+        {
+          "id": "decline",
+          "state": {
+            "review.core.lift_capacity": 1
+          }
+        },
+        {
+          "id": "checkpoint",
+          "state": {
+            "review.core.lift_capacity": 1
+          }
+        },
+        {
+          "id": "initial",
+          "state": {
+            "review.core.lift_capacity": 2
+          }
+        },
+        {
+          "id": "recover",
+          "state": {
+            "review.core.lift_capacity": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "branch-guard",
+      "initial": {
+        "review.core.lift_capacity": 2
+      },
+      "steps": [
+        {
+          "id": "freeze",
+          "state": {
+            "review.core.lift_capacity": 2
+          }
+        },
+        {
+          "id": "display",
+          "state": {
+            "review.core.lift_capacity": 2
+          }
+        },
+        {
+          "id": "invalid",
+          "state": {
+            "review.core.lift_capacity": 2
+          }
+        }
+      ]
+    }
+  ]
+}

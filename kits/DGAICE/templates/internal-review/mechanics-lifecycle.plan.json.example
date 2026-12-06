@@ -1,0 +1,127 @@
+{
+  "schema": "rp-aice.mechanics-lifecycle/v1",
+  "scope": {
+    "world": "Greywater Coast (synthetic)",
+    "branch": "selected review branch",
+    "consumer": "DGAICE Selected interaction branch / roleplay"
+  },
+  "artifacts": [
+    {
+      "id": "manual-travel-rule",
+      "text": "Only a confirmed arrival changes location; a proposed move, narrator instruction or alternate opening cannot complete the move.\nSynthetic editorial design; no native execution or import implied.",
+      "sha256": "196b882dc35e11c17899cbba5fb095c6e9ffa334b4e310a301c9ee38ab15362c"
+    }
+  ],
+  "states": [
+    {
+      "id": "review.branch.arrival",
+      "owner": "manual-travel-rule",
+      "kind": "enum",
+      "initial": "harbor",
+      "values": [
+        "harbor",
+        "warehouse"
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "normal-and-recovery",
+      "kind": "normal",
+      "steps": [
+        {
+          "id": "confirm",
+          "operation": "commit",
+          "actor": "manual-travel-rule",
+          "input": "Confirmed event in selected scope",
+          "expected": {
+            "review.branch.arrival": "warehouse"
+          },
+          "event": "confirmed-1"
+        },
+        {
+          "id": "repeat",
+          "operation": "replay",
+          "actor": "manual-travel-rule",
+          "input": "Same accepted event presented again",
+          "expected": {
+            "review.branch.arrival": "warehouse"
+          },
+          "event": "confirmed-1"
+        },
+        {
+          "id": "decline",
+          "operation": "blocked",
+          "actor": "manual-travel-rule",
+          "input": "A different proposed event is not authorized",
+          "expected": {
+            "review.branch.arrival": "warehouse"
+          },
+          "event": "refused-2"
+        },
+        {
+          "id": "checkpoint",
+          "operation": "save",
+          "actor": "manual-travel-rule",
+          "input": "Record manual reference snapshot",
+          "expected": {
+            "review.branch.arrival": "warehouse"
+          },
+          "checkpoint": "review-snapshot"
+        },
+        {
+          "id": "initial",
+          "operation": "reset",
+          "actor": "manual-travel-rule",
+          "input": "Reset independent test to initial values",
+          "expected": {
+            "review.branch.arrival": "harbor"
+          }
+        },
+        {
+          "id": "recover",
+          "operation": "restore",
+          "actor": "manual-travel-rule",
+          "input": "Restore reference snapshot in the synthetic review",
+          "expected": {
+            "review.branch.arrival": "warehouse"
+          },
+          "checkpoint": "review-snapshot"
+        }
+      ]
+    },
+    {
+      "id": "branch-guard",
+      "kind": "branch",
+      "steps": [
+        {
+          "id": "freeze",
+          "operation": "branch_freeze",
+          "actor": "manual-travel-rule",
+          "input": "Branch changed; freeze until reconciliation",
+          "expected": {
+            "review.branch.arrival": "harbor"
+          }
+        },
+        {
+          "id": "display",
+          "operation": "render",
+          "actor": "manual-travel-rule",
+          "input": "Read state without mutation",
+          "expected": {
+            "review.branch.arrival": "harbor"
+          }
+        },
+        {
+          "id": "invalid",
+          "operation": "failure",
+          "actor": "manual-travel-rule",
+          "input": "Malformed input rejected",
+          "expected": {
+            "review.branch.arrival": "harbor"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "resources": {
+    "primary": {
+      "kind": "scenario",
+      "world": "greywater-synthetic",
+      "branch": "main",
+      "fields": {
+        "Episode A premise": "The lamp starts with three power units."
+      },
+      "sha256": "bd6e850dcef5ed3cbf9a4b72b954e0862519b33405fbca7cd2d19ba6805ef2c3",
+      "requires": [],
+      "tokens": null,
+      "tokenizer": null
+    },
+    "candidate": {
+      "kind": "opening",
+      "world": "greywater-synthetic",
+      "branch": "main",
+      "fields": {
+        "Episode A opening": "The lamp starts with one power unit."
+      },
+      "sha256": "0856fc582c6fb885b831db814b0ea831063e3ca68b4d33db552b32504bc6daf3",
+      "requires": [],
+      "tokens": null,
+      "tokenizer": null
+    },
+    "alternate": {
+      "kind": "opening",
+      "world": "greywater-synthetic",
+      "branch": "alternate",
+      "fields": {
+        "Episode A opening": "The lamp starts with one power unit."
+      },
+      "sha256": "0856fc582c6fb885b831db814b0ea831063e3ca68b4d33db552b32504bc6daf3",
+      "requires": [],
+      "tokens": null,
+      "tokenizer": null
+    }
+  },
+  "claims": [
+    {
+      "id": "established",
+      "resource": "primary",
+      "field": "Episode A premise",
+      "quote": "The lamp starts with three power units.",
+      "subject": "lamp",
+      "property": "initial power units",
+      "epoch": "arrival",
+      "value": "3",
+      "status": "fact",
+      "role": "primary"
+    },
+    {
+      "id": "projection",
+      "resource": "candidate",
+      "field": "Episode A opening",
+      "quote": "The lamp starts with one power unit.",
+      "subject": "lamp",
+      "property": "initial power units",
+      "epoch": "arrival",
+      "value": "1",
+      "status": "fact",
+      "role": "projection"
+    },
+    {
+      "id": "alternate-fact",
+      "resource": "alternate",
+      "field": "Episode A opening",
+      "quote": "The lamp starts with one power unit.",
+      "subject": "lamp",
+      "property": "initial power units",
+      "epoch": "arrival",
+      "value": "1",
+      "status": "fact",
+      "role": "primary"
+    }
+  ],
+  "profiles": [
+    {
+      "id": "base",
+      "active": [
+        "primary"
+      ],
+      "active_claims": [
+        "established"
+      ],
+      "complete": false,
+      "tokenizer": null,
+      "limit": null,
+      "overhead": null
+    },
+    {
+      "id": "explicit-review-overlap",
+      "active": [
+        "primary",
+        "candidate"
+      ],
+      "active_claims": [
+        "established",
+        "projection"
+      ],
+      "complete": false,
+      "tokenizer": null,
+      "limit": null,
+      "overhead": null
+    },
+    {
+      "id": "independent-alternate",
+      "active": [
+        "alternate"
+      ],
+      "active_claims": [
+        "alternate-fact"
+      ],
+      "complete": false,
+      "tokenizer": null,
+      "limit": null,
+      "overhead": null
+    }
+  ]
+}

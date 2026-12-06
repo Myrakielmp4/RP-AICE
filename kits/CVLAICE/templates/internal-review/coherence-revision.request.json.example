@@ -1,0 +1,19 @@
+{
+  "scope": "CVLAICE-synthetic-projection",
+  "baseline_sha256": "b38c0116861688630c9fddf1ee2aa93ec3fc102ab9082e9f2e7e61980add9bd1",
+  "fields": {
+    "first_mes": "The cabinet is unlocked."
+  },
+  "edits": [
+    {
+      "field": "first_mes",
+      "start": 0,
+      "end": 24,
+      "before": "The cabinet is unlocked.",
+      "after": "The cabinet is locked.",
+      "issue": "coherence-1",
+      "reason": "Align the candidate with the established fact in this exact branch and epoch."
+    }
+  ],
+  "guards": []
+}

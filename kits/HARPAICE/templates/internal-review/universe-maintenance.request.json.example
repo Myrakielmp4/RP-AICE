@@ -1,0 +1,317 @@
+{
+  "schema": "rp-aice.universe-maintenance/v1",
+  "before": {
+    "resources": {
+      "world": {
+        "kind": "world",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Harbor watch — meeting place: north gate.",
+          "role_label": "Setting canon"
+        },
+        "sha256": "24528bfa2676c156e203ab3eca0172577493a600e2e7fe68207217416dbb3bc5",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "book": {
+        "kind": "lorebook",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Consult the canonical source before revising this dependency.",
+          "role_label": "manual lore reference"
+        },
+        "sha256": "7499c7f8ac9365e75d572dbf677e334d86ff97f48a41cedc0bdf3be0426ff95c",
+        "requires": [
+          "world"
+        ],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "card": {
+        "kind": "character",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Use the reviewed dependent resource; keep the individual voice.",
+          "role_label": "group character"
+        },
+        "sha256": "8dee21646fab1a5c6a795689b3f12c227ce5fd85f44fdb3aadcd7ded3f3950e2",
+        "requires": [
+          "book"
+        ],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "persona": {
+        "kind": "persona",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Harbor watch — meeting place: north gate.",
+          "role_label": "independent persona projection"
+        },
+        "sha256": "465e63e930c5247558e728108af3769be0c7936340ffa522eb8546b58ebe37fc",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "other": {
+        "kind": "character",
+        "world": "harbor",
+        "branch": "alternate",
+        "fields": {
+          "text": "Harbor watch — meeting place: market.",
+          "role_label": "Independent alternate branch"
+        },
+        "sha256": "cfe5127ad7c735f6cca71e2697b490fe1e2c25953e1d6d2968433e029357b027",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      }
+    },
+    "claims": [
+      {
+        "id": "a",
+        "resource": "world",
+        "field": "text",
+        "quote": "Harbor watch — meeting place: north gate.",
+        "subject": "Harbor watch",
+        "property": "meeting place",
+        "epoch": "arrival",
+        "value": "north gate",
+        "status": "fact",
+        "role": "primary"
+      },
+      {
+        "id": "b",
+        "resource": "persona",
+        "field": "text",
+        "quote": "Harbor watch — meeting place: north gate.",
+        "subject": "Harbor watch",
+        "property": "meeting place",
+        "epoch": "arrival",
+        "value": "north gate",
+        "status": "fact",
+        "role": "projection"
+      },
+      {
+        "id": "c",
+        "resource": "other",
+        "field": "text",
+        "quote": "Harbor watch — meeting place: market.",
+        "subject": "Harbor watch",
+        "property": "meeting place",
+        "epoch": "arrival",
+        "value": "market",
+        "status": "fact",
+        "role": "primary"
+      }
+    ],
+    "profiles": [
+      {
+        "id": "main",
+        "active": [
+          "world",
+          "book",
+          "card"
+        ],
+        "active_claims": [
+          "a"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      },
+      {
+        "id": "independent",
+        "active": [
+          "persona"
+        ],
+        "active_claims": [
+          "b"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      },
+      {
+        "id": "alt",
+        "active": [
+          "other"
+        ],
+        "active_claims": [
+          "c"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      }
+    ]
+  },
+  "after": {
+    "resources": {
+      "world": {
+        "kind": "world",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Harbor watch — meeting place: south gate.",
+          "role_label": "Setting canon"
+        },
+        "sha256": "5293895a37c9b750b33613d8aa5fd0653a1011f3b998ac7d001e5f666194928e",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "book": {
+        "kind": "lorebook",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Consult the canonical source before revising this dependency.",
+          "role_label": "manual lore reference"
+        },
+        "sha256": "7499c7f8ac9365e75d572dbf677e334d86ff97f48a41cedc0bdf3be0426ff95c",
+        "requires": [
+          "world"
+        ],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "card": {
+        "kind": "character",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Use the reviewed dependent resource; keep the individual voice.",
+          "role_label": "group character"
+        },
+        "sha256": "8dee21646fab1a5c6a795689b3f12c227ce5fd85f44fdb3aadcd7ded3f3950e2",
+        "requires": [
+          "book"
+        ],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "persona": {
+        "kind": "persona",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Harbor watch — meeting place: north gate.",
+          "role_label": "independent persona projection"
+        },
+        "sha256": "465e63e930c5247558e728108af3769be0c7936340ffa522eb8546b58ebe37fc",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "other": {
+        "kind": "character",
+        "world": "harbor",
+        "branch": "alternate",
+        "fields": {
+          "text": "Harbor watch — meeting place: market.",
+          "role_label": "Independent alternate branch"
+        },
+        "sha256": "cfe5127ad7c735f6cca71e2697b490fe1e2c25953e1d6d2968433e029357b027",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      }
+    },
+    "claims": [
+      {
+        "id": "a",
+        "resource": "world",
+        "field": "text",
+        "quote": "Harbor watch — meeting place: south gate.",
+        "subject": "Harbor watch",
+        "property": "meeting place",
+        "epoch": "arrival",
+        "value": "south gate",
+        "status": "fact",
+        "role": "primary"
+      },
+      {
+        "id": "b",
+        "resource": "persona",
+        "field": "text",
+        "quote": "Harbor watch — meeting place: north gate.",
+        "subject": "Harbor watch",
+        "property": "meeting place",
+        "epoch": "arrival",
+        "value": "north gate",
+        "status": "fact",
+        "role": "projection"
+      },
+      {
+        "id": "c",
+        "resource": "other",
+        "field": "text",
+        "quote": "Harbor watch — meeting place: market.",
+        "subject": "Harbor watch",
+        "property": "meeting place",
+        "epoch": "arrival",
+        "value": "market",
+        "status": "fact",
+        "role": "primary"
+      }
+    ],
+    "profiles": [
+      {
+        "id": "main",
+        "active": [
+          "world",
+          "book",
+          "card"
+        ],
+        "active_claims": [
+          "a"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      },
+      {
+        "id": "independent",
+        "active": [
+          "persona"
+        ],
+        "active_claims": [
+          "b"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      },
+      {
+        "id": "alt",
+        "active": [
+          "other"
+        ],
+        "active_claims": [
+          "c"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      }
+    ]
+  },
+  "before_sha256": "25b9e44eef91068261880ee7242c451811c4d4bada5ec60362add45bf813cf37",
+  "after_sha256": "6cf40bf14378f287c2c03a940f88dce3cb157c1cea0d1f4ad971207ebc577a4b",
+  "inventory_complete": {
+    "before": false,
+    "after": false
+  }
+}

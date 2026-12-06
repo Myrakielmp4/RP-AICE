@@ -1,0 +1,74 @@
+{
+  "id": "needs",
+  "name": "Basic Needs and Rest",
+  "adaptation": "AWSE physical state; optional abstract resource model",
+  "variables": [
+    {
+      "id": "hunger",
+      "name": "Hunger Index",
+      "type": "number",
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "integer": true,
+      "hide_from_status": false
+    },
+    {
+      "id": "thirst",
+      "name": "Thirst Index",
+      "type": "number",
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "integer": true,
+      "hide_from_status": false
+    },
+    {
+      "id": "fatigue",
+      "name": "Fatigue Index",
+      "type": "number",
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "integer": true,
+      "hide_from_status": false
+    }
+  ],
+  "chapters": [
+    {
+      "key": "needs",
+      "title": "Needs — optional abstract gauges",
+      "text": "When hunger, thirst or fatigue matter, the indices represent an agreed fictional abstraction. Do not infer a disease, automatic symptom or time interval from a value. Apply food, water and rest consequences only according to established events and biology.",
+      "default_enabled": true
+    },
+    {
+      "key": "urgent",
+      "title": "Needs — high index",
+      "text": "When any abstract need is at least 80, make relevant opportunities for relief available where plausible. Do not force the player to consume or rest. Keep physiological effects appropriate to the established species and situation.",
+      "default_enabled": false,
+      "condition": {
+        "op": "any",
+        "conditions": [
+          {
+            "op": "gte",
+            "variable": "hunger",
+            "value": 80
+          },
+          {
+            "op": "gte",
+            "variable": "thirst",
+            "value": 80
+          },
+          {
+            "op": "gte",
+            "variable": "fatigue",
+            "value": 80
+          }
+        ]
+      }
+    }
+  ],
+  "notes": [
+    "Optional abstract gauges; no per-message decay, medical predictions or implied player choice."
+  ]
+}

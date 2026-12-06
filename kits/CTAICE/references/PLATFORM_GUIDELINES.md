@@ -1,0 +1,7 @@
+# Policy and free evidence — Character Tavern
+
+Consulted 2026-11-28. PARTIAL/UNVERIFIED; dates of last successful full policy checks not established. Cached/indexed evidence does not satisfy daily freshness gate.
+
+Official https://character-tavern.com/premium index (3 weeks) lists free models; https://character-tavern.com/changelog index identifies a rotating free-model option, not stable model/window. Direct retrieval failed. Free model context/quota, CAM entitlement and lore budget remain unknown. Historical changelog page 7 indexes 40,000 character core and 60,000 greeting limits (not tokens or free entitlements). Use exact current editor/model and never infer context from field capacity. Official Terms https://character-tavern.com/legal/tos, revision May 1 2026, readable cached 3 months, consulted Nov 28. §1 18+ account eligibility; §3 accurate labeling and discretionary moderation; §4 user ownership and platform operating license; §5/6 no unauthorized automation or circumventing limits; §6 no harassment, misleading identity/age or unmarked inappropriate material. Full creator/image rules and current revision remain unverified. Keep private import and manual editing.
+
+Review current source, exact applicable scope and effective date; inspect text, images, publication, rights, age, privacy and provider policies separately. Apply stricter applicable rule; report gaps without inventing restrictions. Do not equate technical docs with policy. Follow GUIDELINE_FRESHNESS.md.

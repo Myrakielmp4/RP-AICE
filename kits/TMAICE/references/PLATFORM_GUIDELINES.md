@@ -1,0 +1,2 @@
+# Policy check — 2026-11-28
+Searched for official Talemate roleplay-app content/publication policies; technical docs were found, but no applicable official publication terms were established. A similarly named unrelated business is not evidence. Use local app documentation for technical scope; provider, distribution destination and rights must be separately reviewed. No successful guideline verification date; report UNVERIFIED where applicable.

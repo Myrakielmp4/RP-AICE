@@ -1,0 +1,30 @@
+{
+  "schema": "rp-aice.native-evidence/v1",
+  "target": {
+    "platform": "vflip",
+    "deployment": "unknown",
+    "configuration": "unknown",
+    "observed_at": "unknown"
+  },
+  "resources": {
+    "example": {
+      "kind": "character",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    }
+  },
+  "scope": [
+    {
+      "id": "trial-1",
+      "case": "character_roundtrip",
+      "resources": [
+        "example"
+      ]
+    }
+  ],
+  "results": [
+    {
+      "id": "trial-1",
+      "status": "PENDING"
+    }
+  ]
+}

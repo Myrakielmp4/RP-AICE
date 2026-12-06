@@ -1,0 +1,29 @@
+{
+  "sources": {
+    "source-r1": "Only the botanist knows the greenhouse location."
+  },
+  "facts": [
+    {
+      "id": "fact-001",
+      "source": "source-r1",
+      "quote": "Only the botanist knows the greenhouse location.",
+      "continuity": "lore.greenhouse.secret",
+      "audience": "botanist only",
+      "placements": [
+        "lore.greenhouse.secret"
+      ]
+    }
+  ],
+  "destinations": {
+    "lore.greenhouse.secret": "The greenhouse location is known only to the botanist."
+  },
+  "observations": [
+    {
+      "fact": "fact-001",
+      "placement": "lore.greenhouse.secret",
+      "status": "paraphrased",
+      "quote": "The greenhouse location is known only to the botanist.",
+      "reason": "The explicitly scoped fact is retained in this synthetic worksheet."
+    }
+  ]
+}

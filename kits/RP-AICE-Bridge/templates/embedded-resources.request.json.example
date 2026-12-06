@@ -1,0 +1,49 @@
+{
+  "source": {
+    "spec": "chara_card_v3",
+    "spec_version": "3.0",
+    "data": {
+      "name": "Ada",
+      "description": "Archivist at the coast.",
+      "personality": "",
+      "scenario": "",
+      "first_mes": "A bell rings.",
+      "mes_example": "",
+      "creator_notes": "Private editorial notes.",
+      "system_prompt": "",
+      "post_history_instructions": "",
+      "creator": "",
+      "character_version": "",
+      "alternate_greetings": [
+        "The door opens."
+      ],
+      "tags": [],
+      "extensions": {},
+      "character_book": {
+        "name": "Harbor",
+        "extensions": {},
+        "entries": [
+          {
+            "id": 7,
+            "name": "Pier",
+            "keys": [
+              "pier"
+            ],
+            "content": "The pier opens at dawn.",
+            "enabled": true,
+            "insertion_order": 10,
+            "extensions": {},
+            "position": "after_char",
+            "use_regex": false
+          }
+        ]
+      },
+      "group_only_greetings": [
+        "A group arrives."
+      ],
+      "nickname": "Archivist"
+    }
+  },
+  "source_format": "ccv3-embedded",
+  "target": "saucepan"
+}

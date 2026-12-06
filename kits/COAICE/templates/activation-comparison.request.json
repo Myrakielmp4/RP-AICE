@@ -1,0 +1,83 @@
+{
+  "before": {
+    "spec": "crushon_world_card",
+    "spec_version": "1.0",
+    "name": "Example Harbor",
+    "introduction": "A fictional coastal town.",
+    "notes": [
+      {
+        "note_type": "locations",
+        "items": [
+          {
+            "name": "North Pier",
+            "description": "Fishing boats dock at North Pier.",
+            "trigger_mode": "keyword",
+            "key_words": [
+              "North Pier"
+            ],
+            "priority_level": 3
+          }
+        ]
+      },
+      {
+        "note_type": "rules",
+        "items": [
+          {
+            "name": "Harbor law",
+            "description": "The harbor closes during severe storms.",
+            "trigger_mode": "always_on",
+            "key_words": [],
+            "priority_level": 4
+          }
+        ]
+      }
+    ]
+  },
+  "after": {
+    "spec": "crushon_world_card",
+    "spec_version": "1.0",
+    "name": "Example Harbor",
+    "introduction": "A fictional coastal town.",
+    "notes": [
+      {
+        "note_type": "locations",
+        "items": [
+          {
+            "name": "North Pier",
+            "description": "Fishing boats dock at North Pier.",
+            "trigger_mode": "keyword",
+            "key_words": [
+              "North Pier"
+            ],
+            "priority_level": 5
+          }
+        ]
+      },
+      {
+        "note_type": "rules",
+        "items": [
+          {
+            "name": "Harbor law",
+            "description": "The harbor closes during severe storms.",
+            "trigger_mode": "always_on",
+            "key_words": [],
+            "priority_level": 4
+          }
+        ]
+      }
+    ]
+  },
+  "messages": [
+    "North Pier",
+    "Good morning."
+  ],
+  "budget": 80,
+  "before_costs": {
+    "locations/North Pier": 60,
+    "rules/Harbor law": 40
+  },
+  "after_costs": {
+    "locations/North Pier": 60,
+    "rules/Harbor law": 40
+  }
+}

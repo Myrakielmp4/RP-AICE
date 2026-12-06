@@ -1,0 +1,22 @@
+{
+  "schema": "rp-aice.editor-draft/v1",
+  "target": "crushon",
+  "kind": "character",
+  "sections": {
+    "title": "[Name]",
+    "character_name": "[Name]",
+    "description": "[Identity, history]",
+    "appearance": "[Physical traits and clothing, when explicitly supplied]",
+    "personality": "[Motives, voice, behavior]",
+    "premise": "[Scene]",
+    "openings": [
+      "[NPC opening]"
+    ],
+    "examples": [
+      "[Dialogue style]"
+    ],
+    "publication": "[Public synopsis; classification reviewed separately]",
+    "lorebook_plan": "[Attachment and context planning]"
+  },
+  "review_only": {}
+}

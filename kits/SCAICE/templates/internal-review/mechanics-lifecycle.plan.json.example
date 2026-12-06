@@ -1,0 +1,127 @@
+{
+  "schema": "rp-aice.mechanics-lifecycle/v1",
+  "scope": {
+    "world": "Greywater Coast (synthetic)",
+    "branch": "selected review branch",
+    "consumer": "SCAICE Selected group chat / current opening"
+  },
+  "artifacts": [
+    {
+      "id": "custody-rule",
+      "text": "Only a confirmed transfer from the guide changes custody of the map; a lore trigger, example or another speaker mentioning it does not.\nSynthetic editorial design; no native execution or import implied.",
+      "sha256": "d3712ad4d9209a0faadae4b9a6586d0733d1f326f0b5a5e0d3aedf137757e804"
+    }
+  ],
+  "states": [
+    {
+      "id": "review.scene.map",
+      "owner": "custody-rule",
+      "kind": "enum",
+      "initial": "guide",
+      "values": [
+        "guide",
+        "traveler"
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "normal-and-recovery",
+      "kind": "normal",
+      "steps": [
+        {
+          "id": "confirm",
+          "operation": "commit",
+          "actor": "custody-rule",
+          "input": "Only a confirmed transfer from the guide changes custody of the map; a lore trigger, example or another speaker mentioning it does not.",
+          "expected": {
+            "review.scene.map": "traveler"
+          },
+          "event": "confirmed-1"
+        },
+        {
+          "id": "repeat",
+          "operation": "replay",
+          "actor": "custody-rule",
+          "input": "Same accepted event presented again",
+          "expected": {
+            "review.scene.map": "traveler"
+          },
+          "event": "confirmed-1"
+        },
+        {
+          "id": "decline",
+          "operation": "blocked",
+          "actor": "custody-rule",
+          "input": "A different proposed event is not authorized",
+          "expected": {
+            "review.scene.map": "traveler"
+          },
+          "event": "refused-2"
+        },
+        {
+          "id": "checkpoint",
+          "operation": "save",
+          "actor": "custody-rule",
+          "input": "Record manual reference snapshot",
+          "expected": {
+            "review.scene.map": "traveler"
+          },
+          "checkpoint": "review-snapshot"
+        },
+        {
+          "id": "initial",
+          "operation": "reset",
+          "actor": "custody-rule",
+          "input": "Reset independent test to initial values",
+          "expected": {
+            "review.scene.map": "guide"
+          }
+        },
+        {
+          "id": "recover",
+          "operation": "restore",
+          "actor": "custody-rule",
+          "input": "Restore reference snapshot in the synthetic review",
+          "expected": {
+            "review.scene.map": "traveler"
+          },
+          "checkpoint": "review-snapshot"
+        }
+      ]
+    },
+    {
+      "id": "branch-guard",
+      "kind": "branch",
+      "steps": [
+        {
+          "id": "freeze",
+          "operation": "branch_freeze",
+          "actor": "custody-rule",
+          "input": "Branch changed; freeze until reconciliation",
+          "expected": {
+            "review.scene.map": "guide"
+          }
+        },
+        {
+          "id": "display",
+          "operation": "render",
+          "actor": "custody-rule",
+          "input": "Read state without mutation",
+          "expected": {
+            "review.scene.map": "guide"
+          }
+        },
+        {
+          "id": "invalid",
+          "operation": "failure",
+          "actor": "custody-rule",
+          "input": "Malformed input rejected",
+          "expected": {
+            "review.scene.map": "guide"
+          }
+        }
+      ]
+    }
+  ]
+}

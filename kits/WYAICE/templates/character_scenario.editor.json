@@ -1,0 +1,32 @@
+{
+  "schema": "rp-aice.editor-draft/v1",
+  "target": "wyvern",
+  "kind": "character_scenario",
+  "sections": {
+    "title": "[Scene]",
+    "premise": "[Stakes]",
+    "slots": [
+      {
+        "label": "[Role label]",
+        "key": "host",
+        "pool": "[Optional eligible characters and weights, or player choice]"
+      }
+    ],
+    "world_lore": [
+      "[Optional linked lore, not a world session]"
+    ],
+    "openings": [
+      {
+        "name": "[Greeting name]",
+        "description": "[Reader-facing introduction]",
+        "messages": [
+          {
+            "sender": "host",
+            "content": "[First message from this slot]"
+          }
+        ]
+      }
+    ]
+  },
+  "review_only": {}
+}

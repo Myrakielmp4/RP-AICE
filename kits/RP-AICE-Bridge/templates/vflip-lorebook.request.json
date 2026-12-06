@@ -1,0 +1,81 @@
+{
+  "source": {
+    "entries": {
+      "0": {
+        "uid": 0,
+        "comment": "Harbor",
+        "key": [
+          "harbor"
+        ],
+        "content": "The ferry leaves at dawn.",
+        "disable": false,
+        "order": 100,
+        "position": 0
+      }
+    }
+  },
+  "source_sha256": "d90ea7e1896744fe39296f9f32a908b6d71c7628940cbb2312ee25fa9c63a063",
+  "reviewed": false,
+  "classification_reviewed": false,
+  "lorebook": {
+    "schema": "vflip_lorebook_v1",
+    "schema_version": 1,
+    "name": "Harbor",
+    "description": "",
+    "scan_depth": null,
+    "token_budget": null,
+    "min_activations": null,
+    "max_recursion_steps": null,
+    "entries": [
+      {
+        "chapter": "",
+        "title": "Harbor",
+        "content": "The ferry leaves at dawn.",
+        "activation": "auto",
+        "keys": [
+          "harbor"
+        ],
+        "secondary": {
+          "any": [],
+          "all": [],
+          "none": [],
+          "notAll": []
+        },
+        "probability": 100,
+        "minMessages": 0,
+        "maxMessages": null,
+        "priority": 3,
+        "revealMinCloseness": 0,
+        "position": 0,
+        "enabled": false,
+        "caseSensitive": false,
+        "matchWholeWords": true,
+        "useRegex": false,
+        "scanDepth": null,
+        "inclusionGroup": null,
+        "groupWeight": 100,
+        "groupPrioritize": false,
+        "excludeRecursion": false,
+        "preventRecursion": false,
+        "delayUntilRecursion": 0,
+        "sticky": 0,
+        "cooldown": 0,
+        "delay": 0,
+        "insertionPosition": "system",
+        "insertionDepth": 4,
+        "insertionOrder": 0,
+        "insertionRole": "system"
+      }
+    ]
+  },
+  "resolutions": {
+    "/entries/0": "",
+    "/entries/0/uid": "",
+    "/entries/0/disable": "",
+    "/entries/0/order": "",
+    "/entries/0/position": "",
+    "@activation": ""
+  },
+  "name": "Harbor",
+  "reviewed_draft_sha256": "1595f879a8bcc396a6933d1b025d9ddbb68ab0b0c842c093f510edd45c858444"
+}

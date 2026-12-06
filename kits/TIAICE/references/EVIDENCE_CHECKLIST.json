@@ -1,0 +1,590 @@
+{
+  "bot": {
+    "checklist": "TIAICE.evidence-review.1",
+    "kind": "bot",
+    "checks": [
+      {
+        "id": "compliance.format",
+        "dimension": "compliance",
+        "question": "Review the target representation and observed field contract; distinguish local and native evidence.",
+        "optional": false
+      },
+      {
+        "id": "compliance.limits",
+        "dimension": "compliance",
+        "question": "Review applicable limits and unknowns using dated evidence; avoid foreign limits.",
+        "optional": false
+      },
+      {
+        "id": "intent.canon",
+        "dimension": "intent",
+        "question": "Check established canon, author intent and intended audience against the artifact.",
+        "optional": false
+      },
+      {
+        "id": "intent.features",
+        "dimension": "intent",
+        "question": "Check the agreed feature inventory and distinguish omissions from optional choices.",
+        "optional": false
+      },
+      {
+        "id": "context.relevance",
+        "dimension": "context",
+        "question": "Review information placement, relevance and avoidable duplication.",
+        "optional": false
+      },
+      {
+        "id": "context.budget",
+        "dimension": "context",
+        "question": "Review actual or estimated context cost, distinguishing unknown quantities.",
+        "optional": false
+      },
+      {
+        "id": "maintenance.integrity",
+        "dimension": "maintenance",
+        "question": "Check stable identities, retained data and maintenance burden.",
+        "optional": false
+      },
+      {
+        "id": "maintenance.links",
+        "dimension": "maintenance",
+        "question": "Review external dependencies, optional services and references if used.",
+        "optional": true
+      },
+      {
+        "id": "presentation.clarity",
+        "dimension": "presentation",
+        "question": "Review clarity, readability and intended tone, without penalizing stylistic preferences.",
+        "optional": false
+      },
+      {
+        "id": "function.scope",
+        "dimension": "function",
+        "question": "Inspect model-facing, public, private and shared fields, ownership and intended knowledge boundaries; retrieval is not access control.",
+        "optional": false
+      },
+      {
+        "id": "function.agency",
+        "dimension": "function",
+        "question": "Inspect each opening and sample for unauthorized player decisions, speech, actions or emotions; respect the explicit narrative mode.",
+        "optional": false
+      },
+      {
+        "id": "function.behavior",
+        "dimension": "function",
+        "question": "Review identity, voice, goals, reactions to disagreement, changed circumstances, continuity and NPC initiative using concrete examples. Review natural narrative progression and consequences according to the agreed pace, even without configured mechanics.",
+        "optional": false
+      },
+      {
+        "id": "function.speaker",
+        "dimension": "function",
+        "question": "For multi-character mode inspect distinct speakers, motivations, private knowledge and turn attribution; confirm mode in actual editor.",
+        "optional": true
+      },
+      {
+        "id": "presentation.voice",
+        "dimension": "presentation",
+        "question": "Review dialogue voice, opening hook, clarity and narrative perspective without penalizing intentional style.",
+        "optional": false
+      },
+      {
+        "id": "maintenance.publication",
+        "dimension": "maintenance",
+        "question": "Review intended visibility, redistribution rights, attribution, warnings, tags, portrait and actual public fields; do not assume moderation approval.",
+        "optional": true
+      },
+      {
+        "id": "intent.import",
+        "dimension": "intent",
+        "question": "Compare original fields, alternate openings, lore, extensions and metadata with the intended destination candidate or observed readback; account for losses and preserve original source.",
+        "optional": true
+      },
+      {
+        "id": "compliance.version",
+        "dimension": "compliance",
+        "question": "Inspect actual editor mode and field labels; worksheets are manual mappings, not native import JSON.",
+        "optional": false
+      },
+      {
+        "id": "compliance.counters",
+        "dimension": "compliance",
+        "question": "Check current editor counters and formatting preview where available; do not enforce historical indexed limits or assume HTML/script support.",
+        "optional": false
+      },
+      {
+        "id": "intent.editor_mapping",
+        "dimension": "intent",
+        "question": "Map public description, opening and background separately. Preserve unused alternative greetings in source and compare actual editor readback.",
+        "optional": false
+      },
+      {
+        "id": "function.openings",
+        "dimension": "function",
+        "question": "Select a single independent opening; test who speaks, role and player agency. Do not concatenate alternative greetings.",
+        "optional": false
+      },
+      {
+        "id": "function.memory",
+        "dimension": "function",
+        "question": "Review consistency across ordinary dialogue; verify any actual memory feature before claiming persistence or retrieval.",
+        "optional": true
+      },
+      {
+        "id": "context.aggregate",
+        "dimension": "context",
+        "question": "Review cumulative background, persona, examples and opening; actual model context and editor limits remain unknown without evidence.",
+        "optional": false
+      },
+      {
+        "id": "function.activation",
+        "dimension": "function",
+        "question": "Review only supplied lore or documented activation; do not invent Tipsy lorebook support.",
+        "optional": true
+      }
+    ]
+  },
+  "script": {
+    "checklist": "TIAICE.evidence-review.1",
+    "kind": "script",
+    "checks": [
+      {
+        "id": "compliance.format",
+        "dimension": "compliance",
+        "question": "Review the target representation and observed field contract; distinguish local and native evidence.",
+        "optional": false
+      },
+      {
+        "id": "compliance.limits",
+        "dimension": "compliance",
+        "question": "Review applicable limits and unknowns using dated evidence; avoid foreign limits.",
+        "optional": false
+      },
+      {
+        "id": "intent.canon",
+        "dimension": "intent",
+        "question": "Check established canon, author intent and intended audience against the artifact.",
+        "optional": false
+      },
+      {
+        "id": "intent.features",
+        "dimension": "intent",
+        "question": "Check the agreed feature inventory and distinguish omissions from optional choices.",
+        "optional": false
+      },
+      {
+        "id": "context.relevance",
+        "dimension": "context",
+        "question": "Review information placement, relevance and avoidable duplication.",
+        "optional": false
+      },
+      {
+        "id": "context.budget",
+        "dimension": "context",
+        "question": "Review actual or estimated context cost, distinguishing unknown quantities.",
+        "optional": false
+      },
+      {
+        "id": "maintenance.integrity",
+        "dimension": "maintenance",
+        "question": "Check stable identities, retained data and maintenance burden.",
+        "optional": false
+      },
+      {
+        "id": "maintenance.links",
+        "dimension": "maintenance",
+        "question": "Review external dependencies, optional services and references if used.",
+        "optional": true
+      },
+      {
+        "id": "presentation.clarity",
+        "dimension": "presentation",
+        "question": "Review clarity, readability and intended tone, without penalizing stylistic preferences.",
+        "optional": false
+      },
+      {
+        "id": "function.scope",
+        "dimension": "function",
+        "question": "Inspect model-facing, public, private and shared fields, ownership and intended knowledge boundaries; retrieval is not access control.",
+        "optional": false
+      },
+      {
+        "id": "function.contract",
+        "dimension": "function",
+        "question": "Review authored mechanics as textual rules unless actual native support is evidenced; do not imply executable scripts.",
+        "optional": true
+      },
+      {
+        "id": "compliance.native_support",
+        "dimension": "compliance",
+        "question": "Verify actual editor feature support and formatting; attachment acceptance is not evidence of code execution or full-card import.",
+        "optional": false
+      },
+      {
+        "id": "function.activation",
+        "dimension": "function",
+        "question": "Review only supplied lore or documented activation; do not invent Tipsy lorebook support.",
+        "optional": true
+      },
+      {
+        "id": "function.speaker",
+        "dimension": "function",
+        "question": "For multi-character mode inspect distinct speakers, motivations, private knowledge and turn attribution; confirm mode in actual editor.",
+        "optional": true
+      },
+      {
+        "id": "context.aggregate",
+        "dimension": "context",
+        "question": "Review cumulative background, persona, examples and opening; actual model context and editor limits remain unknown without evidence.",
+        "optional": false
+      },
+      {
+        "id": "compliance.version",
+        "dimension": "compliance",
+        "question": "Inspect actual editor mode and field labels; worksheets are manual mappings, not native import JSON.",
+        "optional": false
+      },
+      {
+        "id": "compliance.counters",
+        "dimension": "compliance",
+        "question": "Check current editor counters and formatting preview where available; do not enforce historical indexed limits or assume HTML/script support.",
+        "optional": false
+      }
+    ]
+  },
+  "lorebook": {
+    "checklist": "TIAICE.evidence-review.1",
+    "kind": "lorebook",
+    "checks": [
+      {
+        "id": "compliance.format",
+        "dimension": "compliance",
+        "question": "Review the target representation and observed field contract; distinguish local and native evidence.",
+        "optional": false
+      },
+      {
+        "id": "compliance.limits",
+        "dimension": "compliance",
+        "question": "Review applicable limits and unknowns using dated evidence; avoid foreign limits.",
+        "optional": false
+      },
+      {
+        "id": "intent.canon",
+        "dimension": "intent",
+        "question": "Check established canon, author intent and intended audience against the artifact.",
+        "optional": false
+      },
+      {
+        "id": "intent.features",
+        "dimension": "intent",
+        "question": "Check the agreed feature inventory and distinguish omissions from optional choices.",
+        "optional": false
+      },
+      {
+        "id": "context.relevance",
+        "dimension": "context",
+        "question": "Review information placement, relevance and avoidable duplication.",
+        "optional": false
+      },
+      {
+        "id": "context.budget",
+        "dimension": "context",
+        "question": "Review actual or estimated context cost, distinguishing unknown quantities.",
+        "optional": false
+      },
+      {
+        "id": "maintenance.integrity",
+        "dimension": "maintenance",
+        "question": "Check stable identities, retained data and maintenance burden.",
+        "optional": false
+      },
+      {
+        "id": "maintenance.links",
+        "dimension": "maintenance",
+        "question": "Review external dependencies, optional services and references if used.",
+        "optional": true
+      },
+      {
+        "id": "presentation.clarity",
+        "dimension": "presentation",
+        "question": "Review clarity, readability and intended tone, without penalizing stylistic preferences.",
+        "optional": false
+      },
+      {
+        "id": "function.scope",
+        "dimension": "function",
+        "question": "Inspect model-facing, public, private and shared fields, ownership and intended knowledge boundaries; retrieval is not access control.",
+        "optional": false
+      },
+      {
+        "id": "function.activation",
+        "dimension": "function",
+        "question": "Review only supplied lore or documented activation; do not invent Tipsy lorebook support.",
+        "optional": true
+      },
+      {
+        "id": "context.aggregate",
+        "dimension": "context",
+        "question": "Review cumulative background, persona, examples and opening; actual model context and editor limits remain unknown without evidence.",
+        "optional": false
+      },
+      {
+        "id": "intent.import",
+        "dimension": "intent",
+        "question": "Compare original fields, alternate openings, lore, extensions and metadata with the intended destination candidate or observed readback; account for losses and preserve original source.",
+        "optional": true
+      },
+      {
+        "id": "compliance.version",
+        "dimension": "compliance",
+        "question": "Inspect actual editor mode and field labels; worksheets are manual mappings, not native import JSON.",
+        "optional": false
+      },
+      {
+        "id": "function.speaker",
+        "dimension": "function",
+        "question": "For multi-character mode inspect distinct speakers, motivations, private knowledge and turn attribution; confirm mode in actual editor.",
+        "optional": true
+      },
+      {
+        "id": "maintenance.publication",
+        "dimension": "maintenance",
+        "question": "Review intended visibility, redistribution rights, attribution, warnings, tags, portrait and actual public fields; do not assume moderation approval.",
+        "optional": true
+      },
+      {
+        "id": "function.memory",
+        "dimension": "function",
+        "question": "Review consistency across ordinary dialogue; verify any actual memory feature before claiming persistence or retrieval.",
+        "optional": true
+      },
+      {
+        "id": "compliance.counters",
+        "dimension": "compliance",
+        "question": "Check current editor counters and formatting preview where available; do not enforce historical indexed limits or assume HTML/script support.",
+        "optional": false
+      },
+      {
+        "id": "function.audience",
+        "dimension": "function",
+        "question": "Inspect knowledge ownership, public/private scope and who can know each fact; a retrieval rule is not access control.",
+        "optional": false
+      }
+    ]
+  },
+  "avatar": {
+    "checklist": "TIAICE.evidence-review.1",
+    "kind": "avatar",
+    "checks": [
+      {
+        "id": "compliance.format",
+        "dimension": "compliance",
+        "question": "Review the target representation and observed field contract; distinguish local and native evidence.",
+        "optional": false
+      },
+      {
+        "id": "compliance.limits",
+        "dimension": "compliance",
+        "question": "Review applicable limits and unknowns using dated evidence; avoid foreign limits.",
+        "optional": false
+      },
+      {
+        "id": "intent.canon",
+        "dimension": "intent",
+        "question": "Check established canon, author intent and intended audience against the artifact.",
+        "optional": false
+      },
+      {
+        "id": "intent.features",
+        "dimension": "intent",
+        "question": "Check the agreed feature inventory and distinguish omissions from optional choices.",
+        "optional": false
+      },
+      {
+        "id": "maintenance.integrity",
+        "dimension": "maintenance",
+        "question": "Check stable identities, retained data and maintenance burden.",
+        "optional": false
+      },
+      {
+        "id": "maintenance.links",
+        "dimension": "maintenance",
+        "question": "Review external dependencies, optional services and references if used.",
+        "optional": true
+      },
+      {
+        "id": "presentation.clarity",
+        "dimension": "presentation",
+        "question": "Review clarity, readability and intended tone, without penalizing stylistic preferences.",
+        "optional": false
+      },
+      {
+        "id": "intent.fidelity",
+        "dimension": "intent",
+        "question": "Review fidelity to approved identity, canon and style.",
+        "optional": false
+      },
+      {
+        "id": "presentation.composition",
+        "dimension": "presentation",
+        "question": "Review composition, legibility, anatomy and visual consistency.",
+        "optional": false
+      },
+      {
+        "id": "presentation.media",
+        "dimension": "presentation",
+        "question": "Review media quality at intended display size.",
+        "optional": false
+      },
+      {
+        "id": "maintenance.publication",
+        "dimension": "maintenance",
+        "question": "Review intended visibility, redistribution rights, attribution, warnings, tags, portrait and actual public fields; do not assume moderation approval.",
+        "optional": true
+      }
+    ]
+  },
+  "resource_set": {
+    "checklist": "TIAICE.evidence-review.1",
+    "kind": "resource_set",
+    "checks": [
+      {
+        "id": "compliance.format",
+        "dimension": "compliance",
+        "question": "Review the target representation and observed field contract; distinguish local and native evidence.",
+        "optional": false
+      },
+      {
+        "id": "compliance.limits",
+        "dimension": "compliance",
+        "question": "Review applicable limits and unknowns using dated evidence; avoid foreign limits.",
+        "optional": false
+      },
+      {
+        "id": "intent.canon",
+        "dimension": "intent",
+        "question": "Check established canon, author intent and intended audience against the artifact.",
+        "optional": false
+      },
+      {
+        "id": "intent.features",
+        "dimension": "intent",
+        "question": "Check the agreed feature inventory and distinguish omissions from optional choices.",
+        "optional": false
+      },
+      {
+        "id": "context.relevance",
+        "dimension": "context",
+        "question": "Review information placement, relevance and avoidable duplication.",
+        "optional": false
+      },
+      {
+        "id": "context.budget",
+        "dimension": "context",
+        "question": "Review actual or estimated context cost, distinguishing unknown quantities.",
+        "optional": false
+      },
+      {
+        "id": "maintenance.integrity",
+        "dimension": "maintenance",
+        "question": "Check stable identities, retained data and maintenance burden.",
+        "optional": false
+      },
+      {
+        "id": "maintenance.links",
+        "dimension": "maintenance",
+        "question": "Review external dependencies, optional services and references if used.",
+        "optional": true
+      },
+      {
+        "id": "presentation.clarity",
+        "dimension": "presentation",
+        "question": "Review clarity, readability and intended tone, without penalizing stylistic preferences.",
+        "optional": false
+      },
+      {
+        "id": "function.scope",
+        "dimension": "function",
+        "question": "Inspect model-facing, public, private and shared fields, ownership and intended knowledge boundaries; retrieval is not access control.",
+        "optional": false
+      },
+      {
+        "id": "function.agency",
+        "dimension": "function",
+        "question": "Inspect each opening and sample for unauthorized player decisions, speech, actions or emotions; respect the explicit narrative mode.",
+        "optional": false
+      },
+      {
+        "id": "function.behavior",
+        "dimension": "function",
+        "question": "Review identity, voice, goals, reactions to disagreement, changed circumstances, continuity and NPC initiative using concrete examples. Review natural narrative progression and consequences according to the agreed pace, even without configured mechanics.",
+        "optional": false
+      },
+      {
+        "id": "function.speaker",
+        "dimension": "function",
+        "question": "For multi-character mode inspect distinct speakers, motivations, private knowledge and turn attribution; confirm mode in actual editor.",
+        "optional": true
+      },
+      {
+        "id": "presentation.voice",
+        "dimension": "presentation",
+        "question": "Review dialogue voice, opening hook, clarity and narrative perspective without penalizing intentional style.",
+        "optional": false
+      },
+      {
+        "id": "maintenance.publication",
+        "dimension": "maintenance",
+        "question": "Review intended visibility, redistribution rights, attribution, warnings, tags, portrait and actual public fields; do not assume moderation approval.",
+        "optional": true
+      },
+      {
+        "id": "intent.import",
+        "dimension": "intent",
+        "question": "Compare original fields, alternate openings, lore, extensions and metadata with the intended destination candidate or observed readback; account for losses and preserve original source.",
+        "optional": true
+      },
+      {
+        "id": "compliance.version",
+        "dimension": "compliance",
+        "question": "Inspect actual editor mode and field labels; worksheets are manual mappings, not native import JSON.",
+        "optional": false
+      },
+      {
+        "id": "compliance.counters",
+        "dimension": "compliance",
+        "question": "Check current editor counters and formatting preview where available; do not enforce historical indexed limits or assume HTML/script support.",
+        "optional": false
+      },
+      {
+        "id": "intent.editor_mapping",
+        "dimension": "intent",
+        "question": "Map public description, opening and background separately. Preserve unused alternative greetings in source and compare actual editor readback.",
+        "optional": false
+      },
+      {
+        "id": "function.openings",
+        "dimension": "function",
+        "question": "Select a single independent opening; test who speaks, role and player agency. Do not concatenate alternative greetings.",
+        "optional": false
+      },
+      {
+        "id": "function.memory",
+        "dimension": "function",
+        "question": "Review consistency across ordinary dialogue; verify any actual memory feature before claiming persistence or retrieval.",
+        "optional": true
+      },
+      {
+        "id": "context.aggregate",
+        "dimension": "context",
+        "question": "Review cumulative background, persona, examples and opening; actual model context and editor limits remain unknown without evidence.",
+        "optional": false
+      },
+      {
+        "id": "function.activation",
+        "dimension": "function",
+        "question": "Review only supplied lore or documented activation; do not invent Tipsy lorebook support.",
+        "optional": true
+      }
+    ]
+  }
+}

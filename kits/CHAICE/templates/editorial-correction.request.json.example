@@ -1,0 +1,29 @@
+{
+  "scope": "CHAICE-synthetic-correction",
+  "baseline_sha256": "89cf5cfdf44dde9c14dba6b8b069c082e569a37ba8c2b16d1cc784f769849c15",
+  "fields": {
+    "Mara character greeting": "You agree to open the ledger. The bell is public.",
+    "Ivo character description": "Ivo delivers letters."
+  },
+  "edits": [
+    {
+      "field": "Mara character greeting",
+      "start": 0,
+      "end": 29,
+      "before": "You agree to open the ledger.",
+      "after": "Mara keeps the ledger shut. \"Would you like to help?\"",
+      "issue": "opening-agency-1",
+      "reason": "Remove imposed player action while retaining NPC initiative."
+    }
+  ],
+  "guards": [
+    {
+      "field": "Mara character greeting",
+      "quote": "The bell is public."
+    },
+    {
+      "field": "Ivo character description",
+      "quote": "Ivo delivers letters."
+    }
+  ]
+}

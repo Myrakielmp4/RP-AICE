@@ -1,0 +1,181 @@
+{
+  "playbooks": [
+    {
+      "id": "stats",
+      "purpose": "One subject’s permanent fictional training attributes. No automatic combat modifiers or skill checks; confirm earned training before updates.",
+      "state_ownership": {
+        "strength": "stats.strength",
+        "agility": "stats.agility",
+        "intellect": "stats.intellect",
+        "seq": "stats.seq"
+      },
+      "requires_playbooks": [],
+      "plan": {
+        "schema": "spaice.editor-plan/v1",
+        "variables": [
+          {
+            "id": "strength",
+            "name": "Strength",
+            "type": "number",
+            "default": 10,
+            "min": 0,
+            "max": 100,
+            "integer": true
+          },
+          {
+            "id": "agility",
+            "name": "Agility",
+            "type": "number",
+            "default": 10,
+            "min": 0,
+            "max": 100,
+            "integer": true
+          },
+          {
+            "id": "intellect",
+            "name": "Intellect",
+            "type": "number",
+            "default": 10,
+            "min": 0,
+            "max": 100,
+            "integer": true
+          },
+          {
+            "id": "seq",
+            "name": "Seq",
+            "type": "number",
+            "default": 0,
+            "min": 0,
+            "max": 1000000,
+            "integer": true
+          }
+        ],
+        "rules": {
+          "before": [
+            {
+              "id": "stats_step",
+              "kind": "script",
+              "condition": {
+                "op": "always"
+              },
+              "writes": [
+                "strength",
+                "agility",
+                "intellect",
+                "seq"
+              ],
+              "code": "-- Confirmed standalone domain commands; no external state.\nif type(state) ~= \"table\" or type(user_message) ~= \"string\" then return {} end\nlocal function bounded(v, cap) return type(v)==\"number\" and v>=0 and v<=cap and v%1==0 end\nif not bounded(state.seq, 1000000) then return {} end\nif not bounded(state.strength, 100) then return {} end\nif not bounded(state.agility, 100) then return {} end\nif not bounded(state.intellect, 100) then return {} end\nlocal seq, op, raw = string.match(user_message, \"^%[sp:stats=([1-9][0-9]*):([a-z_]+):([1-9][0-9]*)%]$\")\nif not seq or #seq>7 or #raw>5 then return {} end\nseq, raw = tonumber(seq), tonumber(raw)\nif seq ~= state.seq+1 or seq>1000000 then return {} end\nif op==\"train_strength\" and raw<=10 then\n  local v=state.strength+raw\n  if bounded(v,100) and v~=state.strength then return {strength=v,seq=seq} end\n  return {}\nend\nif op==\"train_agility\" and raw<=10 then\n  local v=state.agility+raw\n  if bounded(v,100) and v~=state.agility then return {agility=v,seq=seq} end\n  return {}\nend\nif op==\"train_intellect\" and raw<=10 then\n  local v=state.intellect+raw\n  if bounded(v,100) and v~=state.intellect then return {intellect=v,seq=seq} end\n  return {}\nend\nreturn {}\n"
+            }
+          ],
+          "after": []
+        },
+        "lorebooks": [
+          {
+            "key": "stats",
+            "default_enabled": true,
+            "chapters": [
+              {
+                "key": "core",
+                "title": "Specialist — Stats — scope",
+                "default_enabled": true
+              },
+              {
+                "key": "high_strength",
+                "title": "Specialist — Stats — High strength",
+                "default_enabled": false,
+                "condition": {
+                  "op": "gte",
+                  "variable": "strength",
+                  "value": 80
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "relations",
+      "purpose": "One explicitly identified relationship. Scores are fictional tracking aids, never proof of attraction, consent, loyalty, or the player’s feelings. No automatic romance or action.",
+      "state_ownership": {
+        "trust": "relations.trust",
+        "affinity": "relations.affinity",
+        "seq": "relations.seq"
+      },
+      "requires_playbooks": [],
+      "plan": {
+        "schema": "spaice.editor-plan/v1",
+        "variables": [
+          {
+            "id": "trust",
+            "name": "Trust",
+            "type": "number",
+            "default": 0,
+            "min": 0,
+            "max": 100,
+            "integer": true
+          },
+          {
+            "id": "affinity",
+            "name": "Affinity",
+            "type": "number",
+            "default": 0,
+            "min": 0,
+            "max": 100,
+            "integer": true
+          },
+          {
+            "id": "seq",
+            "name": "Seq",
+            "type": "number",
+            "default": 0,
+            "min": 0,
+            "max": 1000000,
+            "integer": true
+          }
+        ],
+        "rules": {
+          "before": [
+            {
+              "id": "relations_step",
+              "kind": "script",
+              "condition": {
+                "op": "always"
+              },
+              "writes": [
+                "trust",
+                "affinity",
+                "seq"
+              ],
+              "code": "-- Confirmed standalone domain commands; no external state.\nif type(state) ~= \"table\" or type(user_message) ~= \"string\" then return {} end\nlocal function bounded(v, cap) return type(v)==\"number\" and v>=0 and v<=cap and v%1==0 end\nif not bounded(state.seq, 1000000) then return {} end\nif not bounded(state.trust, 100) then return {} end\nif not bounded(state.affinity, 100) then return {} end\nlocal seq, op, raw = string.match(user_message, \"^%[sp:relations=([1-9][0-9]*):([a-z_]+):([1-9][0-9]*)%]$\")\nif not seq or #seq>7 or #raw>5 then return {} end\nseq, raw = tonumber(seq), tonumber(raw)\nif seq ~= state.seq+1 or seq>1000000 then return {} end\nif op==\"trust_gain\" and raw<=10 then\n  local v=state.trust+raw\n  if bounded(v,100) and v~=state.trust then return {trust=v,seq=seq} end\n  return {}\nend\nif op==\"trust_loss\" and raw<=10 then\n  local v=state.trust-raw\n  if bounded(v,100) and v~=state.trust then return {trust=v,seq=seq} end\n  return {}\nend\nif op==\"affinity_gain\" and raw<=10 then\n  local v=state.affinity+raw\n  if bounded(v,100) and v~=state.affinity then return {affinity=v,seq=seq} end\n  return {}\nend\nif op==\"affinity_loss\" and raw<=10 then\n  local v=state.affinity-raw\n  if bounded(v,100) and v~=state.affinity then return {affinity=v,seq=seq} end\n  return {}\nend\nreturn {}\n"
+            }
+          ],
+          "after": []
+        },
+        "lorebooks": [
+          {
+            "key": "relations",
+            "default_enabled": true,
+            "chapters": [
+              {
+                "key": "core",
+                "title": "Specialist — Relations — scope",
+                "default_enabled": true
+              },
+              {
+                "key": "established_trust",
+                "title": "Specialist — Relations — Established trust",
+                "default_enabled": false,
+                "condition": {
+                  "op": "gte",
+                  "variable": "trust",
+                  "value": 70
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

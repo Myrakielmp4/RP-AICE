@@ -1,0 +1,95 @@
+{
+  "schema": "spaice.editor-plan/v1",
+  "variables": [
+    {
+      "id": "scene_location",
+      "name": "Scene Location",
+      "type": "text",
+      "default": "Unspecified. Use the established location.",
+      "hide_from_status": false
+    },
+    {
+      "id": "time_anchor",
+      "name": "Time Anchor",
+      "type": "text",
+      "default": "Unspecified. Use the established story time.",
+      "hide_from_status": false
+    },
+    {
+      "id": "scene_anchor",
+      "name": "Scene Anchor",
+      "type": "text",
+      "default": "Unspecified. Continue the current activity.",
+      "hide_from_status": false
+    },
+    {
+      "id": "event_mode",
+      "name": "Event Mode",
+      "type": "text",
+      "default": "ambient",
+      "hide_from_status": false
+    }
+  ],
+  "rules": {
+    "before": [
+      {
+        "id": "ure_control",
+        "kind": "script",
+        "condition": {
+          "op": "always"
+        },
+        "code": "-- Explicit standalone OOC controls only; ignore ordinary prose and quotations.\nif type(user_message) ~= \"string\" then return {} end\nlocal msg = user_message\nlocal modes = { [\"[ure:ambient]\"] = \"ambient\", [\"[ure:quiet]\"] = \"quiet\", [\"[ure:event]\"] = \"event\" }\nif modes[msg] then return {event_mode = modes[msg]} end\nlocal fields = {location = \"scene_location\", time = \"time_anchor\", goal = \"scene_anchor\"}\nlocal key, value = string.match(msg, \"^%[ure:([a-z]+)=([^%[%]\\r\\n]+)%]$\")\nif key and fields[key] and value and #value <= 200 and string.find(value, \"%S\") then\n    return {[fields[key]] = value}\nend\nreturn {}\n",
+        "writes": [
+          "scene_location",
+          "time_anchor",
+          "scene_anchor",
+          "event_mode"
+        ]
+      }
+    ],
+    "after": []
+  },
+  "lorebooks": [
+    {
+      "key": "ure",
+      "default_enabled": true,
+      "chapters": [
+        {
+          "key": "core",
+          "title": "Continuity and Player Agency",
+          "default_enabled": true
+        },
+        {
+          "key": "scene",
+          "title": "Scene Momentum and Consequences",
+          "default_enabled": true
+        },
+        {
+          "key": "relationships",
+          "title": "Character Initiative and Social Continuity",
+          "default_enabled": true
+        },
+        {
+          "key": "events",
+          "title": "Optional Context-Appropriate Events",
+          "default_enabled": false,
+          "condition": {
+            "op": "eq",
+            "variable": "event_mode",
+            "value": "event"
+          }
+        },
+        {
+          "key": "ambient",
+          "title": "Ambient Detail",
+          "default_enabled": true,
+          "condition": {
+            "op": "eq",
+            "variable": "event_mode",
+            "value": "quiet"
+          }
+        }
+      ]
+    }
+  ]
+}

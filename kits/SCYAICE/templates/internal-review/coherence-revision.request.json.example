@@ -1,0 +1,19 @@
+{
+  "scope": "SCYAICE-synthetic-projection",
+  "baseline_sha256": "aac20e3e225427b47e11a386517ea2b472f4fb4d8b6168fd833011510b37dc4d",
+  "fields": {
+    "Pipeline rewrite output": "The spare lens is in Dara’s hand."
+  },
+  "edits": [
+    {
+      "field": "Pipeline rewrite output",
+      "start": 0,
+      "end": 33,
+      "before": "The spare lens is in Dara’s hand.",
+      "after": "The spare lens is in a locked locker.",
+      "issue": "coherence-1",
+      "reason": "Align the candidate with the established fact in this exact branch and epoch."
+    }
+  ],
+  "guards": []
+}

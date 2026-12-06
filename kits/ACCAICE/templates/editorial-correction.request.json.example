@@ -1,0 +1,29 @@
+{
+  "scope": "ACCAICE-synthetic-correction",
+  "baseline_sha256": "a5813197a0c7f8931c2b80b9734a05716e576859ab41c56f68032867c06c5c9b",
+  "fields": {
+    "Opening": "You sign the receipt and Neri breaks the seal. The dispatch remains sealed until receipt.",
+    "Distribution note": "Courier at a coastal observatory."
+  },
+  "edits": [
+    {
+      "field": "Opening",
+      "start": 0,
+      "end": 46,
+      "before": "You sign the receipt and Neri breaks the seal.",
+      "after": "Neri checks the address on the sealed dispatch. \"Can I verify the recipient?\"",
+      "issue": "opening-agency-1",
+      "reason": "Remove imposed player action while retaining NPC initiative."
+    }
+  ],
+  "guards": [
+    {
+      "field": "Opening",
+      "quote": "The dispatch remains sealed until receipt."
+    },
+    {
+      "field": "Distribution note",
+      "quote": "Courier at a coastal observatory."
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "kind": "memory",
+  "name": "World",
+  "description": "",
+  "entries": [
+    {
+      "name": "Harbor",
+      "entry": "Harbor facts.",
+      "keywords": [
+        "port"
+      ],
+      "priority": 20,
+      "weight": 10,
+      "enabled": true
+    },
+    {
+      "name": "Archive",
+      "entry": "Archive facts.",
+      "keywords": [
+        "archive"
+      ],
+      "priority": 5,
+      "weight": 20,
+      "enabled": true
+    }
+  ]
+}

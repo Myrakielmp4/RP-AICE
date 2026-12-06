@@ -1,0 +1,19 @@
+{
+  "scope": "AIRAICE-synthetic-projection",
+  "baseline_sha256": "ea37d3307c87a017bbc9fb853d467c2e5cad54837e6774d5da597250f730d165",
+  "fields": {
+    "First message": "The storm shutter requires no clearance or inspection."
+  },
+  "edits": [
+    {
+      "field": "First message",
+      "start": 0,
+      "end": 54,
+      "before": "The storm shutter requires no clearance or inspection.",
+      "after": "The storm shutter requires inspection and clearance.",
+      "issue": "coherence-1",
+      "reason": "Align the candidate with the established fact in this exact branch and epoch."
+    }
+  ],
+  "guards": []
+}

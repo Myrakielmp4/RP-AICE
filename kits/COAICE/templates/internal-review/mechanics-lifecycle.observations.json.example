@@ -1,0 +1,76 @@
+{
+  "plan_sha256": "0263544d7c409477838d830a00e6ad1e5512267672dcd25f7495d90639f068e3",
+  "basis": "synthetic",
+  "cases": [
+    {
+      "id": "normal-and-recovery",
+      "initial": {
+        "review.scene.gate": "locked"
+      },
+      "steps": [
+        {
+          "id": "confirm",
+          "state": {
+            "review.scene.gate": "unlocked"
+          }
+        },
+        {
+          "id": "repeat",
+          "state": {
+            "review.scene.gate": "unlocked"
+          }
+        },
+        {
+          "id": "decline",
+          "state": {
+            "review.scene.gate": "unlocked"
+          }
+        },
+        {
+          "id": "checkpoint",
+          "state": {
+            "review.scene.gate": "unlocked"
+          }
+        },
+        {
+          "id": "initial",
+          "state": {
+            "review.scene.gate": "locked"
+          }
+        },
+        {
+          "id": "recover",
+          "state": {
+            "review.scene.gate": "unlocked"
+          }
+        }
+      ]
+    },
+    {
+      "id": "branch-guard",
+      "initial": {
+        "review.scene.gate": "locked"
+      },
+      "steps": [
+        {
+          "id": "freeze",
+          "state": {
+            "review.scene.gate": "locked"
+          }
+        },
+        {
+          "id": "display",
+          "state": {
+            "review.scene.gate": "locked"
+          }
+        },
+        {
+          "id": "invalid",
+          "state": {
+            "review.scene.gate": "locked"
+          }
+        }
+      ]
+    }
+  ]
+}

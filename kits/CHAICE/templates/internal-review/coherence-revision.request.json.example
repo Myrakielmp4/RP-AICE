@@ -1,0 +1,19 @@
+{
+  "scope": "CHAICE-synthetic-projection",
+  "baseline_sha256": "6e9defcf24fc634825f2bbd1df3bf05f4a71125fed6903f842d7338f0f197996",
+  "fields": {
+    "Chat lorebook entry": "The ledger is already open."
+  },
+  "edits": [
+    {
+      "field": "Chat lorebook entry",
+      "start": 0,
+      "end": 27,
+      "before": "The ledger is already open.",
+      "after": "The ledger is closed.",
+      "issue": "coherence-1",
+      "reason": "Align the candidate with the established fact in this exact branch and epoch."
+    }
+  ],
+  "guards": []
+}

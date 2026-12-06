@@ -1,0 +1,12 @@
+{
+  "capacity": 4096,
+  "fixed": {
+    "description": 1000,
+    "secret": 300,
+    "world": 200
+  },
+  "response": 512,
+  "lore": 300,
+  "widget_output": 200,
+  "reserve": 100
+}

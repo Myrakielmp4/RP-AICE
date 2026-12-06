@@ -1,0 +1,19 @@
+{
+  "plan": {
+    "kind": "resource_set",
+    "scope": "example-resource",
+    "revision": "r1",
+    "features": [
+      "independent-opening",
+      "restricted-knowledge"
+    ],
+    "checks": {
+      "function.scope": {
+        "status": "reviewed",
+        "basis": "editorial",
+        "evidence": "Synthetic example only: Inspect visibility of definition, lore and public download; creator_notes are not public description by default. Review warnings, original-content status and private defaults following import."
+      }
+    },
+    "issues": []
+  }
+}

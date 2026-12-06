@@ -1,0 +1,29 @@
+{
+  "scope": "HAICE-synthetic-correction",
+  "baseline_sha256": "db41434a1268b899cffbb1456b8994d602b841f1647b3413d5b5b858e397ca84",
+  "fields": {
+    "First message": "You open the ledger and memorize its routes. The private route ledger is locked.",
+    "Creator notes": "Mapmaking and coastal exploration."
+  },
+  "edits": [
+    {
+      "field": "First message",
+      "start": 0,
+      "end": 44,
+      "before": "You open the ledger and memorize its routes.",
+      "after": "Niko lays a public tide chart on the desk. \"Need a route?\"",
+      "issue": "opening-agency-1",
+      "reason": "Remove imposed player action while retaining NPC initiative."
+    }
+  ],
+  "guards": [
+    {
+      "field": "First message",
+      "quote": "The private route ledger is locked."
+    },
+    {
+      "field": "Creator notes",
+      "quote": "Mapmaking and coastal exploration."
+    }
+  ]
+}

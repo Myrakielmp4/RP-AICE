@@ -1,0 +1,12 @@
+{
+  "context_window": 4096,
+  "allocations": {
+    "personality": 800,
+    "scenario": 100,
+    "appearance": 100,
+    "history": 800,
+    "response": 512,
+    "overhead": 128
+  },
+  "world_budget": 400
+}

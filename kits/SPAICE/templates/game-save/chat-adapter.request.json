@@ -1,0 +1,120 @@
+{
+  "profile": {
+    "game": "workshop_expedition",
+    "ruleset": "example_v1",
+    "domains": {
+      "exploration": {
+        "floor": {
+          "type": "integer",
+          "min": 0,
+          "max": 999
+        },
+        "room_id": {
+          "type": "text",
+          "max_bytes": 64
+        },
+        "visited_ids": {
+          "type": "text",
+          "max_bytes": 200
+        },
+        "elapsed_minutes": {
+          "type": "integer",
+          "min": 0,
+          "max": 1000000
+        },
+        "seq": {
+          "type": "integer",
+          "min": 0,
+          "max": 1000000
+        }
+      },
+      "combat": {
+        "hp": {
+          "type": "integer",
+          "min": 0,
+          "max": 99999
+        },
+        "max_hp": {
+          "type": "integer",
+          "min": 1,
+          "max": 99999
+        },
+        "stamina": {
+          "type": "integer",
+          "min": 0,
+          "max": 99999
+        },
+        "status_ids": {
+          "type": "text",
+          "max_bytes": 200
+        },
+        "seq": {
+          "type": "integer",
+          "min": 0,
+          "max": 1000000
+        }
+      },
+      "inventory": {
+        "credits": {
+          "type": "integer",
+          "min": 0,
+          "max": 1000000
+        },
+        "item_counts": {
+          "type": "text",
+          "max_bytes": 200
+        },
+        "equipment_ids": {
+          "type": "text",
+          "max_bytes": 200
+        },
+        "seq": {
+          "type": "integer",
+          "min": 0,
+          "max": 1000000
+        }
+      },
+      "quests": {
+        "active_ids": {
+          "type": "text",
+          "max_bytes": 200
+        },
+        "completed_ids": {
+          "type": "text",
+          "max_bytes": 200
+        },
+        "objective": {
+          "type": "text",
+          "max_bytes": 200
+        },
+        "seq": {
+          "type": "integer",
+          "min": 0,
+          "max": 1000000
+        }
+      },
+      "memory": {
+        "facts": {
+          "type": "text",
+          "max_bytes": 200
+        },
+        "open_threads": {
+          "type": "text",
+          "max_bytes": 200
+        }
+      },
+      "session_rules": {
+        "difficulty_id": {
+          "type": "text",
+          "max_bytes": 32
+        },
+        "seed": {
+          "type": "integer",
+          "min": 0,
+          "max": 2147483647
+        }
+      }
+    }
+  },
+  "domain": "exploration"
+}

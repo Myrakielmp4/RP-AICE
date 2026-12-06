@@ -1,0 +1,72 @@
+{
+  "characters": [
+    {
+      "id": "nora",
+      "name": "Nora Flint",
+      "player": false
+    },
+    {
+      "id": "visitor",
+      "name": "Visitor",
+      "player": true
+    },
+    {
+      "id": "eli",
+      "name": "Eli Cross",
+      "player": false
+    }
+  ],
+  "perspectives": true,
+  "entries": [
+    {
+      "id": "draft",
+      "text": "The dispatch draft lists a provisional alternate route. Nora has read it; the other actors have not.",
+      "known_by": [
+        "nora"
+      ],
+      "tokens": 24
+    },
+    {
+      "id": "bridge",
+      "text": "The bridge is shut for inspection. The public notice is on the wall.",
+      "known_by": null,
+      "tokens": 18
+    }
+  ],
+  "pins": [
+    {
+      "entry": "draft",
+      "mode": "game",
+      "groups": [
+        {
+          "operator": "AND",
+          "conditions": [
+            {
+              "path": "inspection/stage",
+              "op": ">=",
+              "value": 2
+            },
+            {
+              "path": "flags/verified",
+              "op": "is_true"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "entry": "bridge",
+      "mode": "manual",
+      "active": true
+    }
+  ],
+  "tracked_states": [
+    {
+      "id": "location",
+      "owner": "nora",
+      "method": "conversation",
+      "tokens": 10,
+      "value": "dispatch office"
+    }
+  ]
+}

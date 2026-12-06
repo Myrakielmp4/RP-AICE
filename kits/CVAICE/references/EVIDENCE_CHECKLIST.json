@@ -1,0 +1,602 @@
+{
+  "bot": {
+    "checklist": "CVAICE.evidence-review.1",
+    "kind": "bot",
+    "checks": [
+      {
+        "id": "compliance.format",
+        "dimension": "compliance",
+        "question": "Review the target representation and observed field contract; distinguish local and native evidence.",
+        "optional": false
+      },
+      {
+        "id": "compliance.limits",
+        "dimension": "compliance",
+        "question": "Review applicable limits and unknowns using dated evidence; avoid foreign limits.",
+        "optional": false
+      },
+      {
+        "id": "intent.canon",
+        "dimension": "intent",
+        "question": "Check established canon, author intent and intended audience against the artifact.",
+        "optional": false
+      },
+      {
+        "id": "intent.features",
+        "dimension": "intent",
+        "question": "Check the agreed feature inventory and distinguish omissions from optional choices.",
+        "optional": false
+      },
+      {
+        "id": "context.relevance",
+        "dimension": "context",
+        "question": "Review information placement, relevance and avoidable duplication.",
+        "optional": false
+      },
+      {
+        "id": "context.budget",
+        "dimension": "context",
+        "question": "Review actual or estimated context cost, distinguishing unknown quantities.",
+        "optional": false
+      },
+      {
+        "id": "maintenance.integrity",
+        "dimension": "maintenance",
+        "question": "Check stable identities, retained data and maintenance burden.",
+        "optional": false
+      },
+      {
+        "id": "maintenance.links",
+        "dimension": "maintenance",
+        "question": "Review external dependencies, optional services and references if used.",
+        "optional": true
+      },
+      {
+        "id": "presentation.clarity",
+        "dimension": "presentation",
+        "question": "Review clarity, readability and intended tone, without penalizing stylistic preferences.",
+        "optional": false
+      },
+      {
+        "id": "function.scope",
+        "dimension": "function",
+        "question": "Inspect model-facing, public, private and shared fields, ownership and intended knowledge boundaries; retrieval is not access control.",
+        "optional": false
+      },
+      {
+        "id": "function.agency",
+        "dimension": "function",
+        "question": "Inspect each opening and sample for unauthorized player decisions, speech, actions or emotions; respect the explicit narrative mode.",
+        "optional": false
+      },
+      {
+        "id": "function.behavior",
+        "dimension": "function",
+        "question": "Review identity, voice, goals, reactions to disagreement, changed circumstances, continuity and NPC initiative using concrete examples. Review natural narrative progression and consequences according to the agreed pace, even without configured mechanics.",
+        "optional": false
+      },
+      {
+        "id": "function.speaker",
+        "dimension": "function",
+        "question": "Review speaker identity, individual knowledge and macro bindings in single or multi-character scenarios when supported.",
+        "optional": true
+      },
+      {
+        "id": "presentation.voice",
+        "dimension": "presentation",
+        "question": "Review dialogue voice, opening hook, clarity and narrative perspective without penalizing intentional style.",
+        "optional": false
+      },
+      {
+        "id": "maintenance.publication",
+        "dimension": "maintenance",
+        "question": "Review intended visibility, redistribution rights, attribution, warnings, tags, portrait and actual public fields; do not assume moderation approval.",
+        "optional": true
+      },
+      {
+        "id": "intent.import",
+        "dimension": "intent",
+        "question": "Compare original fields, alternate openings, lore, extensions and metadata with the intended destination candidate or observed readback; account for losses and preserve original source.",
+        "optional": true
+      },
+      {
+        "id": "compliance.version",
+        "dimension": "compliance",
+        "question": "Check Basic/Expert mode, editor field limits and episode mappings; no native file schema verified. Distinguish conservative UTF-16 counts from native measurements.",
+        "optional": false
+      },
+      {
+        "id": "function.activation",
+        "dimension": "function",
+        "question": "Review Keyword Book Basic aliases, previous character response/current player input/previous widget text, saved order, documented ten-match limit, multilingual aliases and Shortcut commands separately; verify Prompt Watch.",
+        "optional": true
+      },
+      {
+        "id": "function.mechanics",
+        "dimension": "function",
+        "question": "Review up to three defined variables, each episode initial values, thresholds, changes, rollback and supported dice conditions; distinguish local transition checks from actual model state.",
+        "optional": true
+      },
+      {
+        "id": "function.episodes",
+        "dimension": "function",
+        "question": "Review separate openings, episode-specific secrets, persona guides, variable initial values, linked widgets/dice/Keyword Books and continuity boundaries. Split Player blocks require explicit agency review. Review actual scope and intended features; where an optional resource is absent, establish that the core is sufficient for the brief rather than requiring additional fields, variants or mechanics. Unknown required evidence remains unknown.",
+        "optional": false
+      },
+      {
+        "id": "function.widgets",
+        "dimension": "function",
+        "question": "Review state instructions, static HTML display and shared secret/widget budget; distinguish generated widget state from custom variables; test stale display, retries and actual attachment.",
+        "optional": true
+      },
+      {
+        "id": "function.dice",
+        "dimension": "function",
+        "question": "Review fair-dice range coverage, condition and interval evidence, priorities, concurrent selection and reroll behavior; local probability checks do not certify native randomness.",
+        "optional": true
+      },
+      {
+        "id": "context.aggregate",
+        "dimension": "context",
+        "question": "Review combined character/world text, episode, private guidance, Keyword Book, widget instructions, history and response reserve; widget output belongs to response reserve.",
+        "optional": false
+      }
+    ]
+  },
+  "script": {
+    "checklist": "CVAICE.evidence-review.1",
+    "kind": "script",
+    "checks": [
+      {
+        "id": "compliance.format",
+        "dimension": "compliance",
+        "question": "Review the target representation and observed field contract; distinguish local and native evidence.",
+        "optional": false
+      },
+      {
+        "id": "compliance.limits",
+        "dimension": "compliance",
+        "question": "Review applicable limits and unknowns using dated evidence; avoid foreign limits.",
+        "optional": false
+      },
+      {
+        "id": "intent.canon",
+        "dimension": "intent",
+        "question": "Check established canon, author intent and intended audience against the artifact.",
+        "optional": false
+      },
+      {
+        "id": "intent.features",
+        "dimension": "intent",
+        "question": "Check the agreed feature inventory and distinguish omissions from optional choices.",
+        "optional": false
+      },
+      {
+        "id": "context.relevance",
+        "dimension": "context",
+        "question": "Review information placement, relevance and avoidable duplication.",
+        "optional": false
+      },
+      {
+        "id": "context.budget",
+        "dimension": "context",
+        "question": "Review actual or estimated context cost, distinguishing unknown quantities.",
+        "optional": false
+      },
+      {
+        "id": "maintenance.integrity",
+        "dimension": "maintenance",
+        "question": "Check stable identities, retained data and maintenance burden.",
+        "optional": false
+      },
+      {
+        "id": "maintenance.links",
+        "dimension": "maintenance",
+        "question": "Review external dependencies, optional services and references if used.",
+        "optional": true
+      },
+      {
+        "id": "presentation.clarity",
+        "dimension": "presentation",
+        "question": "Review clarity, readability and intended tone, without penalizing stylistic preferences.",
+        "optional": false
+      },
+      {
+        "id": "function.scope",
+        "dimension": "function",
+        "question": "Inspect model-facing, public, private and shared fields, ownership and intended knowledge boundaries; retrieval is not access control.",
+        "optional": false
+      },
+      {
+        "id": "function.mechanics",
+        "dimension": "function",
+        "question": "Review up to three defined variables, each episode initial values, thresholds, changes, rollback and supported dice conditions; distinguish local transition checks from actual model state.",
+        "optional": true
+      },
+      {
+        "id": "function.activation",
+        "dimension": "function",
+        "question": "Review Keyword Book Basic aliases, previous character response/current player input/previous widget text, saved order, documented ten-match limit, multilingual aliases and Shortcut commands separately; verify Prompt Watch.",
+        "optional": true
+      },
+      {
+        "id": "function.speaker",
+        "dimension": "function",
+        "question": "Review speaker identity, individual knowledge and macro bindings in single or multi-character scenarios when supported.",
+        "optional": true
+      },
+      {
+        "id": "context.aggregate",
+        "dimension": "context",
+        "question": "Review combined character/world text, episode, private guidance, Keyword Book, widget instructions, history and response reserve; widget output belongs to response reserve.",
+        "optional": false
+      },
+      {
+        "id": "compliance.version",
+        "dimension": "compliance",
+        "question": "Check Basic/Expert mode, editor field limits and episode mappings; no native file schema verified. Distinguish conservative UTF-16 counts from native measurements.",
+        "optional": false
+      },
+      {
+        "id": "function.episodes",
+        "dimension": "function",
+        "question": "Review separate openings, episode-specific secrets, persona guides, variable initial values, linked widgets/dice/Keyword Books and continuity boundaries. Split Player blocks require explicit agency review. Review actual scope and intended features; where an optional resource is absent, establish that the core is sufficient for the brief rather than requiring additional fields, variants or mechanics. Unknown required evidence remains unknown.",
+        "optional": false
+      },
+      {
+        "id": "function.widgets",
+        "dimension": "function",
+        "question": "Review state instructions, static HTML display and shared secret/widget budget; distinguish generated widget state from custom variables; test stale display, retries and actual attachment.",
+        "optional": true
+      },
+      {
+        "id": "function.dice",
+        "dimension": "function",
+        "question": "Review fair-dice range coverage, condition and interval evidence, priorities, concurrent selection and reroll behavior; local probability checks do not certify native randomness.",
+        "optional": true
+      },
+      {
+        "id": "compliance.native_support",
+        "dimension": "compliance",
+        "question": "Verify evidence for the requested mechanism and its target representation; unsupported scripts are not native candidates.",
+        "optional": false
+      },
+      {
+        "id": "function.contract",
+        "dimension": "function",
+        "question": "Review actual supported behavior or supplied artifact, inputs, boundaries and failure cases.",
+        "optional": false
+      }
+    ]
+  },
+  "lorebook": {
+    "checklist": "CVAICE.evidence-review.1",
+    "kind": "lorebook",
+    "checks": [
+      {
+        "id": "compliance.format",
+        "dimension": "compliance",
+        "question": "Review the target representation and observed field contract; distinguish local and native evidence.",
+        "optional": false
+      },
+      {
+        "id": "compliance.limits",
+        "dimension": "compliance",
+        "question": "Review applicable limits and unknowns using dated evidence; avoid foreign limits.",
+        "optional": false
+      },
+      {
+        "id": "intent.canon",
+        "dimension": "intent",
+        "question": "Check established canon, author intent and intended audience against the artifact.",
+        "optional": false
+      },
+      {
+        "id": "intent.features",
+        "dimension": "intent",
+        "question": "Check the agreed feature inventory and distinguish omissions from optional choices.",
+        "optional": false
+      },
+      {
+        "id": "context.relevance",
+        "dimension": "context",
+        "question": "Review information placement, relevance and avoidable duplication.",
+        "optional": false
+      },
+      {
+        "id": "context.budget",
+        "dimension": "context",
+        "question": "Review actual or estimated context cost, distinguishing unknown quantities.",
+        "optional": false
+      },
+      {
+        "id": "maintenance.integrity",
+        "dimension": "maintenance",
+        "question": "Check stable identities, retained data and maintenance burden.",
+        "optional": false
+      },
+      {
+        "id": "maintenance.links",
+        "dimension": "maintenance",
+        "question": "Review external dependencies, optional services and references if used.",
+        "optional": true
+      },
+      {
+        "id": "presentation.clarity",
+        "dimension": "presentation",
+        "question": "Review clarity, readability and intended tone, without penalizing stylistic preferences.",
+        "optional": false
+      },
+      {
+        "id": "function.scope",
+        "dimension": "function",
+        "question": "Inspect model-facing, public, private and shared fields, ownership and intended knowledge boundaries; retrieval is not access control.",
+        "optional": false
+      },
+      {
+        "id": "function.activation",
+        "dimension": "function",
+        "question": "Review Keyword Book Basic aliases, previous character response/current player input/previous widget text, saved order, documented ten-match limit, multilingual aliases and Shortcut commands separately; verify Prompt Watch.",
+        "optional": true
+      },
+      {
+        "id": "context.aggregate",
+        "dimension": "context",
+        "question": "Review combined character/world text, episode, private guidance, Keyword Book, widget instructions, history and response reserve; widget output belongs to response reserve.",
+        "optional": false
+      },
+      {
+        "id": "intent.import",
+        "dimension": "intent",
+        "question": "Compare original fields, alternate openings, lore, extensions and metadata with the intended destination candidate or observed readback; account for losses and preserve original source.",
+        "optional": true
+      },
+      {
+        "id": "compliance.version",
+        "dimension": "compliance",
+        "question": "Check Basic/Expert mode, editor field limits and episode mappings; no native file schema verified. Distinguish conservative UTF-16 counts from native measurements.",
+        "optional": false
+      },
+      {
+        "id": "function.speaker",
+        "dimension": "function",
+        "question": "Review speaker identity, individual knowledge and macro bindings in single or multi-character scenarios when supported.",
+        "optional": true
+      },
+      {
+        "id": "maintenance.publication",
+        "dimension": "maintenance",
+        "question": "Review intended visibility, redistribution rights, attribution, warnings, tags, portrait and actual public fields; do not assume moderation approval.",
+        "optional": true
+      },
+      {
+        "id": "function.episodes",
+        "dimension": "function",
+        "question": "Review separate openings, episode-specific secrets, persona guides, variable initial values, linked widgets/dice/Keyword Books and continuity boundaries. Split Player blocks require explicit agency review. Review actual scope and intended features; where an optional resource is absent, establish that the core is sufficient for the brief rather than requiring additional fields, variants or mechanics. Unknown required evidence remains unknown.",
+        "optional": false
+      },
+      {
+        "id": "function.audience",
+        "dimension": "function",
+        "question": "Review facts, beliefs, secrets and intended audience against canon; activation is not access control.",
+        "optional": false
+      }
+    ]
+  },
+  "avatar": {
+    "checklist": "CVAICE.evidence-review.1",
+    "kind": "avatar",
+    "checks": [
+      {
+        "id": "compliance.format",
+        "dimension": "compliance",
+        "question": "Review the target representation and observed field contract; distinguish local and native evidence.",
+        "optional": false
+      },
+      {
+        "id": "compliance.limits",
+        "dimension": "compliance",
+        "question": "Review applicable limits and unknowns using dated evidence; avoid foreign limits.",
+        "optional": false
+      },
+      {
+        "id": "intent.canon",
+        "dimension": "intent",
+        "question": "Check established canon, author intent and intended audience against the artifact.",
+        "optional": false
+      },
+      {
+        "id": "intent.features",
+        "dimension": "intent",
+        "question": "Check the agreed feature inventory and distinguish omissions from optional choices.",
+        "optional": false
+      },
+      {
+        "id": "maintenance.integrity",
+        "dimension": "maintenance",
+        "question": "Check stable identities, retained data and maintenance burden.",
+        "optional": false
+      },
+      {
+        "id": "maintenance.links",
+        "dimension": "maintenance",
+        "question": "Review external dependencies, optional services and references if used.",
+        "optional": true
+      },
+      {
+        "id": "presentation.clarity",
+        "dimension": "presentation",
+        "question": "Review clarity, readability and intended tone, without penalizing stylistic preferences.",
+        "optional": false
+      },
+      {
+        "id": "intent.fidelity",
+        "dimension": "intent",
+        "question": "Review fidelity to approved identity, canon and style.",
+        "optional": false
+      },
+      {
+        "id": "presentation.composition",
+        "dimension": "presentation",
+        "question": "Review composition, legibility, anatomy and visual consistency.",
+        "optional": false
+      },
+      {
+        "id": "presentation.media",
+        "dimension": "presentation",
+        "question": "Review media quality at intended display size.",
+        "optional": false
+      },
+      {
+        "id": "maintenance.publication",
+        "dimension": "maintenance",
+        "question": "Review intended visibility, redistribution rights, attribution, warnings, tags, portrait and actual public fields; do not assume moderation approval.",
+        "optional": true
+      }
+    ]
+  },
+  "resource_set": {
+    "checklist": "CVAICE.evidence-review.1",
+    "kind": "resource_set",
+    "checks": [
+      {
+        "id": "compliance.format",
+        "dimension": "compliance",
+        "question": "Review the target representation and observed field contract; distinguish local and native evidence.",
+        "optional": false
+      },
+      {
+        "id": "compliance.limits",
+        "dimension": "compliance",
+        "question": "Review applicable limits and unknowns using dated evidence; avoid foreign limits.",
+        "optional": false
+      },
+      {
+        "id": "intent.canon",
+        "dimension": "intent",
+        "question": "Check established canon, author intent and intended audience against the artifact.",
+        "optional": false
+      },
+      {
+        "id": "intent.features",
+        "dimension": "intent",
+        "question": "Check the agreed feature inventory and distinguish omissions from optional choices.",
+        "optional": false
+      },
+      {
+        "id": "context.relevance",
+        "dimension": "context",
+        "question": "Review information placement, relevance and avoidable duplication.",
+        "optional": false
+      },
+      {
+        "id": "context.budget",
+        "dimension": "context",
+        "question": "Review actual or estimated context cost, distinguishing unknown quantities.",
+        "optional": false
+      },
+      {
+        "id": "maintenance.integrity",
+        "dimension": "maintenance",
+        "question": "Check stable identities, retained data and maintenance burden.",
+        "optional": false
+      },
+      {
+        "id": "maintenance.links",
+        "dimension": "maintenance",
+        "question": "Review external dependencies, optional services and references if used.",
+        "optional": true
+      },
+      {
+        "id": "presentation.clarity",
+        "dimension": "presentation",
+        "question": "Review clarity, readability and intended tone, without penalizing stylistic preferences.",
+        "optional": false
+      },
+      {
+        "id": "function.scope",
+        "dimension": "function",
+        "question": "Inspect model-facing, public, private and shared fields, ownership and intended knowledge boundaries; retrieval is not access control.",
+        "optional": false
+      },
+      {
+        "id": "function.agency",
+        "dimension": "function",
+        "question": "Inspect each opening and sample for unauthorized player decisions, speech, actions or emotions; respect the explicit narrative mode.",
+        "optional": false
+      },
+      {
+        "id": "function.behavior",
+        "dimension": "function",
+        "question": "Review identity, voice, goals, reactions to disagreement, changed circumstances, continuity and NPC initiative using concrete examples. Review natural narrative progression and consequences according to the agreed pace, even without configured mechanics.",
+        "optional": false
+      },
+      {
+        "id": "function.speaker",
+        "dimension": "function",
+        "question": "Review speaker identity, individual knowledge and macro bindings in single or multi-character scenarios when supported.",
+        "optional": true
+      },
+      {
+        "id": "presentation.voice",
+        "dimension": "presentation",
+        "question": "Review dialogue voice, opening hook, clarity and narrative perspective without penalizing intentional style.",
+        "optional": false
+      },
+      {
+        "id": "maintenance.publication",
+        "dimension": "maintenance",
+        "question": "Review intended visibility, redistribution rights, attribution, warnings, tags, portrait and actual public fields; do not assume moderation approval.",
+        "optional": true
+      },
+      {
+        "id": "intent.import",
+        "dimension": "intent",
+        "question": "Compare original fields, alternate openings, lore, extensions and metadata with the intended destination candidate or observed readback; account for losses and preserve original source.",
+        "optional": true
+      },
+      {
+        "id": "compliance.version",
+        "dimension": "compliance",
+        "question": "Check Basic/Expert mode, editor field limits and episode mappings; no native file schema verified. Distinguish conservative UTF-16 counts from native measurements.",
+        "optional": false
+      },
+      {
+        "id": "function.activation",
+        "dimension": "function",
+        "question": "Review Keyword Book Basic aliases, previous character response/current player input/previous widget text, saved order, documented ten-match limit, multilingual aliases and Shortcut commands separately; verify Prompt Watch.",
+        "optional": true
+      },
+      {
+        "id": "function.mechanics",
+        "dimension": "function",
+        "question": "Review up to three defined variables, each episode initial values, thresholds, changes, rollback and supported dice conditions; distinguish local transition checks from actual model state.",
+        "optional": true
+      },
+      {
+        "id": "function.episodes",
+        "dimension": "function",
+        "question": "Review separate openings, episode-specific secrets, persona guides, variable initial values, linked widgets/dice/Keyword Books and continuity boundaries. Split Player blocks require explicit agency review. Review actual scope and intended features; where an optional resource is absent, establish that the core is sufficient for the brief rather than requiring additional fields, variants or mechanics. Unknown required evidence remains unknown.",
+        "optional": false
+      },
+      {
+        "id": "function.widgets",
+        "dimension": "function",
+        "question": "Review state instructions, static HTML display and shared secret/widget budget; distinguish generated widget state from custom variables; test stale display, retries and actual attachment.",
+        "optional": true
+      },
+      {
+        "id": "function.dice",
+        "dimension": "function",
+        "question": "Review fair-dice range coverage, condition and interval evidence, priorities, concurrent selection and reroll behavior; local probability checks do not certify native randomness.",
+        "optional": true
+      },
+      {
+        "id": "context.aggregate",
+        "dimension": "context",
+        "question": "Review combined character/world text, episode, private guidance, Keyword Book, widget instructions, history and response reserve; widget output belongs to response reserve.",
+        "optional": false
+      }
+    ]
+  }
+}

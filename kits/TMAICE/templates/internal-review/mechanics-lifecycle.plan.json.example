@@ -1,0 +1,123 @@
+{
+  "schema": "rp-aice.mechanics-lifecycle/v1",
+  "scope": {
+    "world": "Greywater Coast (synthetic)",
+    "branch": "selected review branch",
+    "consumer": "TMAICE Selected episode / Game State pin"
+  },
+  "artifacts": [
+    {
+      "id": "tracked-state-contract",
+      "text": "The declared scene authority records the confirmed gate opening; a Game State pin may read the value but cannot establish it by retrieval alone.\nSynthetic editorial design; no native execution or import implied.",
+      "sha256": "2836e35484e91b365bbcf002883f0e95e88fba94eb9168f2b60b992d76ca24aa"
+    }
+  ],
+  "states": [
+    {
+      "id": "review.episode.gate_open",
+      "owner": "tracked-state-contract",
+      "kind": "bool",
+      "initial": false
+    }
+  ],
+  "cases": [
+    {
+      "id": "normal-and-recovery",
+      "kind": "normal",
+      "steps": [
+        {
+          "id": "confirm",
+          "operation": "commit",
+          "actor": "tracked-state-contract",
+          "input": "Confirmed event in selected scope",
+          "expected": {
+            "review.episode.gate_open": true
+          },
+          "event": "confirmed-1"
+        },
+        {
+          "id": "repeat",
+          "operation": "replay",
+          "actor": "tracked-state-contract",
+          "input": "Same accepted event presented again",
+          "expected": {
+            "review.episode.gate_open": true
+          },
+          "event": "confirmed-1"
+        },
+        {
+          "id": "decline",
+          "operation": "blocked",
+          "actor": "tracked-state-contract",
+          "input": "A different proposed event is not authorized",
+          "expected": {
+            "review.episode.gate_open": true
+          },
+          "event": "refused-2"
+        },
+        {
+          "id": "checkpoint",
+          "operation": "save",
+          "actor": "tracked-state-contract",
+          "input": "Record manual reference snapshot",
+          "expected": {
+            "review.episode.gate_open": true
+          },
+          "checkpoint": "review-snapshot"
+        },
+        {
+          "id": "initial",
+          "operation": "reset",
+          "actor": "tracked-state-contract",
+          "input": "Reset independent test to initial values",
+          "expected": {
+            "review.episode.gate_open": false
+          }
+        },
+        {
+          "id": "recover",
+          "operation": "restore",
+          "actor": "tracked-state-contract",
+          "input": "Restore reference snapshot in the synthetic review",
+          "expected": {
+            "review.episode.gate_open": true
+          },
+          "checkpoint": "review-snapshot"
+        }
+      ]
+    },
+    {
+      "id": "branch-guard",
+      "kind": "branch",
+      "steps": [
+        {
+          "id": "freeze",
+          "operation": "branch_freeze",
+          "actor": "tracked-state-contract",
+          "input": "Branch changed; freeze until reconciliation",
+          "expected": {
+            "review.episode.gate_open": false
+          }
+        },
+        {
+          "id": "display",
+          "operation": "render",
+          "actor": "tracked-state-contract",
+          "input": "Read state without mutation",
+          "expected": {
+            "review.episode.gate_open": false
+          }
+        },
+        {
+          "id": "invalid",
+          "operation": "failure",
+          "actor": "tracked-state-contract",
+          "input": "Malformed input rejected",
+          "expected": {
+            "review.episode.gate_open": false
+          }
+        }
+      ]
+    }
+  ]
+}

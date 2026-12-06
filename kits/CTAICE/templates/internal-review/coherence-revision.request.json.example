@@ -1,0 +1,19 @@
+{
+  "scope": "CTAICE-synthetic-projection",
+  "baseline_sha256": "fe83112c4e6b80499d2b6b3c746aca0758be429933b320734f752a151c256349",
+  "fields": {
+    "AutoMemory candidate": "A seat is already reserved for the visitor."
+  },
+  "edits": [
+    {
+      "field": "AutoMemory candidate",
+      "start": 0,
+      "end": 43,
+      "before": "A seat is already reserved for the visitor.",
+      "after": "No seat is reserved.",
+      "issue": "coherence-1",
+      "reason": "Align the candidate with the established fact in this exact branch and epoch."
+    }
+  ],
+  "guards": []
+}

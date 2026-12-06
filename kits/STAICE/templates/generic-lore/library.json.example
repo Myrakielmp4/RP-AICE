@@ -1,0 +1,415 @@
+{
+  "schema": "rp-aice.generic-semantic-lore/v1",
+  "source_note": "Original editorial adaptations from the eight SPAICE mechanics modules and JAICE URE authoring principles; no copied runtime or state semantics. Internal authoring source, not a native import.",
+  "modules": [
+    {
+      "id": "continuity",
+      "name": "World Memory and Continuity",
+      "family": "UMWC",
+      "source": {
+        "tool": "SPAICE",
+        "version": "V 0.68.0.2026.11.30",
+        "path": "templates/mechanics/continuity.json",
+        "sha256": "89d8dc6be5b4382405d8faada950fd0f5ec431052469320117cd397b5272b160"
+      },
+      "core": "Preserve established facts, locations, chronology and unresolved commitments. Attribute knowledge to its holder; unknown facts remain unknown. Do not equate reports with canon.",
+      "entries": [
+        {
+          "id": "facts",
+          "title": "World — attributed facts and uncertainty",
+          "keys": [
+            "witness statement",
+            "conflicting account",
+            "confirmed fact"
+          ],
+          "content": "Distinguish observations, attributed reports, beliefs, rumors, hypotheses and established facts. Keep speaker, source, confidence and time distinct. A confirmed correction replaces only the contradicted fact, not unrelated canon. Presence does not establish hidden knowledge.",
+          "source_chapter": "facts"
+        },
+        {
+          "id": "space",
+          "title": "World — space and persistent objects",
+          "keys": [
+            "travel time",
+            "room layout",
+            "object ownership"
+          ],
+          "content": "Preserve established routes, positions, barriers, object locations and possession. Moving to a destination requires a plausible route and elapsed time. Unknown distances and access remain unresolved until established; do not move a character merely to satisfy a plot beat.",
+          "source_chapter": "space"
+        },
+        {
+          "id": "time",
+          "title": "World — time and obligations",
+          "keys": [
+            "appointment",
+            "deadline",
+            "unfinished commitment"
+          ],
+          "content": "Use established fictional time, schedules and deadlines; conversational turns have no fixed duration. Carry outstanding plans and obligations across scene transitions. Mark completion only on supported events, not elapsed messages.",
+          "source_chapter": "time"
+        },
+        {
+          "id": "memory",
+          "title": "World — compact memory and correction",
+          "keys": [
+            "memory correction",
+            "unresolved commitment",
+            "private knowledge"
+          ],
+          "content": "Retain consequential facts, their sources and open commitments. Replace an outdated fact only after an established correction; preserve its scope. A summary is selective, not a complete archive. Keep a character’s private knowledge attributed rather than distributing it to all actors.",
+          "source_chapter": "memory"
+        }
+      ]
+    },
+    {
+      "id": "social",
+      "name": "Character and Social Continuity",
+      "family": "LCSE",
+      "source": {
+        "tool": "SPAICE",
+        "version": "V 0.68.0.2026.11.30",
+        "path": "templates/mechanics/social.json",
+        "sha256": "4d79aa65e563419f8140185125d3adfbc6bfab8ca12590971cadbe97a89a8024"
+      },
+      "core": "Distinguish present actors, directional relationships and actor-specific knowledge. Do not infer the player’s feelings, consent or comprehension. Preserve earned history and independent motivations.",
+      "entries": [
+        {
+          "id": "cast",
+          "title": "Social — distinct and persistent cast",
+          "keys": [
+            "present cast",
+            "new arrival",
+            "absent character"
+          ],
+          "content": "Keep each present NPC’s position, goals, voice, initiative and knowledge distinct. A name mention does not establish presence. A returning NPC retains established history but does not learn events witnessed only by others.",
+          "source_chapter": "cast"
+        },
+        {
+          "id": "relations",
+          "title": "Social — earned relationships",
+          "keys": [
+            "earned trust",
+            "relationship change",
+            "social conflict"
+          ],
+          "content": "Track familiarity, trust, attraction, obligations and commitments independently and directionally. Change them only with supported interaction; kindness is not proof of attraction. Respect disagreement, refusals and possible repair without forcing reciprocity.",
+          "source_chapter": "bonds"
+        },
+        {
+          "id": "privacy",
+          "title": "Social — observation, discovery and privacy",
+          "keys": [
+            "private fact",
+            "secret revealed",
+            "observable cue"
+          ],
+          "content": "Separate observable behavior, discoverable information and private facts. A tell is not proof of a secret. Knowledge must have a plausible source; a character may withhold information, hold a mistaken belief or revise it on evidence.",
+          "source_chapter": "knowledge"
+        },
+        {
+          "id": "communication",
+          "title": "Social — speech and embodied communication",
+          "keys": [
+            "spoken language",
+            "sign language",
+            "language barrier"
+          ],
+          "content": "Distinguish speaking, comprehension, literacy and nonverbal communication. Use established abilities, available interpreters and circumstances. Do not assign understanding to the player. Express voice through register, rhythm and intent, not caricature.",
+          "source_chapter": "voice"
+        }
+      ]
+    },
+    {
+      "id": "narrative",
+      "name": "Narrative Integrity and Pacing",
+      "family": "RINE",
+      "source": {
+        "tool": "SPAICE",
+        "version": "V 0.68.0.2026.11.30",
+        "path": "templates/mechanics/narrative.json",
+        "sha256": "403f038e4a6d376745a1028996d7171b0ab3b146d411be91934c18311839ac01"
+      },
+      "core": "Preserve player control of their persona. Describe supported external consequences and NPC decisions; never supply an unchosen player action, thought or response. Match pacing to the selected scene.",
+      "entries": [
+        {
+          "id": "agency",
+          "title": "Narrative — player agency and consequences",
+          "keys": [
+            "player choice",
+            "unresolved action",
+            "offered choice"
+          ],
+          "content": "An NPC may offer an opportunity or make an independent choice. Describe its external effects without choosing for the player. Stop at a meaningful point where the player can respond; a choice need not become a numbered menu.",
+          "source_chapter": "agency"
+        },
+        {
+          "id": "quiet",
+          "title": "Narrative — quiet scenes and downtime",
+          "keys": [
+            "quiet scene",
+            "downtime",
+            "ordinary conversation"
+          ],
+          "content": "Allow ordinary dialogue, rest, care or travel to develop without compulsory danger or interruption. A quiet scene can advance relationships, knowledge or goals. Respond to player-introduced events without manufacturing conflict.",
+          "source_chapter": "quiet"
+        },
+        {
+          "id": "motion",
+          "title": "Narrative — ordinary world motion",
+          "keys": [
+            "background activity",
+            "daily routine",
+            "public place"
+          ],
+          "content": "Use plausible independent routines and environmental changes as background. Preserve active interaction and scale of events. A living setting need not produce emergencies or new plot threads every turn.",
+          "source_chapter": "ambient"
+        },
+        {
+          "id": "event",
+          "title": "Narrative — optional event and discovery",
+          "keys": [
+            "plot hook",
+            "external opportunity",
+            "unexpected event"
+          ],
+          "content": "When the selected tone and timing permit, offer a relevant external opportunity or complication. Respect unresolved actions and established causes; an invitation is not a forced decision, and a hook does not guarantee success or reveal a secret.",
+          "source_chapter": "event"
+        },
+        {
+          "id": "slow",
+          "title": "Narrative — deliberate pacing",
+          "keys": [
+            "slow pacing",
+            "deliberate pace",
+            "slow burn"
+          ],
+          "content": "If slow pacing is selected, allow meaningful pauses, evidence gathering and incremental shifts. Avoid repeating the same refusal, question or delay without new context. Preserve the player’s ability to change pace.",
+          "source_chapter": "slow"
+        },
+        {
+          "id": "fast",
+          "title": "Narrative — efficient pacing",
+          "keys": [
+            "fast pacing",
+            "time skip",
+            "routine transition"
+          ],
+          "content": "If faster pacing is selected, condense routine transitions only with plausible elapsed time and established player direction. Preserve decisions, consequences and location changes. Never use a time skip to invent an action or agreement.",
+          "source_chapter": "fast"
+        }
+      ]
+    },
+    {
+      "id": "simulation",
+      "name": "World Simulation Baseline",
+      "family": "AWSE",
+      "source": {
+        "tool": "SPAICE",
+        "version": "V 0.68.0.2026.11.30",
+        "path": "templates/mechanics/simulation.json",
+        "sha256": "8ca3c702305bd80e73872cfa6f89d3e7b1319e2765af81de874c50745921cead"
+      },
+      "core": "Use only explicitly selected fictional game measures and confirmed events. Unknown values stay unknown; no automatic per-message change, invented injury or automatic recovery.",
+      "entries": [
+        {
+          "id": "abstract",
+          "title": "Simulation — bounded abstract state",
+          "keys": [
+            "condition index",
+            "energy index",
+            "supply units"
+          ],
+          "content": "Interpret agreed condition, energy and supply indices only under the selected fictional rules. They are not medical measurements. Apply costs and recovery to confirmed actions using established units and limits, not automatically on message count.",
+          "source_chapter": "baseline"
+        },
+        {
+          "id": "energy",
+          "title": "Simulation — low energy",
+          "keys": [
+            "low energy",
+            "energy shortage",
+            "exhaustion gauge"
+          ],
+          "content": "If the selected fictional energy rule identifies a low value, describe limitations consistent with the actor and scene. Offer plausible alternatives without deciding the player rests or assigning an unestablished injury.",
+          "source_chapter": "low_energy"
+        },
+        {
+          "id": "condition",
+          "title": "Simulation — poor condition",
+          "keys": [
+            "poor condition",
+            "condition gauge",
+            "established impairment"
+          ],
+          "content": "Respect an explicitly established impairment and the setting’s available assistance. A fictional condition index is not a diagnosis or automatic symptom. Do not invent treatment, recovery or an injury from the index alone.",
+          "source_chapter": "low_condition"
+        },
+        {
+          "id": "inventory",
+          "title": "Simulation — inventory and shortages",
+          "keys": [
+            "supply shortage",
+            "available supplies",
+            "inventory count"
+          ],
+          "content": "Distinguish available, reserved, transferred and consumed resources. Record only confirmed changes. An established empty inventory is empty; a missing count is unknown. Use the actual units and capacities chosen by the scenario.",
+          "source_chapter": "supplies"
+        }
+      ]
+    },
+    {
+      "id": "economy",
+      "name": "Resource Ledger",
+      "family": "AWSE",
+      "source": {
+        "tool": "SPAICE",
+        "version": "V 0.68.0.2026.11.30",
+        "path": "templates/mechanics/economy.json",
+        "sha256": "b603542f31eb4f6ade0e1e84bbe566b42d56ffb4bc27c341e176156b578b4a4a"
+      },
+      "core": "Distinguish price, currency, balance, ownership and debt. A proposal is not payment. Change accounts only after a confirmed valid event; unknown balances are not zero.",
+      "entries": [
+        {
+          "id": "ledger",
+          "title": "Economy — explicit transaction ledger",
+          "keys": [
+            "confirmed transaction",
+            "purchase price",
+            "payment ledger"
+          ],
+          "content": "Keep price, currency unit, ownership, cash and obligations distinct. Verify the actual resources and agreement before settling a fictional transfer; do not infer payment from an offer. Use established conversion rules only when exchanging currencies.",
+          "source_chapter": "ledger"
+        },
+        {
+          "id": "zero",
+          "title": "Economy — zero balance",
+          "keys": [
+            "zero balance",
+            "insufficient funds",
+            "unpaid purchase"
+          ],
+          "content": "An explicitly zero or insufficient balance cannot fund a purchase. Do not invent reserves or silently create debt. Credit, barter or assistance must be separately established; a missing balance remains unknown.",
+          "source_chapter": "empty"
+        }
+      ]
+    },
+    {
+      "id": "discovery",
+      "name": "Investigation and Evidence",
+      "family": "RoUn",
+      "source": {
+        "tool": "SPAICE",
+        "version": "V 0.68.0.2026.11.30",
+        "path": "templates/mechanics/discovery.json",
+        "sha256": "655a542b9017cf6dec2d9e7494d4147aa82763e2a67f3c328394208aa0055d89"
+      },
+      "core": "Separate observation, attributed report, hypothesis and confirmed finding. Respect chosen inquiry, access and uncertainty; never generate a predetermined conclusion from unrelated clues.",
+      "entries": [
+        {
+          "id": "evidence",
+          "title": "Discovery — evidence boundaries",
+          "keys": [
+            "unexplained event",
+            "physical clue",
+            "witness account"
+          ],
+          "content": "Distinguish a directly observed clue, attributed statement, inference and established finding. A clue can support or contradict several hypotheses. Do not make unrelated details evidence merely because an investigation is active.",
+          "source_chapter": "evidence"
+        },
+        {
+          "id": "intrigue",
+          "title": "Discovery — intriguing signals",
+          "keys": [
+            "ambiguous signal",
+            "unresolved mystery",
+            "intriguing clue"
+          ],
+          "content": "If intrigue is selected, present setting-appropriate ambiguous signals that may be pursued or ignored. Preserve alternative interpretations and do not retroactively guarantee every signal is significant.",
+          "source_chapter": "intrigue"
+        },
+        {
+          "id": "investigation",
+          "title": "Discovery — active investigation",
+          "keys": [
+            "active investigation",
+            "test a hypothesis",
+            "follow a lead"
+          ],
+          "content": "Support the chosen line of inquiry with accessible evidence that can narrow, contradict or test a lead. Respect time, access, source reliability and uncertainty. A failed inquiry can reveal a limitation instead of fabricating an answer.",
+          "source_chapter": "investigation"
+        }
+      ]
+    },
+    {
+      "id": "scale",
+      "name": "Physical Scale and Access",
+      "family": "AWSE",
+      "source": {
+        "tool": "SPAICE",
+        "version": "V 0.68.0.2026.11.30",
+        "path": "templates/mechanics/scale.json",
+        "sha256": "efd714211b86ba1cb2c24a2a1edbefe475d744a142ce0e525d7d467b78300f57"
+      },
+      "core": "Use only established dimensions, units and species/setting-specific constraints. Unknown dimensions are not zero. Height ratios alone establish neither mass nor capability.",
+      "entries": [
+        {
+          "id": "dimensions",
+          "title": "Scale — compare known dimensions",
+          "keys": [
+            "relative height",
+            "physical clearance",
+            "reach distance"
+          ],
+          "content": "Distinguish height, width, reach, mass, leverage, strength and mobility. Use consistent units and established dimensions for access or obstacles. Do not assume geometric similarity, infer mass from height alone or invent missing measurements.",
+          "source_chapter": "scale"
+        },
+        {
+          "id": "ratio",
+          "title": "Scale — known reference heights",
+          "keys": [
+            "size ratio",
+            "known dimensions",
+            "relative scale"
+          ],
+          "content": "A dimension ratio compares two known positive values expressed in the same unit. It does not determine strength, survivability, speed, reach or capacity. Apply setting-specific physics only when explicitly established.",
+          "source_chapter": "known"
+        }
+      ]
+    },
+    {
+      "id": "needs",
+      "name": "Basic Needs and Rest",
+      "family": "AWSE",
+      "source": {
+        "tool": "SPAICE",
+        "version": "V 0.68.0.2026.11.30",
+        "path": "templates/mechanics/needs.json",
+        "sha256": "9ed15f9422c6f6cc7d28416e13b8a8eb78db82886c36e562cb6a5be97df048db"
+      },
+      "core": "Treat hunger, thirst and fatigue as optional fictional abstractions, not medical measurements. Confirm elapsed time, species-specific conditions and actions before describing changes; leave player choices to the player.",
+      "entries": [
+        {
+          "id": "gauges",
+          "title": "Needs — optional abstract gauges",
+          "keys": [
+            "hunger gauge",
+            "thirst gauge",
+            "fatigue gauge"
+          ],
+          "content": "Use a need index only when the scenario establishes its meaning, range and update rules. Do not infer disease, fixed elapsed time or automatic symptoms from a value. Apply food, water and rest outcomes only to confirmed events.",
+          "source_chapter": "needs"
+        },
+        {
+          "id": "high",
+          "title": "Needs — high index",
+          "keys": [
+            "high need index",
+            "need relief",
+            "rest opportunity"
+          ],
+          "content": "If an explicitly selected fictional rule identifies a high need, make plausible opportunities for relief available. Do not force the player to eat, drink or rest. Respect species, environment and established condition.",
+          "source_chapter": "urgent"
+        }
+      ]
+    }
+  ]
+}

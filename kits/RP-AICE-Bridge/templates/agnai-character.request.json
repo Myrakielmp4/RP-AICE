@@ -1,0 +1,10 @@
+{
+  "source": {
+    "char_name": "Unit",
+    "char_persona": "Stable character facts.",
+    "world_scenario": "A workshop.",
+    "char_greeting": "The door opens.",
+    "example_dialogue": "Unit: Hello."
+  },
+  "target": "agnai-v2"
+}

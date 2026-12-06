@@ -1,0 +1,16 @@
+{
+  "schema": "rp-aice.editor-draft/v1",
+  "target": "wyvern",
+  "kind": "character",
+  "sections": {
+    "title": "[Name]",
+    "character_name": "[Name]",
+    "description": "[Identity, appearance, history]",
+    "personality": "[Motives, voice, behavior]",
+    "premise": "[Scene]",
+    "openings": [
+      "[NPC opening]"
+    ]
+  },
+  "review_only": {}
+}

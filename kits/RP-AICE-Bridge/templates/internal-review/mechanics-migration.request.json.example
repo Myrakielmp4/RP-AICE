@@ -1,0 +1,494 @@
+{
+  "schema": "rp-aice.mechanics-migration/v1",
+  "source": {
+    "tool": "JAICE",
+    "plan": {
+      "schema": "rp-aice.mechanics-lifecycle/v1",
+      "scope": {
+        "world": "Harbor",
+        "branch": "main",
+        "consumer": "harbor keeper / synthetic migration"
+      },
+      "artifacts": [
+        {
+          "id": "inventory",
+          "text": "Confirm a supply transfer once; only the inventory owner writes stock.\nSynthetic JAICE design example, not native code.",
+          "sha256": "e44b8899472e01fe86866946df38717bb872d90c110994bf0a8a84c4d16d02b8"
+        }
+      ],
+      "states": [
+        {
+          "id": "stock",
+          "owner": "inventory",
+          "kind": "int",
+          "min": 0,
+          "max": 10,
+          "initial": 5,
+          "unit": "items"
+        },
+        {
+          "id": "capacity",
+          "owner": null,
+          "kind": "int",
+          "min": 0,
+          "max": 10,
+          "initial": 10,
+          "unit": "items"
+        }
+      ],
+      "cases": [
+        {
+          "id": "transfer",
+          "kind": "normal",
+          "steps": [
+            {
+              "id": "a",
+              "operation": "commit",
+              "actor": "inventory",
+              "event": "transfer-1",
+              "expected": {
+                "stock": 3,
+                "capacity": 10
+              },
+              "input": "Synthetic input for commit"
+            },
+            {
+              "id": "b",
+              "operation": "replay",
+              "actor": "inventory",
+              "input": "Synthetic input for replay",
+              "event": "transfer-1",
+              "expected": {
+                "stock": 3,
+                "capacity": 10
+              }
+            },
+            {
+              "id": "c",
+              "operation": "blocked",
+              "actor": "inventory",
+              "event": "transfer-2",
+              "expected": {
+                "stock": 3,
+                "capacity": 10
+              },
+              "input": "Synthetic input for blocked"
+            },
+            {
+              "id": "d",
+              "operation": "save",
+              "actor": "inventory",
+              "checkpoint": "s",
+              "expected": {
+                "stock": 3,
+                "capacity": 10
+              },
+              "input": "Synthetic input for save"
+            },
+            {
+              "id": "e",
+              "operation": "reset",
+              "actor": "inventory",
+              "expected": {
+                "stock": 5,
+                "capacity": 10
+              },
+              "input": "Synthetic input for reset"
+            },
+            {
+              "id": "f",
+              "operation": "restore",
+              "actor": "inventory",
+              "checkpoint": "s",
+              "expected": {
+                "stock": 3,
+                "capacity": 10
+              },
+              "input": "Synthetic input for restore"
+            }
+          ]
+        },
+        {
+          "id": "branch-guard",
+          "kind": "branch",
+          "steps": [
+            {
+              "id": "freeze",
+              "operation": "branch_freeze",
+              "actor": "inventory",
+              "input": "History edit; unresolved branch",
+              "expected": {
+                "stock": 5,
+                "capacity": 10
+              }
+            },
+            {
+              "id": "render",
+              "operation": "render",
+              "actor": "inventory",
+              "input": "Read inventory without mutation",
+              "expected": {
+                "stock": 5,
+                "capacity": 10
+              }
+            },
+            {
+              "id": "error",
+              "operation": "failure",
+              "actor": "inventory",
+              "input": "Malformed request rejected",
+              "expected": {
+                "stock": 5,
+                "capacity": 10
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "observations": {
+      "plan_sha256": "88e000f9c586acb940ce8c5f55a4befb6c0ca85ef63d8b4c0d22f899d2f0f9d2",
+      "basis": "synthetic",
+      "cases": [
+        {
+          "id": "transfer",
+          "initial": {
+            "stock": 5,
+            "capacity": 10
+          },
+          "steps": [
+            {
+              "id": "a",
+              "state": {
+                "stock": 3,
+                "capacity": 10
+              }
+            },
+            {
+              "id": "b",
+              "state": {
+                "stock": 3,
+                "capacity": 10
+              }
+            },
+            {
+              "id": "c",
+              "state": {
+                "stock": 3,
+                "capacity": 10
+              }
+            },
+            {
+              "id": "d",
+              "state": {
+                "stock": 3,
+                "capacity": 10
+              }
+            },
+            {
+              "id": "e",
+              "state": {
+                "stock": 5,
+                "capacity": 10
+              }
+            },
+            {
+              "id": "f",
+              "state": {
+                "stock": 3,
+                "capacity": 10
+              }
+            }
+          ]
+        },
+        {
+          "id": "branch-guard",
+          "initial": {
+            "stock": 5,
+            "capacity": 10
+          },
+          "steps": [
+            {
+              "id": "freeze",
+              "state": {
+                "stock": 5,
+                "capacity": 10
+              }
+            },
+            {
+              "id": "render",
+              "state": {
+                "stock": 5,
+                "capacity": 10
+              }
+            },
+            {
+              "id": "error",
+              "state": {
+                "stock": 5,
+                "capacity": 10
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "destination": {
+    "tool": "SPAICE",
+    "plan": {
+      "schema": "rp-aice.mechanics-lifecycle/v1",
+      "scope": {
+        "world": "Harbor",
+        "branch": "main",
+        "consumer": "harbor keeper / synthetic migration"
+      },
+      "artifacts": [
+        {
+          "id": "supply-playbook",
+          "text": "Reviewed Playbook design candidate (not native code): validate the requested quantity and available stock; accept a confirmed transfer once, preserve capacity, and retain the declared snapshot/reset/restore contract. Free host and persistence unknown.",
+          "sha256": "b0154fbd5f54279c45c4421865223f033df49687f4e8aa0821530471999127ff"
+        }
+      ],
+      "states": [
+        {
+          "id": "target_stock",
+          "owner": "supply-playbook",
+          "kind": "int",
+          "min": 0,
+          "max": 10,
+          "initial": 5,
+          "unit": "items"
+        },
+        {
+          "id": "target_capacity",
+          "owner": null,
+          "kind": "int",
+          "min": 0,
+          "max": 10,
+          "initial": 10,
+          "unit": "items"
+        }
+      ],
+      "cases": [
+        {
+          "id": "transfer",
+          "kind": "normal",
+          "steps": [
+            {
+              "id": "a",
+              "operation": "commit",
+              "actor": "supply-playbook",
+              "event": "transfer-1",
+              "expected": {
+                "target_stock": 3,
+                "target_capacity": 10
+              },
+              "input": "Synthetic input for commit"
+            },
+            {
+              "id": "b",
+              "operation": "replay",
+              "actor": "supply-playbook",
+              "input": "Synthetic input for replay",
+              "event": "transfer-1",
+              "expected": {
+                "target_stock": 3,
+                "target_capacity": 10
+              }
+            },
+            {
+              "id": "c",
+              "operation": "blocked",
+              "actor": "supply-playbook",
+              "event": "transfer-2",
+              "expected": {
+                "target_stock": 3,
+                "target_capacity": 10
+              },
+              "input": "Synthetic input for blocked"
+            },
+            {
+              "id": "d",
+              "operation": "save",
+              "actor": "supply-playbook",
+              "checkpoint": "s",
+              "expected": {
+                "target_stock": 3,
+                "target_capacity": 10
+              },
+              "input": "Synthetic input for save"
+            },
+            {
+              "id": "e",
+              "operation": "reset",
+              "actor": "supply-playbook",
+              "expected": {
+                "target_stock": 5,
+                "target_capacity": 10
+              },
+              "input": "Synthetic input for reset"
+            },
+            {
+              "id": "f",
+              "operation": "restore",
+              "actor": "supply-playbook",
+              "checkpoint": "s",
+              "expected": {
+                "target_stock": 3,
+                "target_capacity": 10
+              },
+              "input": "Synthetic input for restore"
+            }
+          ]
+        },
+        {
+          "id": "branch-guard",
+          "kind": "branch",
+          "steps": [
+            {
+              "id": "freeze",
+              "operation": "branch_freeze",
+              "actor": "supply-playbook",
+              "input": "History edit; unresolved branch",
+              "expected": {
+                "target_stock": 5,
+                "target_capacity": 10
+              }
+            },
+            {
+              "id": "render",
+              "operation": "render",
+              "actor": "supply-playbook",
+              "input": "Read inventory without mutation",
+              "expected": {
+                "target_stock": 5,
+                "target_capacity": 10
+              }
+            },
+            {
+              "id": "error",
+              "operation": "failure",
+              "actor": "supply-playbook",
+              "input": "Malformed request rejected",
+              "expected": {
+                "target_stock": 5,
+                "target_capacity": 10
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "observations": {
+      "plan_sha256": "f5d2b76704db3509b803ecd4016e88ad40b1cc5af3319506ac137458f7bf9eb3",
+      "basis": "synthetic",
+      "cases": [
+        {
+          "id": "transfer",
+          "initial": {
+            "target_stock": 5,
+            "target_capacity": 10
+          },
+          "steps": [
+            {
+              "id": "a",
+              "state": {
+                "target_stock": 3,
+                "target_capacity": 10
+              }
+            },
+            {
+              "id": "b",
+              "state": {
+                "target_stock": 3,
+                "target_capacity": 10
+              }
+            },
+            {
+              "id": "c",
+              "state": {
+                "target_stock": 3,
+                "target_capacity": 10
+              }
+            },
+            {
+              "id": "d",
+              "state": {
+                "target_stock": 3,
+                "target_capacity": 10
+              }
+            },
+            {
+              "id": "e",
+              "state": {
+                "target_stock": 5,
+                "target_capacity": 10
+              }
+            },
+            {
+              "id": "f",
+              "state": {
+                "target_stock": 3,
+                "target_capacity": 10
+              }
+            }
+          ]
+        },
+        {
+          "id": "branch-guard",
+          "initial": {
+            "target_stock": 5,
+            "target_capacity": 10
+          },
+          "steps": [
+            {
+              "id": "freeze",
+              "state": {
+                "target_stock": 5,
+                "target_capacity": 10
+              }
+            },
+            {
+              "id": "render",
+              "state": {
+                "target_stock": 5,
+                "target_capacity": 10
+              }
+            },
+            {
+              "id": "error",
+              "state": {
+                "target_stock": 5,
+                "target_capacity": 10
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "state_map": {
+    "stock": "target_stock",
+    "capacity": "target_capacity"
+  },
+  "artifact_rows": [
+    {
+      "source": [
+        "/inventory"
+      ],
+      "target": [
+        "/supply-playbook"
+      ],
+      "mode": "adapted",
+      "reason": "Synthetic source and destination design notes; no actual code/runtime observed."
+    }
+  ],
+  "destination_features": {
+    "supply-playbook": {
+      "placement": "unknown",
+      "free": "unverified",
+      "evidence": "Synthetic Playbook design; validate exact host APIs, entitlement and persistent state separately."
+    }
+  }
+}

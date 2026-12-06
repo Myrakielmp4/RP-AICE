@@ -1,0 +1,29 @@
+{
+  "scope": "ANAICE-synthetic-correction",
+  "baseline_sha256": "ac6363dd3727d8a033c86d42c962c74185a44699ed56cde5777ec3e74b7faed7",
+  "fields": {
+    "Opening 1": "You rush through the north platform and board the train. The waiting area is open.",
+    "Tagline": "A rainy station and an uncertain clock."
+  },
+  "edits": [
+    {
+      "field": "Opening 1",
+      "start": 0,
+      "end": 56,
+      "before": "You rush through the north platform and board the train.",
+      "after": "Eli unfolds a timetable. \"North is closed for inspection.\"",
+      "issue": "opening-agency-1",
+      "reason": "Remove imposed player action while retaining NPC initiative."
+    }
+  ],
+  "guards": [
+    {
+      "field": "Opening 1",
+      "quote": "The waiting area is open."
+    },
+    {
+      "field": "Tagline",
+      "quote": "A rainy station and an uncertain clock."
+    }
+  ]
+}

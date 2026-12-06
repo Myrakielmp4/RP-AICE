@@ -1,0 +1,32 @@
+[
+  {
+    "input": "[ure:quiet]",
+    "expected_updates": {
+      "event_mode": "quiet"
+    }
+  },
+  {
+    "input": "[ure:location=Harbor]",
+    "expected_updates": {
+      "scene_location": "Harbor"
+    }
+  },
+  {
+    "input": "She says \"[ure:event]\".",
+    "expected_updates": {}
+  },
+  {
+    "input": "[ure:unknown=X]",
+    "expected_updates": {}
+  },
+  {
+    "input": "[ure:goal=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx]",
+    "expected_updates": {}
+  },
+  {
+    "input": "[ure:ambient]",
+    "expected_updates": {
+      "event_mode": "ambient"
+    }
+  }
+]

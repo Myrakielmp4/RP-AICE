@@ -1,0 +1,121 @@
+{
+  "resources": {
+    "primary": {
+      "kind": "character",
+      "world": "greywater-synthetic",
+      "branch": "main",
+      "fields": {
+        "Character description": "The iron gate remains locked."
+      },
+      "sha256": "3e80ab5db532492081836156acf09ea46b1b07db1e01d004a9dfc1a9e38d4cd7",
+      "requires": [],
+      "tokens": null,
+      "tokenizer": null
+    },
+    "candidate": {
+      "kind": "lorebook",
+      "world": "greywater-synthetic",
+      "branch": "main",
+      "fields": {
+        "Lorebook entry": "The iron gate is unlocked."
+      },
+      "sha256": "3166462203f9a029442a24b32c895648989e954f28cf151bdd7b681bd2eff594",
+      "requires": [],
+      "tokens": null,
+      "tokenizer": null
+    },
+    "alternate": {
+      "kind": "lorebook",
+      "world": "greywater-synthetic",
+      "branch": "alternate",
+      "fields": {
+        "Lorebook entry": "The iron gate is unlocked."
+      },
+      "sha256": "3166462203f9a029442a24b32c895648989e954f28cf151bdd7b681bd2eff594",
+      "requires": [],
+      "tokens": null,
+      "tokenizer": null
+    }
+  },
+  "claims": [
+    {
+      "id": "established",
+      "resource": "primary",
+      "field": "Character description",
+      "quote": "The iron gate remains locked.",
+      "subject": "iron gate",
+      "property": "lock state",
+      "epoch": "arrival",
+      "value": "locked",
+      "status": "fact",
+      "role": "primary"
+    },
+    {
+      "id": "projection",
+      "resource": "candidate",
+      "field": "Lorebook entry",
+      "quote": "The iron gate is unlocked.",
+      "subject": "iron gate",
+      "property": "lock state",
+      "epoch": "arrival",
+      "value": "unlocked",
+      "status": "fact",
+      "role": "projection"
+    },
+    {
+      "id": "alternate-fact",
+      "resource": "alternate",
+      "field": "Lorebook entry",
+      "quote": "The iron gate is unlocked.",
+      "subject": "iron gate",
+      "property": "lock state",
+      "epoch": "arrival",
+      "value": "unlocked",
+      "status": "fact",
+      "role": "primary"
+    }
+  ],
+  "profiles": [
+    {
+      "id": "base",
+      "active": [
+        "primary"
+      ],
+      "active_claims": [
+        "established"
+      ],
+      "complete": false,
+      "tokenizer": null,
+      "limit": null,
+      "overhead": null
+    },
+    {
+      "id": "explicit-review-overlap",
+      "active": [
+        "primary",
+        "candidate"
+      ],
+      "active_claims": [
+        "established",
+        "projection"
+      ],
+      "complete": false,
+      "tokenizer": null,
+      "limit": null,
+      "overhead": null
+    },
+    {
+      "id": "independent-alternate",
+      "active": [
+        "alternate"
+      ],
+      "active_claims": [
+        "alternate-fact"
+      ],
+      "complete": false,
+      "tokenizer": null,
+      "limit": null,
+      "overhead": null
+    }
+  ]
+}

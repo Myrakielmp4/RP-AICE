@@ -1,0 +1,29 @@
+{
+  "sources": {
+    "source-r1": "A denied toll command leaves the balance unchanged."
+  },
+  "facts": [
+    {
+      "id": "fact-001",
+      "source": "source-r1",
+      "quote": "A denied toll command leaves the balance unchanged.",
+      "continuity": "engine.toll.rule",
+      "audience": "shared within selected continuity",
+      "placements": [
+        "engine.toll.rule"
+      ]
+    }
+  ],
+  "destinations": {
+    "engine.toll.rule": "If the toll is denied, the balance is not changed."
+  },
+  "observations": [
+    {
+      "fact": "fact-001",
+      "placement": "engine.toll.rule",
+      "status": "paraphrased",
+      "quote": "If the toll is denied, the balance is not changed.",
+      "reason": "The explicitly scoped fact is retained in this synthetic worksheet."
+    }
+  ]
+}

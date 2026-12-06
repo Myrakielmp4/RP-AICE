@@ -1,0 +1,1 @@
+{"data":{"schema":"vflip_lorebook_v1","schema_version":1,"name":"Example","entries":[{"chapter":"Places","title":"Library","content":"The library opens at dawn.","activation":"auto","keys":["library"],"enabled":true,"matchWholeWords":true,"caseSensitive":false,"useRegex":false}]},"text":"The library is quiet."}

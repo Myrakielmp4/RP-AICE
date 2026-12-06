@@ -1,0 +1,17 @@
+[
+  {
+    "category": "general",
+    "content": "REPLACE_WITH_RELEVANT_LORE",
+    "enabled": false,
+    "id": "4e2c23ac-3702-4ede-9624-8a61f4ac76f7",
+    "key": [
+      "REPLACE_WITH_SPECIFIC_TRIGGER"
+    ],
+    "keysRaw": "REPLACE_WITH_SPECIFIC_TRIGGER",
+    "minMessages": 0,
+    "priority": 1,
+    "probability": 100,
+    "insertion_order": 100,
+    "keywordsRaw": ""
+  }
+]

@@ -1,0 +1,8 @@
+{
+  "modules": [
+    "continuity",
+    "social",
+    "narrative",
+    "simulation"
+  ]
+}

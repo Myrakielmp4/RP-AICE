@@ -1,0 +1,112 @@
+{
+  "lorebook": {
+    "schema": "rp-aice.editor-draft/v1",
+    "target": "spicychat",
+    "kind": "lorebook",
+    "sections": {
+      "title": "Synthetic Harbor",
+      "activation_plan": "Literal and wildcard smoke tests",
+      "entries": [
+        {
+          "name": "Harbor",
+          "keywords": [
+            "harbor"
+          ],
+          "content": "The harbor closes at dusk."
+        },
+        {
+          "name": "Archive",
+          "keywords": [
+            "*book",
+            "coffee shop"
+          ],
+          "content": "The archive keeps a written catalogue."
+        },
+        {
+          "name": "Name",
+          "keywords": [
+            "{{char}}"
+          ],
+          "content": "Ada is the archivist."
+        }
+      ]
+    },
+    "review_only": {}
+  },
+  "messages": [
+    {
+      "role": "user",
+      "text": "harbor"
+    },
+    {
+      "role": "assistant",
+      "text": "The notebook is here."
+    },
+    {
+      "role": "user",
+      "text": "coffee in a shop"
+    },
+    {
+      "role": "assistant",
+      "text": "Ada arrives."
+    },
+    {
+      "role": "user",
+      "text": "It is quiet."
+    },
+    {
+      "role": "assistant",
+      "text": "The lights fade."
+    },
+    {
+      "role": "user",
+      "text": "Nothing moves."
+    },
+    {
+      "role": "assistant",
+      "text": "Rain falls."
+    }
+  ],
+  "character_name": "Ada",
+  "user_name": "Lee",
+  "budget_tokens": 40,
+  "entry_tokens": [
+    10,
+    12,
+    8
+  ],
+  "expected": [
+    {
+      "at": 0,
+      "candidates": [
+        0
+      ]
+    },
+    {
+      "at": 1,
+      "candidates": [
+        0,
+        1
+      ]
+    },
+    {
+      "at": 3,
+      "candidates": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "at": 4,
+      "candidates": [
+        1,
+        2
+      ]
+    },
+    {
+      "at": 7,
+      "candidates": []
+    }
+  ]
+}

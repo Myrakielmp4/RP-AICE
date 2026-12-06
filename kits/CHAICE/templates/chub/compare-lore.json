@@ -1,0 +1,126 @@
+{
+  "before": {
+    "books": [
+      {
+        "id": "shared",
+        "scope": "chat",
+        "book": {
+          "entries": [
+            {
+              "keys": [
+                "port"
+              ],
+              "content": "The lighthouse is nearby.",
+              "extensions": {},
+              "enabled": true,
+              "insertion_order": 100,
+              "name": "Harbor",
+              "priority": 100
+            },
+            {
+              "keys": [
+                "lighthouse"
+              ],
+              "content": "A beacon.",
+              "extensions": {},
+              "enabled": true,
+              "insertion_order": 100,
+              "priority": 80
+            }
+          ],
+          "extensions": {},
+          "scan_depth": 2,
+          "token_budget": 20,
+          "recursive_scanning": true
+        }
+      }
+    ],
+    "messages": [
+      "port"
+    ],
+    "use_v2": true,
+    "chat_settings": {
+      "token_budget": 10
+    },
+    "costs": {
+      "shared:0": 5,
+      "shared:1": 5
+    },
+    "controls": {
+      "shared:1": {
+        "probability": 75
+      }
+    },
+    "draws": {
+      "shared:1": 25
+    },
+    "responding": "Ada",
+    "player": "Player",
+    "default_scan_depth": 2,
+    "default_token_budget": 20,
+    "priority_policy": "higher_first",
+    "recursion_policy": "all_candidates"
+  },
+  "after": {
+    "books": [
+      {
+        "id": "shared",
+        "scope": "chat",
+        "book": {
+          "entries": [
+            {
+              "keys": [
+                "port"
+              ],
+              "content": "The lighthouse is nearby.",
+              "extensions": {},
+              "enabled": true,
+              "insertion_order": 100,
+              "name": "Harbor",
+              "priority": 100
+            },
+            {
+              "keys": [
+                "lighthouse"
+              ],
+              "content": "A beacon.",
+              "extensions": {},
+              "enabled": true,
+              "insertion_order": 100,
+              "priority": 80
+            }
+          ],
+          "extensions": {},
+          "scan_depth": 2,
+          "token_budget": 20,
+          "recursive_scanning": true
+        }
+      }
+    ],
+    "messages": [
+      "The market is busy."
+    ],
+    "use_v2": true,
+    "chat_settings": {
+      "token_budget": 10
+    },
+    "costs": {
+      "shared:0": 5,
+      "shared:1": 5
+    },
+    "controls": {
+      "shared:1": {
+        "probability": 75
+      }
+    },
+    "draws": {
+      "shared:1": 25
+    },
+    "responding": "Ada",
+    "player": "Player",
+    "default_scan_depth": 2,
+    "default_token_budget": 20,
+    "priority_policy": "higher_first",
+    "recursion_policy": "all_candidates"
+  }
+}

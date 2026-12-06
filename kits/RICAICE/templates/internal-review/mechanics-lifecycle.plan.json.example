@@ -1,0 +1,127 @@
+{
+  "schema": "rp-aice.mechanics-lifecycle/v1",
+  "scope": {
+    "world": "Greywater Coast (synthetic)",
+    "branch": "selected review branch",
+    "consumer": "RICAICE selected adventure / opening"
+  },
+  "artifacts": [
+    {
+      "id": "state-rule",
+      "text": "A confirmed arrival changes location; a proposed move, imported V2/AICC metadata or narrative objective alone does not. Alternate openings keep independent locations.\nSynthetic editorial design; no native execution or import implied.",
+      "sha256": "6b0950bce97c66f37a934cc18074f0d595560bb116571349b8cd76138bc9d3ea"
+    }
+  ],
+  "states": [
+    {
+      "id": "review.adventure.location",
+      "owner": "state-rule",
+      "initial": "dock",
+      "kind": "enum",
+      "values": [
+        "dock",
+        "warehouse"
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "normal-and-recovery",
+      "kind": "normal",
+      "steps": [
+        {
+          "id": "confirm",
+          "operation": "commit",
+          "actor": "state-rule",
+          "input": "A confirmed arrival changes location; a proposed move, imported V2/AICC metadata or narrative objective alone does not. Alternate openings keep independent locations.",
+          "expected": {
+            "review.adventure.location": "warehouse"
+          },
+          "event": "confirmed-1"
+        },
+        {
+          "id": "repeat",
+          "operation": "replay",
+          "actor": "state-rule",
+          "input": "Same accepted event presented again",
+          "expected": {
+            "review.adventure.location": "warehouse"
+          },
+          "event": "confirmed-1"
+        },
+        {
+          "id": "decline",
+          "operation": "blocked",
+          "actor": "state-rule",
+          "input": "A different proposed event is not authorized",
+          "expected": {
+            "review.adventure.location": "warehouse"
+          },
+          "event": "refused-2"
+        },
+        {
+          "id": "checkpoint",
+          "operation": "save",
+          "actor": "state-rule",
+          "input": "Record manual reference snapshot",
+          "expected": {
+            "review.adventure.location": "warehouse"
+          },
+          "checkpoint": "review-snapshot"
+        },
+        {
+          "id": "initial",
+          "operation": "reset",
+          "actor": "state-rule",
+          "input": "Reset independent test to initial values",
+          "expected": {
+            "review.adventure.location": "dock"
+          }
+        },
+        {
+          "id": "recover",
+          "operation": "restore",
+          "actor": "state-rule",
+          "input": "Restore reference snapshot in the synthetic review",
+          "expected": {
+            "review.adventure.location": "warehouse"
+          },
+          "checkpoint": "review-snapshot"
+        }
+      ]
+    },
+    {
+      "id": "branch-guard",
+      "kind": "branch",
+      "steps": [
+        {
+          "id": "freeze",
+          "operation": "branch_freeze",
+          "actor": "state-rule",
+          "input": "Branch changed; freeze until reconciliation",
+          "expected": {
+            "review.adventure.location": "dock"
+          }
+        },
+        {
+          "id": "display",
+          "operation": "render",
+          "actor": "state-rule",
+          "input": "Read state without mutation",
+          "expected": {
+            "review.adventure.location": "dock"
+          }
+        },
+        {
+          "id": "invalid",
+          "operation": "failure",
+          "actor": "state-rule",
+          "input": "Malformed input rejected",
+          "expected": {
+            "review.adventure.location": "dock"
+          }
+        }
+      ]
+    }
+  ]
+}

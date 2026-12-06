@@ -1,0 +1,6 @@
+# Catalog reconstruction — 0.33.0-alpha
+
+## Policy before module filtering
+`catalog-group-review` accepts `{catalog,policy}`; the exact policy contains `base_hash`, `status:"provisional"`, and `entries:[{id,groups:[{ids,min}],rationale}]`. A policy may resolve only pre-existing unresolved groups of an uncompiled catalog, not rewrite prices, independent prerequisites, existing group conditions, or override module gates. All selected members must be unique, in the same sector, and distinct across groups of that entry. The base catalog and policy are hashed. The resulting catalog remains distinct from the canonical source; a fresh reviewed policy must be made for a new base. Reachability closure must include resolved entries; this is not a proof of joint build feasibility.
+
+These interpretations are design decisions for local reconstruction, not claims of exact canonical eligibility or author approval. Original 134-entry catalog and evidence review remain unchanged. Disabled module profile has 107 potentially reachable options; the other 27 are blocked by the existing explicit-type gates. A zero-blocked profile is not evidence of complete classification or full content readiness. Do not add an unknown supplement or infer consent from mechanical values.

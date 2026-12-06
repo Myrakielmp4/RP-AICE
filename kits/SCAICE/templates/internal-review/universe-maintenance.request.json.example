@@ -1,0 +1,317 @@
+{
+  "schema": "rp-aice.universe-maintenance/v1",
+  "before": {
+    "resources": {
+      "world": {
+        "kind": "world",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Harbor watch — patrol interval: two hours.",
+          "role_label": "Setting canon"
+        },
+        "sha256": "3bad6a10df19e6f1014cc3131714bd1ded8d3bb0775c9e7bd1a7eec92e71f068",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "book": {
+        "kind": "lorebook",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Consult the canonical source before revising this dependency.",
+          "role_label": "lorebook reference"
+        },
+        "sha256": "ff50e3f1b3ec5c89ea0f6dd7d2c9e2316284662e09c1d723c139c8bb3eebd3ad",
+        "requires": [
+          "world"
+        ],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "card": {
+        "kind": "character",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Use the reviewed dependent resource; keep the individual voice.",
+          "role_label": "group character"
+        },
+        "sha256": "8dee21646fab1a5c6a795689b3f12c227ce5fd85f44fdb3aadcd7ded3f3950e2",
+        "requires": [
+          "book"
+        ],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "persona": {
+        "kind": "character",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Harbor watch — patrol interval: two hours.",
+          "role_label": "independent character projection"
+        },
+        "sha256": "2dcc2019835aeb7f5717c45a44a1984db2161b219b9c31ef93487de2ef407c7a",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "other": {
+        "kind": "character",
+        "world": "harbor",
+        "branch": "alternate",
+        "fields": {
+          "text": "Harbor watch — patrol interval: four hours.",
+          "role_label": "Independent alternate branch"
+        },
+        "sha256": "dcb09f74866f19758591ca6277cd625a41be56a9862812f94ef18f49d0031335",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      }
+    },
+    "claims": [
+      {
+        "id": "a",
+        "resource": "world",
+        "field": "text",
+        "quote": "Harbor watch — patrol interval: two hours.",
+        "subject": "Harbor watch",
+        "property": "patrol interval",
+        "epoch": "arrival",
+        "value": "two hours",
+        "status": "fact",
+        "role": "primary"
+      },
+      {
+        "id": "b",
+        "resource": "persona",
+        "field": "text",
+        "quote": "Harbor watch — patrol interval: two hours.",
+        "subject": "Harbor watch",
+        "property": "patrol interval",
+        "epoch": "arrival",
+        "value": "two hours",
+        "status": "fact",
+        "role": "projection"
+      },
+      {
+        "id": "c",
+        "resource": "other",
+        "field": "text",
+        "quote": "Harbor watch — patrol interval: four hours.",
+        "subject": "Harbor watch",
+        "property": "patrol interval",
+        "epoch": "arrival",
+        "value": "four hours",
+        "status": "fact",
+        "role": "primary"
+      }
+    ],
+    "profiles": [
+      {
+        "id": "main",
+        "active": [
+          "world",
+          "book",
+          "card"
+        ],
+        "active_claims": [
+          "a"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      },
+      {
+        "id": "independent",
+        "active": [
+          "persona"
+        ],
+        "active_claims": [
+          "b"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      },
+      {
+        "id": "alt",
+        "active": [
+          "other"
+        ],
+        "active_claims": [
+          "c"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      }
+    ]
+  },
+  "after": {
+    "resources": {
+      "world": {
+        "kind": "world",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Harbor watch — patrol interval: one hour.",
+          "role_label": "Setting canon"
+        },
+        "sha256": "0cbda340404aab1376e5649f2f8418e1e147eb00ef0c1a9fea8eac0c8e48eb82",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "book": {
+        "kind": "lorebook",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Consult the canonical source before revising this dependency.",
+          "role_label": "lorebook reference"
+        },
+        "sha256": "ff50e3f1b3ec5c89ea0f6dd7d2c9e2316284662e09c1d723c139c8bb3eebd3ad",
+        "requires": [
+          "world"
+        ],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "card": {
+        "kind": "character",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Use the reviewed dependent resource; keep the individual voice.",
+          "role_label": "group character"
+        },
+        "sha256": "8dee21646fab1a5c6a795689b3f12c227ce5fd85f44fdb3aadcd7ded3f3950e2",
+        "requires": [
+          "book"
+        ],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "persona": {
+        "kind": "character",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Harbor watch — patrol interval: two hours.",
+          "role_label": "independent character projection"
+        },
+        "sha256": "2dcc2019835aeb7f5717c45a44a1984db2161b219b9c31ef93487de2ef407c7a",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "other": {
+        "kind": "character",
+        "world": "harbor",
+        "branch": "alternate",
+        "fields": {
+          "text": "Harbor watch — patrol interval: four hours.",
+          "role_label": "Independent alternate branch"
+        },
+        "sha256": "dcb09f74866f19758591ca6277cd625a41be56a9862812f94ef18f49d0031335",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      }
+    },
+    "claims": [
+      {
+        "id": "a",
+        "resource": "world",
+        "field": "text",
+        "quote": "Harbor watch — patrol interval: one hour.",
+        "subject": "Harbor watch",
+        "property": "patrol interval",
+        "epoch": "arrival",
+        "value": "one hour",
+        "status": "fact",
+        "role": "primary"
+      },
+      {
+        "id": "b",
+        "resource": "persona",
+        "field": "text",
+        "quote": "Harbor watch — patrol interval: two hours.",
+        "subject": "Harbor watch",
+        "property": "patrol interval",
+        "epoch": "arrival",
+        "value": "two hours",
+        "status": "fact",
+        "role": "projection"
+      },
+      {
+        "id": "c",
+        "resource": "other",
+        "field": "text",
+        "quote": "Harbor watch — patrol interval: four hours.",
+        "subject": "Harbor watch",
+        "property": "patrol interval",
+        "epoch": "arrival",
+        "value": "four hours",
+        "status": "fact",
+        "role": "primary"
+      }
+    ],
+    "profiles": [
+      {
+        "id": "main",
+        "active": [
+          "world",
+          "book",
+          "card"
+        ],
+        "active_claims": [
+          "a"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      },
+      {
+        "id": "independent",
+        "active": [
+          "persona"
+        ],
+        "active_claims": [
+          "b"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      },
+      {
+        "id": "alt",
+        "active": [
+          "other"
+        ],
+        "active_claims": [
+          "c"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      }
+    ]
+  },
+  "before_sha256": "95f054ef6ce4fba391af2971f36b0bbd6d1f6d341473bac94b89934d414b5bb2",
+  "after_sha256": "525b7230b50895e332d43756110a788c844d04574dca8c5cd8571a9fa2bc140c",
+  "inventory_complete": {
+    "before": false,
+    "after": false
+  }
+}

@@ -1,0 +1,472 @@
+{
+  "schema_version": 1,
+  "origin": "Cas originaux inspirés des tests et règles ESLint 10.15.0 inspectés (oracle déclaratif, pas une exécution ESLint)",
+  "source_reference": [
+    "eslint-main/tests/lib/rules/no-unused-vars.js",
+    "eslint-main/tests/lib/rules/no-shadow.js",
+    "eslint-main/tests/lib/rules/no-undef.js",
+    "eslint-main/tests/lib/rules/no-unreachable.js",
+    "eslint-main/tests/lib/rules/no-async-promise-executor.js",
+    "eslint-main/tests/lib/rules/no-self-assign.js",
+    "eslint-main/tests/lib/rules/prefer-const.js",
+    "eslint-main/tests/lib/rules/array-callback-return.js",
+    "eslint-main/tests/lib/rules/no-useless-catch.js"
+  ],
+  "cases": [
+    {
+      "id": "unused-simple",
+      "source": "function count(){const unused=2;return 3;}",
+      "expect": {
+        "no-unused-vars": true
+      }
+    },
+    {
+      "id": "unused-read",
+      "source": "function count(){const used=2;return used;}",
+      "expect": {
+        "no-unused-vars": false
+      }
+    },
+    {
+      "id": "unused-write-only",
+      "source": "function count(){let temp=2;temp=3;}",
+      "expect": {
+        "no-unused-vars": true
+      }
+    },
+    {
+      "id": "unused-destructuring",
+      "source": "function count(item){const {outer:{used, unused}}=item;return used;}",
+      "expect": {
+        "no-unused-vars": true
+      }
+    },
+    {
+      "id": "shadow-block",
+      "source": "function f(){const id=2;{const id=3;console.log(id);}return id;}",
+      "expect": {
+        "no-shadow": true
+      }
+    },
+    {
+      "id": "shadow-arrow",
+      "source": "function f(){const id=2;return [1].map(id=>id+1)+id;}",
+      "expect": {
+        "no-shadow": true
+      }
+    },
+    {
+      "id": "shadow-siblings",
+      "source": "function f(){if(flag){let item=2;}else{let item=3;}}",
+      "expect": {
+        "no-shadow": false
+      }
+    },
+    {
+      "id": "undef-bare-write",
+      "source": "function f(){notDeclared=1;}",
+      "expect": {
+        "no-undef": true
+      }
+    },
+    {
+      "id": "undef-local-write",
+      "source": "function f(){let declared=1;declared=2;return declared;}",
+      "expect": {
+        "no-undef": false
+      }
+    },
+    {
+      "id": "undef-bare-read",
+      "source": "function f(){return missingName+1;}",
+      "expect": {
+        "no-undef": true
+      }
+    },
+    {
+      "id": "unreachable-return",
+      "source": "function f(){return 1;after();}",
+      "expect": {
+        "no-unreachable": true
+      }
+    },
+    {
+      "id": "unreachable-conditional",
+      "source": "function f(test){if(test)return 1;after();}",
+      "expect": {
+        "no-unreachable": false
+      }
+    },
+    {
+      "id": "unreachable-hoisted-function",
+      "source": "function f(){return helper();function helper(){return 3;}}",
+      "expect": {
+        "no-unreachable": false
+      }
+    },
+    {
+      "id": "unreachable-switch",
+      "source": "function f(x){switch(x){case 1:return 1;default:throw Error();}after();}",
+      "expect": {
+        "no-unreachable": true
+      }
+    },
+    {
+      "id": "async-promise",
+      "source": "new Promise(async resolve=>resolve(await task()));",
+      "expect": {
+        "no-async-promise-executor": true
+      }
+    },
+    {
+      "id": "promise-sync",
+      "source": "new Promise(resolve=>resolve(3));",
+      "expect": {
+        "no-async-promise-executor": false
+      }
+    },
+    {
+      "id": "self-assign",
+      "source": "function f(){let value=1;value=value;return value;}",
+      "expect": {
+        "no-self-assign": true
+      }
+    },
+    {
+      "id": "const-reassign",
+      "source": "function f(){const value=1;value=2;return value;}",
+      "expect": {
+        "no-const-assign": true
+      }
+    },
+    {
+      "id": "const-mutate-property",
+      "source": "function f(){const obj={n:1};obj.n=2;return obj.n;}",
+      "expect": {
+        "no-const-assign": false
+      }
+    },
+    {
+      "id": "prefer-const",
+      "source": "function f(){let value=1;return value;}",
+      "expect": {
+        "prefer-const": true
+      }
+    },
+    {
+      "id": "undef-call-free",
+      "source": "function f(){return ghost();}",
+      "expect": {
+        "no-undef": true
+      }
+    },
+    {
+      "id": "undef-computed-read",
+      "source": "function f(o){return o[missingKey]}",
+      "expect": {
+        "no-undef": true
+      }
+    },
+    {
+      "id": "undef-template-read",
+      "source": "function f(){return `${ghostValue}`}",
+      "expect": {
+        "no-undef": true
+      }
+    },
+    {
+      "id": "undef-object-shorthand",
+      "source": "function f(){return {missingValue};}",
+      "expect": {
+        "no-undef": true
+      }
+    },
+    {
+      "id": "undef-object-value",
+      "source": "function f(){return {title: missingValue};}",
+      "expect": {
+        "no-undef": true
+      }
+    },
+    {
+      "id": "undef-nested-closure",
+      "source": "function f(x){let a=x;return ()=>a+x;}",
+      "expect": {
+        "no-undef": false
+      }
+    },
+    {
+      "id": "undef-object-key",
+      "source": "function f(x){return {id:x};}",
+      "expect": {
+        "no-undef": false
+      }
+    },
+    {
+      "id": "undef-method-params",
+      "source": "const o={f(v){return v+1;}};",
+      "expect": {
+        "no-undef": false
+      }
+    },
+    {
+      "id": "undef-allowed-builtin",
+      "source": "const result = Math.max(1,2);",
+      "expect": {
+        "no-undef": false
+      }
+    },
+    {
+      "id": "undef-typeof-default",
+      "source": "function f(){return typeof optionalName === \"undefined\";}",
+      "expect": {
+        "no-undef": false
+      }
+    },
+    {
+      "id": "undef-label",
+      "source": "function f(){retry:while(true){break retry;}}",
+      "expect": {
+        "no-undef": false
+      }
+    },
+    {
+      "id": "undef-class-method",
+      "source": "class Example { count=0; get(){return this.count;}}",
+      "expect": {
+        "no-undef": false
+      }
+    },
+    {
+      "id": "undef-closure-shadow",
+      "source": "const f=()=>{const x=1;return ((x)=>x+1)(3)+x;};",
+      "expect": {
+        "no-undef": false
+      }
+    },
+    {
+      "id": "undef-destructure-alias",
+      "source": "function f(arg){const {value: alias}=arg;return alias;}",
+      "expect": {
+        "no-undef": false
+      }
+    },
+    {
+      "id": "undef-unbraced-loop",
+      "source": "function f(xs){for(const w of xs)if(w)break;return xs.length;}",
+      "expect": {
+        "no-undef": false
+      }
+    },
+    {
+      "id": "undef-mutating-undec",
+      "source": "function f(){missingTotal+=1;}",
+      "expect": {
+        "no-undef": true
+      }
+    },
+    {
+      "id": "quality-param-assignment",
+      "source": "function f(x){x=2;return x;}",
+      "expect": {
+        "no-param-reassign": true
+      }
+    },
+    {
+      "id": "quality-param-compound",
+      "source": "function f(x){x+=2;return x;}",
+      "expect": {
+        "no-param-reassign": true
+      }
+    },
+    {
+      "id": "quality-param-property-allowed-default",
+      "source": "function f(x){x.name=\"A\";return x;}",
+      "expect": {
+        "no-param-reassign": false
+      }
+    },
+    {
+      "id": "quality-param-shadowed-local",
+      "source": "function f(x){{let x=3;x++;}return x;}",
+      "expect": {
+        "no-param-reassign": false
+      }
+    },
+    {
+      "id": "quality-depth-five",
+      "source": "function f(a){if(a){if(a){if(a){if(a){if(a){return 1;}}}}}}",
+      "expect": {
+        "max-depth": true
+      }
+    },
+    {
+      "id": "quality-depth-four",
+      "source": "function f(a){if(a){if(a){if(a){if(a){return 1;}}}}}",
+      "expect": {
+        "max-depth": false
+      }
+    },
+    {
+      "id": "quality-depth-sibling",
+      "source": "function f(a){if(a){a();}if(a){a();}if(a){a();}if(a){a();}if(a){a();}}",
+      "expect": {
+        "max-depth": false
+      }
+    },
+    {
+      "id": "quality-prefer-const-local",
+      "source": "function f(){let x=2;return x;}",
+      "expect": {
+        "prefer-const": true
+      }
+    },
+    {
+      "id": "quality-prefer-const-updated",
+      "source": "function f(){let x=1;x+=2;return x;}",
+      "expect": {
+        "prefer-const": false
+      }
+    },
+    {
+      "id": "quality-prefer-const-destructure-update",
+      "source": "function f(o){let x=1;({x}=o);return x;}",
+      "expect": {
+        "prefer-const": false
+      }
+    },
+    {
+      "id": "quality-eqeqeq-loose",
+      "source": "const x = 3 == 4;",
+      "expect": {
+        "eqeqeq": true
+      }
+    },
+    {
+      "id": "quality-eqeqeq-strict",
+      "source": "const x = 3 === 4;",
+      "expect": {
+        "eqeqeq": false
+      }
+    },
+    {
+      "id": "quality-eqeqeq-null-default",
+      "source": "function f(x){return x==null;}",
+      "expect": {
+        "eqeqeq": true
+      }
+    },
+    {
+      "id": "quality-no-var-basic",
+      "source": "var x=0;",
+      "expect": {
+        "no-var": true
+      }
+    },
+    {
+      "id": "quality-no-var-const",
+      "source": "const x=0;",
+      "expect": {
+        "no-var": false
+      }
+    },
+    {
+      "id": "array-map-no-return",
+      "source": "const out=[1,2].map(x=>{ x*2; });",
+      "expect": {
+        "array-callback-return": true
+      }
+    },
+    {
+      "id": "array-map-expression",
+      "source": "const out=[1,2].map(x=>x*2);",
+      "expect": {
+        "array-callback-return": false
+      }
+    },
+    {
+      "id": "array-map-return",
+      "source": "const out=[1,2].map(x=>{return x*2;});",
+      "expect": {
+        "array-callback-return": false
+      }
+    },
+    {
+      "id": "array-map-conditional",
+      "source": "const out=[1,2].map(x=>{if(x) return x;});",
+      "expect": {
+        "array-callback-return": true
+      }
+    },
+    {
+      "id": "array-map-both-branches",
+      "source": "const out=[1,2].map(x=>{if(x)return x;else return 0;});",
+      "expect": {
+        "array-callback-return": false
+      }
+    },
+    {
+      "id": "array-filter-no-return",
+      "source": "const out=[1,2].filter(x=>{ x>0; });",
+      "expect": {
+        "array-callback-return": true
+      }
+    },
+    {
+      "id": "array-forEach-no-return",
+      "source": "[1,2].forEach(x=>{console.log(x);});",
+      "expect": {
+        "array-callback-return": false
+      }
+    },
+    {
+      "id": "array-map-async-excluded",
+      "source": "const out=[1,2].map(async x=>{ await Promise.resolve(x); });",
+      "expect": {
+        "array-callback-return": false
+      }
+    },
+    {
+      "id": "array-map-nested-only",
+      "source": "const out=[1,2].map(x=>{function help(){return x;} help();});",
+      "expect": {
+        "array-callback-return": true
+      }
+    },
+    {
+      "id": "useless-catch-rethrow",
+      "source": "try{f();}catch(error){throw error;}",
+      "expect": {
+        "no-useless-catch": true
+      }
+    },
+    {
+      "id": "useless-catch-finally",
+      "source": "try{f();}catch(error){throw error;}finally{close();}",
+      "expect": {
+        "no-useless-catch": true
+      }
+    },
+    {
+      "id": "useless-catch-log",
+      "source": "try{f();}catch(error){log(error);throw error;}",
+      "expect": {
+        "no-useless-catch": false
+      }
+    },
+    {
+      "id": "useless-catch-other",
+      "source": "try{f();}catch(error){throw new Error(\"failure\");}",
+      "expect": {
+        "no-useless-catch": false
+      }
+    },
+    {
+      "id": "useless-catch-property",
+      "source": "try{f();}catch(error){throw error.message;}",
+      "expect": {
+        "no-useless-catch": false
+      }
+    }
+  ]
+}

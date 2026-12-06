@@ -1,0 +1,110 @@
+{
+  "plan": {
+    "schema": "spaice.editor-plan/v1",
+    "variables": [
+      {
+        "id": "progress",
+        "name": "Confirmed Progress",
+        "type": "number",
+        "default": 0,
+        "min": 0,
+        "max": 10,
+        "integer": true
+      }
+    ],
+    "rules": {
+      "before": [],
+      "after": []
+    },
+    "lorebooks": [
+      {
+        "key": "route",
+        "default_enabled": true,
+        "chapters": [
+          {
+            "key": "core",
+            "title": "Progression — state and evidence",
+            "default_enabled": true
+          },
+          {
+            "key": "intro",
+            "title": "Progression — introduction",
+            "default_enabled": false,
+            "condition": {
+              "op": "lt",
+              "variable": "progress",
+              "value": 2
+            }
+          },
+          {
+            "key": "middle",
+            "title": "Progression — development",
+            "default_enabled": false,
+            "condition": {
+              "op": "all",
+              "conditions": [
+                {
+                  "op": "gte",
+                  "variable": "progress",
+                  "value": 2
+                },
+                {
+                  "op": "lt",
+                  "variable": "progress",
+                  "value": 5
+                }
+              ]
+            }
+          },
+          {
+            "key": "end",
+            "title": "Progression — resolution opportunity",
+            "default_enabled": false,
+            "condition": {
+              "op": "gte",
+              "variable": "progress",
+              "value": 5
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "audit": {
+    "schema": "spaice.editor-plan/v1",
+    "ready": true,
+    "native_verified": false,
+    "scope": "Local editorial design audit, not native import validation or runtime execution",
+    "metrics": {
+      "variables": 1,
+      "rules": 0,
+      "llm_rules": 0,
+      "scripts": 0,
+      "lorebooks": 1
+    },
+    "findings": []
+  },
+  "lorebook_draft": {
+    "name": "URE Recipe — Progression",
+    "content": [
+      {
+        "title": "Progression — state and evidence",
+        "text": "The progress index tracks explicitly established milestones; chat length does not advance it. A chapter gate supplies relevant guidance and never guarantees an outcome."
+      },
+      {
+        "title": "Progression — introduction",
+        "text": "Introduce the current goal and actionable circumstances without predetermining the player’s approach."
+      },
+      {
+        "title": "Progression — development",
+        "text": "Build on earned information and consequences; preserve alternative routes and unresolved questions."
+      },
+      {
+        "title": "Progression — resolution opportunity",
+        "text": "Allow an earned resolution if the player and circumstances support it. Do not force closure or treat the index as automatic success."
+      }
+    ]
+  },
+  "native_verified": false,
+  "setup": "Set input state only from confirmed facts using the editor or authored control rule. Create/attach the lorebook, configure defaults and Enable if gates manually, and test all boundaries. This editorial plan is not an import file."
+}

@@ -1,0 +1,19 @@
+{
+  "scope": "MOAICE-synthetic-projection",
+  "baseline_sha256": "d3a1d7ac6e8b405ede658f88fa8949fe002ae5d558e19dd9c5d52af35c2813a3",
+  "fields": {
+    "Memory Box candidate": "The visitor has a confirmed appointment."
+  },
+  "edits": [
+    {
+      "field": "Memory Box candidate",
+      "start": 0,
+      "end": 40,
+      "before": "The visitor has a confirmed appointment.",
+      "after": "No appointment or visit history is established.",
+      "issue": "coherence-1",
+      "reason": "Align the candidate with the established fact in this exact branch and epoch."
+    }
+  ],
+  "guards": []
+}

@@ -1,0 +1,76 @@
+{
+  "plan_sha256": "e733d743a643ef3a0f4ff65c10941ca368ccb9cfa0f39258aaf120fd0cd5a5af",
+  "basis": "synthetic",
+  "cases": [
+    {
+      "id": "normal-and-recovery",
+      "initial": {
+        "stage.message.gate_status": "closed"
+      },
+      "steps": [
+        {
+          "id": "confirm",
+          "state": {
+            "stage.message.gate_status": "open"
+          }
+        },
+        {
+          "id": "repeat",
+          "state": {
+            "stage.message.gate_status": "open"
+          }
+        },
+        {
+          "id": "decline",
+          "state": {
+            "stage.message.gate_status": "open"
+          }
+        },
+        {
+          "id": "checkpoint",
+          "state": {
+            "stage.message.gate_status": "open"
+          }
+        },
+        {
+          "id": "initial",
+          "state": {
+            "stage.message.gate_status": "closed"
+          }
+        },
+        {
+          "id": "recover",
+          "state": {
+            "stage.message.gate_status": "open"
+          }
+        }
+      ]
+    },
+    {
+      "id": "branch-guard",
+      "initial": {
+        "stage.message.gate_status": "closed"
+      },
+      "steps": [
+        {
+          "id": "freeze",
+          "state": {
+            "stage.message.gate_status": "closed"
+          }
+        },
+        {
+          "id": "display",
+          "state": {
+            "stage.message.gate_status": "closed"
+          }
+        },
+        {
+          "id": "invalid",
+          "state": {
+            "stage.message.gate_status": "closed"
+          }
+        }
+      ]
+    }
+  ]
+}

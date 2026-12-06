@@ -1,0 +1,10 @@
+{
+  "capacity": 8192,
+  "preset": 300,
+  "card": 1200,
+  "persona": 150,
+  "lore": 500,
+  "history": 2000,
+  "output": 800,
+  "overhead": 100
+}

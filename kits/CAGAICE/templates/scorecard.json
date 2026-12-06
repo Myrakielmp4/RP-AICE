@@ -1,0 +1,8 @@
+{
+  "kind": "resource_set",
+  "scope": "harbor-synthetic-v1",
+  "coverage": {
+    "compliance": "partial"
+  },
+  "issues": []
+}

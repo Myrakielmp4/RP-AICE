@@ -1,0 +1,72 @@
+{
+  "schema": "rp-aice.dreamgen-scenario/v1",
+  "native_verified": false,
+  "sections": {
+    "title": "Archive",
+    "mode": "roleplay",
+    "premise": "Find the map at {{hall}}."
+  },
+  "review_only": {
+    "creator_notes": "private memo"
+  },
+  "elements": [
+    {
+      "group": "cast",
+      "label": "ada",
+      "name": "Ada",
+      "text": "Ada: archivist"
+    },
+    {
+      "group": "locations",
+      "label": "hall",
+      "name": "Hall",
+      "text": "Hall: archive"
+    }
+  ],
+  "player_label": "user",
+  "behavior": "take-turns",
+  "narrative_enabled": true,
+  "openings": [
+    {
+      "id": "one",
+      "description": "Start A",
+      "interactions": [
+        {
+          "kind": "character",
+          "speaker": "ada",
+          "visibility": "normal",
+          "sticky": false,
+          "text": "Ada waits."
+        }
+      ]
+    },
+    {
+      "id": "two",
+      "description": "Start B",
+      "interactions": [
+        {
+          "kind": "narrative",
+          "speaker": null,
+          "visibility": "normal",
+          "sticky": false,
+          "text": "A door opens."
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "id": "voice",
+      "description": "Demonstrate voice",
+      "interactions": [
+        {
+          "kind": "character",
+          "speaker": "ada",
+          "visibility": "normal",
+          "sticky": false,
+          "text": "Ada: Welcome."
+        }
+      ]
+    }
+  ]
+}

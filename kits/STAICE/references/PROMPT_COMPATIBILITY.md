@@ -1,0 +1,17 @@
+# Prompt configuration compatibility — 2026-11-26
+Evidence: official documentation and official release-branch default Chat Completion preset, not a pinned release or installed target:
+- https://docs.sillytavern.app/usage/prompts/prompt-manager/
+- https://docs.sillytavern.app/usage/prompts/context-template/
+- https://docs.sillytavern.app/usage/core-concepts/instructmode/
+- https://docs.sillytavern.app/usage/core-concepts/advancedformatting/
+- https://docs.sillytavern.app/usage/common-settings/
+- https://docs.sillytavern.app/usage/prompts/tokenizer/
+- https://raw.githubusercontent.com/SillyTavern/SillyTavern/release/default/content/presets/openai/Default.json
+
+Chat Completion uses Prompt Manager. Text Completion uses context formatting and, where applicable, model-specific instruct formatting. A native Chat Completion preset contains prompts and prompt_order groups, references by identifier, enabled flags and openai_max_context/openai_max_tokens; historical OpenAI field names are not evidence of the selected provider. Marker entries may omit content and role. An order can omit defined prompts. Numeric character_id identifies order groups; never assume one group is active. The default file contains connection/proxy/header fields, so do not publish imported presets without manual secret and endpoint review.
+
+`audit-preset` checks a supported full Chat Completion preset subset, not arbitrary exported prompt bundles or text-generation presets. Unknown fields remain untouched. Warnings are review leads, not proof of disabled runtime injection, and connection detection is a limited top-level field check, not a secret scanner. Never automatically rewrite a user's preset. Zero response setting is unresolved rather than interpreted as a literal zero or unlimited. No live model or provider settings are queried.
+
+`audit-prompt-plan` is a host-only arithmetic check, not a native preset. Supply model, backend, API family, exact active formatting references, basis and non-overlapping counts. Each of context_limit, backend_limit, preset_context means a total context window, not an input-only or output-only cap. A separately imposed output cap must be checked manually. Effective planned window = min(all three declared limits); null means unknown. If any limit is unknown, the known minimum is merely an upper bound and can establish overflow but not fit. Reserve generation and padding exactly once. Include actual formatting, system messages, example dialogues, current input, history, persona, author notes, World Info, retrieved memory, media and other overhead where present; count each token only once. If a category is absent, use 0; unknown is null. Do not equate fit in declared arithmetic with actual backend acceptance. A reported required overflow means reduce required footprint or change verified limits; no automatic removal. Status `fits_declared_counts` is not a native pass. `valid` means structurally valid, not fit or deployable. CLI returns 2 for invalid data or definite overflow, 0 for structurally valid unknown/fit; review status explicitly.
+
+Native Text Completion preset layouts, automatic template detection, Handlebars rendering, actual prompt assembly, provider sampling options, tokenizer parity, tool calls, output caps and live imports are not implemented. Inspect the model card and actual outgoing prompt in target SillyTavern; compare backend usage and prompt itemization with the estimate. Never export credentials or connection settings in RP content. No dependency added to deployed cards/lorebooks.

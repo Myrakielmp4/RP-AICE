@@ -1,0 +1,29 @@
+{
+  "scope": "ADAICE-synthetic-correction",
+  "baseline_sha256": "0e6bb8107ae309197bc7da0a8a149c7d6956013c226554e6d5272ad0dcdfd987",
+  "fields": {
+    "Ordinary-evening branch opening": "You open the restricted door. The reading room remains accessible.",
+    "Story Card payload": "The Lantern Archive holds weather journals."
+  },
+  "edits": [
+    {
+      "field": "Ordinary-evening branch opening",
+      "start": 0,
+      "end": 29,
+      "before": "You open the restricted door.",
+      "after": "Sera waits beside the restricted door. \"May I see your permit?\"",
+      "issue": "opening-agency-1",
+      "reason": "Remove imposed player action while retaining NPC initiative."
+    }
+  ],
+  "guards": [
+    {
+      "field": "Ordinary-evening branch opening",
+      "quote": "The reading room remains accessible."
+    },
+    {
+      "field": "Story Card payload",
+      "quote": "The Lantern Archive holds weather journals."
+    }
+  ]
+}

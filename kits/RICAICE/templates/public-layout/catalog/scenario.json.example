@@ -1,0 +1,61 @@
+{
+  "kind": "scenario",
+  "title": "The Uncharted Signal",
+  "hook": "A midnight signal points beyond the known coast.",
+  "blocks": [
+    {
+      "id": "b1",
+      "role": "setting",
+      "heading": "Setting",
+      "text": "The Last Beacon, during an approaching storm."
+    },
+    {
+      "id": "b2",
+      "role": "stakes",
+      "heading": "What is at stake",
+      "text": "The crew must decide whether to investigate a signal before weather worsens."
+    },
+    {
+      "id": "b3",
+      "role": "scenario",
+      "heading": "Starting situation",
+      "text": "An unexplained light flashes beyond the mapped channel."
+    },
+    {
+      "id": "b4",
+      "role": "choices",
+      "heading": "Possible approaches",
+      "text": "Investigate the records, speak with the crew, wait for daylight, or propose another approach."
+    },
+    {
+      "id": "b5",
+      "role": "openings",
+      "heading": "Arrival",
+      "text": "A bell rings as the crew gathers near the lantern room."
+    },
+    {
+      "id": "b6",
+      "role": "openings",
+      "heading": "Discovery",
+      "text": "The mechanic discovers an unfamiliar signal pattern."
+    },
+    {
+      "id": "b7",
+      "role": "play_style",
+      "heading": "Play style",
+      "text": "Investigation and open-ended choices; outcomes are not predetermined."
+    },
+    {
+      "id": "b8",
+      "role": "warnings",
+      "heading": "Content warnings",
+      "text": "Storm peril and possible loss; no graphic detail."
+    },
+    {
+      "id": "b9",
+      "role": "credits",
+      "heading": "Credits",
+      "text": "Original fictional demonstration for RP-AICE."
+    }
+  ]
+}

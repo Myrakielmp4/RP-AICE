@@ -1,0 +1,79 @@
+{
+  "name": "Universal Roleplay Engine — Core",
+  "description": "Universal continuity and player-led narrative pacing. Explicit OOC state controls; no additional LLM calls.",
+  "short_description": "Continuity, scene anchors and optional events.",
+  "user_instructions": "Standalone OOC commands: [ure:ambient], [ure:quiet], [ure:event], [ure:location=TEXT], [ure:time=TEXT], [ure:goal=TEXT]. Use only when you intend to update an anchor.",
+  "fallback_user_instructions": "Use established story facts and preserve player agency.",
+  "definition": {
+    "variables": [
+      {
+        "id": "scene_location",
+        "name": "Scene Location",
+        "type": "text",
+        "default": "Unspecified. Use the established location.",
+        "hide_from_status": false
+      },
+      {
+        "id": "time_anchor",
+        "name": "Time Anchor",
+        "type": "text",
+        "default": "Unspecified. Use the established story time.",
+        "hide_from_status": false
+      },
+      {
+        "id": "scene_anchor",
+        "name": "Scene Anchor",
+        "type": "text",
+        "default": "Unspecified. Continue the current activity.",
+        "hide_from_status": false
+      },
+      {
+        "id": "event_mode",
+        "name": "Event Mode",
+        "type": "text",
+        "default": "ambient",
+        "hide_from_status": false
+      }
+    ],
+    "starting_context": {
+      "lorebooks": []
+    },
+    "rules": {
+      "phase_1": [
+        {
+          "type": "logic",
+          "id": "ure_control",
+          "label": "Explicit OOC state controls",
+          "condition": {
+            "type": "always"
+          },
+          "actions": [
+            {
+              "type": "run_code",
+              "code": "-- Explicit standalone OOC controls only; ignore ordinary prose and quotations.\nif type(user_message) ~= \"string\" then return {} end\nlocal msg = user_message\nlocal modes = { [\"[ure:ambient]\"] = \"ambient\", [\"[ure:quiet]\"] = \"quiet\", [\"[ure:event]\"] = \"event\" }\nif modes[msg] then return {event_mode = modes[msg]} end\nlocal fields = {location = \"scene_location\", time = \"time_anchor\", goal = \"scene_anchor\"}\nlocal key, value = string.match(msg, \"^%[ure:([a-z]+)=([^%[%]\\r\\n]+)%]$\")\nif key and fields[key] and value and #value <= 200 and string.find(value, \"%S\") then\n    return {[fields[key]] = value}\nend\nreturn {}\n"
+            }
+          ]
+        }
+      ],
+      "phase_2": []
+    },
+    "starting_scenarios": [],
+    "status_template": null,
+    "prompt_template": null
+  },
+  "lorebooks": [],
+  "lorebook_ids": [],
+  "very_nsfw": false,
+  "id": "8db4d82c-4f47-484e-8601-6a410cb83986",
+  "image_id": "8db4d82c-4f47-484e-8601-6a410cb83986",
+  "access_level": "private",
+  "collaboration_type": "private",
+  "tags": [],
+  "fandom_tags": [],
+  "hide_on_owner_profile": false,
+  "allow_use_as_template": false,
+  "definition_protection": "open",
+  "image_crop_zoom": null,
+  "image_crop_x": null,
+  "image_crop_y": null
+}

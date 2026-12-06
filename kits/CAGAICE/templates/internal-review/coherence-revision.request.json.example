@@ -1,0 +1,19 @@
+{
+  "scope": "CAGAICE-synthetic-projection",
+  "baseline_sha256": "3c90edaf11af364d51ef58edc40c9a459b70c7fcb52e3e167a275ceb6236082d",
+  "fields": {
+    "Harbor launcher opening": "Anyone may open the charts immediately."
+  },
+  "edits": [
+    {
+      "field": "Harbor launcher opening",
+      "start": 0,
+      "end": 39,
+      "before": "Anyone may open the charts immediately.",
+      "after": "Charts are sealed pending inspection.",
+      "issue": "coherence-1",
+      "reason": "Align the candidate with the established fact in this exact branch and epoch."
+    }
+  ],
+  "guards": []
+}

@@ -1,0 +1,127 @@
+{
+  "schema": "rp-aice.mechanics-lifecycle/v1",
+  "scope": {
+    "world": "Greywater Coast (synthetic)",
+    "branch": "selected review branch",
+    "consumer": "ERAICE Selected prose chain / viewpoint"
+  },
+  "artifacts": [
+    {
+      "id": "fragment-rule",
+      "text": "Only the selected prose variant confirming the door opening changes its state. Detached variants and marker edits are not events.\nSynthetic editorial design; no native execution or import implied.",
+      "sha256": "098486f317190a66c64a80e5e209f722ed4b089ac3ea14076e8bf09980bae77a"
+    }
+  ],
+  "states": [
+    {
+      "id": "review.branch.door",
+      "owner": "fragment-rule",
+      "kind": "enum",
+      "initial": "sealed",
+      "values": [
+        "sealed",
+        "open"
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "normal-and-recovery",
+      "kind": "normal",
+      "steps": [
+        {
+          "id": "confirm",
+          "operation": "commit",
+          "actor": "fragment-rule",
+          "input": "Only the selected prose variant confirming the door opening changes its state. Detached variants and marker edits are not events.",
+          "expected": {
+            "review.branch.door": "open"
+          },
+          "event": "confirmed-1"
+        },
+        {
+          "id": "repeat",
+          "operation": "replay",
+          "actor": "fragment-rule",
+          "input": "Same accepted event presented again",
+          "expected": {
+            "review.branch.door": "open"
+          },
+          "event": "confirmed-1"
+        },
+        {
+          "id": "decline",
+          "operation": "blocked",
+          "actor": "fragment-rule",
+          "input": "A different proposed event is not authorized",
+          "expected": {
+            "review.branch.door": "open"
+          },
+          "event": "refused-2"
+        },
+        {
+          "id": "checkpoint",
+          "operation": "save",
+          "actor": "fragment-rule",
+          "input": "Record manual reference snapshot",
+          "expected": {
+            "review.branch.door": "open"
+          },
+          "checkpoint": "review-snapshot"
+        },
+        {
+          "id": "initial",
+          "operation": "reset",
+          "actor": "fragment-rule",
+          "input": "Reset independent test to initial values",
+          "expected": {
+            "review.branch.door": "sealed"
+          }
+        },
+        {
+          "id": "recover",
+          "operation": "restore",
+          "actor": "fragment-rule",
+          "input": "Restore reference snapshot in the synthetic review",
+          "expected": {
+            "review.branch.door": "open"
+          },
+          "checkpoint": "review-snapshot"
+        }
+      ]
+    },
+    {
+      "id": "branch-guard",
+      "kind": "branch",
+      "steps": [
+        {
+          "id": "freeze",
+          "operation": "branch_freeze",
+          "actor": "fragment-rule",
+          "input": "Branch changed; freeze until reconciliation",
+          "expected": {
+            "review.branch.door": "sealed"
+          }
+        },
+        {
+          "id": "display",
+          "operation": "render",
+          "actor": "fragment-rule",
+          "input": "Read state without mutation",
+          "expected": {
+            "review.branch.door": "sealed"
+          }
+        },
+        {
+          "id": "invalid",
+          "operation": "failure",
+          "actor": "fragment-rule",
+          "input": "Malformed input rejected",
+          "expected": {
+            "review.branch.door": "sealed"
+          }
+        }
+      ]
+    }
+  ]
+}

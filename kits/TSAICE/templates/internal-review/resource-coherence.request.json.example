@@ -1,0 +1,121 @@
+{
+  "resources": {
+    "primary": {
+      "kind": "lorebook",
+      "world": "greywater-synthetic",
+      "branch": "main",
+      "fields": {
+        "World Book entry": "No guest booking exists for the visitor."
+      },
+      "sha256": "eae3655113e0babc975d3119bf00ec5c031ed1ed3c832c9da1cd180d22b30939",
+      "requires": [],
+      "tokens": null,
+      "tokenizer": null
+    },
+    "candidate": {
+      "kind": "opening",
+      "world": "greywater-synthetic",
+      "branch": "main",
+      "fields": {
+        "First message": "A booking exists for the visitor."
+      },
+      "sha256": "b118332a4d1c717446789c6dfcc60ee22d7e67541d2ae2682517afc7fb50d950",
+      "requires": [],
+      "tokens": null,
+      "tokenizer": null
+    },
+    "alternate": {
+      "kind": "opening",
+      "world": "greywater-synthetic",
+      "branch": "alternate",
+      "fields": {
+        "First message": "A booking exists for the visitor."
+      },
+      "sha256": "b118332a4d1c717446789c6dfcc60ee22d7e67541d2ae2682517afc7fb50d950",
+      "requires": [],
+      "tokens": null,
+      "tokenizer": null
+    }
+  },
+  "claims": [
+    {
+      "id": "established",
+      "resource": "primary",
+      "field": "World Book entry",
+      "quote": "No guest booking exists for the visitor.",
+      "subject": "visitor",
+      "property": "booking",
+      "epoch": "arrival",
+      "value": "none",
+      "status": "fact",
+      "role": "primary"
+    },
+    {
+      "id": "projection",
+      "resource": "candidate",
+      "field": "First message",
+      "quote": "A booking exists for the visitor.",
+      "subject": "visitor",
+      "property": "booking",
+      "epoch": "arrival",
+      "value": "confirmed",
+      "status": "fact",
+      "role": "projection"
+    },
+    {
+      "id": "alternate-fact",
+      "resource": "alternate",
+      "field": "First message",
+      "quote": "A booking exists for the visitor.",
+      "subject": "visitor",
+      "property": "booking",
+      "epoch": "arrival",
+      "value": "confirmed",
+      "status": "fact",
+      "role": "primary"
+    }
+  ],
+  "profiles": [
+    {
+      "id": "base",
+      "active": [
+        "primary"
+      ],
+      "active_claims": [
+        "established"
+      ],
+      "complete": false,
+      "tokenizer": null,
+      "limit": null,
+      "overhead": null
+    },
+    {
+      "id": "explicit-review-overlap",
+      "active": [
+        "primary",
+        "candidate"
+      ],
+      "active_claims": [
+        "established",
+        "projection"
+      ],
+      "complete": false,
+      "tokenizer": null,
+      "limit": null,
+      "overhead": null
+    },
+    {
+      "id": "independent-alternate",
+      "active": [
+        "alternate"
+      ],
+      "active_claims": [
+        "alternate-fact"
+      ],
+      "complete": false,
+      "tokenizer": null,
+      "limit": null,
+      "overhead": null
+    }
+  ]
+}

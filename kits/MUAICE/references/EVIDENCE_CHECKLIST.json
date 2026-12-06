@@ -1,0 +1,554 @@
+{
+  "bot": {
+    "checklist": "MUAICE.evidence-review.1",
+    "kind": "bot",
+    "checks": [
+      {
+        "id": "compliance.format",
+        "dimension": "compliance",
+        "question": "Review the target representation and observed field contract; distinguish local and native evidence.",
+        "optional": false
+      },
+      {
+        "id": "compliance.limits",
+        "dimension": "compliance",
+        "question": "Review applicable limits and unknowns using dated evidence; avoid foreign limits.",
+        "optional": false
+      },
+      {
+        "id": "intent.canon",
+        "dimension": "intent",
+        "question": "Check established canon, author intent and intended audience against the artifact.",
+        "optional": false
+      },
+      {
+        "id": "intent.features",
+        "dimension": "intent",
+        "question": "Check the agreed feature inventory and distinguish omissions from optional choices.",
+        "optional": false
+      },
+      {
+        "id": "context.relevance",
+        "dimension": "context",
+        "question": "Review information placement, relevance and avoidable duplication.",
+        "optional": false
+      },
+      {
+        "id": "context.budget",
+        "dimension": "context",
+        "question": "Review actual or estimated context cost, distinguishing unknown quantities.",
+        "optional": false
+      },
+      {
+        "id": "maintenance.integrity",
+        "dimension": "maintenance",
+        "question": "Check stable identities, retained data and maintenance burden.",
+        "optional": false
+      },
+      {
+        "id": "maintenance.links",
+        "dimension": "maintenance",
+        "question": "Review external dependencies, optional services and references if used.",
+        "optional": true
+      },
+      {
+        "id": "presentation.clarity",
+        "dimension": "presentation",
+        "question": "Review clarity, readability and intended tone, without penalizing stylistic preferences.",
+        "optional": false
+      },
+      {
+        "id": "function.scope",
+        "dimension": "function",
+        "question": "Inspect model-facing, public, private and shared fields, ownership and intended knowledge boundaries; retrieval is not access control.",
+        "optional": false
+      },
+      {
+        "id": "function.agency",
+        "dimension": "function",
+        "question": "Inspect each opening and sample for unauthorized player decisions, speech, actions or emotions; respect the explicit narrative mode.",
+        "optional": false
+      },
+      {
+        "id": "function.behavior",
+        "dimension": "function",
+        "question": "Review identity, voice, goals, reactions to disagreement, changed circumstances, continuity and NPC initiative using concrete examples. Review natural narrative progression and consequences according to the agreed pace, even without configured mechanics.",
+        "optional": false
+      },
+      {
+        "id": "function.speaker",
+        "dimension": "function",
+        "question": "Review speaker identity, individual knowledge and macro bindings in single or multi-character scenarios when supported.",
+        "optional": true
+      },
+      {
+        "id": "presentation.voice",
+        "dimension": "presentation",
+        "question": "Review dialogue voice, opening hook, clarity and narrative perspective without penalizing intentional style.",
+        "optional": false
+      },
+      {
+        "id": "maintenance.publication",
+        "dimension": "maintenance",
+        "question": "Review intended visibility, redistribution rights, attribution, warnings, tags, portrait and actual public fields; do not assume moderation approval.",
+        "optional": true
+      },
+      {
+        "id": "intent.import",
+        "dimension": "intent",
+        "question": "Compare original fields, alternate openings, lore, extensions and metadata with the intended destination candidate or observed readback; account for losses and preserve original source.",
+        "optional": true
+      },
+      {
+        "id": "compliance.card_revision",
+        "dimension": "compliance",
+        "question": "Identify V1, V2, card image or Muah X-Card candidate and actual editor revision; local worksheets are not native schemas. Confirm actual limits only from evidence.",
+        "optional": false
+      },
+      {
+        "id": "function.core_data",
+        "dimension": "function",
+        "question": "Review the runtime Core Data separately from the source card, greeting and examples; check identity, motivations, instructions and voice before and after paste/import. Do not assume conversion retains all fields.",
+        "optional": false
+      },
+      {
+        "id": "function.look_like",
+        "dimension": "function",
+        "question": "Compare Look Like and appearance statements in Core Data; record the intended appearance and potential override, resolve contradiction without changing identity. Review actual scope and intended features; where an optional resource is absent, establish that the core is sufficient for the brief rather than requiring additional fields, variants or mechanics. Unknown required evidence remains unknown.",
+        "optional": false
+      },
+      {
+        "id": "intent.card_transfer",
+        "dimension": "intent",
+        "question": "Compare input card fields, selected greeting, examples, punctuation, embedded lore and unknown extensions against actual editor readback if available; retain nonportable content in source. Legacy apostrophe warnings need current evidence; never strip punctuation automatically.",
+        "optional": true
+      },
+      {
+        "id": "context.aggregate",
+        "dimension": "context",
+        "question": "Review actual or estimated Core Data, separate appearance settings, relevant history and response reserve. Unknown native prompt composition and token limits remain unknown.",
+        "optional": false
+      },
+      {
+        "id": "maintenance.sharing",
+        "dimension": "maintenance",
+        "question": "Check opt-in sharing, public descriptions, private details and image attribution; a card image or embedded metadata can contain more than its visible preview.",
+        "optional": true
+      }
+    ]
+  },
+  "script": {
+    "checklist": "MUAICE.evidence-review.1",
+    "kind": "script",
+    "checks": [
+      {
+        "id": "compliance.format",
+        "dimension": "compliance",
+        "question": "Review the target representation and observed field contract; distinguish local and native evidence.",
+        "optional": false
+      },
+      {
+        "id": "compliance.limits",
+        "dimension": "compliance",
+        "question": "Review applicable limits and unknowns using dated evidence; avoid foreign limits.",
+        "optional": false
+      },
+      {
+        "id": "intent.canon",
+        "dimension": "intent",
+        "question": "Check established canon, author intent and intended audience against the artifact.",
+        "optional": false
+      },
+      {
+        "id": "intent.features",
+        "dimension": "intent",
+        "question": "Check the agreed feature inventory and distinguish omissions from optional choices.",
+        "optional": false
+      },
+      {
+        "id": "context.relevance",
+        "dimension": "context",
+        "question": "Review information placement, relevance and avoidable duplication.",
+        "optional": false
+      },
+      {
+        "id": "context.budget",
+        "dimension": "context",
+        "question": "Review actual or estimated context cost, distinguishing unknown quantities.",
+        "optional": false
+      },
+      {
+        "id": "maintenance.integrity",
+        "dimension": "maintenance",
+        "question": "Check stable identities, retained data and maintenance burden.",
+        "optional": false
+      },
+      {
+        "id": "maintenance.links",
+        "dimension": "maintenance",
+        "question": "Review external dependencies, optional services and references if used.",
+        "optional": true
+      },
+      {
+        "id": "presentation.clarity",
+        "dimension": "presentation",
+        "question": "Review clarity, readability and intended tone, without penalizing stylistic preferences.",
+        "optional": false
+      },
+      {
+        "id": "function.scope",
+        "dimension": "function",
+        "question": "Inspect model-facing, public, private and shared fields, ownership and intended knowledge boundaries; retrieval is not access control.",
+        "optional": false
+      },
+      {
+        "id": "function.contract",
+        "dimension": "function",
+        "question": "Inspect supplied mechanism intent, inputs, outputs, failure cases and observed effects only where relevant. No native runtime is assumed.",
+        "optional": false
+      },
+      {
+        "id": "compliance.native_support",
+        "dimension": "compliance",
+        "question": "Verify whether the requested mechanism is actually supported by the intended destination; otherwise use an editorial alternative or Bridge. Do not claim native scripting.",
+        "optional": false
+      },
+      {
+        "id": "function.speaker",
+        "dimension": "function",
+        "question": "Review speaker identity, individual knowledge and macro bindings in single or multi-character scenarios when supported.",
+        "optional": true
+      },
+      {
+        "id": "function.mechanism_boundary",
+        "dimension": "function",
+        "question": "Review supplied rules for supported textual behavior only; do not assume native lore triggers, scripting or automatic state writes.",
+        "optional": false
+      }
+    ]
+  },
+  "lorebook": {
+    "checklist": "MUAICE.evidence-review.1",
+    "kind": "lorebook",
+    "checks": [
+      {
+        "id": "compliance.format",
+        "dimension": "compliance",
+        "question": "Review the target representation and observed field contract; distinguish local and native evidence.",
+        "optional": false
+      },
+      {
+        "id": "compliance.limits",
+        "dimension": "compliance",
+        "question": "Review applicable limits and unknowns using dated evidence; avoid foreign limits.",
+        "optional": false
+      },
+      {
+        "id": "intent.canon",
+        "dimension": "intent",
+        "question": "Check established canon, author intent and intended audience against the artifact.",
+        "optional": false
+      },
+      {
+        "id": "intent.features",
+        "dimension": "intent",
+        "question": "Check the agreed feature inventory and distinguish omissions from optional choices.",
+        "optional": false
+      },
+      {
+        "id": "context.relevance",
+        "dimension": "context",
+        "question": "Review information placement, relevance and avoidable duplication.",
+        "optional": false
+      },
+      {
+        "id": "context.budget",
+        "dimension": "context",
+        "question": "Review actual or estimated context cost, distinguishing unknown quantities.",
+        "optional": false
+      },
+      {
+        "id": "maintenance.integrity",
+        "dimension": "maintenance",
+        "question": "Check stable identities, retained data and maintenance burden.",
+        "optional": false
+      },
+      {
+        "id": "maintenance.links",
+        "dimension": "maintenance",
+        "question": "Review external dependencies, optional services and references if used.",
+        "optional": true
+      },
+      {
+        "id": "presentation.clarity",
+        "dimension": "presentation",
+        "question": "Review clarity, readability and intended tone, without penalizing stylistic preferences.",
+        "optional": false
+      },
+      {
+        "id": "function.scope",
+        "dimension": "function",
+        "question": "Inspect model-facing, public, private and shared fields, ownership and intended knowledge boundaries; retrieval is not access control.",
+        "optional": false
+      },
+      {
+        "id": "intent.import",
+        "dimension": "intent",
+        "question": "Compare original fields, alternate openings, lore, extensions and metadata with the intended destination candidate or observed readback; account for losses and preserve original source.",
+        "optional": true
+      },
+      {
+        "id": "function.speaker",
+        "dimension": "function",
+        "question": "Review speaker identity, individual knowledge and macro bindings in single or multi-character scenarios when supported.",
+        "optional": true
+      },
+      {
+        "id": "maintenance.publication",
+        "dimension": "maintenance",
+        "question": "Review intended visibility, redistribution rights, attribution, warnings, tags, portrait and actual public fields; do not assume moderation approval.",
+        "optional": true
+      },
+      {
+        "id": "function.audience",
+        "dimension": "function",
+        "question": "Inspect knowledge ownership, public/private scope and who can know each fact; a retrieval rule is not access control.",
+        "optional": false
+      },
+      {
+        "id": "intent.card_transfer",
+        "dimension": "intent",
+        "question": "Compare input card fields, selected greeting, examples, punctuation, embedded lore and unknown extensions against actual editor readback if available; retain nonportable content in source. Legacy apostrophe warnings need current evidence; never strip punctuation automatically.",
+        "optional": true
+      },
+      {
+        "id": "context.aggregate",
+        "dimension": "context",
+        "question": "Review actual or estimated Core Data, separate appearance settings, relevant history and response reserve. Unknown native prompt composition and token limits remain unknown.",
+        "optional": false
+      },
+      {
+        "id": "function.mechanism_boundary",
+        "dimension": "function",
+        "question": "Review supplied rules for supported textual behavior only; do not assume native lore triggers, scripting or automatic state writes.",
+        "optional": false
+      }
+    ]
+  },
+  "avatar": {
+    "checklist": "MUAICE.evidence-review.1",
+    "kind": "avatar",
+    "checks": [
+      {
+        "id": "compliance.format",
+        "dimension": "compliance",
+        "question": "Review the target representation and observed field contract; distinguish local and native evidence.",
+        "optional": false
+      },
+      {
+        "id": "compliance.limits",
+        "dimension": "compliance",
+        "question": "Review applicable limits and unknowns using dated evidence; avoid foreign limits.",
+        "optional": false
+      },
+      {
+        "id": "intent.canon",
+        "dimension": "intent",
+        "question": "Check established canon, author intent and intended audience against the artifact.",
+        "optional": false
+      },
+      {
+        "id": "intent.features",
+        "dimension": "intent",
+        "question": "Check the agreed feature inventory and distinguish omissions from optional choices.",
+        "optional": false
+      },
+      {
+        "id": "maintenance.integrity",
+        "dimension": "maintenance",
+        "question": "Check stable identities, retained data and maintenance burden.",
+        "optional": false
+      },
+      {
+        "id": "maintenance.links",
+        "dimension": "maintenance",
+        "question": "Review external dependencies, optional services and references if used.",
+        "optional": true
+      },
+      {
+        "id": "presentation.clarity",
+        "dimension": "presentation",
+        "question": "Review clarity, readability and intended tone, without penalizing stylistic preferences.",
+        "optional": false
+      },
+      {
+        "id": "intent.fidelity",
+        "dimension": "intent",
+        "question": "Review fidelity to approved identity, canon and style.",
+        "optional": false
+      },
+      {
+        "id": "presentation.composition",
+        "dimension": "presentation",
+        "question": "Review composition, legibility, anatomy and visual consistency.",
+        "optional": false
+      },
+      {
+        "id": "presentation.media",
+        "dimension": "presentation",
+        "question": "Review media quality at intended display size.",
+        "optional": false
+      },
+      {
+        "id": "maintenance.publication",
+        "dimension": "maintenance",
+        "question": "Review intended visibility, redistribution rights, attribution, warnings, tags, portrait and actual public fields; do not assume moderation approval.",
+        "optional": true
+      },
+      {
+        "id": "maintenance.sharing",
+        "dimension": "maintenance",
+        "question": "Check opt-in sharing, public descriptions, private details and image attribution; a card image or embedded metadata can contain more than its visible preview.",
+        "optional": true
+      }
+    ]
+  },
+  "resource_set": {
+    "checklist": "MUAICE.evidence-review.1",
+    "kind": "resource_set",
+    "checks": [
+      {
+        "id": "compliance.format",
+        "dimension": "compliance",
+        "question": "Review the target representation and observed field contract; distinguish local and native evidence.",
+        "optional": false
+      },
+      {
+        "id": "compliance.limits",
+        "dimension": "compliance",
+        "question": "Review applicable limits and unknowns using dated evidence; avoid foreign limits.",
+        "optional": false
+      },
+      {
+        "id": "intent.canon",
+        "dimension": "intent",
+        "question": "Check established canon, author intent and intended audience against the artifact.",
+        "optional": false
+      },
+      {
+        "id": "intent.features",
+        "dimension": "intent",
+        "question": "Check the agreed feature inventory and distinguish omissions from optional choices.",
+        "optional": false
+      },
+      {
+        "id": "context.relevance",
+        "dimension": "context",
+        "question": "Review information placement, relevance and avoidable duplication.",
+        "optional": false
+      },
+      {
+        "id": "context.budget",
+        "dimension": "context",
+        "question": "Review actual or estimated context cost, distinguishing unknown quantities.",
+        "optional": false
+      },
+      {
+        "id": "maintenance.integrity",
+        "dimension": "maintenance",
+        "question": "Check stable identities, retained data and maintenance burden.",
+        "optional": false
+      },
+      {
+        "id": "maintenance.links",
+        "dimension": "maintenance",
+        "question": "Review external dependencies, optional services and references if used.",
+        "optional": true
+      },
+      {
+        "id": "presentation.clarity",
+        "dimension": "presentation",
+        "question": "Review clarity, readability and intended tone, without penalizing stylistic preferences.",
+        "optional": false
+      },
+      {
+        "id": "function.scope",
+        "dimension": "function",
+        "question": "Inspect model-facing, public, private and shared fields, ownership and intended knowledge boundaries; retrieval is not access control.",
+        "optional": false
+      },
+      {
+        "id": "function.agency",
+        "dimension": "function",
+        "question": "Inspect each opening and sample for unauthorized player decisions, speech, actions or emotions; respect the explicit narrative mode.",
+        "optional": false
+      },
+      {
+        "id": "function.behavior",
+        "dimension": "function",
+        "question": "Review identity, voice, goals, reactions to disagreement, changed circumstances, continuity and NPC initiative using concrete examples. Review natural narrative progression and consequences according to the agreed pace, even without configured mechanics.",
+        "optional": false
+      },
+      {
+        "id": "function.speaker",
+        "dimension": "function",
+        "question": "Review speaker identity, individual knowledge and macro bindings in single or multi-character scenarios when supported.",
+        "optional": true
+      },
+      {
+        "id": "presentation.voice",
+        "dimension": "presentation",
+        "question": "Review dialogue voice, opening hook, clarity and narrative perspective without penalizing intentional style.",
+        "optional": false
+      },
+      {
+        "id": "maintenance.publication",
+        "dimension": "maintenance",
+        "question": "Review intended visibility, redistribution rights, attribution, warnings, tags, portrait and actual public fields; do not assume moderation approval.",
+        "optional": true
+      },
+      {
+        "id": "intent.import",
+        "dimension": "intent",
+        "question": "Compare original fields, alternate openings, lore, extensions and metadata with the intended destination candidate or observed readback; account for losses and preserve original source.",
+        "optional": true
+      },
+      {
+        "id": "compliance.card_revision",
+        "dimension": "compliance",
+        "question": "Identify V1, V2, card image or Muah X-Card candidate and actual editor revision; local worksheets are not native schemas. Confirm actual limits only from evidence.",
+        "optional": false
+      },
+      {
+        "id": "function.core_data",
+        "dimension": "function",
+        "question": "Review the runtime Core Data separately from the source card, greeting and examples; check identity, motivations, instructions and voice before and after paste/import. Do not assume conversion retains all fields.",
+        "optional": false
+      },
+      {
+        "id": "function.look_like",
+        "dimension": "function",
+        "question": "Compare Look Like and appearance statements in Core Data; record the intended appearance and potential override, resolve contradiction without changing identity. Review actual scope and intended features; where an optional resource is absent, establish that the core is sufficient for the brief rather than requiring additional fields, variants or mechanics. Unknown required evidence remains unknown.",
+        "optional": false
+      },
+      {
+        "id": "intent.card_transfer",
+        "dimension": "intent",
+        "question": "Compare input card fields, selected greeting, examples, punctuation, embedded lore and unknown extensions against actual editor readback if available; retain nonportable content in source. Legacy apostrophe warnings need current evidence; never strip punctuation automatically.",
+        "optional": true
+      },
+      {
+        "id": "context.aggregate",
+        "dimension": "context",
+        "question": "Review actual or estimated Core Data, separate appearance settings, relevant history and response reserve. Unknown native prompt composition and token limits remain unknown.",
+        "optional": false
+      },
+      {
+        "id": "maintenance.sharing",
+        "dimension": "maintenance",
+        "question": "Check opt-in sharing, public descriptions, private details and image attribution; a card image or embedded metadata can contain more than its visible preview.",
+        "optional": true
+      }
+    ]
+  }
+}

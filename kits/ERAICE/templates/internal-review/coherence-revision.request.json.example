@@ -1,0 +1,19 @@
+{
+  "scope": "ERAICE-synthetic-projection",
+  "baseline_sha256": "d805ba553dc5b6147d8a46997697935dae6f3c97fe30366edc726f5314223762",
+  "fields": {
+    "Prose pr-open": "The brass key starts in Leda’s pocket."
+  },
+  "edits": [
+    {
+      "field": "Prose pr-open",
+      "start": 0,
+      "end": 38,
+      "before": "The brass key starts in Leda’s pocket.",
+      "after": "The brass key starts on the desk.",
+      "issue": "coherence-1",
+      "reason": "Align the candidate with the established fact in this exact branch and epoch."
+    }
+  ],
+  "guards": []
+}

@@ -1,0 +1,18 @@
+{
+  "api": "chat_completion",
+  "model": "REPLACE_WITH_EXACT_MODEL",
+  "backend": "REPLACE_WITH_BACKEND",
+  "prompt_manager": "REPLACE_WITH_SELECTED_PRESET",
+  "basis": "estimate",
+  "context_limit": null,
+  "backend_limit": null,
+  "preset_context": null,
+  "response_reserve": null,
+  "padding": null,
+  "sections": [
+    {"id": "system_and_card", "tokens": null, "required": true},
+    {"id": "persona_and_current_input", "tokens": null, "required": true},
+    {"id": "history", "tokens": null, "required": false},
+    {"id": "world_info_and_memory", "tokens": null, "required": false}
+  ]
+}

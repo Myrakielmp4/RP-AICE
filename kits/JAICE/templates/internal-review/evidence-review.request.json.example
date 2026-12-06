@@ -1,0 +1,35 @@
+{
+  "plan": {
+    "kind": "bot",
+    "scope": "synthetic-harbor-bot",
+    "revision": "r1",
+    "features": [
+      "initial-message",
+      "harbor-canon"
+    ],
+    "checks": {
+      "function.agency": {
+        "status": "reviewed",
+        "basis": "editorial",
+        "evidence": "Synthetic first message: You agree to the guard’s offer."
+      },
+      "intent.canon": {
+        "status": "reviewed",
+        "basis": "editorial",
+        "evidence": "Synthetic harbor premise and identity agree."
+      }
+    },
+    "issues": [
+      {
+        "id": "opening-agency",
+        "dimension": "function",
+        "severity": "major",
+        "status": "open",
+        "check": "function.agency",
+        "location": "initial message",
+        "evidence": "You agree to the guard’s offer.",
+        "correction": "Have the guard make the offer without deciding for the player."
+      }
+    ]
+  }
+}

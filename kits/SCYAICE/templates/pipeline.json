@@ -1,0 +1,38 @@
+{
+  "nodes": [
+    {
+      "id": "main",
+      "kind": "main",
+      "max_output_tokens": 500
+    },
+    {
+      "id": "rewrite",
+      "kind": "rewrite",
+      "max_output_tokens": 500
+    },
+    {
+      "id": "judge",
+      "kind": "judge",
+      "max_output_tokens": 50,
+      "max_attempts": 3
+    },
+    {
+      "id": "output",
+      "kind": "output"
+    }
+  ],
+  "edges": [
+    [
+      "main",
+      "rewrite"
+    ],
+    [
+      "rewrite",
+      "judge"
+    ],
+    [
+      "judge",
+      "output"
+    ]
+  ]
+}

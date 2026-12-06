@@ -1,0 +1,121 @@
+{
+  "resources": {
+    "primary": {
+      "kind": "character",
+      "world": "greywater-synthetic",
+      "branch": "main",
+      "fields": {
+        "Character persona": "The dispatch crate remains sealed."
+      },
+      "sha256": "f099409b573d46d505097a07045a89533982b4c0e39c3ae988785387d17092aa",
+      "requires": [],
+      "tokens": null,
+      "tokenizer": null
+    },
+    "candidate": {
+      "kind": "lorebook",
+      "world": "greywater-synthetic",
+      "branch": "main",
+      "fields": {
+        "Memory Book entry": "The dispatch crate is already open."
+      },
+      "sha256": "44534ac1c8c0c4a02e39adf7517b81a8edc412a8d7dc613aae778c2bfb40258e",
+      "requires": [],
+      "tokens": null,
+      "tokenizer": null
+    },
+    "alternate": {
+      "kind": "lorebook",
+      "world": "greywater-synthetic",
+      "branch": "alternate",
+      "fields": {
+        "Memory Book entry": "The dispatch crate is already open."
+      },
+      "sha256": "44534ac1c8c0c4a02e39adf7517b81a8edc412a8d7dc613aae778c2bfb40258e",
+      "requires": [],
+      "tokens": null,
+      "tokenizer": null
+    }
+  },
+  "claims": [
+    {
+      "id": "established",
+      "resource": "primary",
+      "field": "Character persona",
+      "quote": "The dispatch crate remains sealed.",
+      "subject": "dispatch crate",
+      "property": "seal state",
+      "epoch": "arrival",
+      "value": "sealed",
+      "status": "fact",
+      "role": "primary"
+    },
+    {
+      "id": "projection",
+      "resource": "candidate",
+      "field": "Memory Book entry",
+      "quote": "The dispatch crate is already open.",
+      "subject": "dispatch crate",
+      "property": "seal state",
+      "epoch": "arrival",
+      "value": "open",
+      "status": "fact",
+      "role": "projection"
+    },
+    {
+      "id": "alternate-fact",
+      "resource": "alternate",
+      "field": "Memory Book entry",
+      "quote": "The dispatch crate is already open.",
+      "subject": "dispatch crate",
+      "property": "seal state",
+      "epoch": "arrival",
+      "value": "open",
+      "status": "fact",
+      "role": "primary"
+    }
+  ],
+  "profiles": [
+    {
+      "id": "base",
+      "active": [
+        "primary"
+      ],
+      "active_claims": [
+        "established"
+      ],
+      "complete": false,
+      "tokenizer": null,
+      "limit": null,
+      "overhead": null
+    },
+    {
+      "id": "explicit-review-overlap",
+      "active": [
+        "primary",
+        "candidate"
+      ],
+      "active_claims": [
+        "established",
+        "projection"
+      ],
+      "complete": false,
+      "tokenizer": null,
+      "limit": null,
+      "overhead": null
+    },
+    {
+      "id": "independent-alternate",
+      "active": [
+        "alternate"
+      ],
+      "active_claims": [
+        "alternate-fact"
+      ],
+      "complete": false,
+      "tokenizer": null,
+      "limit": null,
+      "overhead": null
+    }
+  ]
+}

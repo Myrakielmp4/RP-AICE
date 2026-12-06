@@ -1,0 +1,29 @@
+{
+  "sources": {
+    "source-r1": "The cartographer surveys the eastern ridge."
+  },
+  "facts": [
+    {
+      "id": "fact-001",
+      "source": "source-r1",
+      "quote": "The cartographer surveys the eastern ridge.",
+      "continuity": "release.card.description",
+      "audience": "public release",
+      "placements": [
+        "release.card.description"
+      ]
+    }
+  ],
+  "destinations": {
+    "release.card.description": "The cartographer maps the eastern ridge."
+  },
+  "observations": [
+    {
+      "fact": "fact-001",
+      "placement": "release.card.description",
+      "status": "paraphrased",
+      "quote": "The cartographer maps the eastern ridge.",
+      "reason": "The explicitly scoped fact is retained in this synthetic worksheet."
+    }
+  ]
+}

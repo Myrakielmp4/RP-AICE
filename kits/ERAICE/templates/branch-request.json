@@ -1,0 +1,128 @@
+{
+  "story": {
+    "schema": "eraice.story/v1",
+    "name": "Archives",
+    "timeline": "main",
+    "fragments": [
+      {
+        "id": "ch-abcd",
+        "type": "character",
+        "name": "Ada",
+        "description": "",
+        "content": "Archivist.",
+        "tags": [],
+        "sticky": false,
+        "refs": [],
+        "placement": "user",
+        "archived": false,
+        "version": 1
+      },
+      {
+        "id": "gl-abcd",
+        "type": "guideline",
+        "name": "Tone",
+        "description": "",
+        "content": "Keep the tone.",
+        "tags": [],
+        "sticky": true,
+        "refs": [],
+        "placement": "user",
+        "archived": false,
+        "version": 1
+      },
+      {
+        "id": "kn-abcd",
+        "type": "knowledge",
+        "name": "Map",
+        "description": "",
+        "content": "The map is old.",
+        "tags": [],
+        "sticky": false,
+        "refs": [
+          "ch-abcd"
+        ],
+        "placement": "user",
+        "archived": false,
+        "version": 1
+      },
+      {
+        "id": "pr-abcd",
+        "type": "prose",
+        "name": "Opening",
+        "description": "",
+        "content": "A bell rings.",
+        "tags": [],
+        "sticky": false,
+        "refs": [],
+        "placement": "user",
+        "archived": false,
+        "version": 1
+      },
+      {
+        "id": "pr-efgh",
+        "type": "prose",
+        "name": "Alternative",
+        "description": "",
+        "content": "The gate opens.",
+        "tags": [],
+        "sticky": false,
+        "refs": [],
+        "placement": "user",
+        "archived": false,
+        "version": 1
+      },
+      {
+        "id": "mk-abcd",
+        "type": "marker",
+        "name": "Chapter 1",
+        "description": "",
+        "content": "",
+        "tags": [],
+        "sticky": false,
+        "refs": [],
+        "placement": "user",
+        "archived": false,
+        "version": 1
+      },
+      {
+        "id": "pr-ijkl",
+        "type": "prose",
+        "name": "Second",
+        "description": "",
+        "content": "Ada waits.",
+        "tags": [],
+        "sticky": false,
+        "refs": [],
+        "placement": "user",
+        "archived": false,
+        "version": 1
+      }
+    ],
+    "chain": [
+      {
+        "variants": [
+          "mk-abcd"
+        ],
+        "selected": "mk-abcd"
+      },
+      {
+        "variants": [
+          "pr-abcd",
+          "pr-efgh"
+        ],
+        "selected": "pr-abcd"
+      },
+      {
+        "variants": [
+          "pr-ijkl"
+        ],
+        "selected": "pr-ijkl"
+      }
+    ]
+  },
+  "timeline": "alternate",
+  "selections": {
+    "1": "pr-efgh"
+  },
+  "keep_through": 1
+}

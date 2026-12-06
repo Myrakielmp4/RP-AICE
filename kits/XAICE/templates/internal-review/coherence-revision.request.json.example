@@ -1,0 +1,19 @@
+{
+  "scope": "XAICE-synthetic-projection",
+  "baseline_sha256": "68e847e21616942038c00070825804a40d3f36ab705c1e9b13aafb98336af64f",
+  "fields": {
+    "Opening 1": "Captain Ash is the confirmed recipient."
+  },
+  "edits": [
+    {
+      "field": "Opening 1",
+      "start": 0,
+      "end": 39,
+      "before": "Captain Ash is the confirmed recipient.",
+      "after": "Recipient unknown; no delivery confirmed.",
+      "issue": "coherence-1",
+      "reason": "Align the candidate with the established fact in this exact branch and epoch."
+    }
+  ],
+  "guards": []
+}

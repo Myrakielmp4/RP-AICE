@@ -1,0 +1,19 @@
+{
+  "scope": "TMAICE-synthetic-projection",
+  "baseline_sha256": "b77b5ebfa9ce107bc3999218bcca0dd77655823050045b2aab28afa513b857d8",
+  "fields": {
+    "Tracked state candidate": "The sealed flood report is public."
+  },
+  "edits": [
+    {
+      "field": "Tracked state candidate",
+      "start": 0,
+      "end": 34,
+      "before": "The sealed flood report is public.",
+      "after": "The sealed flood report is not public.",
+      "issue": "coherence-1",
+      "reason": "Align the candidate with the established fact in this exact branch and epoch."
+    }
+  ],
+  "guards": []
+}

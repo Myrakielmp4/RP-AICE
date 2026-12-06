@@ -1,0 +1,15 @@
+[
+  {
+    "category": "general",
+    "content": "",
+    "enabled": true,
+    "id": "45f8b58a-9404-4795-90c4-31ac4ba7e9d8",
+    "key": [],
+    "keysRaw": "",
+    "minMessages": 0,
+    "priority": 1,
+    "probability": 100,
+    "insertion_order": 100,
+    "keywordsRaw": ""
+  }
+]

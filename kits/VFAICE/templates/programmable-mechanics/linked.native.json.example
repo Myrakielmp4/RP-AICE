@@ -1,0 +1,26 @@
+{
+  "schema": "vflip_lorebook_v1",
+  "schema_version": 1,
+  "name": "RP-AICE confirmed snapshot calculations",
+  "description": "Disabled candidate. Update inputs only after confirmed events; never auto-commit.",
+  "scan_depth": null,
+  "token_budget": null,
+  "min_activations": null,
+  "max_recursion_steps": null,
+  "entries": [
+    {
+      "title": "Confirmed snapshot calculations",
+      "content": "",
+      "contentKind": "script",
+      "scriptSource": "function run(context) {\n  const out = [];\n  let n;\n  n = (1501) * (2);\n  n = (n) + (99);\n  n = (n) / (200);\n  n = Math.round(n);\n  out.push(\"Rounded-up travel duration (trip): \" + n + \" min\");\n  n = (16) * (2);\n  out.push(\"Fictional resource use (drain): \" + n + \" points\");\n  n = (50) - (32);\n  n = Math.max(n, 0);\n  out.push(\"Remaining fictional resource (energy): \" + n + \" points\");\n  n = (18) + (10);\n  n = Math.min(n, 50);\n  out.push(\"Recovered fictional reserve (rest): \" + n + \" points\");\n  n = (100) * (2);\n  n = (n) * (2);\n  n = (n) * (2);\n  out.push(\"Scaled volume (body): \" + n + \" cm3\");\n  n = (800) * (2500);\n  n = (n) * (2);\n  n = (n) - (9999);\n  n = (n) / (20000);\n  n = Math.round(n);\n  out.push(\"Configured geometric capacity (space): \" + n + \" cm3\");\n  n = (800) * (1000);\n  out.push(\"Mass at supplied density (mass): \" + n + \" mg\");\n  n = (800000) * (10);\n  out.push(\"Weight at supplied gravity (weight): \" + n + \" microN\");\n  n = (40) - (15);\n  out.push(\"Mana after spell cost (cast): \" + n + \" points\");\n  n = (25) + (8);\n  n = Math.min(n, 40);\n  out.push(\"Recovered mana (regen): \" + n + \" points\");\n  n = (2) + (3);\n  n = (n) + (-1);\n  out.push(\"Combined skill modifier (bonus): \" + n + \" points\");\n  n = (4) + (5);\n  n = (n) + (4);\n  out.push(\"Confirmed two-die total (roll): \" + n + \" points\");\n  n = (13) - (12);\n  out.push(\"Action resolution margin (margin): \" + n + \" points\");\n  n = (3) - (3);\n  out.push(\"Remaining quest objectives (left): \" + n + \" objectives\");\n  n = (1) - (0);\n  n = Math.max(n, 0);\n  out.push(\"All counted objectives completed (ready): \" + n + \" 0 or 1\");\n  n = (90) * (2);\n  n = (n) - (29);\n  n = (n) / (60);\n  n = Math.round(n);\n  out.push(\"Whole solute concentration (mix): \" + n + \" mg/cm3\");\n  n = (-5) - (20);\n  out.push(\"Ambient temperature difference (ambient): \" + n + \" degC difference\");\n  return { text: \"[Confirmed snapshot; not a new event] \" + out.join(\"; \"), state: context && typeof context.state !== \"undefined\" ? context.state : null };\n}\n",
+      "activation": "constant",
+      "keys": [],
+      "probability": 100,
+      "minMessages": 0,
+      "priority": 3,
+      "revealMinCloseness": 0,
+      "position": 0,
+      "enabled": false
+    }
+  ]
+}

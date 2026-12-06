@@ -1,0 +1,317 @@
+{
+  "schema": "rp-aice.universe-maintenance/v1",
+  "before": {
+    "resources": {
+      "world": {
+        "kind": "world",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Rhea — affiliation: guild.",
+          "role_label": "Authoritative source notes"
+        },
+        "sha256": "3537028ddf9c63c380977c8c1af8770ac904126b16cd09f4485f4b5f5d2ea1cc",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "book": {
+        "kind": "lorebook",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Consult the canonical source before revising this dependency.",
+          "role_label": "portable embedded book"
+        },
+        "sha256": "2648fc131bbfec29db05205c6f138c5c43f91c4d3f8faab1900d7bd42def8001",
+        "requires": [
+          "world"
+        ],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "card": {
+        "kind": "character",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Use the reviewed dependent resource; keep the individual voice.",
+          "role_label": "archived card candidate"
+        },
+        "sha256": "7e240e88b10c7f13a97f83d2d875c07db3340874e42ee37e59fb65cea4bda57a",
+        "requires": [
+          "book"
+        ],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "persona": {
+        "kind": "character",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Rhea — affiliation: guild.",
+          "role_label": "independent export projection"
+        },
+        "sha256": "0d31dbf4b75de657d5c12a7c8ab21ac7a21df5254989f6f56f2bd02b2ea46352",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "other": {
+        "kind": "character",
+        "world": "harbor",
+        "branch": "alternate",
+        "fields": {
+          "text": "Rhea — affiliation: fleet.",
+          "role_label": "Independent alternate branch"
+        },
+        "sha256": "42a33938cae3c6cebae5e5d8634472c9be526da399ceb7cbc54b964b753bc27e",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      }
+    },
+    "claims": [
+      {
+        "id": "a",
+        "resource": "world",
+        "field": "text",
+        "quote": "Rhea — affiliation: guild.",
+        "subject": "Rhea",
+        "property": "affiliation",
+        "epoch": "arrival",
+        "value": "guild",
+        "status": "fact",
+        "role": "primary"
+      },
+      {
+        "id": "b",
+        "resource": "persona",
+        "field": "text",
+        "quote": "Rhea — affiliation: guild.",
+        "subject": "Rhea",
+        "property": "affiliation",
+        "epoch": "arrival",
+        "value": "guild",
+        "status": "fact",
+        "role": "projection"
+      },
+      {
+        "id": "c",
+        "resource": "other",
+        "field": "text",
+        "quote": "Rhea — affiliation: fleet.",
+        "subject": "Rhea",
+        "property": "affiliation",
+        "epoch": "arrival",
+        "value": "fleet",
+        "status": "fact",
+        "role": "primary"
+      }
+    ],
+    "profiles": [
+      {
+        "id": "main",
+        "active": [
+          "world",
+          "book",
+          "card"
+        ],
+        "active_claims": [
+          "a"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      },
+      {
+        "id": "independent",
+        "active": [
+          "persona"
+        ],
+        "active_claims": [
+          "b"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      },
+      {
+        "id": "alt",
+        "active": [
+          "other"
+        ],
+        "active_claims": [
+          "c"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      }
+    ]
+  },
+  "after": {
+    "resources": {
+      "world": {
+        "kind": "world",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Rhea — affiliation: council.",
+          "role_label": "Authoritative source notes"
+        },
+        "sha256": "29728b1fc86bca1c23c0032a69b8c37e8b90bdd88d431b44fcba9b07e739a219",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "book": {
+        "kind": "lorebook",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Consult the canonical source before revising this dependency.",
+          "role_label": "portable embedded book"
+        },
+        "sha256": "2648fc131bbfec29db05205c6f138c5c43f91c4d3f8faab1900d7bd42def8001",
+        "requires": [
+          "world"
+        ],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "card": {
+        "kind": "character",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Use the reviewed dependent resource; keep the individual voice.",
+          "role_label": "archived card candidate"
+        },
+        "sha256": "7e240e88b10c7f13a97f83d2d875c07db3340874e42ee37e59fb65cea4bda57a",
+        "requires": [
+          "book"
+        ],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "persona": {
+        "kind": "character",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Rhea — affiliation: guild.",
+          "role_label": "independent export projection"
+        },
+        "sha256": "0d31dbf4b75de657d5c12a7c8ab21ac7a21df5254989f6f56f2bd02b2ea46352",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "other": {
+        "kind": "character",
+        "world": "harbor",
+        "branch": "alternate",
+        "fields": {
+          "text": "Rhea — affiliation: fleet.",
+          "role_label": "Independent alternate branch"
+        },
+        "sha256": "42a33938cae3c6cebae5e5d8634472c9be526da399ceb7cbc54b964b753bc27e",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      }
+    },
+    "claims": [
+      {
+        "id": "a",
+        "resource": "world",
+        "field": "text",
+        "quote": "Rhea — affiliation: council.",
+        "subject": "Rhea",
+        "property": "affiliation",
+        "epoch": "arrival",
+        "value": "council",
+        "status": "fact",
+        "role": "primary"
+      },
+      {
+        "id": "b",
+        "resource": "persona",
+        "field": "text",
+        "quote": "Rhea — affiliation: guild.",
+        "subject": "Rhea",
+        "property": "affiliation",
+        "epoch": "arrival",
+        "value": "guild",
+        "status": "fact",
+        "role": "projection"
+      },
+      {
+        "id": "c",
+        "resource": "other",
+        "field": "text",
+        "quote": "Rhea — affiliation: fleet.",
+        "subject": "Rhea",
+        "property": "affiliation",
+        "epoch": "arrival",
+        "value": "fleet",
+        "status": "fact",
+        "role": "primary"
+      }
+    ],
+    "profiles": [
+      {
+        "id": "main",
+        "active": [
+          "world",
+          "book",
+          "card"
+        ],
+        "active_claims": [
+          "a"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      },
+      {
+        "id": "independent",
+        "active": [
+          "persona"
+        ],
+        "active_claims": [
+          "b"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      },
+      {
+        "id": "alt",
+        "active": [
+          "other"
+        ],
+        "active_claims": [
+          "c"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      }
+    ]
+  },
+  "before_sha256": "e5d60bc9ab39d230c4dff29ff37a668d91e9a6692a9270c893b2ea453a14f89a",
+  "after_sha256": "d92369a5317331b159dcb62a10f3bb4e6441c7073365be867b83f2441e20e228",
+  "inventory_complete": {
+    "before": false,
+    "after": false
+  }
+}

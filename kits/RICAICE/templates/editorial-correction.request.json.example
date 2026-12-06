@@ -1,0 +1,29 @@
+{
+  "scope": "RICAICE-synthetic-correction",
+  "baseline_sha256": "f9420040246a62e4c62003f3a398b2dcb1b818a841a65f4eddd65c0169cb969a",
+  "fields": {
+    "first_mes": "You take her key and open the chest. The visitor’s role and access are unknown.",
+    "Alternate greeting": "Iona checks a spare lantern on the sheltered porch."
+  },
+  "edits": [
+    {
+      "field": "first_mes",
+      "start": 0,
+      "end": 36,
+      "before": "You take her key and open the chest.",
+      "after": "Iona checks the harbor light. \"The chest stays locked until the keeper returns.\"",
+      "issue": "opening-agency-1",
+      "reason": "Remove imposed player action while retaining NPC initiative."
+    }
+  ],
+  "guards": [
+    {
+      "field": "first_mes",
+      "quote": "The visitor’s role and access are unknown."
+    },
+    {
+      "field": "Alternate greeting",
+      "quote": "Iona checks a spare lantern on the sheltered porch."
+    }
+  ]
+}

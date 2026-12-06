@@ -1,0 +1,38 @@
+{
+  "cards": [
+    {
+      "keys": "Lantern Archive,Archivist",
+      "value": "The Lantern Archive stores weather journals.",
+      "title": "Lantern Archive",
+      "type": "location",
+      "useForCharacterCreation": false
+    }
+  ],
+  "cases": [
+    {
+      "actions": [
+        "Archivist"
+      ],
+      "card_budget": 100,
+      "costs": [
+        30
+      ],
+      "expect_candidates": [
+        0
+      ],
+      "expect_selected": [
+        0
+      ]
+    },
+    {
+      "actions": [
+        "A quiet night."
+      ],
+      "card_budget": 100,
+      "costs": [
+        30
+      ],
+      "expect_candidates": []
+    }
+  ]
+}

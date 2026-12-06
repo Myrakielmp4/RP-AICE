@@ -1,0 +1,127 @@
+{
+  "schema": "rp-aice.mechanics-lifecycle/v1",
+  "scope": {
+    "world": "Greywater Coast (synthetic)",
+    "branch": "selected review branch",
+    "consumer": "CAGAICE Launcher / selected persona"
+  },
+  "artifacts": [
+    {
+      "id": "locker-rule",
+      "text": "Only the confirmed handover changes custody. A different Launcher or greeting must not inherit that handover. App Tools/MCP are not fictional abilities.\nSynthetic editorial design; no native execution or import implied.",
+      "sha256": "65afd07ab5524f7df316159a83f28632ddc763d40e8553c2a1885dec38f52090"
+    }
+  ],
+  "states": [
+    {
+      "id": "review.launcher.custody",
+      "owner": "locker-rule",
+      "kind": "enum",
+      "initial": "locker",
+      "values": [
+        "locker",
+        "courier"
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "normal-and-recovery",
+      "kind": "normal",
+      "steps": [
+        {
+          "id": "confirm",
+          "operation": "commit",
+          "actor": "locker-rule",
+          "input": "Only the confirmed handover changes custody. A different Launcher or greeting must not inherit that handover. App Tools/MCP are not fictional abilities.",
+          "expected": {
+            "review.launcher.custody": "courier"
+          },
+          "event": "confirmed-1"
+        },
+        {
+          "id": "repeat",
+          "operation": "replay",
+          "actor": "locker-rule",
+          "input": "Same accepted event presented again",
+          "expected": {
+            "review.launcher.custody": "courier"
+          },
+          "event": "confirmed-1"
+        },
+        {
+          "id": "decline",
+          "operation": "blocked",
+          "actor": "locker-rule",
+          "input": "A different proposed event is not authorized",
+          "expected": {
+            "review.launcher.custody": "courier"
+          },
+          "event": "refused-2"
+        },
+        {
+          "id": "checkpoint",
+          "operation": "save",
+          "actor": "locker-rule",
+          "input": "Record manual reference snapshot",
+          "expected": {
+            "review.launcher.custody": "courier"
+          },
+          "checkpoint": "review-snapshot"
+        },
+        {
+          "id": "initial",
+          "operation": "reset",
+          "actor": "locker-rule",
+          "input": "Reset independent test to initial values",
+          "expected": {
+            "review.launcher.custody": "locker"
+          }
+        },
+        {
+          "id": "recover",
+          "operation": "restore",
+          "actor": "locker-rule",
+          "input": "Restore reference snapshot in the synthetic review",
+          "expected": {
+            "review.launcher.custody": "courier"
+          },
+          "checkpoint": "review-snapshot"
+        }
+      ]
+    },
+    {
+      "id": "branch-guard",
+      "kind": "branch",
+      "steps": [
+        {
+          "id": "freeze",
+          "operation": "branch_freeze",
+          "actor": "locker-rule",
+          "input": "Branch changed; freeze until reconciliation",
+          "expected": {
+            "review.launcher.custody": "locker"
+          }
+        },
+        {
+          "id": "display",
+          "operation": "render",
+          "actor": "locker-rule",
+          "input": "Read state without mutation",
+          "expected": {
+            "review.launcher.custody": "locker"
+          }
+        },
+        {
+          "id": "invalid",
+          "operation": "failure",
+          "actor": "locker-rule",
+          "input": "Malformed input rejected",
+          "expected": {
+            "review.launcher.custody": "locker"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+# Design and review of roleplay mechanics
+STAICE is an authoring tool, not an installed game engine. Read rules/PROFILES.md, memory.md, world-info.md and automation.md when applicable. Use the smallest sufficient native surface. Keep rules and reusable canon separate from character identity and scene circumstances.
+
+## Workflow
+1. Inventory desired player experience, canon, player agency, success/failure conditions, costs, limits, time units and evidence. Do not invent missing mechanics or assume an action occurred. Separate rules, mutable state, observed facts, character beliefs and presentation.
+2. Group by mechanical category, not by each individual variable. Establish a single authoritative writer per mutable state, stable IDs, scope, units, domain, initial value and reset/migration strategy. Canon is immutable within this contract; confirmed exceptions require a separate canon revision.
+3. Default P0: put mandatory roleplay rules in persistent character definitions; use always-active World Info only if attachment and context budget are verified; conditional World Info supplies situational facts, never the sole source of critical invariants. Write semantic rules with eligibility, observable outcome, costs, failure and agency boundaries. No assumption of exact arithmetic or durable state in prose. P1 uses target-configured editor settings. P2 uses independently installed Quick Replies/STscript only for a justified deterministic need, with local state, explicit artifact and verified commands. P3/P4 are exceptional separate integrations.
+4. Commit after a confirmed event, not keyword detection or repeated prompt assembly. Separate proposal, validation, commitment and narration. Never assume a generated message is an accepted decision. On swipe/edit/branch, freeze further writes pending reconciliation; do not silently repeat costs or rewards. A read-only injection must not mutate variables. Global variables require explicit shared purpose and opt-in.
+5. For each critical mechanic design success, blocked, replay and branch-freeze cases; add boundary and failure cases as relevant. Include actual narrative observations, not only state, when reviewing agency and causality. Compare against identical criteria before and after revision. Use optional design lint and supplied observation comparison, never present them as a native runtime test.
+6. Export only the necessary native card, World Info or separately configured automation. The host contract, cases, tests and review notes are not game assets or mandatory dependencies. Do not bundle deployed game assets with STAICE itself. Optional editable generic semantic authoring templates are available via `skills/GENERIC_SEMANTIC_LORE.md`; select only relevant rules.
+
+## Typical allocation
+- General/narrative: card or constant WI (verified active); player agency, consequence boundaries, causality.
+- Physical/biological/spatial/temporal: shared lore and contextual rules; units and constraints; state only when changes matter.
+- Relational/psychological/societal/legal/economic: canon and actor-specific knowledge, permissions and confirmed commitments.
+- Game/mathematical/technological/magical: declarative rules first; exact counters only with a verified P2+ artifact or manual player authority.
+- Memory: canonical facts, observations, uncertain claims, proposed transitions and confirmed states kept distinct.

@@ -1,0 +1,5 @@
+Title: Living World
+Chat Name: World Narrator
+Tags: Scenario, RPG, AnyPOV
+Content rating: Limited
+Linked scripts:

@@ -1,0 +1,24 @@
+{
+  "schema": "vflip_world_v1",
+  "schema_version": 1,
+  "world": {
+    "name": "Example",
+    "premise": "",
+    "setting": "",
+    "groupScenario": "",
+    "userRole": "",
+    "enforcePersonas": false,
+    "tags": [],
+    "soundcloudUrl": "",
+    "coverUrl": null,
+    "coverVideoUrl": null,
+    "navigationMode": "freeform",
+    "contentRating": "limited",
+    "rooms": [],
+    "cast": [],
+    "chapters": [],
+    "castGates": [],
+    "storyVisuals": [],
+    "lorebookIds": []
+  }
+}

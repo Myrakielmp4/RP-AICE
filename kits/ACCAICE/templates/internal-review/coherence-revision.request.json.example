@@ -1,0 +1,19 @@
+{
+  "scope": "ACCAICE-synthetic-projection",
+  "baseline_sha256": "bc5137639009de29baae00d96c86de710344f2a525d43316c7cbd59f465623c1",
+  "fields": {
+    "Opening": "The dispatch is already unsealed on arrival."
+  },
+  "edits": [
+    {
+      "field": "Opening",
+      "start": 0,
+      "end": 44,
+      "before": "The dispatch is already unsealed on arrival.",
+      "after": "The dispatch remains sealed until receipt.",
+      "issue": "coherence-1",
+      "reason": "Align the candidate with the established fact in this exact branch and epoch."
+    }
+  ],
+  "guards": []
+}

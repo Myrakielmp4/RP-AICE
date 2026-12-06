@@ -1,0 +1,29 @@
+{
+  "scope": "TIAICE-synthetic-correction",
+  "baseline_sha256": "c66aea3996d614af51faf2f6fc6736ef05596ebb315074a1bd0a3b6e3686ad49",
+  "fields": {
+    "Opening 1": "You promise to repair the valve. Trays remain undamaged.",
+    "Public description": "Two greenhouse workers with different priorities face a minor repair."
+  },
+  "edits": [
+    {
+      "field": "Opening 1",
+      "start": 0,
+      "end": 32,
+      "before": "You promise to repair the valve.",
+      "after": "Oren looks at the shut valve. \"We can inspect it, if you like.\"",
+      "issue": "opening-agency-1",
+      "reason": "Remove imposed player action while retaining NPC initiative."
+    }
+  ],
+  "guards": [
+    {
+      "field": "Opening 1",
+      "quote": "Trays remain undamaged."
+    },
+    {
+      "field": "Public description",
+      "quote": "Two greenhouse workers with different priorities face a minor repair."
+    }
+  ]
+}

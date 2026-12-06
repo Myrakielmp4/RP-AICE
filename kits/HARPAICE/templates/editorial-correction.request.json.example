@@ -1,0 +1,29 @@
+{
+  "scope": "HARPAICE-synthetic-correction",
+  "baseline_sha256": "32dc9c3a91d4f3e9e9613de764c9f95417ec5cc4ff14e579b2837679f046113a",
+  "fields": {
+    "Opening": "You enter the archive and both welcome you by name. Vic is in the archive and not present in the entrance scene.",
+    "About": "A museum night shift with two independent staff members and optional investigation."
+  },
+  "edits": [
+    {
+      "field": "Opening",
+      "start": 0,
+      "end": 51,
+      "before": "You enter the archive and both welcome you by name.",
+      "after": "Nora stands at the entrance. \"What brings you to the museum?\"",
+      "issue": "opening-agency-1",
+      "reason": "Remove imposed player action while retaining NPC initiative."
+    }
+  ],
+  "guards": [
+    {
+      "field": "Opening",
+      "quote": "Vic is in the archive and not present in the entrance scene."
+    },
+    {
+      "field": "About",
+      "quote": "A museum night shift with two independent staff members and optional investigation."
+    }
+  ]
+}

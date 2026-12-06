@@ -1,0 +1,2 @@
+# Character Tavern
+Official import guide: https://character-tavern.com/docs/import-cards (checked 2026-11-28). PNG and JSON V1/V2/V3 accepted according to guide; not CHARX. CTAICE constructs bounded text V2/V3 with optional simple Character Book, not V1 or complete V3. Separate lorebook import documented. See EDITOR_MODEL.md for source-specific behavior, historical limits, and native verification requirements. No native runtime, scripts, chat exports or automated publishing assumed.

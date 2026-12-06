@@ -1,0 +1,20 @@
+{
+  "initialization": {
+    "maze": 1
+  },
+  "chat": {
+    "visited": [
+      1,
+      2
+    ]
+  },
+  "messages": {
+    "m1": {
+      "position": 1
+    },
+    "m2": {
+      "position": 2
+    }
+  },
+  "target": "m1"
+}

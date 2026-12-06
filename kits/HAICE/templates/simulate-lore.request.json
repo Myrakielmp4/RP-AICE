@@ -1,0 +1,20 @@
+{
+  "book": [
+    {
+      "id": "archive",
+      "keys": "archive, archivist",
+      "value": "The archive stores old maps."
+    },
+    {
+      "id": "map",
+      "keys": "map",
+      "value": "A map shows coastal routes."
+    }
+  ],
+  "history": [
+    {
+      "role": "user",
+      "text": "I visit the ARCHIVE."
+    }
+  ]
+}

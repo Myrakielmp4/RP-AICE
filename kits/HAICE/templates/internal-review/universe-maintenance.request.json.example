@@ -1,0 +1,317 @@
+{
+  "schema": "rp-aice.universe-maintenance/v1",
+  "before": {
+    "resources": {
+      "world": {
+        "kind": "world",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Harbor guard — uniform color: blue.",
+          "role_label": "Setting canon"
+        },
+        "sha256": "2fe992d2a70e806ad1ae858e43100fedb3a8299faeccd08f8fe06dbf33d8667b",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "book": {
+        "kind": "lorebook",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Consult the canonical source before revising this dependency.",
+          "role_label": "lorebook reference"
+        },
+        "sha256": "ff50e3f1b3ec5c89ea0f6dd7d2c9e2316284662e09c1d723c139c8bb3eebd3ad",
+        "requires": [
+          "world"
+        ],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "card": {
+        "kind": "character",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Use the reviewed dependent resource; keep the individual voice.",
+          "role_label": "character card"
+        },
+        "sha256": "9b2da13a3766d76c7f5001cfa7e832f867a26e1cfce7d029c2dec3ade079dae5",
+        "requires": [
+          "book"
+        ],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "persona": {
+        "kind": "character",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Harbor guard — uniform color: blue.",
+          "role_label": "independent card projection"
+        },
+        "sha256": "e07b333d21e0b9fd4ab317c4089d453e9f77de3930bbfb89445f0e24974ba6ad",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "other": {
+        "kind": "character",
+        "world": "harbor",
+        "branch": "alternate",
+        "fields": {
+          "text": "Harbor guard — uniform color: grey.",
+          "role_label": "Independent alternate branch"
+        },
+        "sha256": "df0557b7e2e24685c9e3643d8ecec9c4ff42ef627efa81d4edfe2e4ab2b6ee0d",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      }
+    },
+    "claims": [
+      {
+        "id": "a",
+        "resource": "world",
+        "field": "text",
+        "quote": "Harbor guard — uniform color: blue.",
+        "subject": "Harbor guard",
+        "property": "uniform color",
+        "epoch": "arrival",
+        "value": "blue",
+        "status": "fact",
+        "role": "primary"
+      },
+      {
+        "id": "b",
+        "resource": "persona",
+        "field": "text",
+        "quote": "Harbor guard — uniform color: blue.",
+        "subject": "Harbor guard",
+        "property": "uniform color",
+        "epoch": "arrival",
+        "value": "blue",
+        "status": "fact",
+        "role": "projection"
+      },
+      {
+        "id": "c",
+        "resource": "other",
+        "field": "text",
+        "quote": "Harbor guard — uniform color: grey.",
+        "subject": "Harbor guard",
+        "property": "uniform color",
+        "epoch": "arrival",
+        "value": "grey",
+        "status": "fact",
+        "role": "primary"
+      }
+    ],
+    "profiles": [
+      {
+        "id": "main",
+        "active": [
+          "world",
+          "book",
+          "card"
+        ],
+        "active_claims": [
+          "a"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      },
+      {
+        "id": "independent",
+        "active": [
+          "persona"
+        ],
+        "active_claims": [
+          "b"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      },
+      {
+        "id": "alt",
+        "active": [
+          "other"
+        ],
+        "active_claims": [
+          "c"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      }
+    ]
+  },
+  "after": {
+    "resources": {
+      "world": {
+        "kind": "world",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Harbor guard — uniform color: green.",
+          "role_label": "Setting canon"
+        },
+        "sha256": "3a1db796d1e7c24705214995f64965bb91b03b625889fa72d7f2cb8a599d5a21",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "book": {
+        "kind": "lorebook",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Consult the canonical source before revising this dependency.",
+          "role_label": "lorebook reference"
+        },
+        "sha256": "ff50e3f1b3ec5c89ea0f6dd7d2c9e2316284662e09c1d723c139c8bb3eebd3ad",
+        "requires": [
+          "world"
+        ],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "card": {
+        "kind": "character",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Use the reviewed dependent resource; keep the individual voice.",
+          "role_label": "character card"
+        },
+        "sha256": "9b2da13a3766d76c7f5001cfa7e832f867a26e1cfce7d029c2dec3ade079dae5",
+        "requires": [
+          "book"
+        ],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "persona": {
+        "kind": "character",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Harbor guard — uniform color: blue.",
+          "role_label": "independent card projection"
+        },
+        "sha256": "e07b333d21e0b9fd4ab317c4089d453e9f77de3930bbfb89445f0e24974ba6ad",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "other": {
+        "kind": "character",
+        "world": "harbor",
+        "branch": "alternate",
+        "fields": {
+          "text": "Harbor guard — uniform color: grey.",
+          "role_label": "Independent alternate branch"
+        },
+        "sha256": "df0557b7e2e24685c9e3643d8ecec9c4ff42ef627efa81d4edfe2e4ab2b6ee0d",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      }
+    },
+    "claims": [
+      {
+        "id": "a",
+        "resource": "world",
+        "field": "text",
+        "quote": "Harbor guard — uniform color: green.",
+        "subject": "Harbor guard",
+        "property": "uniform color",
+        "epoch": "arrival",
+        "value": "green",
+        "status": "fact",
+        "role": "primary"
+      },
+      {
+        "id": "b",
+        "resource": "persona",
+        "field": "text",
+        "quote": "Harbor guard — uniform color: blue.",
+        "subject": "Harbor guard",
+        "property": "uniform color",
+        "epoch": "arrival",
+        "value": "blue",
+        "status": "fact",
+        "role": "projection"
+      },
+      {
+        "id": "c",
+        "resource": "other",
+        "field": "text",
+        "quote": "Harbor guard — uniform color: grey.",
+        "subject": "Harbor guard",
+        "property": "uniform color",
+        "epoch": "arrival",
+        "value": "grey",
+        "status": "fact",
+        "role": "primary"
+      }
+    ],
+    "profiles": [
+      {
+        "id": "main",
+        "active": [
+          "world",
+          "book",
+          "card"
+        ],
+        "active_claims": [
+          "a"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      },
+      {
+        "id": "independent",
+        "active": [
+          "persona"
+        ],
+        "active_claims": [
+          "b"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      },
+      {
+        "id": "alt",
+        "active": [
+          "other"
+        ],
+        "active_claims": [
+          "c"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      }
+    ]
+  },
+  "before_sha256": "03d2cefa5b44f2b0b68e16ff9ac56f742bc95589e29be3b5cd0d1e700c5ea9b4",
+  "after_sha256": "92fbec03fcb7098cec766d0504913d245b7f7148f574d2203c1ad77ad578c691",
+  "inventory_complete": {
+    "before": false,
+    "after": false
+  }
+}

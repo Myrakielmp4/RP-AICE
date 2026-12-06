@@ -1,0 +1,29 @@
+{
+  "scope": "CTLAICE-synthetic-correction",
+  "baseline_sha256": "a698b7c20be31f5bf07e5defd80d96ee4e4e042ba5ea9784b16a929ba51a248d",
+  "fields": {
+    "Sera opening": "You buy the copper and accept the quoted weight. Only authorized inspectors may verify the seal.",
+    "Alternative opening": "Rain begins; Sera closes a ledger."
+  },
+  "edits": [
+    {
+      "field": "Sera opening",
+      "start": 0,
+      "end": 48,
+      "before": "You buy the copper and accept the quoted weight.",
+      "after": "Sera places the copper on the market scale. \"Care to check the weight?\"",
+      "issue": "opening-agency-1",
+      "reason": "Remove imposed player action while retaining NPC initiative."
+    }
+  ],
+  "guards": [
+    {
+      "field": "Sera opening",
+      "quote": "Only authorized inspectors may verify the seal."
+    },
+    {
+      "field": "Alternative opening",
+      "quote": "Rain begins; Sera closes a ledger."
+    }
+  ]
+}

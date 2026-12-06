@@ -1,0 +1,26 @@
+{
+  "schema": "rp-aice.editor-draft/v1",
+  "target": "fictionlab",
+  "kind": "scenario",
+  "sections": {
+    "title": "[Scenario]",
+    "premise": "[Stakes]",
+    "setting": "[World]",
+    "player_role": "character",
+    "cast": [
+      "[Name, description, behavior]"
+    ],
+    "openings": [
+      "[Opening]"
+    ],
+    "instructions": "[Custom scenario instructions: interaction, tone, continuity]",
+    "style": "[Narrative voice]",
+    "story_cards": [
+      "[Knowledge and intended trigger, verify actual editor]"
+    ],
+    "memory_plan": "[Dynamic recap; not immutable lore]",
+    "tags": [],
+    "publication": "[Public synopsis and warnings]"
+  },
+  "review_only": {}
+}

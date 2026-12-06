@@ -1,0 +1,101 @@
+{
+  "scope": {
+    "world": "synthetic_packed_replay",
+    "branch": "main",
+    "actor": "hero",
+    "epoch": "e"
+  },
+  "initial": {
+    "minute": 0,
+    "resources": {
+      "food": {
+        "value": 10,
+        "capacity": 100,
+        "unit": "point"
+      },
+      "wallet": {
+        "value": 10,
+        "capacity": 100,
+        "unit": "coin"
+      },
+      "merchant": {
+        "value": 0,
+        "capacity": 100,
+        "unit": "coin"
+      },
+      "strength": {
+        "value": 5,
+        "capacity": 100,
+        "unit": "point"
+      }
+    },
+    "flags": [],
+    "quests": [],
+    "effects": [],
+    "deadlines": {},
+    "cooldowns": {},
+    "location": "town",
+    "seed": 42
+  },
+  "quests": {},
+  "places": [
+    "town"
+  ],
+  "links": [],
+  "effects": {},
+  "actions": {
+    "pay": {
+      "steps": [
+        {
+          "op": "transfer",
+          "source": "wallet",
+          "target": "merchant",
+          "amount": 4
+        }
+      ],
+      "requires": {
+        "all": [],
+        "any": [],
+        "none": []
+      },
+      "cooldown": 0
+    },
+    "wait": {
+      "steps": [
+        {
+          "op": "advance",
+          "minutes": 4
+        }
+      ],
+      "requires": {
+        "all": [],
+        "any": [],
+        "none": []
+      },
+      "cooldown": 0
+    }
+  },
+  "events": [],
+  "dynamics": {
+    "recurring": {
+      "hunger": {
+        "first": 2,
+        "interval": 2,
+        "last": 6,
+        "resource": "food",
+        "delta": -3,
+        "policy": "clamp"
+      }
+    },
+    "modifiers": {},
+    "grids": {},
+    "positions": {},
+    "owners": {
+      "wallet": "hero",
+      "merchant": "npc"
+    },
+    "objectives": {},
+    "failed": [],
+    "views": {}
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "resources": {
+    "primary": {
+      "kind": "character",
+      "world": "greywater-synthetic",
+      "branch": "main",
+      "fields": {
+        "Standalone character definition": "Calibration room access requires Iona’s inspection."
+      },
+      "sha256": "445e159a89396a93e6739b9d337afd465ca2133df56fcbde96a50f32bd299952",
+      "requires": [],
+      "tokens": null,
+      "tokenizer": null
+    },
+    "candidate": {
+      "kind": "opening",
+      "world": "greywater-synthetic",
+      "branch": "main",
+      "fields": {
+        "Greeting": "The calibration room is open without inspection."
+      },
+      "sha256": "fae00f47a868423ef21dadbbcee9672c660b699b9e1071e2833eb773b387fed2",
+      "requires": [],
+      "tokens": null,
+      "tokenizer": null
+    },
+    "alternate": {
+      "kind": "opening",
+      "world": "greywater-synthetic",
+      "branch": "alternate",
+      "fields": {
+        "Greeting": "The calibration room is open without inspection."
+      },
+      "sha256": "fae00f47a868423ef21dadbbcee9672c660b699b9e1071e2833eb773b387fed2",
+      "requires": [],
+      "tokens": null,
+      "tokenizer": null
+    }
+  },
+  "claims": [
+    {
+      "id": "established",
+      "resource": "primary",
+      "field": "Standalone character definition",
+      "quote": "Calibration room access requires Iona’s inspection.",
+      "subject": "calibration room",
+      "property": "access requirement",
+      "epoch": "arrival",
+      "value": "inspection required",
+      "status": "fact",
+      "role": "primary"
+    },
+    {
+      "id": "projection",
+      "resource": "candidate",
+      "field": "Greeting",
+      "quote": "The calibration room is open without inspection.",
+      "subject": "calibration room",
+      "property": "access requirement",
+      "epoch": "arrival",
+      "value": "none",
+      "status": "fact",
+      "role": "projection"
+    },
+    {
+      "id": "alternate-fact",
+      "resource": "alternate",
+      "field": "Greeting",
+      "quote": "The calibration room is open without inspection.",
+      "subject": "calibration room",
+      "property": "access requirement",
+      "epoch": "arrival",
+      "value": "none",
+      "status": "fact",
+      "role": "primary"
+    }
+  ],
+  "profiles": [
+    {
+      "id": "base",
+      "active": [
+        "primary"
+      ],
+      "active_claims": [
+        "established"
+      ],
+      "complete": false,
+      "tokenizer": null,
+      "limit": null,
+      "overhead": null
+    },
+    {
+      "id": "explicit-review-overlap",
+      "active": [
+        "primary",
+        "candidate"
+      ],
+      "active_claims": [
+        "established",
+        "projection"
+      ],
+      "complete": false,
+      "tokenizer": null,
+      "limit": null,
+      "overhead": null
+    },
+    {
+      "id": "independent-alternate",
+      "active": [
+        "alternate"
+      ],
+      "active_claims": [
+        "alternate-fact"
+      ],
+      "complete": false,
+      "tokenizer": null,
+      "limit": null,
+      "overhead": null
+    }
+  ]
+}

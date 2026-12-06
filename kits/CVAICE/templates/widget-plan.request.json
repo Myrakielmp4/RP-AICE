@@ -1,0 +1,12 @@
+{
+  "states": [
+    {
+      "name": "Trust",
+      "instruction": "Display the current trust value as an integer, do not invent changes."
+    },
+    {
+      "name": "Location",
+      "instruction": "Display the established current location."
+    }
+  ]
+}

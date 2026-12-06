@@ -1,0 +1,28 @@
+{
+  "expected": [
+    {
+      "title": "Port",
+      "text": "The lighthouse marks the harbor.",
+      "hints": [
+        "port",
+        "harbor"
+      ],
+      "pinned": true,
+      "enabled": true,
+      "order": 100
+    }
+  ],
+  "observed": [
+    {
+      "title": "Port",
+      "text": "The lighthouse marks the harbor.",
+      "hints": [
+        "port",
+        "harbor"
+      ],
+      "pinned": true,
+      "enabled": true,
+      "order": 100
+    }
+  ]
+}

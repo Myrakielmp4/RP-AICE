@@ -1,0 +1,225 @@
+{
+  "model": "synthetic-model (not a deployed model)",
+  "limit": {
+    "tokens": 1000,
+    "scope": "total_context",
+    "source": "Hypothetical arithmetic fixture; not a platform limit",
+    "free_evidence": "unverified"
+  },
+  "scenarios": {
+    "low": {
+      "components": [
+        {
+          "id": "character",
+          "category": "character",
+          "tokens": 50,
+          "basis": "estimate"
+        },
+        {
+          "id": "persona",
+          "category": "persona",
+          "tokens": 50,
+          "basis": "estimate"
+        },
+        {
+          "id": "world",
+          "category": "world",
+          "tokens": 50,
+          "basis": "estimate"
+        },
+        {
+          "id": "scenario",
+          "category": "scenario",
+          "tokens": 50,
+          "basis": "estimate"
+        },
+        {
+          "id": "opening",
+          "category": "opening",
+          "tokens": 50,
+          "basis": "estimate"
+        },
+        {
+          "id": "examples",
+          "category": "examples",
+          "tokens": 50,
+          "basis": "estimate"
+        },
+        {
+          "id": "injections",
+          "category": "injections",
+          "tokens": 50,
+          "basis": "estimate"
+        },
+        {
+          "id": "memory",
+          "category": "memory",
+          "tokens": 50,
+          "basis": "estimate"
+        },
+        {
+          "id": "history",
+          "category": "history",
+          "tokens": 50,
+          "basis": "estimate"
+        },
+        {
+          "id": "overhead",
+          "category": "overhead",
+          "tokens": 50,
+          "basis": "estimate"
+        },
+        {
+          "id": "reserve",
+          "category": "reserve",
+          "tokens": 100,
+          "basis": "estimate"
+        }
+      ]
+    },
+    "typical": {
+      "components": [
+        {
+          "id": "character",
+          "category": "character",
+          "tokens": 50,
+          "basis": "estimate"
+        },
+        {
+          "id": "persona",
+          "category": "persona",
+          "tokens": 50,
+          "basis": "estimate"
+        },
+        {
+          "id": "world",
+          "category": "world",
+          "tokens": 50,
+          "basis": "estimate"
+        },
+        {
+          "id": "scenario",
+          "category": "scenario",
+          "tokens": 50,
+          "basis": "estimate"
+        },
+        {
+          "id": "opening",
+          "category": "opening",
+          "tokens": 50,
+          "basis": "estimate"
+        },
+        {
+          "id": "examples",
+          "category": "examples",
+          "tokens": 50,
+          "basis": "estimate"
+        },
+        {
+          "id": "injections",
+          "category": "injections",
+          "tokens": 300,
+          "basis": "estimate"
+        },
+        {
+          "id": "memory",
+          "category": "memory",
+          "tokens": 50,
+          "basis": "estimate"
+        },
+        {
+          "id": "history",
+          "category": "history",
+          "tokens": 50,
+          "basis": "estimate"
+        },
+        {
+          "id": "overhead",
+          "category": "overhead",
+          "tokens": 50,
+          "basis": "estimate"
+        },
+        {
+          "id": "reserve",
+          "category": "reserve",
+          "tokens": 100,
+          "basis": "estimate"
+        }
+      ],
+      "assembled_input": {
+        "tokens": 730,
+        "source": "Synthetic complete-prompt counter example (not a real measurement)"
+      }
+    },
+    "worst": {
+      "components": [
+        {
+          "id": "character",
+          "category": "character",
+          "tokens": 50,
+          "basis": "estimate"
+        },
+        {
+          "id": "persona",
+          "category": "persona",
+          "tokens": 50,
+          "basis": "estimate"
+        },
+        {
+          "id": "world",
+          "category": "world",
+          "tokens": 50,
+          "basis": "estimate"
+        },
+        {
+          "id": "scenario",
+          "category": "scenario",
+          "tokens": 50,
+          "basis": "estimate"
+        },
+        {
+          "id": "opening",
+          "category": "opening",
+          "tokens": 50,
+          "basis": "estimate"
+        },
+        {
+          "id": "examples",
+          "category": "examples",
+          "tokens": 50,
+          "basis": "estimate"
+        },
+        {
+          "id": "injections",
+          "category": "injections",
+          "tokens": 550,
+          "basis": "estimate"
+        },
+        {
+          "id": "memory",
+          "category": "memory",
+          "tokens": 50,
+          "basis": "estimate"
+        },
+        {
+          "id": "history",
+          "category": "history",
+          "tokens": 50,
+          "basis": "estimate"
+        },
+        {
+          "id": "overhead",
+          "category": "overhead",
+          "tokens": 50,
+          "basis": "estimate"
+        },
+        {
+          "id": "reserve",
+          "category": "reserve",
+          "tokens": 100,
+          "basis": "estimate"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,4 @@
+# Acceptance record
+Platform/version, source hash, editor mapping, visibility, model, opening variants, player agency, speaker binding, lore or state behavior, negative case, repeat, reset, re-export, result and evidence. Record untested explicitly.
+
+**Character core and transfer:** An existing Xchar advanced Definition may contain the whole behavioral definition. Accept that as a valid local editorial core without requiring duplicate Description or Personality text. Preserve the exact advanced definition, OOC instructions, alternate openings and private metadata. When preparing editor-ready fields, provide a concise profile description where required by the actual editor, and select one first message; do not claim native acceptance without evidence. Source: https://docs.xchar.ai/editing-character.

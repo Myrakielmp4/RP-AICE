@@ -1,0 +1,29 @@
+{
+  "sources": {
+    "source-r1": "The mountain pass is closed in the mountain opening."
+  },
+  "facts": [
+    {
+      "id": "fact-001",
+      "source": "source-r1",
+      "quote": "The mountain pass is closed in the mountain opening.",
+      "continuity": "leaf.mountain.opening",
+      "audience": "shared within selected continuity",
+      "placements": [
+        "leaf.mountain.opening"
+      ]
+    }
+  ],
+  "destinations": {
+    "leaf.mountain.opening": "Opening: the mountain pass remains closed."
+  },
+  "observations": [
+    {
+      "fact": "fact-001",
+      "placement": "leaf.mountain.opening",
+      "status": "paraphrased",
+      "quote": "Opening: the mountain pass remains closed.",
+      "reason": "The explicitly scoped fact is retained in this synthetic worksheet."
+    }
+  ]
+}

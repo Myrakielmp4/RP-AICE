@@ -1,0 +1,19 @@
+{
+  "reviewed": false,
+  "draft": {
+    "name": "Lantern Harbor",
+    "content": [
+      {
+        "title": "Harbor Watch",
+        "text": "The Harbor Watch patrols the western quay during storms."
+      }
+    ]
+  },
+  "metadata": {
+    "short_description": "Coastal town institutions",
+    "nsfw": false,
+    "very_nsfw": false,
+    "tags": [],
+    "fandom_tags": []
+  }
+}

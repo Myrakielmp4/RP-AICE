@@ -1,0 +1,10 @@
+{
+  "schema": "rp-aice.editor-draft/v1",
+  "target": "caveduck",
+  "kind": "world",
+  "sections": {
+    "title": "[World title]",
+    "setting": "[World canon]"
+  },
+  "review_only": {}
+}

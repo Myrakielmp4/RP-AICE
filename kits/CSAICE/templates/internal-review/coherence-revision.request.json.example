@@ -1,0 +1,19 @@
+{
+  "scope": "CSAICE-synthetic-projection",
+  "baseline_sha256": "d4b311fa000b33b16720c3013b76f11c32648f2935555470e625bcf4267bed88",
+  "fields": {
+    "Attached lorebook entry": "The ledger is open on the desk."
+  },
+  "edits": [
+    {
+      "field": "Attached lorebook entry",
+      "start": 0,
+      "end": 31,
+      "before": "The ledger is open on the desk.",
+      "after": "The ledger is closed on the desk.",
+      "issue": "coherence-1",
+      "reason": "Align the candidate with the established fact in this exact branch and epoch."
+    }
+  ],
+  "guards": []
+}

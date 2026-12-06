@@ -1,0 +1,554 @@
+{
+  "bot": {
+    "checklist": "ADAICE.evidence-review.1",
+    "kind": "bot",
+    "checks": [
+      {
+        "id": "compliance.format",
+        "dimension": "compliance",
+        "question": "Review the target representation and observed field contract; distinguish local and native evidence.",
+        "optional": false
+      },
+      {
+        "id": "compliance.limits",
+        "dimension": "compliance",
+        "question": "Review applicable limits and unknowns using dated evidence; avoid foreign limits.",
+        "optional": false
+      },
+      {
+        "id": "intent.canon",
+        "dimension": "intent",
+        "question": "Check established canon, author intent and intended audience against the artifact.",
+        "optional": false
+      },
+      {
+        "id": "intent.features",
+        "dimension": "intent",
+        "question": "Check the agreed feature inventory and distinguish omissions from optional choices.",
+        "optional": false
+      },
+      {
+        "id": "context.relevance",
+        "dimension": "context",
+        "question": "Review information placement, relevance and avoidable duplication.",
+        "optional": false
+      },
+      {
+        "id": "context.budget",
+        "dimension": "context",
+        "question": "Review actual or estimated context cost, distinguishing unknown quantities.",
+        "optional": false
+      },
+      {
+        "id": "maintenance.integrity",
+        "dimension": "maintenance",
+        "question": "Check stable identities, retained data and maintenance burden.",
+        "optional": false
+      },
+      {
+        "id": "maintenance.links",
+        "dimension": "maintenance",
+        "question": "Review external dependencies, optional services and references if used.",
+        "optional": true
+      },
+      {
+        "id": "presentation.clarity",
+        "dimension": "presentation",
+        "question": "Review clarity, readability and intended tone, without penalizing stylistic preferences.",
+        "optional": false
+      },
+      {
+        "id": "function.scope",
+        "dimension": "function",
+        "question": "Review player/GM role, public synopsis, spoiler and creator-only information; Story Card notes may be visible in character creation and spoiler labels are not access control.",
+        "optional": false
+      },
+      {
+        "id": "function.mechanics",
+        "dimension": "function",
+        "question": "Trace Input, Context and Output hooks, state ownership and mutations, action counter replay, retry/undo, error and overflow behavior; test only creator-owned code locally and distinguish Script Test from simulation.",
+        "optional": true
+      },
+      {
+        "id": "function.activation",
+        "dimension": "function",
+        "question": "Check Story Card comma-separated keys including exact spaces, positive/negative substring matches, scan window, duplicate keys and pinning if observed; never infer exact native rank or recursion from local simulation.",
+        "optional": true
+      },
+      {
+        "id": "function.speaker",
+        "dimension": "function",
+        "question": "Review NPC identity and dialogue ownership; preserve independent leaf openings and Character Creator selections; never choose placeholder answers for the player.",
+        "optional": true
+      },
+      {
+        "id": "context.aggregate",
+        "dimension": "context",
+        "question": "Review actual effective input capacity, Plot Essentials, AI Instructions, Author’s Note, story summary, last action, front memory, cards, memory bank/history and output reserve; test overflow and ranking hypotheses without counting context twice.",
+        "optional": false
+      },
+      {
+        "id": "compliance.version",
+        "dimension": "compliance",
+        "question": "Check native Story Card array vs local scenario worksheet, keys/value and observed optional fields; confirm creator flag spelling, complete replacement on import and backup; keep unknown native properties for review.",
+        "optional": false
+      },
+      {
+        "id": "intent.import",
+        "dimension": "intent",
+        "question": "Compare source facts, branches, exact trigger strings, descriptions, choice flags and script effects; retain unsupported features and preserve originals.",
+        "optional": true
+      },
+      {
+        "id": "function.agency",
+        "dimension": "function",
+        "question": "Inspect openings, leaf prompts, placeholder questions, examples and any scripted player text for unauthorized decisions, dialogue, feelings and actions; fixed background needs explicit premise.",
+        "optional": false
+      },
+      {
+        "id": "function.behavior",
+        "dimension": "function",
+        "question": "Review narrator and NPC consistency, independent motives, consequences, branching coherence, handling of deviation and temporal continuity. Review natural narrative progression and consequences according to the agreed pace, even without configured mechanics.",
+        "optional": false
+      },
+      {
+        "id": "presentation.voice",
+        "dimension": "presentation",
+        "question": "Review narrator perspective, dialogue clarity, branch menu choices and opening hooks; distinguish public synopsis from model-facing directions.",
+        "optional": false
+      },
+      {
+        "id": "function.branches",
+        "dimension": "function",
+        "question": "Trace every reachable leaf and card inheritance (nearest nonempty ancestor or override in local model); inspect independent plot fields, case-sensitive placeholders, incompatible choices and unverified script inheritance.",
+        "optional": true
+      },
+      {
+        "id": "function.replacement",
+        "dimension": "function",
+        "question": "Review card merge conflicts, duplicate and overlapping trigger strings, source/candidate digests and complete replacement acknowledgment before native import.",
+        "optional": true
+      }
+    ]
+  },
+  "script": {
+    "checklist": "ADAICE.evidence-review.1",
+    "kind": "script",
+    "checks": [
+      {
+        "id": "compliance.format",
+        "dimension": "compliance",
+        "question": "Review the target representation and observed field contract; distinguish local and native evidence.",
+        "optional": false
+      },
+      {
+        "id": "compliance.limits",
+        "dimension": "compliance",
+        "question": "Review applicable limits and unknowns using dated evidence; avoid foreign limits.",
+        "optional": false
+      },
+      {
+        "id": "intent.canon",
+        "dimension": "intent",
+        "question": "Check established canon, author intent and intended audience against the artifact.",
+        "optional": false
+      },
+      {
+        "id": "intent.features",
+        "dimension": "intent",
+        "question": "Check the agreed feature inventory and distinguish omissions from optional choices.",
+        "optional": false
+      },
+      {
+        "id": "context.relevance",
+        "dimension": "context",
+        "question": "Review information placement, relevance and avoidable duplication.",
+        "optional": false
+      },
+      {
+        "id": "context.budget",
+        "dimension": "context",
+        "question": "Review actual or estimated context cost, distinguishing unknown quantities.",
+        "optional": false
+      },
+      {
+        "id": "maintenance.integrity",
+        "dimension": "maintenance",
+        "question": "Check stable identities, retained data and maintenance burden.",
+        "optional": false
+      },
+      {
+        "id": "maintenance.links",
+        "dimension": "maintenance",
+        "question": "Review external dependencies, optional services and references if used.",
+        "optional": true
+      },
+      {
+        "id": "presentation.clarity",
+        "dimension": "presentation",
+        "question": "Review clarity, readability and intended tone, without penalizing stylistic preferences.",
+        "optional": false
+      },
+      {
+        "id": "function.scope",
+        "dimension": "function",
+        "question": "Review player/GM role, public synopsis, spoiler and creator-only information; Story Card notes may be visible in character creation and spoiler labels are not access control.",
+        "optional": false
+      },
+      {
+        "id": "function.mechanics",
+        "dimension": "function",
+        "question": "Trace Input, Context and Output hooks, state ownership and mutations, action counter replay, retry/undo, error and overflow behavior; test only creator-owned code locally and distinguish Script Test from simulation.",
+        "optional": true
+      },
+      {
+        "id": "function.activation",
+        "dimension": "function",
+        "question": "Check Story Card comma-separated keys including exact spaces, positive/negative substring matches, scan window, duplicate keys and pinning if observed; never infer exact native rank or recursion from local simulation.",
+        "optional": true
+      },
+      {
+        "id": "function.speaker",
+        "dimension": "function",
+        "question": "Review NPC identity and dialogue ownership; preserve independent leaf openings and Character Creator selections; never choose placeholder answers for the player.",
+        "optional": true
+      },
+      {
+        "id": "context.aggregate",
+        "dimension": "context",
+        "question": "Review actual effective input capacity, Plot Essentials, AI Instructions, Author’s Note, story summary, last action, front memory, cards, memory bank/history and output reserve; test overflow and ranking hypotheses without counting context twice.",
+        "optional": false
+      },
+      {
+        "id": "compliance.version",
+        "dimension": "compliance",
+        "question": "Check native Story Card array vs local scenario worksheet, keys/value and observed optional fields; confirm creator flag spelling, complete replacement on import and backup; keep unknown native properties for review.",
+        "optional": false
+      },
+      {
+        "id": "function.branches",
+        "dimension": "function",
+        "question": "Trace every reachable leaf and card inheritance (nearest nonempty ancestor or override in local model); inspect independent plot fields, case-sensitive placeholders, incompatible choices and unverified script inheritance.",
+        "optional": true
+      },
+      {
+        "id": "compliance.native_support",
+        "dimension": "compliance",
+        "question": "Verify evidence for the requested mechanism and its target representation; unsupported scripts are not native candidates.",
+        "optional": false
+      },
+      {
+        "id": "function.contract",
+        "dimension": "function",
+        "question": "Review actual supported behavior or supplied artifact, inputs, boundaries and failure cases.",
+        "optional": false
+      }
+    ]
+  },
+  "lorebook": {
+    "checklist": "ADAICE.evidence-review.1",
+    "kind": "lorebook",
+    "checks": [
+      {
+        "id": "compliance.format",
+        "dimension": "compliance",
+        "question": "Review the target representation and observed field contract; distinguish local and native evidence.",
+        "optional": false
+      },
+      {
+        "id": "compliance.limits",
+        "dimension": "compliance",
+        "question": "Review applicable limits and unknowns using dated evidence; avoid foreign limits.",
+        "optional": false
+      },
+      {
+        "id": "intent.canon",
+        "dimension": "intent",
+        "question": "Check established canon, author intent and intended audience against the artifact.",
+        "optional": false
+      },
+      {
+        "id": "intent.features",
+        "dimension": "intent",
+        "question": "Check the agreed feature inventory and distinguish omissions from optional choices.",
+        "optional": false
+      },
+      {
+        "id": "context.relevance",
+        "dimension": "context",
+        "question": "Review information placement, relevance and avoidable duplication.",
+        "optional": false
+      },
+      {
+        "id": "context.budget",
+        "dimension": "context",
+        "question": "Review actual or estimated context cost, distinguishing unknown quantities.",
+        "optional": false
+      },
+      {
+        "id": "maintenance.integrity",
+        "dimension": "maintenance",
+        "question": "Check stable identities, retained data and maintenance burden.",
+        "optional": false
+      },
+      {
+        "id": "maintenance.links",
+        "dimension": "maintenance",
+        "question": "Review external dependencies, optional services and references if used.",
+        "optional": true
+      },
+      {
+        "id": "presentation.clarity",
+        "dimension": "presentation",
+        "question": "Review clarity, readability and intended tone, without penalizing stylistic preferences.",
+        "optional": false
+      },
+      {
+        "id": "function.scope",
+        "dimension": "function",
+        "question": "Review player/GM role, public synopsis, spoiler and creator-only information; Story Card notes may be visible in character creation and spoiler labels are not access control.",
+        "optional": false
+      },
+      {
+        "id": "function.activation",
+        "dimension": "function",
+        "question": "Check Story Card comma-separated keys including exact spaces, positive/negative substring matches, scan window, duplicate keys and pinning if observed; never infer exact native rank or recursion from local simulation.",
+        "optional": true
+      },
+      {
+        "id": "context.aggregate",
+        "dimension": "context",
+        "question": "Review actual effective input capacity, Plot Essentials, AI Instructions, Author’s Note, story summary, last action, front memory, cards, memory bank/history and output reserve; test overflow and ranking hypotheses without counting context twice.",
+        "optional": false
+      },
+      {
+        "id": "intent.import",
+        "dimension": "intent",
+        "question": "Compare source facts, branches, exact trigger strings, descriptions, choice flags and script effects; retain unsupported features and preserve originals.",
+        "optional": true
+      },
+      {
+        "id": "compliance.version",
+        "dimension": "compliance",
+        "question": "Check native Story Card array vs local scenario worksheet, keys/value and observed optional fields; confirm creator flag spelling, complete replacement on import and backup; keep unknown native properties for review.",
+        "optional": false
+      },
+      {
+        "id": "function.speaker",
+        "dimension": "function",
+        "question": "Review NPC identity and dialogue ownership; preserve independent leaf openings and Character Creator selections; never choose placeholder answers for the player.",
+        "optional": true
+      },
+      {
+        "id": "function.replacement",
+        "dimension": "function",
+        "question": "Review card merge conflicts, duplicate and overlapping trigger strings, source/candidate digests and complete replacement acknowledgment before native import.",
+        "optional": true
+      },
+      {
+        "id": "function.audience",
+        "dimension": "function",
+        "question": "Review facts, beliefs, secrets and intended audience against canon; activation is not access control.",
+        "optional": false
+      }
+    ]
+  },
+  "avatar": {
+    "checklist": "ADAICE.evidence-review.1",
+    "kind": "avatar",
+    "checks": [
+      {
+        "id": "compliance.format",
+        "dimension": "compliance",
+        "question": "Review the target representation and observed field contract; distinguish local and native evidence.",
+        "optional": false
+      },
+      {
+        "id": "compliance.limits",
+        "dimension": "compliance",
+        "question": "Review applicable limits and unknowns using dated evidence; avoid foreign limits.",
+        "optional": false
+      },
+      {
+        "id": "intent.canon",
+        "dimension": "intent",
+        "question": "Check established canon, author intent and intended audience against the artifact.",
+        "optional": false
+      },
+      {
+        "id": "intent.features",
+        "dimension": "intent",
+        "question": "Check the agreed feature inventory and distinguish omissions from optional choices.",
+        "optional": false
+      },
+      {
+        "id": "maintenance.integrity",
+        "dimension": "maintenance",
+        "question": "Check stable identities, retained data and maintenance burden.",
+        "optional": false
+      },
+      {
+        "id": "maintenance.links",
+        "dimension": "maintenance",
+        "question": "Review external dependencies, optional services and references if used.",
+        "optional": true
+      },
+      {
+        "id": "presentation.clarity",
+        "dimension": "presentation",
+        "question": "Review clarity, readability and intended tone, without penalizing stylistic preferences.",
+        "optional": false
+      },
+      {
+        "id": "intent.fidelity",
+        "dimension": "intent",
+        "question": "Review fidelity to approved identity, canon and style.",
+        "optional": false
+      },
+      {
+        "id": "presentation.composition",
+        "dimension": "presentation",
+        "question": "Review composition, legibility, anatomy and visual consistency.",
+        "optional": false
+      },
+      {
+        "id": "presentation.media",
+        "dimension": "presentation",
+        "question": "Review media quality at intended display size.",
+        "optional": false
+      }
+    ]
+  },
+  "resource_set": {
+    "checklist": "ADAICE.evidence-review.1",
+    "kind": "resource_set",
+    "checks": [
+      {
+        "id": "compliance.format",
+        "dimension": "compliance",
+        "question": "Review the target representation and observed field contract; distinguish local and native evidence.",
+        "optional": false
+      },
+      {
+        "id": "compliance.limits",
+        "dimension": "compliance",
+        "question": "Review applicable limits and unknowns using dated evidence; avoid foreign limits.",
+        "optional": false
+      },
+      {
+        "id": "intent.canon",
+        "dimension": "intent",
+        "question": "Check established canon, author intent and intended audience against the artifact.",
+        "optional": false
+      },
+      {
+        "id": "intent.features",
+        "dimension": "intent",
+        "question": "Check the agreed feature inventory and distinguish omissions from optional choices.",
+        "optional": false
+      },
+      {
+        "id": "context.relevance",
+        "dimension": "context",
+        "question": "Review information placement, relevance and avoidable duplication.",
+        "optional": false
+      },
+      {
+        "id": "context.budget",
+        "dimension": "context",
+        "question": "Review actual or estimated context cost, distinguishing unknown quantities.",
+        "optional": false
+      },
+      {
+        "id": "maintenance.integrity",
+        "dimension": "maintenance",
+        "question": "Check stable identities, retained data and maintenance burden.",
+        "optional": false
+      },
+      {
+        "id": "maintenance.links",
+        "dimension": "maintenance",
+        "question": "Review external dependencies, optional services and references if used.",
+        "optional": true
+      },
+      {
+        "id": "presentation.clarity",
+        "dimension": "presentation",
+        "question": "Review clarity, readability and intended tone, without penalizing stylistic preferences.",
+        "optional": false
+      },
+      {
+        "id": "function.scope",
+        "dimension": "function",
+        "question": "Review player/GM role, public synopsis, spoiler and creator-only information; Story Card notes may be visible in character creation and spoiler labels are not access control.",
+        "optional": false
+      },
+      {
+        "id": "function.mechanics",
+        "dimension": "function",
+        "question": "Trace Input, Context and Output hooks, state ownership and mutations, action counter replay, retry/undo, error and overflow behavior; test only creator-owned code locally and distinguish Script Test from simulation.",
+        "optional": true
+      },
+      {
+        "id": "function.activation",
+        "dimension": "function",
+        "question": "Check Story Card comma-separated keys including exact spaces, positive/negative substring matches, scan window, duplicate keys and pinning if observed; never infer exact native rank or recursion from local simulation.",
+        "optional": true
+      },
+      {
+        "id": "function.speaker",
+        "dimension": "function",
+        "question": "Review NPC identity and dialogue ownership; preserve independent leaf openings and Character Creator selections; never choose placeholder answers for the player.",
+        "optional": true
+      },
+      {
+        "id": "context.aggregate",
+        "dimension": "context",
+        "question": "Review actual effective input capacity, Plot Essentials, AI Instructions, Author’s Note, story summary, last action, front memory, cards, memory bank/history and output reserve; test overflow and ranking hypotheses without counting context twice.",
+        "optional": false
+      },
+      {
+        "id": "compliance.version",
+        "dimension": "compliance",
+        "question": "Check native Story Card array vs local scenario worksheet, keys/value and observed optional fields; confirm creator flag spelling, complete replacement on import and backup; keep unknown native properties for review.",
+        "optional": false
+      },
+      {
+        "id": "intent.import",
+        "dimension": "intent",
+        "question": "Compare source facts, branches, exact trigger strings, descriptions, choice flags and script effects; retain unsupported features and preserve originals.",
+        "optional": true
+      },
+      {
+        "id": "function.agency",
+        "dimension": "function",
+        "question": "Inspect openings, leaf prompts, placeholder questions, examples and any scripted player text for unauthorized decisions, dialogue, feelings and actions; fixed background needs explicit premise.",
+        "optional": false
+      },
+      {
+        "id": "function.behavior",
+        "dimension": "function",
+        "question": "Review narrator and NPC consistency, independent motives, consequences, branching coherence, handling of deviation and temporal continuity. Review natural narrative progression and consequences according to the agreed pace, even without configured mechanics.",
+        "optional": false
+      },
+      {
+        "id": "presentation.voice",
+        "dimension": "presentation",
+        "question": "Review narrator perspective, dialogue clarity, branch menu choices and opening hooks; distinguish public synopsis from model-facing directions.",
+        "optional": false
+      },
+      {
+        "id": "function.branches",
+        "dimension": "function",
+        "question": "Trace every reachable leaf and card inheritance (nearest nonempty ancestor or override in local model); inspect independent plot fields, case-sensitive placeholders, incompatible choices and unverified script inheritance.",
+        "optional": true
+      },
+      {
+        "id": "function.replacement",
+        "dimension": "function",
+        "question": "Review card merge conflicts, duplicate and overlapping trigger strings, source/candidate digests and complete replacement acknowledgment before native import.",
+        "optional": true
+      }
+    ]
+  }
+}

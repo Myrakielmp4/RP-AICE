@@ -1,0 +1,121 @@
+{
+  "resources": {
+    "primary": {
+      "kind": "character",
+      "world": "greywater-synthetic",
+      "branch": "main",
+      "fields": {
+        "Character advanced definition": "Recipient unknown; no delivery confirmed."
+      },
+      "sha256": "90f22fccedf4977657f64c1b376c703c18c388bf8650cfe13d97cf81906974a0",
+      "requires": [],
+      "tokens": null,
+      "tokenizer": null
+    },
+    "candidate": {
+      "kind": "opening",
+      "world": "greywater-synthetic",
+      "branch": "main",
+      "fields": {
+        "Opening 1": "Captain Ash is the confirmed recipient."
+      },
+      "sha256": "68e847e21616942038c00070825804a40d3f36ab705c1e9b13aafb98336af64f",
+      "requires": [],
+      "tokens": null,
+      "tokenizer": null
+    },
+    "alternate": {
+      "kind": "opening",
+      "world": "greywater-synthetic",
+      "branch": "alternate",
+      "fields": {
+        "Opening 1": "Captain Ash is the confirmed recipient."
+      },
+      "sha256": "68e847e21616942038c00070825804a40d3f36ab705c1e9b13aafb98336af64f",
+      "requires": [],
+      "tokens": null,
+      "tokenizer": null
+    }
+  },
+  "claims": [
+    {
+      "id": "established",
+      "resource": "primary",
+      "field": "Character advanced definition",
+      "quote": "Recipient unknown; no delivery confirmed.",
+      "subject": "delivery",
+      "property": "recipient status",
+      "epoch": "arrival",
+      "value": "unknown",
+      "status": "fact",
+      "role": "primary"
+    },
+    {
+      "id": "projection",
+      "resource": "candidate",
+      "field": "Opening 1",
+      "quote": "Captain Ash is the confirmed recipient.",
+      "subject": "delivery",
+      "property": "recipient status",
+      "epoch": "arrival",
+      "value": "confirmed",
+      "status": "fact",
+      "role": "projection"
+    },
+    {
+      "id": "alternate-fact",
+      "resource": "alternate",
+      "field": "Opening 1",
+      "quote": "Captain Ash is the confirmed recipient.",
+      "subject": "delivery",
+      "property": "recipient status",
+      "epoch": "arrival",
+      "value": "confirmed",
+      "status": "fact",
+      "role": "primary"
+    }
+  ],
+  "profiles": [
+    {
+      "id": "base",
+      "active": [
+        "primary"
+      ],
+      "active_claims": [
+        "established"
+      ],
+      "complete": false,
+      "tokenizer": null,
+      "limit": null,
+      "overhead": null
+    },
+    {
+      "id": "explicit-review-overlap",
+      "active": [
+        "primary",
+        "candidate"
+      ],
+      "active_claims": [
+        "established",
+        "projection"
+      ],
+      "complete": false,
+      "tokenizer": null,
+      "limit": null,
+      "overhead": null
+    },
+    {
+      "id": "independent-alternate",
+      "active": [
+        "alternate"
+      ],
+      "active_claims": [
+        "alternate-fact"
+      ],
+      "complete": false,
+      "tokenizer": null,
+      "limit": null,
+      "overhead": null
+    }
+  ]
+}

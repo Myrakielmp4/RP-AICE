@@ -1,0 +1,29 @@
+{
+  "scope": "FLAICE-synthetic-correction",
+  "baseline_sha256": "1ede1a3e4b77e437d345e5a612548827e76bbebe3d900491ca8e285d5806957b",
+  "fields": {
+    "Opening A": "You sign the register and pocket the catalog. The sealed catalog remains in Mara’s cabinet.",
+    "Opening B setting": "A municipal archive courtyard."
+  },
+  "edits": [
+    {
+      "field": "Opening A",
+      "start": 0,
+      "end": 45,
+      "before": "You sign the register and pocket the catalog.",
+      "after": "Mara checks the register. \"Are you here about a delivery?\"",
+      "issue": "opening-agency-1",
+      "reason": "Remove imposed player action while retaining NPC initiative."
+    }
+  ],
+  "guards": [
+    {
+      "field": "Opening A",
+      "quote": "The sealed catalog remains in Mara’s cabinet."
+    },
+    {
+      "field": "Opening B setting",
+      "quote": "A municipal archive courtyard."
+    }
+  ]
+}

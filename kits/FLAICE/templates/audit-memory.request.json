@@ -1,0 +1,38 @@
+{
+  "history": [
+    {
+      "id": "m1",
+      "role": "user",
+      "text": "Ask Ada."
+    },
+    {
+      "id": "m2",
+      "role": "assistant",
+      "text": "Ada opens the door."
+    },
+    {
+      "id": "m3",
+      "role": "user",
+      "text": "Enter the archive."
+    }
+  ],
+  "cards": [
+    {
+      "id": "a",
+      "summary": "Ada opened the door.",
+      "source_ids": [
+        "m1",
+        "m2"
+      ],
+      "source_sha256": "85e9e927eba4b0cf13dd38ca0d16addd4849118545f7f6fe9a5fc4ad347f347d"
+    },
+    {
+      "id": "b",
+      "summary": "Entered archive.",
+      "source_ids": [
+        "m3"
+      ],
+      "source_sha256": "a30be6fef74e75f16c29e92fdfb306137e6f4445de7f02ea8b6e23bcb63c7d44"
+    }
+  ]
+}

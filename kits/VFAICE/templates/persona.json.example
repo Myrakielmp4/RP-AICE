@@ -1,0 +1,15 @@
+{
+  "schema": "vfaice.editor-plan/v1",
+  "kind": "persona",
+  "fields": {
+    "name": "[Name]",
+    "pronouns": "",
+    "appearance": "",
+    "personality": "",
+    "background": "",
+    "likes": "",
+    "dislikes": "",
+    "details": "",
+    "image_url": ""
+  }
+}

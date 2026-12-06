@@ -1,0 +1,142 @@
+{
+  "schema": "rp-aice.mechanics-lifecycle/v1",
+  "scope": {
+    "world": "Harbor",
+    "branch": "main",
+    "consumer": "JAICE synthetic harbor inventory review"
+  },
+  "artifacts": [
+    {
+      "id": "inventory",
+      "text": "Confirm a supply transfer once; only the inventory owner writes stock.\nSynthetic JAICE design example, not native code.",
+      "sha256": "e44b8899472e01fe86866946df38717bb872d90c110994bf0a8a84c4d16d02b8"
+    }
+  ],
+  "states": [
+    {
+      "id": "stock",
+      "owner": "inventory",
+      "kind": "int",
+      "min": 0,
+      "max": 10,
+      "initial": 5
+    },
+    {
+      "id": "capacity",
+      "owner": null,
+      "kind": "int",
+      "min": 0,
+      "max": 10,
+      "initial": 10
+    }
+  ],
+  "cases": [
+    {
+      "id": "transfer",
+      "kind": "normal",
+      "steps": [
+        {
+          "id": "a",
+          "operation": "commit",
+          "actor": "inventory",
+          "event": "transfer-1",
+          "expected": {
+            "stock": 3,
+            "capacity": 10
+          },
+          "input": "Synthetic input for commit"
+        },
+        {
+          "id": "b",
+          "operation": "replay",
+          "actor": "inventory",
+          "input": "Synthetic input for replay",
+          "event": "transfer-1",
+          "expected": {
+            "stock": 3,
+            "capacity": 10
+          }
+        },
+        {
+          "id": "c",
+          "operation": "blocked",
+          "actor": "inventory",
+          "event": "transfer-2",
+          "expected": {
+            "stock": 3,
+            "capacity": 10
+          },
+          "input": "Synthetic input for blocked"
+        },
+        {
+          "id": "d",
+          "operation": "save",
+          "actor": "inventory",
+          "checkpoint": "s",
+          "expected": {
+            "stock": 3,
+            "capacity": 10
+          },
+          "input": "Synthetic input for save"
+        },
+        {
+          "id": "e",
+          "operation": "reset",
+          "actor": "inventory",
+          "expected": {
+            "stock": 5,
+            "capacity": 10
+          },
+          "input": "Synthetic input for reset"
+        },
+        {
+          "id": "f",
+          "operation": "restore",
+          "actor": "inventory",
+          "checkpoint": "s",
+          "expected": {
+            "stock": 3,
+            "capacity": 10
+          },
+          "input": "Synthetic input for restore"
+        }
+      ]
+    },
+    {
+      "id": "branch-guard",
+      "kind": "branch",
+      "steps": [
+        {
+          "id": "freeze",
+          "operation": "branch_freeze",
+          "actor": "inventory",
+          "input": "History edit; unresolved branch",
+          "expected": {
+            "stock": 5,
+            "capacity": 10
+          }
+        },
+        {
+          "id": "render",
+          "operation": "render",
+          "actor": "inventory",
+          "input": "Read inventory without mutation",
+          "expected": {
+            "stock": 5,
+            "capacity": 10
+          }
+        },
+        {
+          "id": "error",
+          "operation": "failure",
+          "actor": "inventory",
+          "input": "Malformed request rejected",
+          "expected": {
+            "stock": 5,
+            "capacity": 10
+          }
+        }
+      ]
+    }
+  ]
+}

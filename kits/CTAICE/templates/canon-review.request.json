@@ -1,0 +1,29 @@
+{
+  "sources": {
+    "source-r1": "The station train is delayed in opening A."
+  },
+  "facts": [
+    {
+      "id": "fact-001",
+      "source": "source-r1",
+      "quote": "The station train is delayed in opening A.",
+      "continuity": "greeting.station",
+      "audience": "shared within selected continuity",
+      "placements": [
+        "greeting.station"
+      ]
+    }
+  ],
+  "destinations": {
+    "greeting.station": "Opening A: the train remains delayed at the station."
+  },
+  "observations": [
+    {
+      "fact": "fact-001",
+      "placement": "greeting.station",
+      "status": "paraphrased",
+      "quote": "Opening A: the train remains delayed at the station.",
+      "reason": "The explicitly scoped fact is retained in this synthetic worksheet."
+    }
+  ]
+}

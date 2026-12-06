@@ -1,0 +1,16 @@
+{
+  "source": "creator_native_observation",
+  "platform_version_or_date": null,
+  "logic_tester": null,
+  "initial_states": null,
+  "after_A": null,
+  "after_B": null,
+  "after_neutral": null,
+  "regeneration_before": null,
+  "regeneration_after": null,
+  "deletion_or_branch": null,
+  "both_statuses_visible": null,
+  "main_model_visibility": null,
+  "text_persistence": null,
+  "notes": "Record actual values for A and B as counter, after_count, flag, note. Leave unknown values null. Do not infer visibility or rollback."
+}

@@ -1,0 +1,23 @@
+{
+  "schema": "rp-aice.editor-draft/v1",
+  "target": "aicharactercards",
+  "kind": "character",
+  "sections": {
+    "title": "[Name]",
+    "character_name": "[Name]",
+    "description": "[Identity, appearance, history]",
+    "personality": "[Motives, voice, behavior]",
+    "premise": "[Scene]",
+    "openings": [
+      "[NPC opening]"
+    ],
+    "examples": [
+      "[Dialogue style]"
+    ],
+    "publication": "[Public synopsis; classification reviewed separately]",
+    "submission_plan": "[Card type, review status, intended distribution]",
+    "image_plan": "[Compatible PNG and embedded data; inspect actual file]",
+    "rights_review": "[Ownership, license, privacy and approval]"
+  },
+  "review_only": {}
+}

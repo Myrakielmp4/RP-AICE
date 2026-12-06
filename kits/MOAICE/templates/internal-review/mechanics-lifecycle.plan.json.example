@@ -1,0 +1,123 @@
+{
+  "schema": "rp-aice.mechanics-lifecycle/v1",
+  "scope": {
+    "world": "Greywater Coast (synthetic)",
+    "branch": "selected review branch",
+    "consumer": "MOAICE Selected chat / private memory review"
+  },
+  "artifacts": [
+    {
+      "id": "memory-rule",
+      "text": "Only a confirmed meeting establishes the event. A retrieved lore entry, generated guess or private Memory Box mention is not independent confirmation.\nSynthetic editorial design; no native execution or import implied.",
+      "sha256": "23d5cd28938830e67779939c2a4e9e6820ebca096ea023e50629bba6da3b9aec"
+    }
+  ],
+  "states": [
+    {
+      "id": "review.chat.meeting",
+      "owner": "memory-rule",
+      "kind": "bool",
+      "initial": false
+    }
+  ],
+  "cases": [
+    {
+      "id": "normal-and-recovery",
+      "kind": "normal",
+      "steps": [
+        {
+          "id": "confirm",
+          "operation": "commit",
+          "actor": "memory-rule",
+          "input": "Only a confirmed meeting establishes the event. A retrieved lore entry, generated guess or private Memory Box mention is not independent confirmation.",
+          "expected": {
+            "review.chat.meeting": true
+          },
+          "event": "confirmed-1"
+        },
+        {
+          "id": "repeat",
+          "operation": "replay",
+          "actor": "memory-rule",
+          "input": "Same accepted event presented again",
+          "expected": {
+            "review.chat.meeting": true
+          },
+          "event": "confirmed-1"
+        },
+        {
+          "id": "decline",
+          "operation": "blocked",
+          "actor": "memory-rule",
+          "input": "A different proposed event is not authorized",
+          "expected": {
+            "review.chat.meeting": true
+          },
+          "event": "refused-2"
+        },
+        {
+          "id": "checkpoint",
+          "operation": "save",
+          "actor": "memory-rule",
+          "input": "Record manual reference snapshot",
+          "expected": {
+            "review.chat.meeting": true
+          },
+          "checkpoint": "review-snapshot"
+        },
+        {
+          "id": "initial",
+          "operation": "reset",
+          "actor": "memory-rule",
+          "input": "Reset independent test to initial values",
+          "expected": {
+            "review.chat.meeting": false
+          }
+        },
+        {
+          "id": "recover",
+          "operation": "restore",
+          "actor": "memory-rule",
+          "input": "Restore reference snapshot in the synthetic review",
+          "expected": {
+            "review.chat.meeting": true
+          },
+          "checkpoint": "review-snapshot"
+        }
+      ]
+    },
+    {
+      "id": "branch-guard",
+      "kind": "branch",
+      "steps": [
+        {
+          "id": "freeze",
+          "operation": "branch_freeze",
+          "actor": "memory-rule",
+          "input": "Branch changed; freeze until reconciliation",
+          "expected": {
+            "review.chat.meeting": false
+          }
+        },
+        {
+          "id": "display",
+          "operation": "render",
+          "actor": "memory-rule",
+          "input": "Read state without mutation",
+          "expected": {
+            "review.chat.meeting": false
+          }
+        },
+        {
+          "id": "invalid",
+          "operation": "failure",
+          "actor": "memory-rule",
+          "input": "Malformed input rejected",
+          "expected": {
+            "review.chat.meeting": false
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,506 @@
+{
+  "bot": {
+    "checklist": "CUIAICE.evidence-review.1",
+    "kind": "bot",
+    "checks": [
+      {
+        "id": "compliance.format",
+        "dimension": "compliance",
+        "question": "Review the target representation and observed field contract; distinguish local and native evidence.",
+        "optional": false
+      },
+      {
+        "id": "compliance.limits",
+        "dimension": "compliance",
+        "question": "Review applicable limits and unknowns using dated evidence; avoid foreign limits.",
+        "optional": false
+      },
+      {
+        "id": "intent.canon",
+        "dimension": "intent",
+        "question": "Check established canon, author intent and intended audience against the artifact.",
+        "optional": false
+      },
+      {
+        "id": "intent.features",
+        "dimension": "intent",
+        "question": "Check the agreed feature inventory and distinguish omissions from optional choices.",
+        "optional": false
+      },
+      {
+        "id": "context.relevance",
+        "dimension": "context",
+        "question": "Review information placement, relevance and avoidable duplication.",
+        "optional": false
+      },
+      {
+        "id": "context.budget",
+        "dimension": "context",
+        "question": "Review actual or estimated context cost, distinguishing unknown quantities.",
+        "optional": false
+      },
+      {
+        "id": "maintenance.integrity",
+        "dimension": "maintenance",
+        "question": "Check stable identities, retained data and maintenance burden.",
+        "optional": false
+      },
+      {
+        "id": "maintenance.links",
+        "dimension": "maintenance",
+        "question": "Review external dependencies, optional services and references if used.",
+        "optional": true
+      },
+      {
+        "id": "presentation.clarity",
+        "dimension": "presentation",
+        "question": "Review clarity, readability and intended tone, without penalizing stylistic preferences.",
+        "optional": false
+      },
+      {
+        "id": "function.prompt",
+        "dimension": "function",
+        "question": "Review character instructions, example dialogue and instruct format boundaries; do not assume one model template or macro expansion applies to every model.",
+        "optional": false
+      },
+      {
+        "id": "function.greetings",
+        "dimension": "function",
+        "question": "Review each greeting independently for agency, initial state and continuity; verify selection and retention only with actual observations.",
+        "optional": false
+      },
+      {
+        "id": "compliance.version",
+        "dimension": "compliance",
+        "question": "Check CCv2 candidate fields and version-specific import retention, including JSON versus PNG; do not infer native acceptance from validation.",
+        "optional": false
+      },
+      {
+        "id": "intent.import",
+        "dimension": "intent",
+        "question": "Compare source facts, metadata and unsupported extensions against retained fields.",
+        "optional": true
+      },
+      {
+        "id": "function.agency",
+        "dimension": "function",
+        "question": "Inspect all introductions and dialogue examples for unauthorized player actions, decisions, feelings or speech.",
+        "optional": false
+      },
+      {
+        "id": "function.behavior",
+        "dimension": "function",
+        "question": "Review identity, motives, relationships, voice and plausible reactions across contexts. Review natural narrative progression and consequences according to the agreed pace, even without configured mechanics.",
+        "optional": false
+      },
+      {
+        "id": "presentation.voice",
+        "dimension": "presentation",
+        "question": "Review text clarity, dialogue quality and voice without confusing TTS settings with canon.",
+        "optional": false
+      },
+      {
+        "id": "context.device",
+        "dimension": "context",
+        "question": "Review effective context capacity for selected local or remote model, history, prompt and linked lore; separate measured token counts from estimates and unknowns.",
+        "optional": false
+      },
+      {
+        "id": "function.lore",
+        "dimension": "function",
+        "question": "Review linked lore relevance, activation, enabled state and conflicts using the installed version or mark unknown; never assume a SillyTavern schema.",
+        "optional": true
+      },
+      {
+        "id": "function.tts",
+        "dimension": "function",
+        "question": "Review intended voice and optional TTS suitability separately from character behavior; require actual observation for native claims.",
+        "optional": true
+      }
+    ]
+  },
+  "script": {
+    "checklist": "CUIAICE.evidence-review.1",
+    "kind": "script",
+    "checks": [
+      {
+        "id": "compliance.format",
+        "dimension": "compliance",
+        "question": "Review the target representation and observed field contract; distinguish local and native evidence.",
+        "optional": false
+      },
+      {
+        "id": "compliance.limits",
+        "dimension": "compliance",
+        "question": "Review applicable limits and unknowns using dated evidence; avoid foreign limits.",
+        "optional": false
+      },
+      {
+        "id": "intent.canon",
+        "dimension": "intent",
+        "question": "Check established canon, author intent and intended audience against the artifact.",
+        "optional": false
+      },
+      {
+        "id": "intent.features",
+        "dimension": "intent",
+        "question": "Check the agreed feature inventory and distinguish omissions from optional choices.",
+        "optional": false
+      },
+      {
+        "id": "context.relevance",
+        "dimension": "context",
+        "question": "Review information placement, relevance and avoidable duplication.",
+        "optional": false
+      },
+      {
+        "id": "context.budget",
+        "dimension": "context",
+        "question": "Review actual or estimated context cost, distinguishing unknown quantities.",
+        "optional": false
+      },
+      {
+        "id": "maintenance.integrity",
+        "dimension": "maintenance",
+        "question": "Check stable identities, retained data and maintenance burden.",
+        "optional": false
+      },
+      {
+        "id": "maintenance.links",
+        "dimension": "maintenance",
+        "question": "Review external dependencies, optional services and references if used.",
+        "optional": true
+      },
+      {
+        "id": "presentation.clarity",
+        "dimension": "presentation",
+        "question": "Review clarity, readability and intended tone, without penalizing stylistic preferences.",
+        "optional": false
+      },
+      {
+        "id": "function.prompt",
+        "dimension": "function",
+        "question": "Review character instructions, example dialogue and instruct format boundaries; do not assume one model template or macro expansion applies to every model.",
+        "optional": false
+      },
+      {
+        "id": "function.lore",
+        "dimension": "function",
+        "question": "Review linked lore relevance, activation, enabled state and conflicts using the installed version or mark unknown; never assume a SillyTavern schema.",
+        "optional": true
+      },
+      {
+        "id": "function.tts",
+        "dimension": "function",
+        "question": "Review intended voice and optional TTS suitability separately from character behavior; require actual observation for native claims.",
+        "optional": true
+      },
+      {
+        "id": "context.device",
+        "dimension": "context",
+        "question": "Review effective context capacity for selected local or remote model, history, prompt and linked lore; separate measured token counts from estimates and unknowns.",
+        "optional": false
+      },
+      {
+        "id": "compliance.version",
+        "dimension": "compliance",
+        "question": "Check CCv2 candidate fields and version-specific import retention, including JSON versus PNG; do not infer native acceptance from validation.",
+        "optional": false
+      },
+      {
+        "id": "compliance.native_support",
+        "dimension": "compliance",
+        "question": "Verify evidence for the requested mechanism and its target representation; unsupported scripts are not native candidates.",
+        "optional": false
+      },
+      {
+        "id": "function.contract",
+        "dimension": "function",
+        "question": "Review actual supported behavior or supplied artifact, inputs, boundaries and failure cases.",
+        "optional": false
+      }
+    ]
+  },
+  "lorebook": {
+    "checklist": "CUIAICE.evidence-review.1",
+    "kind": "lorebook",
+    "checks": [
+      {
+        "id": "compliance.format",
+        "dimension": "compliance",
+        "question": "Review the target representation and observed field contract; distinguish local and native evidence.",
+        "optional": false
+      },
+      {
+        "id": "compliance.limits",
+        "dimension": "compliance",
+        "question": "Review applicable limits and unknowns using dated evidence; avoid foreign limits.",
+        "optional": false
+      },
+      {
+        "id": "intent.canon",
+        "dimension": "intent",
+        "question": "Check established canon, author intent and intended audience against the artifact.",
+        "optional": false
+      },
+      {
+        "id": "intent.features",
+        "dimension": "intent",
+        "question": "Check the agreed feature inventory and distinguish omissions from optional choices.",
+        "optional": false
+      },
+      {
+        "id": "context.relevance",
+        "dimension": "context",
+        "question": "Review information placement, relevance and avoidable duplication.",
+        "optional": false
+      },
+      {
+        "id": "context.budget",
+        "dimension": "context",
+        "question": "Review actual or estimated context cost, distinguishing unknown quantities.",
+        "optional": false
+      },
+      {
+        "id": "maintenance.integrity",
+        "dimension": "maintenance",
+        "question": "Check stable identities, retained data and maintenance burden.",
+        "optional": false
+      },
+      {
+        "id": "maintenance.links",
+        "dimension": "maintenance",
+        "question": "Review external dependencies, optional services and references if used.",
+        "optional": true
+      },
+      {
+        "id": "presentation.clarity",
+        "dimension": "presentation",
+        "question": "Review clarity, readability and intended tone, without penalizing stylistic preferences.",
+        "optional": false
+      },
+      {
+        "id": "function.prompt",
+        "dimension": "function",
+        "question": "Review character instructions, example dialogue and instruct format boundaries; do not assume one model template or macro expansion applies to every model.",
+        "optional": false
+      },
+      {
+        "id": "function.lore",
+        "dimension": "function",
+        "question": "Review linked lore relevance, activation, enabled state and conflicts using the installed version or mark unknown; never assume a SillyTavern schema.",
+        "optional": true
+      },
+      {
+        "id": "context.device",
+        "dimension": "context",
+        "question": "Review effective context capacity for selected local or remote model, history, prompt and linked lore; separate measured token counts from estimates and unknowns.",
+        "optional": false
+      },
+      {
+        "id": "intent.import",
+        "dimension": "intent",
+        "question": "Compare source facts, metadata and unsupported extensions against retained fields.",
+        "optional": true
+      },
+      {
+        "id": "compliance.version",
+        "dimension": "compliance",
+        "question": "Check CCv2 candidate fields and version-specific import retention, including JSON versus PNG; do not infer native acceptance from validation.",
+        "optional": false
+      },
+      {
+        "id": "function.audience",
+        "dimension": "function",
+        "question": "Review facts, beliefs, secrets and intended audience against canon; activation is not access control.",
+        "optional": false
+      }
+    ]
+  },
+  "avatar": {
+    "checklist": "CUIAICE.evidence-review.1",
+    "kind": "avatar",
+    "checks": [
+      {
+        "id": "compliance.format",
+        "dimension": "compliance",
+        "question": "Review the target representation and observed field contract; distinguish local and native evidence.",
+        "optional": false
+      },
+      {
+        "id": "compliance.limits",
+        "dimension": "compliance",
+        "question": "Review applicable limits and unknowns using dated evidence; avoid foreign limits.",
+        "optional": false
+      },
+      {
+        "id": "intent.canon",
+        "dimension": "intent",
+        "question": "Check established canon, author intent and intended audience against the artifact.",
+        "optional": false
+      },
+      {
+        "id": "intent.features",
+        "dimension": "intent",
+        "question": "Check the agreed feature inventory and distinguish omissions from optional choices.",
+        "optional": false
+      },
+      {
+        "id": "maintenance.integrity",
+        "dimension": "maintenance",
+        "question": "Check stable identities, retained data and maintenance burden.",
+        "optional": false
+      },
+      {
+        "id": "maintenance.links",
+        "dimension": "maintenance",
+        "question": "Review external dependencies, optional services and references if used.",
+        "optional": true
+      },
+      {
+        "id": "presentation.clarity",
+        "dimension": "presentation",
+        "question": "Review clarity, readability and intended tone, without penalizing stylistic preferences.",
+        "optional": false
+      },
+      {
+        "id": "intent.fidelity",
+        "dimension": "intent",
+        "question": "Review fidelity to approved identity, canon and style.",
+        "optional": false
+      },
+      {
+        "id": "presentation.composition",
+        "dimension": "presentation",
+        "question": "Review composition, legibility, anatomy and visual consistency.",
+        "optional": false
+      },
+      {
+        "id": "presentation.media",
+        "dimension": "presentation",
+        "question": "Review media quality at intended display size.",
+        "optional": false
+      }
+    ]
+  },
+  "resource_set": {
+    "checklist": "CUIAICE.evidence-review.1",
+    "kind": "resource_set",
+    "checks": [
+      {
+        "id": "compliance.format",
+        "dimension": "compliance",
+        "question": "Review the target representation and observed field contract; distinguish local and native evidence.",
+        "optional": false
+      },
+      {
+        "id": "compliance.limits",
+        "dimension": "compliance",
+        "question": "Review applicable limits and unknowns using dated evidence; avoid foreign limits.",
+        "optional": false
+      },
+      {
+        "id": "intent.canon",
+        "dimension": "intent",
+        "question": "Check established canon, author intent and intended audience against the artifact.",
+        "optional": false
+      },
+      {
+        "id": "intent.features",
+        "dimension": "intent",
+        "question": "Check the agreed feature inventory and distinguish omissions from optional choices.",
+        "optional": false
+      },
+      {
+        "id": "context.relevance",
+        "dimension": "context",
+        "question": "Review information placement, relevance and avoidable duplication.",
+        "optional": false
+      },
+      {
+        "id": "context.budget",
+        "dimension": "context",
+        "question": "Review actual or estimated context cost, distinguishing unknown quantities.",
+        "optional": false
+      },
+      {
+        "id": "maintenance.integrity",
+        "dimension": "maintenance",
+        "question": "Check stable identities, retained data and maintenance burden.",
+        "optional": false
+      },
+      {
+        "id": "maintenance.links",
+        "dimension": "maintenance",
+        "question": "Review external dependencies, optional services and references if used.",
+        "optional": true
+      },
+      {
+        "id": "presentation.clarity",
+        "dimension": "presentation",
+        "question": "Review clarity, readability and intended tone, without penalizing stylistic preferences.",
+        "optional": false
+      },
+      {
+        "id": "function.prompt",
+        "dimension": "function",
+        "question": "Review character instructions, example dialogue and instruct format boundaries; do not assume one model template or macro expansion applies to every model.",
+        "optional": false
+      },
+      {
+        "id": "function.greetings",
+        "dimension": "function",
+        "question": "Review each greeting independently for agency, initial state and continuity; verify selection and retention only with actual observations.",
+        "optional": false
+      },
+      {
+        "id": "function.lore",
+        "dimension": "function",
+        "question": "Review linked lore relevance, activation, enabled state and conflicts using the installed version or mark unknown; never assume a SillyTavern schema.",
+        "optional": true
+      },
+      {
+        "id": "context.device",
+        "dimension": "context",
+        "question": "Review effective context capacity for selected local or remote model, history, prompt and linked lore; separate measured token counts from estimates and unknowns.",
+        "optional": false
+      },
+      {
+        "id": "function.tts",
+        "dimension": "function",
+        "question": "Review intended voice and optional TTS suitability separately from character behavior; require actual observation for native claims.",
+        "optional": true
+      },
+      {
+        "id": "compliance.version",
+        "dimension": "compliance",
+        "question": "Check CCv2 candidate fields and version-specific import retention, including JSON versus PNG; do not infer native acceptance from validation.",
+        "optional": false
+      },
+      {
+        "id": "intent.import",
+        "dimension": "intent",
+        "question": "Compare source facts, metadata and unsupported extensions against retained fields.",
+        "optional": true
+      },
+      {
+        "id": "function.agency",
+        "dimension": "function",
+        "question": "Inspect all introductions and dialogue examples for unauthorized player actions, decisions, feelings or speech.",
+        "optional": false
+      },
+      {
+        "id": "function.behavior",
+        "dimension": "function",
+        "question": "Review identity, motives, relationships, voice and plausible reactions across contexts. Review natural narrative progression and consequences according to the agreed pace, even without configured mechanics.",
+        "optional": false
+      },
+      {
+        "id": "presentation.voice",
+        "dimension": "presentation",
+        "question": "Review text clarity, dialogue quality and voice without confusing TTS settings with canon.",
+        "optional": false
+      }
+    ]
+  }
+}

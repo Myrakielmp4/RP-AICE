@@ -1,0 +1,19 @@
+{
+  "scope": "CLAICE-synthetic-projection",
+  "baseline_sha256": "2955c96f25b7510b2ebb604fc0876c18e22a346497cc6104ffc1a98fb5cdfbc3",
+  "fields": {
+    "Opening": "Two spare batteries are on the shelf."
+  },
+  "edits": [
+    {
+      "field": "Opening",
+      "start": 0,
+      "end": 37,
+      "before": "Two spare batteries are on the shelf.",
+      "after": "One spare battery is on the shelf.",
+      "issue": "coherence-1",
+      "reason": "Align the candidate with the established fact in this exact branch and epoch."
+    }
+  ],
+  "guards": []
+}

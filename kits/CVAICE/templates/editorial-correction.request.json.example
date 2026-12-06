@@ -1,0 +1,29 @@
+{
+  "scope": "CVAICE-synthetic-correction",
+  "baseline_sha256": "f0d0723c1e6a65363b280b3022b1a2c76bf4454068a2a89a95d2d1a2645dd831",
+  "fields": {
+    "Episode A opening": "You switch on the lamp. The lamp starts with three power units.",
+    "Episode B premise": "The lamp starts with one power unit."
+  },
+  "edits": [
+    {
+      "field": "Episode A opening",
+      "start": 0,
+      "end": 23,
+      "before": "You switch on the lamp.",
+      "after": "Neri points to the red emergency lamp. \"Only if necessary.\"",
+      "issue": "opening-agency-1",
+      "reason": "Remove imposed player action while retaining NPC initiative."
+    }
+  ],
+  "guards": [
+    {
+      "field": "Episode A opening",
+      "quote": "The lamp starts with three power units."
+    },
+    {
+      "field": "Episode B premise",
+      "quote": "The lamp starts with one power unit."
+    }
+  ]
+}

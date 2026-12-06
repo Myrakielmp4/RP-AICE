@@ -1,0 +1,70 @@
+{
+  "profile": {
+    "game": "game_domains_demo",
+    "ruleset": "v1",
+    "domains": {
+      "calendar": {
+        "day": {
+          "type": "integer",
+          "min": 1,
+          "max": 99999
+        },
+        "minute": {
+          "type": "integer",
+          "min": 0,
+          "max": 1439
+        },
+        "seq": {
+          "type": "integer",
+          "min": 0,
+          "max": 1000000
+        }
+      },
+      "dice": {
+        "rng": {
+          "type": "integer",
+          "min": 1,
+          "max": 2147483646
+        },
+        "result": {
+          "type": "integer",
+          "min": -1000,
+          "max": 3000
+        },
+        "seq": {
+          "type": "integer",
+          "min": 0,
+          "max": 1000000
+        }
+      },
+      "inventory": {
+        "items": {
+          "type": "text",
+          "max_bytes": 200
+        },
+        "seq": {
+          "type": "integer",
+          "min": 0,
+          "max": 1000000
+        }
+      }
+    }
+  },
+  "state": {
+    "calendar": {
+      "day": 1,
+      "minute": 480,
+      "seq": 0
+    },
+    "dice": {
+      "rng": 1,
+      "result": 0,
+      "seq": 0
+    },
+    "inventory": {
+      "items": "",
+      "seq": 0
+    }
+  },
+  "checkpoint": "demo"
+}

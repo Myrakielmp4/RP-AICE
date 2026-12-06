@@ -1,0 +1,19 @@
+{
+  "plan": {
+    "kind": "resource_set",
+    "scope": "example-resource",
+    "revision": "r1",
+    "features": [
+      "independent-opening",
+      "restricted-knowledge"
+    ],
+    "checks": {
+      "function.scope": {
+        "status": "reviewed",
+        "basis": "editorial",
+        "evidence": "Synthetic example only: Review shared scenario vs chat-only Custom LLM Instructions, user character, private review notes, public synopsis and warnings; keep personal chat data out of reusable canon."
+      }
+    },
+    "issues": []
+  }
+}

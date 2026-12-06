@@ -1,0 +1,98 @@
+{
+  "card": {
+    "spec": "chara_card_v2",
+    "spec_version": "2.0",
+    "data": {
+      "name": "Ada",
+      "description": "Archivist. Keeps the public records.",
+      "personality": "Curious, patient.",
+      "scenario": "A harbor at night.",
+      "first_mes": "The bell rings at the archives.",
+      "mes_example": "",
+      "creator_notes": "Private source review note.",
+      "system_prompt": "",
+      "post_history_instructions": "",
+      "creator": "",
+      "character_version": "",
+      "alternate_greetings": [
+        "Rain falls against the windows."
+      ],
+      "tags": [],
+      "extensions": {},
+      "character_book": {
+        "name": "World",
+        "description": "",
+        "extensions": {},
+        "entries": [
+          {
+            "name": "Harbor",
+            "keys": [
+              "port"
+            ],
+            "content": "Harbor facts.",
+            "priority": 20,
+            "insertion_order": 10,
+            "enabled": true,
+            "extensions": {}
+          },
+          {
+            "name": "Archive",
+            "keys": [
+              "archive"
+            ],
+            "content": "Archive facts.",
+            "priority": 5,
+            "insertion_order": 20,
+            "enabled": true,
+            "extensions": {}
+          }
+        ]
+      }
+    }
+  },
+  "participants": [
+    "Ada",
+    "Bryn"
+  ],
+  "main": "Ada",
+  "scenario": {
+    "prompt": "The gate is closed.",
+    "override": true,
+    "user_instructions": "Choose freely.",
+    "events": [
+      {
+        "id": "start",
+        "trigger": "greeting",
+        "type": "world",
+        "prompt": "A bell rings.",
+        "required": [],
+        "assign": []
+      },
+      {
+        "id": "open",
+        "trigger": "manual",
+        "type": "hidden",
+        "prompt": "Open the gate.",
+        "required": [
+          "!open"
+        ],
+        "assign": [
+          "open"
+        ]
+      },
+      {
+        "id": "close",
+        "trigger": "manual",
+        "type": "character",
+        "prompt": "The gate closes.",
+        "required": [
+          "open"
+        ],
+        "assign": [
+          "!open"
+        ],
+        "speaker": "Ada"
+      }
+    ]
+  }
+}

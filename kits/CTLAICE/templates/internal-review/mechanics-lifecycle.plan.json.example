@@ -1,0 +1,127 @@
+{
+  "schema": "rp-aice.mechanics-lifecycle/v1",
+  "scope": {
+    "world": "Greywater Coast (synthetic)",
+    "branch": "selected review branch",
+    "consumer": "CTLAICE Shared world / pinned context"
+  },
+  "artifacts": [
+    {
+      "id": "manual-world-rule",
+      "text": "A confirmed storm damages the bridge in this branch; semantic retrieval of a world fact is not a mutation of shared canon.\nSynthetic editorial design; no native execution or import implied.",
+      "sha256": "208db30ebca815b73f58fde35b83f008ebb624be93e0c57c082f3f0a99a36af1"
+    }
+  ],
+  "states": [
+    {
+      "id": "review.branch.bridge",
+      "owner": "manual-world-rule",
+      "kind": "enum",
+      "initial": "intact",
+      "values": [
+        "intact",
+        "damaged"
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "normal-and-recovery",
+      "kind": "normal",
+      "steps": [
+        {
+          "id": "confirm",
+          "operation": "commit",
+          "actor": "manual-world-rule",
+          "input": "Confirmed event in selected scope",
+          "expected": {
+            "review.branch.bridge": "damaged"
+          },
+          "event": "confirmed-1"
+        },
+        {
+          "id": "repeat",
+          "operation": "replay",
+          "actor": "manual-world-rule",
+          "input": "Same accepted event presented again",
+          "expected": {
+            "review.branch.bridge": "damaged"
+          },
+          "event": "confirmed-1"
+        },
+        {
+          "id": "decline",
+          "operation": "blocked",
+          "actor": "manual-world-rule",
+          "input": "A different proposed event is not authorized",
+          "expected": {
+            "review.branch.bridge": "damaged"
+          },
+          "event": "refused-2"
+        },
+        {
+          "id": "checkpoint",
+          "operation": "save",
+          "actor": "manual-world-rule",
+          "input": "Record manual reference snapshot",
+          "expected": {
+            "review.branch.bridge": "damaged"
+          },
+          "checkpoint": "review-snapshot"
+        },
+        {
+          "id": "initial",
+          "operation": "reset",
+          "actor": "manual-world-rule",
+          "input": "Reset independent test to initial values",
+          "expected": {
+            "review.branch.bridge": "intact"
+          }
+        },
+        {
+          "id": "recover",
+          "operation": "restore",
+          "actor": "manual-world-rule",
+          "input": "Restore reference snapshot in the synthetic review",
+          "expected": {
+            "review.branch.bridge": "damaged"
+          },
+          "checkpoint": "review-snapshot"
+        }
+      ]
+    },
+    {
+      "id": "branch-guard",
+      "kind": "branch",
+      "steps": [
+        {
+          "id": "freeze",
+          "operation": "branch_freeze",
+          "actor": "manual-world-rule",
+          "input": "Branch changed; freeze until reconciliation",
+          "expected": {
+            "review.branch.bridge": "intact"
+          }
+        },
+        {
+          "id": "display",
+          "operation": "render",
+          "actor": "manual-world-rule",
+          "input": "Read state without mutation",
+          "expected": {
+            "review.branch.bridge": "intact"
+          }
+        },
+        {
+          "id": "invalid",
+          "operation": "failure",
+          "actor": "manual-world-rule",
+          "input": "Malformed input rejected",
+          "expected": {
+            "review.branch.bridge": "intact"
+          }
+        }
+      ]
+    }
+  ]
+}

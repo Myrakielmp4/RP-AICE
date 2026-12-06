@@ -1,0 +1,89 @@
+{
+  "catalog": {
+    "game": "workshop_demo",
+    "source": {
+      "origin": "Original synthetic template; not a platform specification"
+    },
+    "sectors": [
+      "Workshop"
+    ],
+    "caps": [
+      3
+    ],
+    "budgets": [
+      20,
+      30
+    ],
+    "default_budget": 20,
+    "items": [
+      {
+        "id": 1,
+        "name": "Workshop bench",
+        "sector": 1,
+        "cost": 4,
+        "danger": 0,
+        "worth": 1,
+        "kind": "staff",
+        "requires": [],
+        "groups": [],
+        "major": false,
+        "review_required": false
+      },
+      {
+        "id": 2,
+        "name": "Technician",
+        "sector": 1,
+        "cost": 5,
+        "danger": 0,
+        "worth": 1,
+        "kind": "staff",
+        "requires": [
+          1
+        ],
+        "groups": [],
+        "major": false,
+        "review_required": false
+      },
+      {
+        "id": 3,
+        "name": "Calibration station",
+        "sector": 1,
+        "cost": 6,
+        "danger": 0,
+        "worth": 1,
+        "kind": "staff",
+        "requires": [
+          1,
+          2
+        ],
+        "groups": [],
+        "major": true,
+        "review_required": false
+      },
+      {
+        "id": 4,
+        "name": "Assembly station",
+        "sector": 1,
+        "cost": 6,
+        "danger": 0,
+        "worth": 1,
+        "kind": "staff",
+        "requires": [
+          1,
+          2
+        ],
+        "groups": [],
+        "major": true,
+        "review_required": false
+      }
+    ]
+  },
+  "role": "maker",
+  "state": {
+    "budget": 20,
+    "active": "0",
+    "reserve": "0",
+    "seq": 0
+  },
+  "message": "/dc 1 batch buy:3,buy:2,buy:1"
+}

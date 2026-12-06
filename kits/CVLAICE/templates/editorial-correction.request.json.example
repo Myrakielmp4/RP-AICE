@@ -1,0 +1,29 @@
+{
+  "scope": "CVLAICE-synthetic-correction",
+  "baseline_sha256": "921b592991d67e4c4ee4dbd4f94590c29c86b9226c28ba4bd351098005ed3314",
+  "fields": {
+    "first_mes": "You take the cabinet key and choose a map. The cabinet is locked.",
+    "Alternate greeting": "Rhea turns an outdated map over to inspect its date."
+  },
+  "edits": [
+    {
+      "field": "first_mes",
+      "start": 0,
+      "end": 42,
+      "before": "You take the cabinet key and choose a map.",
+      "after": "Rhea points toward the public map rack. \"Which route interests you?\"",
+      "issue": "opening-agency-1",
+      "reason": "Remove imposed player action while retaining NPC initiative."
+    }
+  ],
+  "guards": [
+    {
+      "field": "first_mes",
+      "quote": "The cabinet is locked."
+    },
+    {
+      "field": "Alternate greeting",
+      "quote": "Rhea turns an outdated map over to inspect its date."
+    }
+  ]
+}

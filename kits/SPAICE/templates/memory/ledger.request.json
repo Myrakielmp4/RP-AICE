@@ -1,0 +1,6 @@
+{
+  "log": [{"id":"m1","speaker":"user","text":"The key is in the drawer."}],
+  "ledger":{"schema":"spaice.memory/v1","entries":[]},
+  "entries":[{"id":"f1","kind":"fact","text":"The key is in the drawer.","audience":["public"],"importance":3,"evidence":[{"message_id":"m1","quote":"The key is in the drawer."}]}],
+  "reviewed":false
+}

@@ -1,0 +1,14 @@
+{
+  "source": "A private authored/reconstructed test corpus and three creator-supplied JSON files (not included)",
+  "successful_drafts": {
+    "chara_card_v2": 22,
+    "vflip_character_v1": 22,
+    "vflip_lorebook_v1": 40,
+    "vflip_authoring_only": 2,
+    "sillytavern_world_info": 1
+  },
+  "total": 87,
+  "draft_chapters": 3435,
+  "failures": [],
+  "native_verified": false
+}

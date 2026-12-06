@@ -1,0 +1,19 @@
+{
+  "scope": "COAICE-synthetic-projection",
+  "baseline_sha256": "fae00f47a868423ef21dadbbcee9672c660b699b9e1071e2833eb773b387fed2",
+  "fields": {
+    "Greeting": "The calibration room is open without inspection."
+  },
+  "edits": [
+    {
+      "field": "Greeting",
+      "start": 0,
+      "end": 48,
+      "before": "The calibration room is open without inspection.",
+      "after": "Calibration room access requires Iona’s inspection.",
+      "issue": "coherence-1",
+      "reason": "Align the candidate with the established fact in this exact branch and epoch."
+    }
+  ],
+  "guards": []
+}

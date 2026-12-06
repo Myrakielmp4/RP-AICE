@@ -1,0 +1,53 @@
+{
+  "id": "economy",
+  "name": "Resource Ledger",
+  "adaptation": "AWSE bounded transfers and explicit balances",
+  "variables": [
+    {
+      "id": "balance",
+      "name": "Balance",
+      "type": "number",
+      "default": 0,
+      "min": 0,
+      "max": 1000000,
+      "integer": true,
+      "hide_from_status": false
+    },
+    {
+      "id": "currency",
+      "name": "Currency",
+      "type": "text",
+      "default": "Unspecified",
+      "hide_from_status": false
+    },
+    {
+      "id": "transaction",
+      "name": "Latest Transaction",
+      "type": "text",
+      "default": "Unspecified",
+      "hide_from_status": false
+    }
+  ],
+  "chapters": [
+    {
+      "key": "ledger",
+      "title": "Economy — explicit transaction ledger",
+      "text": "When trade, wages or debt matter, distinguish price, balance, ownership and obligation. Verify the currency and both parties’ available resources before agreeing to a transfer. This ledger stores one tracked balance and one explicit transaction note, not both parties’ accounts. Do not infer payment from an offer; record confirmed payment only.",
+      "default_enabled": true
+    },
+    {
+      "key": "empty",
+      "title": "Economy — zero balance",
+      "text": "When Balance is zero, do not silently invent funds or declare a debt. A sale, credit agreement or assistance must be independently established.",
+      "default_enabled": false,
+      "condition": {
+        "op": "eq",
+        "variable": "balance",
+        "value": 0
+      }
+    }
+  ],
+  "notes": [
+    "One balance only; no automatic transfer or currency conversion. Set absolute balance after a confirmed transaction."
+  ]
+}

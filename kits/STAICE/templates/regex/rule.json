@@ -1,0 +1,15 @@
+{
+  "id": "2ee12670-0776-4f4e-9fd8-89d40f5f111a",
+  "scriptName": "Example — format marker (disabled)",
+  "findRegex": "/\\[EXAMPLE\\]/g",
+  "replaceString": "**Example**",
+  "trimStrings": [],
+  "placement": [2],
+  "disabled": true,
+  "markdownOnly": true,
+  "promptOnly": false,
+  "runOnEdit": false,
+  "substituteRegex": 0,
+  "minDepth": null,
+  "maxDepth": null
+}

@@ -1,0 +1,6 @@
+{
+  "source": {},
+  "source_sha256": "REPLACE_WITH_CANONICAL_SOURCE_HASH",
+  "reviewed": false,
+  "edits": [{"path": ["short_description"], "old": "Original summary", "new": "Reviewed summary"}]
+}

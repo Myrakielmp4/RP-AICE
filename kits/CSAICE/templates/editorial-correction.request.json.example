@@ -1,0 +1,29 @@
+{
+  "scope": "CSAICE-synthetic-correction",
+  "baseline_sha256": "f3d848591bc5286dfb2818e124c78fa5ae3651f03a8dbe5080352f7356489530",
+  "fields": {
+    "Opening 1": "You present your clearance and she opens the restricted ledger. The ledger is closed on the desk.",
+    "Public description": "A meticulous records clerk and an optional archive mystery."
+  },
+  "edits": [
+    {
+      "field": "Opening 1",
+      "start": 0,
+      "end": 63,
+      "before": "You present your clearance and she opens the restricted ledger.",
+      "after": "Mira examines the silver seal. \"Do you have clearance?\"",
+      "issue": "opening-agency-1",
+      "reason": "Remove imposed player action while retaining NPC initiative."
+    }
+  ],
+  "guards": [
+    {
+      "field": "Opening 1",
+      "quote": "The ledger is closed on the desk."
+    },
+    {
+      "field": "Public description",
+      "quote": "A meticulous records clerk and an optional archive mystery."
+    }
+  ]
+}

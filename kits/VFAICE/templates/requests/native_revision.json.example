@@ -1,0 +1,13 @@
+{
+  "schema": "vfaice.native-revision/v1",
+  "source_sha256": "285a02b2b44b3bb6a45e22032fc3db4ee18014fd6e80a99ea23c784f9fb6c301",
+  "edits": [
+    {
+      "path": [
+        "avatar",
+        "bio"
+      ],
+      "value": "A fictional example biography for a private revision test."
+    }
+  ]
+}

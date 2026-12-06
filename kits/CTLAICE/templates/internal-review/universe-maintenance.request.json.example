@@ -1,0 +1,317 @@
+{
+  "schema": "rp-aice.universe-maintenance/v1",
+  "before": {
+    "resources": {
+      "world": {
+        "kind": "world",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Moon archive — location: east district.",
+          "role_label": "World knowledge canon"
+        },
+        "sha256": "8edac604fbf099c65a1d6ac275429fbc1b09041a27ca74a8be3377890f498643",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "book": {
+        "kind": "lorebook",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Consult the canonical source before revising this dependency.",
+          "role_label": "pinned knowledge candidate"
+        },
+        "sha256": "e9a5e47343ff4e79a6e8a2a265af86e1353a6150a84f80374a60dcab2585109f",
+        "requires": [
+          "world"
+        ],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "card": {
+        "kind": "character",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Use the reviewed dependent resource; keep the individual voice.",
+          "role_label": "world character"
+        },
+        "sha256": "533733f74699fc2f4d130a126f938c2ff4a0085707b2297f811d68b43b0456f4",
+        "requires": [
+          "book"
+        ],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "persona": {
+        "kind": "lorebook",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Moon archive — location: east district.",
+          "role_label": "independent knowledge projection"
+        },
+        "sha256": "2bf7b7e2315f71ea857ddec568e28b3c4fc46dbc39c7178c95b2fcec4769ae9b",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "other": {
+        "kind": "character",
+        "world": "harbor",
+        "branch": "alternate",
+        "fields": {
+          "text": "Moon archive — location: north district.",
+          "role_label": "Independent alternate branch"
+        },
+        "sha256": "e4dce42b2d25fe128586b22867ff935cf7e000b5fcf6592cd25ff9768237c743",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      }
+    },
+    "claims": [
+      {
+        "id": "a",
+        "resource": "world",
+        "field": "text",
+        "quote": "Moon archive — location: east district.",
+        "subject": "Moon archive",
+        "property": "location",
+        "epoch": "arrival",
+        "value": "east district",
+        "status": "fact",
+        "role": "primary"
+      },
+      {
+        "id": "b",
+        "resource": "persona",
+        "field": "text",
+        "quote": "Moon archive — location: east district.",
+        "subject": "Moon archive",
+        "property": "location",
+        "epoch": "arrival",
+        "value": "east district",
+        "status": "fact",
+        "role": "projection"
+      },
+      {
+        "id": "c",
+        "resource": "other",
+        "field": "text",
+        "quote": "Moon archive — location: north district.",
+        "subject": "Moon archive",
+        "property": "location",
+        "epoch": "arrival",
+        "value": "north district",
+        "status": "fact",
+        "role": "primary"
+      }
+    ],
+    "profiles": [
+      {
+        "id": "main",
+        "active": [
+          "world",
+          "book",
+          "card"
+        ],
+        "active_claims": [
+          "a"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      },
+      {
+        "id": "independent",
+        "active": [
+          "persona"
+        ],
+        "active_claims": [
+          "b"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      },
+      {
+        "id": "alt",
+        "active": [
+          "other"
+        ],
+        "active_claims": [
+          "c"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      }
+    ]
+  },
+  "after": {
+    "resources": {
+      "world": {
+        "kind": "world",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Moon archive — location: west district.",
+          "role_label": "World knowledge canon"
+        },
+        "sha256": "6a670c35442e0ad55e40731bafdcaa7f4d0d0193d5924edaa08aab6a1cb7a1b7",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "book": {
+        "kind": "lorebook",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Consult the canonical source before revising this dependency.",
+          "role_label": "pinned knowledge candidate"
+        },
+        "sha256": "e9a5e47343ff4e79a6e8a2a265af86e1353a6150a84f80374a60dcab2585109f",
+        "requires": [
+          "world"
+        ],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "card": {
+        "kind": "character",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Use the reviewed dependent resource; keep the individual voice.",
+          "role_label": "world character"
+        },
+        "sha256": "533733f74699fc2f4d130a126f938c2ff4a0085707b2297f811d68b43b0456f4",
+        "requires": [
+          "book"
+        ],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "persona": {
+        "kind": "lorebook",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Moon archive — location: east district.",
+          "role_label": "independent knowledge projection"
+        },
+        "sha256": "2bf7b7e2315f71ea857ddec568e28b3c4fc46dbc39c7178c95b2fcec4769ae9b",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "other": {
+        "kind": "character",
+        "world": "harbor",
+        "branch": "alternate",
+        "fields": {
+          "text": "Moon archive — location: north district.",
+          "role_label": "Independent alternate branch"
+        },
+        "sha256": "e4dce42b2d25fe128586b22867ff935cf7e000b5fcf6592cd25ff9768237c743",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      }
+    },
+    "claims": [
+      {
+        "id": "a",
+        "resource": "world",
+        "field": "text",
+        "quote": "Moon archive — location: west district.",
+        "subject": "Moon archive",
+        "property": "location",
+        "epoch": "arrival",
+        "value": "west district",
+        "status": "fact",
+        "role": "primary"
+      },
+      {
+        "id": "b",
+        "resource": "persona",
+        "field": "text",
+        "quote": "Moon archive — location: east district.",
+        "subject": "Moon archive",
+        "property": "location",
+        "epoch": "arrival",
+        "value": "east district",
+        "status": "fact",
+        "role": "projection"
+      },
+      {
+        "id": "c",
+        "resource": "other",
+        "field": "text",
+        "quote": "Moon archive — location: north district.",
+        "subject": "Moon archive",
+        "property": "location",
+        "epoch": "arrival",
+        "value": "north district",
+        "status": "fact",
+        "role": "primary"
+      }
+    ],
+    "profiles": [
+      {
+        "id": "main",
+        "active": [
+          "world",
+          "book",
+          "card"
+        ],
+        "active_claims": [
+          "a"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      },
+      {
+        "id": "independent",
+        "active": [
+          "persona"
+        ],
+        "active_claims": [
+          "b"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      },
+      {
+        "id": "alt",
+        "active": [
+          "other"
+        ],
+        "active_claims": [
+          "c"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      }
+    ]
+  },
+  "before_sha256": "8c25d7b6c350fc137f58cf81790e042770fd248b2df39c7f29eda8b9441cbe26",
+  "after_sha256": "f5c52ba606e31c624aa05f1191a5b03a81467424facdff7434d2ded908585543",
+  "inventory_complete": {
+    "before": false,
+    "after": false
+  }
+}

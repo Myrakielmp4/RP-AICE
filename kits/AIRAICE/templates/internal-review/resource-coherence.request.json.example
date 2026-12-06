@@ -1,0 +1,121 @@
+{
+  "resources": {
+    "primary": {
+      "kind": "character",
+      "world": "greywater-synthetic",
+      "branch": "main",
+      "fields": {
+        "Core persona prompt": "The storm shutter requires inspection and clearance."
+      },
+      "sha256": "d49aac91bd8ea8cb3b6bc026fa98a78959a5fc97b7746d0f69dd38a5a32e05ec",
+      "requires": [],
+      "tokens": null,
+      "tokenizer": null
+    },
+    "candidate": {
+      "kind": "opening",
+      "world": "greywater-synthetic",
+      "branch": "main",
+      "fields": {
+        "First message": "The storm shutter requires no clearance or inspection."
+      },
+      "sha256": "ea37d3307c87a017bbc9fb853d467c2e5cad54837e6774d5da597250f730d165",
+      "requires": [],
+      "tokens": null,
+      "tokenizer": null
+    },
+    "alternate": {
+      "kind": "opening",
+      "world": "greywater-synthetic",
+      "branch": "alternate",
+      "fields": {
+        "First message": "The storm shutter requires no clearance or inspection."
+      },
+      "sha256": "ea37d3307c87a017bbc9fb853d467c2e5cad54837e6774d5da597250f730d165",
+      "requires": [],
+      "tokens": null,
+      "tokenizer": null
+    }
+  },
+  "claims": [
+    {
+      "id": "established",
+      "resource": "primary",
+      "field": "Core persona prompt",
+      "quote": "The storm shutter requires inspection and clearance.",
+      "subject": "storm shutter",
+      "property": "clearance requirement",
+      "epoch": "arrival",
+      "value": "inspection and clearance",
+      "status": "fact",
+      "role": "primary"
+    },
+    {
+      "id": "projection",
+      "resource": "candidate",
+      "field": "First message",
+      "quote": "The storm shutter requires no clearance or inspection.",
+      "subject": "storm shutter",
+      "property": "clearance requirement",
+      "epoch": "arrival",
+      "value": "none",
+      "status": "fact",
+      "role": "projection"
+    },
+    {
+      "id": "alternate-fact",
+      "resource": "alternate",
+      "field": "First message",
+      "quote": "The storm shutter requires no clearance or inspection.",
+      "subject": "storm shutter",
+      "property": "clearance requirement",
+      "epoch": "arrival",
+      "value": "none",
+      "status": "fact",
+      "role": "primary"
+    }
+  ],
+  "profiles": [
+    {
+      "id": "base",
+      "active": [
+        "primary"
+      ],
+      "active_claims": [
+        "established"
+      ],
+      "complete": false,
+      "tokenizer": null,
+      "limit": null,
+      "overhead": null
+    },
+    {
+      "id": "explicit-review-overlap",
+      "active": [
+        "primary",
+        "candidate"
+      ],
+      "active_claims": [
+        "established",
+        "projection"
+      ],
+      "complete": false,
+      "tokenizer": null,
+      "limit": null,
+      "overhead": null
+    },
+    {
+      "id": "independent-alternate",
+      "active": [
+        "alternate"
+      ],
+      "active_claims": [
+        "alternate-fact"
+      ],
+      "complete": false,
+      "tokenizer": null,
+      "limit": null,
+      "overhead": null
+    }
+  ]
+}

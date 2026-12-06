@@ -1,0 +1,29 @@
+{
+  "sources": {
+    "source-r1": "The Weather entry is a locally authored world addition."
+  },
+  "facts": [
+    {
+      "id": "fact-001",
+      "source": "source-r1",
+      "quote": "The Weather entry is a locally authored world addition.",
+      "continuity": "world.local.weather",
+      "audience": "shared within selected continuity",
+      "placements": [
+        "world.local.weather"
+      ]
+    }
+  ],
+  "destinations": {
+    "world.local.weather": "Weather remains a local author addition to the world."
+  },
+  "observations": [
+    {
+      "fact": "fact-001",
+      "placement": "world.local.weather",
+      "status": "paraphrased",
+      "quote": "Weather remains a local author addition to the world.",
+      "reason": "The explicitly scoped fact is retained in this synthetic worksheet."
+    }
+  ]
+}

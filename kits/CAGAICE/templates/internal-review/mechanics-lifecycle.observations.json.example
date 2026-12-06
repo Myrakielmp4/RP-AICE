@@ -1,0 +1,76 @@
+{
+  "plan_sha256": "490fb9319bef8a8b3774c0a1f2fe328f44097060e87800f2cd6515bc2f7b91ad",
+  "basis": "synthetic",
+  "cases": [
+    {
+      "id": "normal-and-recovery",
+      "initial": {
+        "review.launcher.custody": "locker"
+      },
+      "steps": [
+        {
+          "id": "confirm",
+          "state": {
+            "review.launcher.custody": "courier"
+          }
+        },
+        {
+          "id": "repeat",
+          "state": {
+            "review.launcher.custody": "courier"
+          }
+        },
+        {
+          "id": "decline",
+          "state": {
+            "review.launcher.custody": "courier"
+          }
+        },
+        {
+          "id": "checkpoint",
+          "state": {
+            "review.launcher.custody": "courier"
+          }
+        },
+        {
+          "id": "initial",
+          "state": {
+            "review.launcher.custody": "locker"
+          }
+        },
+        {
+          "id": "recover",
+          "state": {
+            "review.launcher.custody": "courier"
+          }
+        }
+      ]
+    },
+    {
+      "id": "branch-guard",
+      "initial": {
+        "review.launcher.custody": "locker"
+      },
+      "steps": [
+        {
+          "id": "freeze",
+          "state": {
+            "review.launcher.custody": "locker"
+          }
+        },
+        {
+          "id": "display",
+          "state": {
+            "review.launcher.custody": "locker"
+          }
+        },
+        {
+          "id": "invalid",
+          "state": {
+            "review.launcher.custody": "locker"
+          }
+        }
+      ]
+    }
+  ]
+}

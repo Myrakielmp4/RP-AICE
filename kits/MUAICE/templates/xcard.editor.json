@@ -1,0 +1,11 @@
+{
+  "schema": "rp-aice.editor-draft/v1",
+  "target": "muahai",
+  "kind": "xcard",
+  "sections": {
+    "title": "[Character name]",
+    "core_data": "[Reviewed character definition]",
+    "look_like": "[Appearance description]"
+  },
+  "review_only": {}
+}

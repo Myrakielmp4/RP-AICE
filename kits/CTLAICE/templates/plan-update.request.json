@@ -1,0 +1,47 @@
+{
+  "existing": {
+    "world_id": "north",
+    "name": "North",
+    "description": "Local description",
+    "entries": [
+      {
+        "title": "Port",
+        "text": "The lighthouse marks the harbor.",
+        "hints": [
+          "port",
+          "harbor"
+        ],
+        "pinned": true,
+        "enabled": true,
+        "order": 100,
+        "origin": "import"
+      }
+    ],
+    "source_link": "https://chub.ai/lorebooks/example/north",
+    "source_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "translation": "original"
+  },
+  "incoming": {
+    "name": "North",
+    "description": "Shared setting",
+    "entries": {
+      "0": {
+        "uid": 0,
+        "key": [
+          "port",
+          "harbor"
+        ],
+        "keysecondary": [],
+        "comment": "Port",
+        "content": "The lighthouse marks the harbor.",
+        "constant": true,
+        "disable": false,
+        "order": 100,
+        "position": 0,
+        "selective": false
+      }
+    }
+  },
+  "source_link": "https://chub.ai/lorebooks/example/north",
+  "translation": "original"
+}

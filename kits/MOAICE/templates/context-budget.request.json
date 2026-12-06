@@ -1,0 +1,20 @@
+{
+  "context_tokens": 4096,
+  "output_reserve": 512,
+  "overhead_tokens": 100,
+  "fixed_tokens": {
+    "character": 1000,
+    "persona": 100,
+    "memory_box": 200,
+    "preset": 50
+  },
+  "history_tokens": [
+    300,
+    400,
+    500
+  ],
+  "candidate_lore_tokens": [
+    200,
+    800
+  ]
+}

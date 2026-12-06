@@ -1,0 +1,121 @@
+{
+  "resources": {
+    "primary": {
+      "kind": "opening",
+      "world": "greywater-synthetic",
+      "branch": "main",
+      "fields": {
+        "Greeting": "No appointment or visit history is established."
+      },
+      "sha256": "a2a47667815c12263aa971471c8ba3f4996c500fbb981cdb53c2d8109e29cfb4",
+      "requires": [],
+      "tokens": null,
+      "tokenizer": null
+    },
+    "candidate": {
+      "kind": "memory",
+      "world": "greywater-synthetic",
+      "branch": "main",
+      "fields": {
+        "Memory Box candidate": "The visitor has a confirmed appointment."
+      },
+      "sha256": "d3a1d7ac6e8b405ede658f88fa8949fe002ae5d558e19dd9c5d52af35c2813a3",
+      "requires": [],
+      "tokens": null,
+      "tokenizer": null
+    },
+    "alternate": {
+      "kind": "memory",
+      "world": "greywater-synthetic",
+      "branch": "alternate",
+      "fields": {
+        "Memory Box candidate": "The visitor has a confirmed appointment."
+      },
+      "sha256": "d3a1d7ac6e8b405ede658f88fa8949fe002ae5d558e19dd9c5d52af35c2813a3",
+      "requires": [],
+      "tokens": null,
+      "tokenizer": null
+    }
+  },
+  "claims": [
+    {
+      "id": "established",
+      "resource": "primary",
+      "field": "Greeting",
+      "quote": "No appointment or visit history is established.",
+      "subject": "visitor",
+      "property": "appointment",
+      "epoch": "arrival",
+      "value": "none",
+      "status": "fact",
+      "role": "primary"
+    },
+    {
+      "id": "projection",
+      "resource": "candidate",
+      "field": "Memory Box candidate",
+      "quote": "The visitor has a confirmed appointment.",
+      "subject": "visitor",
+      "property": "appointment",
+      "epoch": "arrival",
+      "value": "confirmed",
+      "status": "fact",
+      "role": "projection"
+    },
+    {
+      "id": "alternate-fact",
+      "resource": "alternate",
+      "field": "Memory Box candidate",
+      "quote": "The visitor has a confirmed appointment.",
+      "subject": "visitor",
+      "property": "appointment",
+      "epoch": "arrival",
+      "value": "confirmed",
+      "status": "fact",
+      "role": "primary"
+    }
+  ],
+  "profiles": [
+    {
+      "id": "base",
+      "active": [
+        "primary"
+      ],
+      "active_claims": [
+        "established"
+      ],
+      "complete": false,
+      "tokenizer": null,
+      "limit": null,
+      "overhead": null
+    },
+    {
+      "id": "explicit-review-overlap",
+      "active": [
+        "primary",
+        "candidate"
+      ],
+      "active_claims": [
+        "established",
+        "projection"
+      ],
+      "complete": false,
+      "tokenizer": null,
+      "limit": null,
+      "overhead": null
+    },
+    {
+      "id": "independent-alternate",
+      "active": [
+        "alternate"
+      ],
+      "active_claims": [
+        "alternate-fact"
+      ],
+      "complete": false,
+      "tokenizer": null,
+      "limit": null,
+      "overhead": null
+    }
+  ]
+}

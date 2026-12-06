@@ -11,3 +11,7 @@ RP-AICE Suite est une suite de spécialistes conversationnels autonomes pour **c
 - Conserver les kits autonomes, les formats, les barèmes, les sources et les contenus utilisateur valides. Vérifier les règles et capacités actuelles de la plateforme, la conservation de l'information, l'autonomie du joueur et la complétude du résultat. Aucun service payant, installation ou annexe de développement requis. Distinguer preuves statiques, essais simulés, véritable LLM et véritable exécution native.
 
 Ce périmètre remplace toutes les anciennes roadmaps qui poursuivaient des simulations universelles, applications ou serveurs. Seule une demande explicite nouvelle de l'utilisateur peut le modifier. Il ne faut pas transformer une demande de contenu en développement d'un nouveau produit. La priorité courante est la capacité des spécialistes à livrer des ressources natives complètes, en commençant par JAICE, SPAICE, VFAICE et STAICE.
+
+## Public source distribution (2026-12-06)
+
+Maintain active specialists as unpacked directories under `kits/`, with independent manifests and versioned references. Do not commit ZIP archives, private creator exports, credentials, or private Drive links. For public use, distinguish hosted file-aware chats and local models/agents; neither requires a new RP-AICE application. Keep CI developer-only. Preserve earlier versions in Git history, and update the English README platform inventory and usage instructions alongside releases. The original suite is MIT-licensed; respect independent third-party rights.

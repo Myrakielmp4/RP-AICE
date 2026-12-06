@@ -1,0 +1,24 @@
+{
+  "schema": "rp-aice.editor-draft/v1",
+  "target": "wyvern",
+  "kind": "storyengine",
+  "sections": {
+    "title": "[Engine]",
+    "host_mode": "both",
+    "purpose": "[Mechanic]",
+    "state_contract": "[Keys, defaults, types, ownership, reset]",
+    "scripts": [
+      "[Lua or Handlebars script design]"
+    ],
+    "commands": [
+      "[Name, parameters, validation, result]"
+    ],
+    "rules": [
+      "[Trigger, guards, state updates]"
+    ],
+    "test_cases": [
+      "[Initial, normal, invalid, repeat and reset]"
+    ]
+  },
+  "review_only": {}
+}

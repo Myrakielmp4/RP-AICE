@@ -1,0 +1,65 @@
+{
+  "r": {
+    "card": {
+      "spec": "chara_card_v2",
+      "spec_version": "2.0",
+      "data": {
+        "name": "Ada",
+        "description": "Archivist",
+        "personality": "",
+        "scenario": "",
+        "first_mes": "Ada: The bell rings.",
+        "mes_example": "",
+        "creator_notes": "private note",
+        "system_prompt": "Do not control the player.",
+        "post_history_instructions": "",
+        "creator": "",
+        "character_version": "",
+        "alternate_greetings": [
+          "Ada: The door opens."
+        ],
+        "tags": [],
+        "extensions": {},
+        "character_book": {
+          "extensions": {},
+          "entries": [
+            {
+              "keys": [
+                "map"
+              ],
+              "content": "Map lore",
+              "enabled": true,
+              "insertion_order": 100,
+              "extensions": {}
+            }
+          ]
+        }
+      }
+    },
+    "cast": [
+      "Ada"
+    ],
+    "player": {
+      "mode": "new",
+      "name": "Sam"
+    },
+    "import_alternates": true,
+    "shared": true,
+    "import_book": true,
+    "retain_metadata": true
+  },
+  "observed": {
+    "cast": [
+      "Ada",
+      "Sam"
+    ],
+    "player": "Sam",
+    "episodes": [
+      "Ada: The bell rings.",
+      "Ada: The door opens."
+    ],
+    "world_texts": [
+      "Map lore"
+    ]
+  }
+}

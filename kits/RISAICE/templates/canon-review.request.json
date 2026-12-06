@@ -1,0 +1,29 @@
+{
+  "sources": {
+    "character-r1": "Mira is a locksmith, not a guard."
+  },
+  "facts": [
+    {
+      "id": "mira.profession",
+      "source": "character-r1",
+      "quote": "Mira is a locksmith, not a guard.",
+      "continuity": "shared",
+      "audience": "shared",
+      "placements": [
+        "character.core"
+      ]
+    }
+  ],
+  "destinations": {
+    "character.core": "Mira repairs locks for a living. She is not a guard."
+  },
+  "observations": [
+    {
+      "fact": "mira.profession",
+      "placement": "character.core",
+      "status": "paraphrased",
+      "quote": "Mira repairs locks for a living. She is not a guard.",
+      "reason": "Retains profession and explicit distinction."
+    }
+  ]
+}

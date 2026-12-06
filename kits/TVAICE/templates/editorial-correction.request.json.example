@@ -1,0 +1,29 @@
+{
+  "scope": "TVAICE-synthetic-correction",
+  "baseline_sha256": "fc31974fff82dc11fb143713e51a23d67b2e504988b7c8aa4262e1a0821e7544",
+  "fields": {
+    "Edda greeting": "You break the seal and Bram reads the manifest. Inspector Bram is absent.",
+    "Bram greeting": "Bram examines the unopened manifest."
+  },
+  "edits": [
+    {
+      "field": "Edda greeting",
+      "start": 0,
+      "end": 47,
+      "before": "You break the seal and Bram reads the manifest.",
+      "after": "Edda sets the timetable on the railing. \"We await inspection.\"",
+      "issue": "opening-agency-1",
+      "reason": "Remove imposed player action while retaining NPC initiative."
+    }
+  ],
+  "guards": [
+    {
+      "field": "Edda greeting",
+      "quote": "Inspector Bram is absent."
+    },
+    {
+      "field": "Bram greeting",
+      "quote": "Bram examines the unopened manifest."
+    }
+  ]
+}

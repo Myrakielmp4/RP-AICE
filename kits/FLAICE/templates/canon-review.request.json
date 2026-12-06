@@ -1,0 +1,29 @@
+{
+  "sources": {
+    "source-r1": "The repair failed in branch B."
+  },
+  "facts": [
+    {
+      "id": "fact-001",
+      "source": "source-r1",
+      "quote": "The repair failed in branch B.",
+      "continuity": "branch.b.memory",
+      "audience": "shared within selected continuity",
+      "placements": [
+        "branch.b.memory"
+      ]
+    }
+  ],
+  "destinations": {
+    "branch.b.memory": "In branch B, the bridge repair was unsuccessful."
+  },
+  "observations": [
+    {
+      "fact": "fact-001",
+      "placement": "branch.b.memory",
+      "status": "paraphrased",
+      "quote": "In branch B, the bridge repair was unsuccessful.",
+      "reason": "The explicitly scoped fact is retained in this synthetic worksheet."
+    }
+  ]
+}

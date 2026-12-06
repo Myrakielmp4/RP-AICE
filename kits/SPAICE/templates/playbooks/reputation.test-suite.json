@@ -1,0 +1,262 @@
+{
+  "plan": {
+    "schema": "spaice.editor-plan/v1",
+    "variables": [
+      {
+        "id": "notoriety",
+        "name": "Notoriety",
+        "type": "number",
+        "default": 0,
+        "min": 0,
+        "max": 100,
+        "integer": true
+      },
+      {
+        "id": "threat",
+        "name": "Threat",
+        "type": "text",
+        "default": "low"
+      }
+    ],
+    "rules": {
+      "before": [
+        {
+          "id": "low",
+          "kind": "logic",
+          "condition": {
+            "op": "lte",
+            "variable": "notoriety",
+            "value": 40
+          },
+          "actions": [
+            {
+              "op": "set",
+              "variable": "threat",
+              "value": "low"
+            }
+          ]
+        },
+        {
+          "id": "elevated",
+          "kind": "logic",
+          "condition": {
+            "op": "all",
+            "conditions": [
+              {
+                "op": "gt",
+                "variable": "notoriety",
+                "value": 40
+              },
+              {
+                "op": "lte",
+                "variable": "notoriety",
+                "value": 80
+              }
+            ]
+          },
+          "actions": [
+            {
+              "op": "set",
+              "variable": "threat",
+              "value": "elevated"
+            }
+          ]
+        },
+        {
+          "id": "critical",
+          "kind": "logic",
+          "condition": {
+            "op": "gt",
+            "variable": "notoriety",
+            "value": 80
+          },
+          "actions": [
+            {
+              "op": "set",
+              "variable": "threat",
+              "value": "critical"
+            }
+          ]
+        }
+      ],
+      "after": []
+    },
+    "lorebooks": [
+      {
+        "key": "route",
+        "default_enabled": true,
+        "chapters": [
+          {
+            "key": "core",
+            "title": "Reputation — evidence and boundaries",
+            "default_enabled": true
+          },
+          {
+            "key": "low",
+            "title": "Reputation — Low",
+            "default_enabled": false,
+            "condition": {
+              "op": "eq",
+              "variable": "threat",
+              "value": "low"
+            }
+          },
+          {
+            "key": "elevated",
+            "title": "Reputation — Elevated",
+            "default_enabled": false,
+            "condition": {
+              "op": "eq",
+              "variable": "threat",
+              "value": "elevated"
+            }
+          },
+          {
+            "key": "critical",
+            "title": "Reputation — Critical",
+            "default_enabled": false,
+            "condition": {
+              "op": "eq",
+              "variable": "threat",
+              "value": "critical"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "boundary_0",
+      "state": {
+        "notoriety": 0,
+        "threat": "critical"
+      },
+      "turns": [
+        {}
+      ],
+      "expect": {
+        "state": {
+          "threat": "low"
+        },
+        "availability": {
+          "route/core": true,
+          "route/low": true,
+          "route/elevated": false,
+          "route/critical": false
+        },
+        "complete": true
+      }
+    },
+    {
+      "id": "boundary_40",
+      "state": {
+        "notoriety": 40,
+        "threat": "critical"
+      },
+      "turns": [
+        {}
+      ],
+      "expect": {
+        "state": {
+          "threat": "low"
+        },
+        "availability": {
+          "route/core": true,
+          "route/low": true,
+          "route/elevated": false,
+          "route/critical": false
+        },
+        "complete": true
+      }
+    },
+    {
+      "id": "boundary_41",
+      "state": {
+        "notoriety": 41,
+        "threat": "critical"
+      },
+      "turns": [
+        {}
+      ],
+      "expect": {
+        "state": {
+          "threat": "elevated"
+        },
+        "availability": {
+          "route/core": true,
+          "route/low": false,
+          "route/elevated": true,
+          "route/critical": false
+        },
+        "complete": true
+      }
+    },
+    {
+      "id": "boundary_80",
+      "state": {
+        "notoriety": 80,
+        "threat": "critical"
+      },
+      "turns": [
+        {}
+      ],
+      "expect": {
+        "state": {
+          "threat": "elevated"
+        },
+        "availability": {
+          "route/core": true,
+          "route/low": false,
+          "route/elevated": true,
+          "route/critical": false
+        },
+        "complete": true
+      }
+    },
+    {
+      "id": "boundary_81",
+      "state": {
+        "notoriety": 81,
+        "threat": "critical"
+      },
+      "turns": [
+        {}
+      ],
+      "expect": {
+        "state": {
+          "threat": "critical"
+        },
+        "availability": {
+          "route/core": true,
+          "route/low": false,
+          "route/elevated": false,
+          "route/critical": true
+        },
+        "complete": true
+      }
+    },
+    {
+      "id": "boundary_100",
+      "state": {
+        "notoriety": 100,
+        "threat": "critical"
+      },
+      "turns": [
+        {}
+      ],
+      "expect": {
+        "state": {
+          "threat": "critical"
+        },
+        "availability": {
+          "route/core": true,
+          "route/low": false,
+          "route/elevated": false,
+          "route/critical": true
+        },
+        "complete": true
+      }
+    }
+  ]
+}

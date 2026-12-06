@@ -1,0 +1,8 @@
+{
+  "mode": "publish",
+  "closed_set": true,
+  "resources": {
+    "harbor_notice": {"kind":"post","title":"Lantern Harbor — Update","body":"A new harbor mystery is available."}
+  },
+  "approvals": {}
+}

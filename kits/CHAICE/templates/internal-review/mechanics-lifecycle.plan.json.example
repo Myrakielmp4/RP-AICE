@@ -1,0 +1,127 @@
+{
+  "schema": "rp-aice.mechanics-lifecycle/v1",
+  "scope": {
+    "world": "Greywater Coast (synthetic)",
+    "branch": "selected review branch",
+    "consumer": "CHAICE Stage review / selected branch"
+  },
+  "artifacts": [
+    {
+      "id": "stage-contract",
+      "text": "Only an accepted gate event changes the message-scoped gate status; a repeated input does not advance it twice.\nSynthetic editorial design; no native execution or import implied.",
+      "sha256": "534da8cbe3a2fd94ecfb0f3dcb2084ddbefc9f3405cb0f4770c6bb4588fda07f"
+    }
+  ],
+  "states": [
+    {
+      "id": "stage.message.gate_status",
+      "owner": "stage-contract",
+      "kind": "enum",
+      "initial": "closed",
+      "values": [
+        "closed",
+        "open"
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "normal-and-recovery",
+      "kind": "normal",
+      "steps": [
+        {
+          "id": "confirm",
+          "operation": "commit",
+          "actor": "stage-contract",
+          "input": "Confirmed event in selected scope",
+          "expected": {
+            "stage.message.gate_status": "open"
+          },
+          "event": "confirmed-1"
+        },
+        {
+          "id": "repeat",
+          "operation": "replay",
+          "actor": "stage-contract",
+          "input": "Same accepted event presented again",
+          "expected": {
+            "stage.message.gate_status": "open"
+          },
+          "event": "confirmed-1"
+        },
+        {
+          "id": "decline",
+          "operation": "blocked",
+          "actor": "stage-contract",
+          "input": "A different proposed event is not authorized",
+          "expected": {
+            "stage.message.gate_status": "open"
+          },
+          "event": "refused-2"
+        },
+        {
+          "id": "checkpoint",
+          "operation": "save",
+          "actor": "stage-contract",
+          "input": "Record manual reference snapshot",
+          "expected": {
+            "stage.message.gate_status": "open"
+          },
+          "checkpoint": "review-snapshot"
+        },
+        {
+          "id": "initial",
+          "operation": "reset",
+          "actor": "stage-contract",
+          "input": "Reset independent test to initial values",
+          "expected": {
+            "stage.message.gate_status": "closed"
+          }
+        },
+        {
+          "id": "recover",
+          "operation": "restore",
+          "actor": "stage-contract",
+          "input": "Restore reference snapshot in the synthetic review",
+          "expected": {
+            "stage.message.gate_status": "open"
+          },
+          "checkpoint": "review-snapshot"
+        }
+      ]
+    },
+    {
+      "id": "branch-guard",
+      "kind": "branch",
+      "steps": [
+        {
+          "id": "freeze",
+          "operation": "branch_freeze",
+          "actor": "stage-contract",
+          "input": "Branch changed; freeze until reconciliation",
+          "expected": {
+            "stage.message.gate_status": "closed"
+          }
+        },
+        {
+          "id": "display",
+          "operation": "render",
+          "actor": "stage-contract",
+          "input": "Read state without mutation",
+          "expected": {
+            "stage.message.gate_status": "closed"
+          }
+        },
+        {
+          "id": "invalid",
+          "operation": "failure",
+          "actor": "stage-contract",
+          "input": "Malformed input rejected",
+          "expected": {
+            "stage.message.gate_status": "closed"
+          }
+        }
+      ]
+    }
+  ]
+}

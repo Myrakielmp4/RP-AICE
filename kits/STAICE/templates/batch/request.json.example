@@ -1,0 +1,60 @@
+{
+  "items": [
+    {
+      "id": "example-card",
+      "kind": "card-v2",
+      "requires": [
+        "example-world"
+      ],
+      "content": {
+        "spec": "chara_card_v2",
+        "spec_version": "2.0",
+        "data": {
+          "name": "[Character name]",
+          "description": "[Native character description]",
+          "personality": "",
+          "scenario": "",
+          "first_mes": "[Opening scene without controlling the player]",
+          "mes_example": "",
+          "creator_notes": "",
+          "system_prompt": "",
+          "post_history_instructions": "",
+          "creator": "",
+          "character_version": "",
+          "alternate_greetings": [],
+          "tags": [],
+          "extensions": {}
+        }
+      }
+    },
+    {
+      "id": "example-world",
+      "kind": "world-info",
+      "target_name": "[World Info file name]",
+      "content": {
+        "entries": {
+          "0": {
+            "uid": 0,
+            "key": [
+              "[Specific trigger]"
+            ],
+            "keysecondary": [],
+            "comment": "[Contextual entry]",
+            "content": "[World knowledge]",
+            "constant": false,
+            "selective": false,
+            "selectiveLogic": 0,
+            "order": 100,
+            "position": 0,
+            "disable": false,
+            "addMemo": true,
+            "probability": 100,
+            "useProbability": true,
+            "excludeRecursion": true,
+            "preventRecursion": true
+          }
+        }
+      }
+    }
+  ]
+}

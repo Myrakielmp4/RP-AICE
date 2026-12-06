@@ -1,0 +1,19 @@
+{
+  "scope": "TVAICE-synthetic-projection",
+  "baseline_sha256": "0e4defb9aefba16f96efa3fa57d42e30889a3b9da3cfc2e3d9f154a5446bd7c0",
+  "fields": {
+    "Edda greeting": "Inspector Bram is present."
+  },
+  "edits": [
+    {
+      "field": "Edda greeting",
+      "start": 0,
+      "end": 26,
+      "before": "Inspector Bram is present.",
+      "after": "Inspector Bram is absent.",
+      "issue": "coherence-1",
+      "reason": "Align the candidate with the established fact in this exact branch and epoch."
+    }
+  ],
+  "guards": []
+}

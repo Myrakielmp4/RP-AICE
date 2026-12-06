@@ -1,0 +1,19 @@
+{
+  "scope": "HARPAICE-synthetic-projection",
+  "baseline_sha256": "e7b8fb73367611ae981722a766d47dd2eedba8030e5d941167cc5ae40aa772a5",
+  "fields": {
+    "Character editor scene note": "Vic is present in the entrance scene."
+  },
+  "edits": [
+    {
+      "field": "Character editor scene note",
+      "start": 0,
+      "end": 37,
+      "before": "Vic is present in the entrance scene.",
+      "after": "Vic is in the archive and not present in the entrance scene.",
+      "issue": "coherence-1",
+      "reason": "Align the candidate with the established fact in this exact branch and epoch."
+    }
+  ],
+  "guards": []
+}

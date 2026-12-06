@@ -1,0 +1,29 @@
+{
+  "scope": "AGAICE-synthetic-correction",
+  "baseline_sha256": "9b0f9810b94d70433b8a0f0cf03d9a6f122c2832988efbdcab45c858f6754216",
+  "fields": {
+    "Current character greeting": "You accept the dispatch job. The sealed crate remains closed.",
+    "Cosmetic description": "A night ferry dispatcher."
+  },
+  "edits": [
+    {
+      "field": "Current character greeting",
+      "start": 0,
+      "end": 28,
+      "before": "You accept the dispatch job.",
+      "after": "The dispatcher rests a hand on the radio. \"Need a job?\"",
+      "issue": "opening-agency-1",
+      "reason": "Remove imposed player action while retaining NPC initiative."
+    }
+  ],
+  "guards": [
+    {
+      "field": "Current character greeting",
+      "quote": "The sealed crate remains closed."
+    },
+    {
+      "field": "Cosmetic description",
+      "quote": "A night ferry dispatcher."
+    }
+  ]
+}

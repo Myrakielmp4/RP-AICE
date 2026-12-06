@@ -1,0 +1,6 @@
+{
+  "name": "Forest reference",
+  "max_bytes": 4000,
+  "reviewed": false,
+  "entries": [{"source_id": "source-book/chapter-1", "title": "Forest gate", "text": "The gate opens at dawn.", "keys": ["forest gate"]}]
+}

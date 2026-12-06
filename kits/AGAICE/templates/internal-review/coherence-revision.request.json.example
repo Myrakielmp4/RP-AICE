@@ -1,0 +1,19 @@
+{
+  "scope": "AGAICE-synthetic-projection",
+  "baseline_sha256": "44534ac1c8c0c4a02e39adf7517b81a8edc412a8d7dc613aae778c2bfb40258e",
+  "fields": {
+    "Memory Book entry": "The dispatch crate is already open."
+  },
+  "edits": [
+    {
+      "field": "Memory Book entry",
+      "start": 0,
+      "end": 35,
+      "before": "The dispatch crate is already open.",
+      "after": "The dispatch crate remains sealed.",
+      "issue": "coherence-1",
+      "reason": "Align the candidate with the established fact in this exact branch and epoch."
+    }
+  ],
+  "guards": []
+}

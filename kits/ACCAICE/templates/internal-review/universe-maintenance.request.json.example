@@ -1,0 +1,317 @@
+{
+  "schema": "rp-aice.universe-maintenance/v1",
+  "before": {
+    "resources": {
+      "world": {
+        "kind": "world",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Harbor library — location: east quay.",
+          "role_label": "Authoring canon"
+        },
+        "sha256": "8dd4cf066d8207e5e986bfe239551758285509a503a64fef950f8d8b66e3c111",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "book": {
+        "kind": "lorebook",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Consult the canonical source before revising this dependency.",
+          "role_label": "archived lore reference"
+        },
+        "sha256": "45d274071e3d220b4700c557a9aa56da758ee37529712d34313544fc4d8c4cf7",
+        "requires": [
+          "world"
+        ],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "card": {
+        "kind": "character",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Use the reviewed dependent resource; keep the individual voice.",
+          "role_label": "portable card candidate"
+        },
+        "sha256": "7e808f1d6b021996a33ce5602426da34a58507d44851f3466ea3ce6d06f39d2c",
+        "requires": [
+          "book"
+        ],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "persona": {
+        "kind": "character",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Harbor library — location: east quay.",
+          "role_label": "independent card projection"
+        },
+        "sha256": "52c491ac2508278fd7545515abab16d007a6eaa3b65882f23c5794871ac462f0",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "other": {
+        "kind": "character",
+        "world": "harbor",
+        "branch": "alternate",
+        "fields": {
+          "text": "Harbor library — location: hilltop.",
+          "role_label": "Independent alternate branch"
+        },
+        "sha256": "b2e0a4fc584e2ba695aa7f8f95be1d631f6208952be7c924a9aabe837ac71338",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      }
+    },
+    "claims": [
+      {
+        "id": "a",
+        "resource": "world",
+        "field": "text",
+        "quote": "Harbor library — location: east quay.",
+        "subject": "Harbor library",
+        "property": "location",
+        "epoch": "arrival",
+        "value": "east quay",
+        "status": "fact",
+        "role": "primary"
+      },
+      {
+        "id": "b",
+        "resource": "persona",
+        "field": "text",
+        "quote": "Harbor library — location: east quay.",
+        "subject": "Harbor library",
+        "property": "location",
+        "epoch": "arrival",
+        "value": "east quay",
+        "status": "fact",
+        "role": "projection"
+      },
+      {
+        "id": "c",
+        "resource": "other",
+        "field": "text",
+        "quote": "Harbor library — location: hilltop.",
+        "subject": "Harbor library",
+        "property": "location",
+        "epoch": "arrival",
+        "value": "hilltop",
+        "status": "fact",
+        "role": "primary"
+      }
+    ],
+    "profiles": [
+      {
+        "id": "main",
+        "active": [
+          "world",
+          "book",
+          "card"
+        ],
+        "active_claims": [
+          "a"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      },
+      {
+        "id": "independent",
+        "active": [
+          "persona"
+        ],
+        "active_claims": [
+          "b"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      },
+      {
+        "id": "alt",
+        "active": [
+          "other"
+        ],
+        "active_claims": [
+          "c"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      }
+    ]
+  },
+  "after": {
+    "resources": {
+      "world": {
+        "kind": "world",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Harbor library — location: west quay.",
+          "role_label": "Authoring canon"
+        },
+        "sha256": "8540096169e43c9d2cf0159b080ca50b1c13737579ef3abe78f214e2371aa1e2",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "book": {
+        "kind": "lorebook",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Consult the canonical source before revising this dependency.",
+          "role_label": "archived lore reference"
+        },
+        "sha256": "45d274071e3d220b4700c557a9aa56da758ee37529712d34313544fc4d8c4cf7",
+        "requires": [
+          "world"
+        ],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "card": {
+        "kind": "character",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Use the reviewed dependent resource; keep the individual voice.",
+          "role_label": "portable card candidate"
+        },
+        "sha256": "7e808f1d6b021996a33ce5602426da34a58507d44851f3466ea3ce6d06f39d2c",
+        "requires": [
+          "book"
+        ],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "persona": {
+        "kind": "character",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Harbor library — location: east quay.",
+          "role_label": "independent card projection"
+        },
+        "sha256": "52c491ac2508278fd7545515abab16d007a6eaa3b65882f23c5794871ac462f0",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "other": {
+        "kind": "character",
+        "world": "harbor",
+        "branch": "alternate",
+        "fields": {
+          "text": "Harbor library — location: hilltop.",
+          "role_label": "Independent alternate branch"
+        },
+        "sha256": "b2e0a4fc584e2ba695aa7f8f95be1d631f6208952be7c924a9aabe837ac71338",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      }
+    },
+    "claims": [
+      {
+        "id": "a",
+        "resource": "world",
+        "field": "text",
+        "quote": "Harbor library — location: west quay.",
+        "subject": "Harbor library",
+        "property": "location",
+        "epoch": "arrival",
+        "value": "west quay",
+        "status": "fact",
+        "role": "primary"
+      },
+      {
+        "id": "b",
+        "resource": "persona",
+        "field": "text",
+        "quote": "Harbor library — location: east quay.",
+        "subject": "Harbor library",
+        "property": "location",
+        "epoch": "arrival",
+        "value": "east quay",
+        "status": "fact",
+        "role": "projection"
+      },
+      {
+        "id": "c",
+        "resource": "other",
+        "field": "text",
+        "quote": "Harbor library — location: hilltop.",
+        "subject": "Harbor library",
+        "property": "location",
+        "epoch": "arrival",
+        "value": "hilltop",
+        "status": "fact",
+        "role": "primary"
+      }
+    ],
+    "profiles": [
+      {
+        "id": "main",
+        "active": [
+          "world",
+          "book",
+          "card"
+        ],
+        "active_claims": [
+          "a"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      },
+      {
+        "id": "independent",
+        "active": [
+          "persona"
+        ],
+        "active_claims": [
+          "b"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      },
+      {
+        "id": "alt",
+        "active": [
+          "other"
+        ],
+        "active_claims": [
+          "c"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      }
+    ]
+  },
+  "before_sha256": "8a98b08661ec588c9d579afb80957ea055a2e2f0b89a8f4ad8edf3c85812e178",
+  "after_sha256": "9191922143d436f31982079ca7af2a80325c2fcef64ec95d0647b96622fb467e",
+  "inventory_complete": {
+    "before": false,
+    "after": false
+  }
+}

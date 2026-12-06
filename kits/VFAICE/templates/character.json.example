@@ -1,0 +1,50 @@
+{
+  "schema": "vfaice.editor-plan/v1",
+  "kind": "character",
+  "fields": {
+    "name": "[Name]",
+    "chat_name": "[Chat name]",
+    "gender": "nonbinary",
+    "age": 18,
+    "bio": "",
+    "tags": [],
+    "chat_style": "",
+    "scenario": "",
+    "first_messages": [
+      {
+        "text": "[Describe external situation and NPC initiative; leave player response open.]",
+        "setup": ""
+      }
+    ],
+    "control": {
+      "player_agency": "strict",
+      "initiative": "balanced",
+      "reply_size": "medium"
+    },
+    "appearance": "",
+    "background": "",
+    "psychology": "",
+    "behavior": "",
+    "relationships": "",
+    "voice": "",
+    "ai_guidance": "",
+    "sexuality": "",
+    "intimacy": "",
+    "personality": "",
+    "content_rating": "limited",
+    "visibility": "private",
+    "visitor_persona_locked": false,
+    "automatic_controls": false,
+    "example_dialogue": "",
+    "system_override": "",
+    "post_history_instructions": "",
+    "character_note": "",
+    "gallery": [],
+    "story_visuals": [],
+    "story_director": {},
+    "bio_image_spacing": 12,
+    "soundcloud_url": "",
+    "voice_description": "",
+    "chat_background": ""
+  }
+}

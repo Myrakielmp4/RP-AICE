@@ -1,0 +1,125 @@
+{
+  "plan": {
+    "schema": "spaice.editor-plan/v1",
+    "variables": [
+      {
+        "id": "aspiration",
+        "name": "Selected Aspiration",
+        "type": "text",
+        "default": "unspecified"
+      }
+    ],
+    "rules": {
+      "before": [],
+      "after": []
+    },
+    "lorebooks": [
+      {
+        "key": "route",
+        "default_enabled": true,
+        "chapters": [
+          {
+            "key": "core",
+            "title": "Aspirations — explicit selection",
+            "default_enabled": true
+          },
+          {
+            "key": "family",
+            "title": "Aspirations — Family",
+            "default_enabled": false,
+            "condition": {
+              "op": "eq",
+              "variable": "aspiration",
+              "value": "family"
+            }
+          },
+          {
+            "key": "fortune",
+            "title": "Aspirations — Fortune",
+            "default_enabled": false,
+            "condition": {
+              "op": "eq",
+              "variable": "aspiration",
+              "value": "fortune"
+            }
+          },
+          {
+            "key": "knowledge",
+            "title": "Aspirations — Knowledge",
+            "default_enabled": false,
+            "condition": {
+              "op": "eq",
+              "variable": "aspiration",
+              "value": "knowledge"
+            }
+          },
+          {
+            "key": "popularity",
+            "title": "Aspirations — Popularity",
+            "default_enabled": false,
+            "condition": {
+              "op": "eq",
+              "variable": "aspiration",
+              "value": "popularity"
+            }
+          },
+          {
+            "key": "romance",
+            "title": "Aspirations — Romance",
+            "default_enabled": false,
+            "condition": {
+              "op": "eq",
+              "variable": "aspiration",
+              "value": "romance"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "audit": {
+    "schema": "spaice.editor-plan/v1",
+    "ready": true,
+    "native_verified": false,
+    "scope": "Local editorial design audit, not native import validation or runtime execution",
+    "metrics": {
+      "variables": 1,
+      "rules": 0,
+      "llm_rules": 0,
+      "scripts": 0,
+      "lorebooks": 1
+    },
+    "findings": []
+  },
+  "lorebook_draft": {
+    "name": "URE Recipe — Aspirations",
+    "content": [
+      {
+        "title": "Aspirations — explicit selection",
+        "text": "Use only an established aspiration. Goals influence character decisions without controlling the player. Keep wishes and fears contextual and revise only when supported."
+      },
+      {
+        "title": "Aspirations — Family",
+        "text": "Value established family ties, obligations and chosen commitments; avoid assuming marriage or children."
+      },
+      {
+        "title": "Aspirations — Fortune",
+        "text": "Consider financial security and opportunity without reducing the character to greed."
+      },
+      {
+        "title": "Aspirations — Knowledge",
+        "text": "Pursue meaningful learning and evidence; respect limits and competing commitments."
+      },
+      {
+        "title": "Aspirations — Popularity",
+        "text": "Consider social recognition and belonging without requiring universal approval."
+      },
+      {
+        "title": "Aspirations — Romance",
+        "text": "Consider reciprocal interest and established boundaries; no automatic attraction or commitment."
+      }
+    ]
+  },
+  "native_verified": false,
+  "setup": "Set input state only from confirmed facts using the editor or authored control rule. Create/attach the lorebook, configure defaults and Enable if gates manually, and test all boundaries. This editorial plan is not an import file."
+}

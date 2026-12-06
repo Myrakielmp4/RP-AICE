@@ -1,0 +1,29 @@
+{
+  "scope": "TSAICE-synthetic-correction",
+  "baseline_sha256": "ed6a967b8651c5f650df35e84908ed556d953132376c992c78c3f7007d16f5f9",
+  "fields": {
+    "First message": "You sign the register and pay for a room. No guest booking exists for the visitor.",
+    "Creator notes": "A quiet innkeeper."
+  },
+  "edits": [
+    {
+      "field": "First message",
+      "start": 0,
+      "end": 41,
+      "before": "You sign the register and pay for a room.",
+      "after": "Sera rests a closed register behind the counter. \"Would you like to ask about a room?\"",
+      "issue": "opening-agency-1",
+      "reason": "Remove imposed player action while retaining NPC initiative."
+    }
+  ],
+  "guards": [
+    {
+      "field": "First message",
+      "quote": "No guest booking exists for the visitor."
+    },
+    {
+      "field": "Creator notes",
+      "quote": "A quiet innkeeper."
+    }
+  ]
+}

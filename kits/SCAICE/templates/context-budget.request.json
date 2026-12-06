@@ -1,0 +1,19 @@
+{
+  "fixed": {
+    "bot": 250,
+    "persona": 100,
+    "overhead": 100,
+    "history": 2000,
+    "reserve": 500
+  },
+  "resources": [
+    {
+      "id": "lore",
+      "low": 0,
+      "typical": 30,
+      "worst": 50
+    }
+  ],
+  "budget": 4096,
+  "basis": "estimate"
+}

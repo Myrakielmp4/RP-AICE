@@ -1,0 +1,16 @@
+{
+  "type": "risu",
+  "ver": 1,
+  "data": [
+    {
+      "comment": "Cobalt Depot admission",
+      "key": "Cobalt Depot",
+      "content": "Cobalt Depot admits a visitor only with the stamped permit. The caretaker checks the stamp before opening the gate.",
+      "mode": "normal",
+      "insertorder": 100,
+      "alwaysActive": false,
+      "secondkey": "stamped permit",
+      "selective": true
+    }
+  ]
+}

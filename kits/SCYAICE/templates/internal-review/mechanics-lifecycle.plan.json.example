@@ -1,0 +1,125 @@
+{
+  "schema": "rp-aice.mechanics-lifecycle/v1",
+  "scope": {
+    "world": "Greywater Coast (synthetic)",
+    "branch": "selected review branch",
+    "consumer": "SCYAICE Selected chat / accepted pipeline output"
+  },
+  "artifacts": [
+    {
+      "id": "commit-rule",
+      "text": "Only a confirmed accepted action spends two energy. Prepare, Rewrite, Judge, rejected Gate output and retry do not independently spend energy.\nSynthetic editorial design; no native execution or import implied.",
+      "sha256": "4b3a5106f021a3efd77bc899ad948ec03a868a5e3365d6c0e0a1bbaa31cefa87"
+    }
+  ],
+  "states": [
+    {
+      "id": "review.chat.energy",
+      "owner": "commit-rule",
+      "kind": "int",
+      "initial": 6,
+      "min": 0,
+      "max": 6
+    }
+  ],
+  "cases": [
+    {
+      "id": "normal-and-recovery",
+      "kind": "normal",
+      "steps": [
+        {
+          "id": "confirm",
+          "operation": "commit",
+          "actor": "commit-rule",
+          "input": "Only a confirmed accepted action spends two energy. Prepare, Rewrite, Judge, rejected Gate output and retry do not independently spend energy.",
+          "expected": {
+            "review.chat.energy": 4
+          },
+          "event": "confirmed-1"
+        },
+        {
+          "id": "repeat",
+          "operation": "replay",
+          "actor": "commit-rule",
+          "input": "Same accepted event presented again",
+          "expected": {
+            "review.chat.energy": 4
+          },
+          "event": "confirmed-1"
+        },
+        {
+          "id": "decline",
+          "operation": "blocked",
+          "actor": "commit-rule",
+          "input": "A different proposed event is not authorized",
+          "expected": {
+            "review.chat.energy": 4
+          },
+          "event": "refused-2"
+        },
+        {
+          "id": "checkpoint",
+          "operation": "save",
+          "actor": "commit-rule",
+          "input": "Record manual reference snapshot",
+          "expected": {
+            "review.chat.energy": 4
+          },
+          "checkpoint": "review-snapshot"
+        },
+        {
+          "id": "initial",
+          "operation": "reset",
+          "actor": "commit-rule",
+          "input": "Reset independent test to initial values",
+          "expected": {
+            "review.chat.energy": 6
+          }
+        },
+        {
+          "id": "recover",
+          "operation": "restore",
+          "actor": "commit-rule",
+          "input": "Restore reference snapshot in the synthetic review",
+          "expected": {
+            "review.chat.energy": 4
+          },
+          "checkpoint": "review-snapshot"
+        }
+      ]
+    },
+    {
+      "id": "branch-guard",
+      "kind": "branch",
+      "steps": [
+        {
+          "id": "freeze",
+          "operation": "branch_freeze",
+          "actor": "commit-rule",
+          "input": "Branch changed; freeze until reconciliation",
+          "expected": {
+            "review.chat.energy": 6
+          }
+        },
+        {
+          "id": "display",
+          "operation": "render",
+          "actor": "commit-rule",
+          "input": "Read state without mutation",
+          "expected": {
+            "review.chat.energy": 6
+          }
+        },
+        {
+          "id": "invalid",
+          "operation": "failure",
+          "actor": "commit-rule",
+          "input": "Malformed input rejected",
+          "expected": {
+            "review.chat.energy": 6
+          }
+        }
+      ]
+    }
+  ]
+}

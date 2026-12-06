@@ -1,0 +1,22 @@
+{
+  "schema": "rp-aice.editor-draft/v1",
+  "target": "charsnap",
+  "kind": "character",
+  "sections": {
+    "title": "[Name]",
+    "character_name": "[Name]",
+    "description": "[Identity, appearance, history]",
+    "personality": "[Motives, voice, behavior]",
+    "premise": "[Scene]",
+    "openings": [
+      "[NPC opening]"
+    ],
+    "examples": [
+      "[Dialogue style]"
+    ],
+    "publication": "[Public synopsis; classification reviewed separately]",
+    "formatting": "[Dialogue and narration convention]",
+    "visibility": "[Explicit creator choice]"
+  },
+  "review_only": {}
+}

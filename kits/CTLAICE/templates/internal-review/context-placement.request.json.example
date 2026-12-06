@@ -1,0 +1,364 @@
+{
+  "schema": "rp-aice.context-placement/v1",
+  "scope": {
+    "world": "harbor",
+    "branch": "main",
+    "consumer": "ctlaice-synthetic-watch",
+    "model": "synthetic"
+  },
+  "resources": [
+    {
+      "id": "core",
+      "text": "Always preserve player choice.",
+      "layer": "permanent",
+      "sha256": "305419dd1f6b0efad5b19f6cc262c872482946fb4357cf3e8e60dca940243a72"
+    },
+    {
+      "id": "lore",
+      "text": "The tide gate closes at dusk.",
+      "layer": "conditional",
+      "sha256": "8c746d1206bfb1f43a47b5739eb193841f980db94582b83f69646fa50c474ecd"
+    },
+    {
+      "id": "memory",
+      "text": "The gate is open.",
+      "layer": "memory",
+      "sha256": "d60bbe80dfe546f858196df9fd6c6afad3871be37139d61c1c1e67cf2b9c7e87"
+    },
+    {
+      "id": "script",
+      "text": "Write gate state.",
+      "layer": "script",
+      "sha256": "205d37ec258081cceb36459ef6f2ac213276eb4425e2572c87fc1518529d2a9d"
+    },
+    {
+      "id": "bio",
+      "text": "A harbor adventure.",
+      "layer": "public",
+      "sha256": "40efb5eb288203f6dba661502de50965219cea84b9f7de28d751a416add52f19"
+    },
+    {
+      "id": "duplicate",
+      "text": "Always preserve player choice.",
+      "layer": "injection",
+      "sha256": "305419dd1f6b0efad5b19f6cc262c872482946fb4357cf3e8e60dca940243a72"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "agency",
+      "resource": "core",
+      "start": 0,
+      "quote": "Always preserve player choice.",
+      "cases": [
+        "low",
+        "typical",
+        "worst"
+      ]
+    },
+    {
+      "id": "gate",
+      "resource": "lore",
+      "start": 0,
+      "quote": "The tide gate closes at dusk.",
+      "cases": [
+        "worst"
+      ]
+    }
+  ],
+  "cases": {
+    "low": {
+      "condition": "CTLAICE synthetic low; declared editor scenario, no native activation evidence",
+      "complete": true,
+      "active": [
+        "core",
+        "memory"
+      ],
+      "unknown": []
+    },
+    "typical": {
+      "condition": "CTLAICE synthetic typical; declared editor scenario, no native activation evidence",
+      "complete": true,
+      "active": [
+        "core",
+        "memory"
+      ],
+      "unknown": []
+    },
+    "worst": {
+      "condition": "CTLAICE synthetic worst; declared editor scenario, no native activation evidence",
+      "complete": true,
+      "active": [
+        "core",
+        "memory",
+        "lore"
+      ],
+      "unknown": []
+    }
+  },
+  "writers": [
+    {
+      "resource": "script",
+      "store": "chat/main",
+      "key": "gate",
+      "cases": [
+        "worst"
+      ]
+    }
+  ],
+  "ledger": {
+    "model": "synthetic",
+    "limit": {
+      "tokens": 1000,
+      "scope": "total_context",
+      "source": "fixture",
+      "free_evidence": "unverified"
+    },
+    "scenarios": {
+      "low": {
+        "components": [
+          {
+            "id": "character",
+            "category": "character",
+            "tokens": 20,
+            "basis": "estimate",
+            "source": "fixture estimate method"
+          },
+          {
+            "id": "persona",
+            "category": "persona",
+            "tokens": 20,
+            "basis": "estimate",
+            "source": "fixture estimate method"
+          },
+          {
+            "id": "world",
+            "category": "world",
+            "tokens": 20,
+            "basis": "estimate",
+            "source": "fixture estimate method"
+          },
+          {
+            "id": "scenario",
+            "category": "scenario",
+            "tokens": 20,
+            "basis": "estimate",
+            "source": "fixture estimate method"
+          },
+          {
+            "id": "opening",
+            "category": "opening",
+            "tokens": 20,
+            "basis": "estimate",
+            "source": "fixture estimate method"
+          },
+          {
+            "id": "examples",
+            "category": "examples",
+            "tokens": 20,
+            "basis": "estimate",
+            "source": "fixture estimate method"
+          },
+          {
+            "id": "injections",
+            "category": "injections",
+            "tokens": 20,
+            "basis": "estimate",
+            "source": "fixture estimate method"
+          },
+          {
+            "id": "memory",
+            "category": "memory",
+            "tokens": 20,
+            "basis": "estimate",
+            "source": "fixture estimate method"
+          },
+          {
+            "id": "history",
+            "category": "history",
+            "tokens": 20,
+            "basis": "estimate",
+            "source": "fixture estimate method"
+          },
+          {
+            "id": "overhead",
+            "category": "overhead",
+            "tokens": 20,
+            "basis": "estimate",
+            "source": "fixture estimate method"
+          },
+          {
+            "id": "reserve",
+            "category": "reserve",
+            "tokens": 20,
+            "basis": "estimate",
+            "source": "fixture estimate method"
+          }
+        ]
+      },
+      "typical": {
+        "components": [
+          {
+            "id": "character",
+            "category": "character",
+            "tokens": 20,
+            "basis": "estimate",
+            "source": "fixture estimate method"
+          },
+          {
+            "id": "persona",
+            "category": "persona",
+            "tokens": 20,
+            "basis": "estimate",
+            "source": "fixture estimate method"
+          },
+          {
+            "id": "world",
+            "category": "world",
+            "tokens": 20,
+            "basis": "estimate",
+            "source": "fixture estimate method"
+          },
+          {
+            "id": "scenario",
+            "category": "scenario",
+            "tokens": 20,
+            "basis": "estimate",
+            "source": "fixture estimate method"
+          },
+          {
+            "id": "opening",
+            "category": "opening",
+            "tokens": 20,
+            "basis": "estimate",
+            "source": "fixture estimate method"
+          },
+          {
+            "id": "examples",
+            "category": "examples",
+            "tokens": 20,
+            "basis": "estimate",
+            "source": "fixture estimate method"
+          },
+          {
+            "id": "injections",
+            "category": "injections",
+            "tokens": 20,
+            "basis": "estimate",
+            "source": "fixture estimate method"
+          },
+          {
+            "id": "memory",
+            "category": "memory",
+            "tokens": 20,
+            "basis": "estimate",
+            "source": "fixture estimate method"
+          },
+          {
+            "id": "history",
+            "category": "history",
+            "tokens": 20,
+            "basis": "estimate",
+            "source": "fixture estimate method"
+          },
+          {
+            "id": "overhead",
+            "category": "overhead",
+            "tokens": 20,
+            "basis": "estimate",
+            "source": "fixture estimate method"
+          },
+          {
+            "id": "reserve",
+            "category": "reserve",
+            "tokens": 20,
+            "basis": "estimate",
+            "source": "fixture estimate method"
+          }
+        ]
+      },
+      "worst": {
+        "components": [
+          {
+            "id": "character",
+            "category": "character",
+            "tokens": 20,
+            "basis": "estimate",
+            "source": "fixture estimate method"
+          },
+          {
+            "id": "persona",
+            "category": "persona",
+            "tokens": 20,
+            "basis": "estimate",
+            "source": "fixture estimate method"
+          },
+          {
+            "id": "world",
+            "category": "world",
+            "tokens": 20,
+            "basis": "estimate",
+            "source": "fixture estimate method"
+          },
+          {
+            "id": "scenario",
+            "category": "scenario",
+            "tokens": 20,
+            "basis": "estimate",
+            "source": "fixture estimate method"
+          },
+          {
+            "id": "opening",
+            "category": "opening",
+            "tokens": 20,
+            "basis": "estimate",
+            "source": "fixture estimate method"
+          },
+          {
+            "id": "examples",
+            "category": "examples",
+            "tokens": 20,
+            "basis": "estimate",
+            "source": "fixture estimate method"
+          },
+          {
+            "id": "injections",
+            "category": "injections",
+            "tokens": 20,
+            "basis": "estimate",
+            "source": "fixture estimate method"
+          },
+          {
+            "id": "memory",
+            "category": "memory",
+            "tokens": 20,
+            "basis": "estimate",
+            "source": "fixture estimate method"
+          },
+          {
+            "id": "history",
+            "category": "history",
+            "tokens": 20,
+            "basis": "estimate",
+            "source": "fixture estimate method"
+          },
+          {
+            "id": "overhead",
+            "category": "overhead",
+            "tokens": 20,
+            "basis": "estimate",
+            "source": "fixture estimate method"
+          },
+          {
+            "id": "reserve",
+            "category": "reserve",
+            "tokens": 20,
+            "basis": "estimate",
+            "source": "fixture estimate method"
+          }
+        ]
+      }
+    }
+  },
+  "ledger_sha256": "16f7bf34f5a2829d8080317a41cf6e8bc7433634923fe570ab413f22c0ea1a1c"
+}

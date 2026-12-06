@@ -1,0 +1,400 @@
+{
+  "name": "Harbor Logic Test",
+  "description": "Tests the observed rule forms.",
+  "short_description": "Rule shape sample",
+  "user_instructions": "Explore the harbor.",
+  "fallback_user_instructions": "",
+  "access_level": "private",
+  "collaboration_type": "private",
+  "definition": {
+    "variables": [
+      {
+        "id": "boolean_1",
+        "name": "Boolean 1",
+        "hide_from_status": false,
+        "type": "boolean",
+        "default": true,
+        "true_description": "True",
+        "false_description": "False"
+      },
+      {
+        "id": "number_1",
+        "name": "Number 1",
+        "hide_from_status": false,
+        "type": "number",
+        "default": 50,
+        "min": 0,
+        "max": 100,
+        "integer": true,
+        "status_tiers": [
+          {
+            "upper_bound": 10,
+            "description": "0"
+          },
+          {
+            "upper_bound": 20,
+            "description": "10"
+          },
+          {
+            "upper_bound": 30,
+            "description": "20"
+          },
+          {
+            "upper_bound": 40,
+            "description": "30"
+          },
+          {
+            "upper_bound": 50,
+            "description": "40"
+          },
+          {
+            "upper_bound": 60,
+            "description": "50"
+          },
+          {
+            "upper_bound": 70,
+            "description": "60"
+          },
+          {
+            "upper_bound": 80,
+            "description": "70"
+          },
+          {
+            "upper_bound": 90,
+            "description": "80"
+          },
+          {
+            "description": "90"
+          }
+        ]
+      },
+      {
+        "id": "text_1",
+        "name": "Text 1",
+        "hide_from_status": false,
+        "type": "text",
+        "default": "default text"
+      }
+    ],
+    "starting_context": {
+      "lorebooks": [
+        {
+          "lorebook_id": "00000000-0000-4000-8000-000000000001",
+          "default_enabled": false,
+          "chapters": [
+            {
+              "chapter_id": "00000000-0000-4000-8000-000000000002"
+            },
+            {
+              "chapter_id": "00000000-0000-4000-8000-000000000003"
+            }
+          ]
+        }
+      ]
+    },
+    "rules": {
+      "phase_1": [
+        {
+          "type": "logic",
+          "id": "item",
+          "label": "",
+          "condition": {
+            "type": "always"
+          },
+          "actions": [
+            {
+              "type": "run_code",
+              "code": "-- state.<id> holds the current value of each variable.\n-- Return a table of variable_id -> value to apply updates.\nreturn {}\n"
+            }
+          ]
+        },
+        {
+          "type": "logic",
+          "id": "item_2",
+          "label": "",
+          "condition": {
+            "type": "chat_length",
+            "comparison": "greater_than_or_equal",
+            "value": 10
+          },
+          "actions": [
+            {
+              "type": "set",
+              "variable_id": "boolean_1",
+              "value": {
+                "type": "boolean",
+                "value": true
+              }
+            }
+          ]
+        },
+        {
+          "type": "logic",
+          "id": "item_3",
+          "label": "",
+          "condition": {
+            "type": "character_count",
+            "source": "current_user_message",
+            "comparison": "greater_than_or_equal",
+            "value": 5
+          },
+          "actions": [
+            {
+              "type": "toggle",
+              "variable_id": "boolean_1"
+            },
+            {
+              "type": "set",
+              "variable_id": "number_1",
+              "value": {
+                "type": "number",
+                "value": 50
+              }
+            },
+            {
+              "type": "set_from_expression",
+              "variable_id": "text_1",
+              "expression": "return param.text_1"
+            }
+          ]
+        },
+        {
+          "type": "logic",
+          "id": "item_4",
+          "label": "",
+          "condition": {
+            "type": "word_count",
+            "source": "current_user_message",
+            "comparison": "greater_than_or_equal",
+            "value": 55
+          },
+          "actions": [
+            {
+              "type": "run_code",
+              "code": "-- state.<id> holds the current value of each variable.\n-- Return a table of variable_id -> value to apply updates.\nreturn {}\n"
+            }
+          ]
+        },
+        {
+          "type": "logic",
+          "id": "item_5",
+          "label": "",
+          "condition": {
+            "type": "variable",
+            "condition": {
+              "type": "number",
+              "variable_id": "number_1",
+              "comparison": "equal",
+              "value": 50
+            }
+          },
+          "actions": [
+            {
+              "type": "run_code",
+              "code": "-- state.<id> holds the current value of each variable.\n-- Return a table of variable_id -> value to apply updates.\nreturn {}\n"
+            }
+          ]
+        },
+        {
+          "type": "logic",
+          "id": "item_6",
+          "label": "",
+          "condition": {
+            "type": "current_user_message",
+            "comparison": "contains",
+            "value": "",
+            "values": [
+              "harbor"
+            ],
+            "case_sensitive": false,
+            "ignore_spaces": false,
+            "whole_word": false
+          },
+          "actions": [
+            {
+              "type": "set",
+              "variable_id": "boolean_1",
+              "value": {
+                "type": "boolean",
+                "value": true
+              }
+            }
+          ]
+        },
+        {
+          "type": "logic",
+          "id": "item_7",
+          "label": "",
+          "condition": {
+            "type": "previous_companion_message",
+            "comparison": "contains",
+            "value": "",
+            "values": [
+              "harbor"
+            ],
+            "case_sensitive": true,
+            "ignore_spaces": true,
+            "whole_word": true
+          },
+          "actions": [
+            {
+              "type": "set",
+              "variable_id": "boolean_1",
+              "value": {
+                "type": "boolean",
+                "value": true
+              }
+            }
+          ]
+        },
+        {
+          "type": "logic",
+          "id": "item_8",
+          "label": "",
+          "condition": {
+            "type": "scan_messages",
+            "depth": 2,
+            "speakers": "both",
+            "comparison": "contains",
+            "value": "",
+            "values": [
+              "harbor"
+            ],
+            "case_sensitive": false,
+            "ignore_spaces": false,
+            "whole_word": false
+          },
+          "actions": [
+            {
+              "type": "set",
+              "variable_id": "boolean_1",
+              "value": {
+                "type": "boolean",
+                "value": true
+              }
+            }
+          ]
+        },
+        {
+          "type": "logic",
+          "id": "item_9",
+          "label": "",
+          "condition": {
+            "type": "chance",
+            "percent": 50
+          },
+          "actions": [
+            {
+              "type": "set",
+              "variable_id": "boolean_1",
+              "value": {
+                "type": "boolean",
+                "value": true
+              }
+            }
+          ]
+        },
+        {
+          "type": "logic",
+          "id": "item_10",
+          "label": "",
+          "condition": {
+            "type": "all",
+            "conditions": [
+              {
+                "type": "chance",
+                "percent": 50
+              }
+            ]
+          },
+          "actions": [
+            {
+              "type": "set",
+              "variable_id": "boolean_1",
+              "value": {
+                "type": "boolean",
+                "value": true
+              }
+            }
+          ]
+        },
+        {
+          "type": "logic",
+          "id": "item_11",
+          "label": "",
+          "condition": {
+            "type": "any",
+            "conditions": [
+              {
+                "type": "always"
+              }
+            ]
+          },
+          "actions": [
+            {
+              "type": "set",
+              "variable_id": "boolean_1",
+              "value": {
+                "type": "boolean",
+                "value": true
+              }
+            }
+          ]
+        }
+      ],
+      "phase_2": [
+        {
+          "type": "logic",
+          "id": "item_12",
+          "label": "",
+          "condition": {
+            "type": "always"
+          },
+          "actions": [
+            {
+              "type": "set",
+              "variable_id": "boolean_1",
+              "value": {
+                "type": "boolean",
+                "value": true
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "starting_scenarios": [],
+    "status_template": null,
+    "prompt_template": null
+  },
+  "lorebooks": [
+    {
+      "id": "00000000-0000-4000-8000-000000000001",
+      "name": "Harbor",
+      "access_level": "private",
+      "chapters": [
+        {
+          "id": "00000000-0000-4000-8000-000000000002",
+          "title": "Gate"
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000003",
+          "title": "Tower"
+        }
+      ]
+    }
+  ],
+  "lorebook_ids": [
+    "00000000-0000-4000-8000-000000000001"
+  ],
+  "tags": [],
+  "fandom_tags": [],
+  "very_nsfw": false,
+  "hide_on_owner_profile": false,
+  "allow_use_as_template": false,
+  "definition_protection": "open",
+  "image_id": "00000000-0000-4000-8000-000000000004",
+  "image_crop_zoom": null,
+  "image_crop_x": null,
+  "image_crop_y": null
+}

@@ -1,0 +1,317 @@
+{
+  "schema": "rp-aice.universe-maintenance/v1",
+  "before": {
+    "resources": {
+      "world": {
+        "kind": "world",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Mira — profession: locksmith.",
+          "role_label": "Character canon"
+        },
+        "sha256": "d8a5a1cbeed09b76d39a1ed5a9d398d44ca7d9acbc99fc3afacff276bd491de3",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "book": {
+        "kind": "lorebook",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Consult the canonical source before revising this dependency.",
+          "role_label": "lore reference"
+        },
+        "sha256": "53e90be202446ac94efe6221094b4b0d1c77f0b238b5cbf9a5a88c509ce5c75c",
+        "requires": [
+          "world"
+        ],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "card": {
+        "kind": "character",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Use the reviewed dependent resource; keep the individual voice.",
+          "role_label": "character definition"
+        },
+        "sha256": "a1fc94ba69e8933a0109e3cda0211beaa8bd0ff8203af8fb378da27118b5eee2",
+        "requires": [
+          "book"
+        ],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "persona": {
+        "kind": "opening",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Mira — profession: locksmith.",
+          "role_label": "independent opening projection"
+        },
+        "sha256": "6b5e4472eefd72202475ba0d31ad176b42d6e46e4ffde40d08f9bbf925ebaf3c",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "other": {
+        "kind": "character",
+        "world": "harbor",
+        "branch": "alternate",
+        "fields": {
+          "text": "Mira — profession: guard.",
+          "role_label": "Independent alternate branch"
+        },
+        "sha256": "587079d953adc6d3837e8022ffb2aaed7685dd2ba2a5ba08cbad45b07e529fc6",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      }
+    },
+    "claims": [
+      {
+        "id": "a",
+        "resource": "world",
+        "field": "text",
+        "quote": "Mira — profession: locksmith.",
+        "subject": "Mira",
+        "property": "profession",
+        "epoch": "arrival",
+        "value": "locksmith",
+        "status": "fact",
+        "role": "primary"
+      },
+      {
+        "id": "b",
+        "resource": "persona",
+        "field": "text",
+        "quote": "Mira — profession: locksmith.",
+        "subject": "Mira",
+        "property": "profession",
+        "epoch": "arrival",
+        "value": "locksmith",
+        "status": "fact",
+        "role": "projection"
+      },
+      {
+        "id": "c",
+        "resource": "other",
+        "field": "text",
+        "quote": "Mira — profession: guard.",
+        "subject": "Mira",
+        "property": "profession",
+        "epoch": "arrival",
+        "value": "guard",
+        "status": "fact",
+        "role": "primary"
+      }
+    ],
+    "profiles": [
+      {
+        "id": "main",
+        "active": [
+          "world",
+          "book",
+          "card"
+        ],
+        "active_claims": [
+          "a"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      },
+      {
+        "id": "independent",
+        "active": [
+          "persona"
+        ],
+        "active_claims": [
+          "b"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      },
+      {
+        "id": "alt",
+        "active": [
+          "other"
+        ],
+        "active_claims": [
+          "c"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      }
+    ]
+  },
+  "after": {
+    "resources": {
+      "world": {
+        "kind": "world",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Mira — profession: engineer.",
+          "role_label": "Character canon"
+        },
+        "sha256": "e8c5a47f0d12b3117c2dadbfe7677c019e4185bab5c802414d9604a485b884cd",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "book": {
+        "kind": "lorebook",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Consult the canonical source before revising this dependency.",
+          "role_label": "lore reference"
+        },
+        "sha256": "53e90be202446ac94efe6221094b4b0d1c77f0b238b5cbf9a5a88c509ce5c75c",
+        "requires": [
+          "world"
+        ],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "card": {
+        "kind": "character",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Use the reviewed dependent resource; keep the individual voice.",
+          "role_label": "character definition"
+        },
+        "sha256": "a1fc94ba69e8933a0109e3cda0211beaa8bd0ff8203af8fb378da27118b5eee2",
+        "requires": [
+          "book"
+        ],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "persona": {
+        "kind": "opening",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Mira — profession: locksmith.",
+          "role_label": "independent opening projection"
+        },
+        "sha256": "6b5e4472eefd72202475ba0d31ad176b42d6e46e4ffde40d08f9bbf925ebaf3c",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "other": {
+        "kind": "character",
+        "world": "harbor",
+        "branch": "alternate",
+        "fields": {
+          "text": "Mira — profession: guard.",
+          "role_label": "Independent alternate branch"
+        },
+        "sha256": "587079d953adc6d3837e8022ffb2aaed7685dd2ba2a5ba08cbad45b07e529fc6",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      }
+    },
+    "claims": [
+      {
+        "id": "a",
+        "resource": "world",
+        "field": "text",
+        "quote": "Mira — profession: engineer.",
+        "subject": "Mira",
+        "property": "profession",
+        "epoch": "arrival",
+        "value": "engineer",
+        "status": "fact",
+        "role": "primary"
+      },
+      {
+        "id": "b",
+        "resource": "persona",
+        "field": "text",
+        "quote": "Mira — profession: locksmith.",
+        "subject": "Mira",
+        "property": "profession",
+        "epoch": "arrival",
+        "value": "locksmith",
+        "status": "fact",
+        "role": "projection"
+      },
+      {
+        "id": "c",
+        "resource": "other",
+        "field": "text",
+        "quote": "Mira — profession: guard.",
+        "subject": "Mira",
+        "property": "profession",
+        "epoch": "arrival",
+        "value": "guard",
+        "status": "fact",
+        "role": "primary"
+      }
+    ],
+    "profiles": [
+      {
+        "id": "main",
+        "active": [
+          "world",
+          "book",
+          "card"
+        ],
+        "active_claims": [
+          "a"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      },
+      {
+        "id": "independent",
+        "active": [
+          "persona"
+        ],
+        "active_claims": [
+          "b"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      },
+      {
+        "id": "alt",
+        "active": [
+          "other"
+        ],
+        "active_claims": [
+          "c"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      }
+    ]
+  },
+  "before_sha256": "7e8f0c25ae2fc75beaa6d47c7faefbe896fd411a632e4d7a8cea3534e596a0d1",
+  "after_sha256": "b90d25dbf7da5e249bd6ae259629f1275bb43a25478efc552ae115f7cb79b19e",
+  "inventory_complete": {
+    "before": false,
+    "after": false
+  }
+}

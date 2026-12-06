@@ -1,0 +1,19 @@
+{
+  "scope": "SCAICE-synthetic-projection",
+  "baseline_sha256": "b20f22c0131cbdfb615924c32449f3be3cfe9715ee9ea1434a212917ae8526e7",
+  "fields": {
+    "Attached lorebook entry": "The ferry is underway while the storm bell rings."
+  },
+  "edits": [
+    {
+      "field": "Attached lorebook entry",
+      "start": 0,
+      "end": 49,
+      "before": "The ferry is underway while the storm bell rings.",
+      "after": "The ferry remains moored while the storm bell rings.",
+      "issue": "coherence-1",
+      "reason": "Align the candidate with the established fact in this exact branch and epoch."
+    }
+  ],
+  "guards": []
+}

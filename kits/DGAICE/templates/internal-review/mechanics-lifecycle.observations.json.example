@@ -1,0 +1,76 @@
+{
+  "plan_sha256": "86b9bfb46c48d454a568b46307705bcf9dce2bbfc9c9933b554937ca5a6a8ccb",
+  "basis": "synthetic",
+  "cases": [
+    {
+      "id": "normal-and-recovery",
+      "initial": {
+        "review.branch.arrival": "harbor"
+      },
+      "steps": [
+        {
+          "id": "confirm",
+          "state": {
+            "review.branch.arrival": "warehouse"
+          }
+        },
+        {
+          "id": "repeat",
+          "state": {
+            "review.branch.arrival": "warehouse"
+          }
+        },
+        {
+          "id": "decline",
+          "state": {
+            "review.branch.arrival": "warehouse"
+          }
+        },
+        {
+          "id": "checkpoint",
+          "state": {
+            "review.branch.arrival": "warehouse"
+          }
+        },
+        {
+          "id": "initial",
+          "state": {
+            "review.branch.arrival": "harbor"
+          }
+        },
+        {
+          "id": "recover",
+          "state": {
+            "review.branch.arrival": "warehouse"
+          }
+        }
+      ]
+    },
+    {
+      "id": "branch-guard",
+      "initial": {
+        "review.branch.arrival": "harbor"
+      },
+      "steps": [
+        {
+          "id": "freeze",
+          "state": {
+            "review.branch.arrival": "harbor"
+          }
+        },
+        {
+          "id": "display",
+          "state": {
+            "review.branch.arrival": "harbor"
+          }
+        },
+        {
+          "id": "invalid",
+          "state": {
+            "review.branch.arrival": "harbor"
+          }
+        }
+      ]
+    }
+  ]
+}

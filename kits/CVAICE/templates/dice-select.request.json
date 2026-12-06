@@ -1,0 +1,27 @@
+{
+  "dice": [
+    {
+      "name": "Weather",
+      "type": "2D6",
+      "trigger": {
+        "mode": "interval",
+        "every": 3
+      },
+      "outcomes": [
+        {
+          "min": 2,
+          "max": 6,
+          "content": "Rain begins or continues."
+        },
+        {
+          "min": 7,
+          "max": 12,
+          "content": "Clear weather continues or develops naturally."
+        }
+      ]
+    }
+  ],
+  "turn": 3,
+  "matched_conditions": [],
+  "multiple": false
+}

@@ -1,0 +1,26 @@
+{
+  "schema": "vflip_lorebook_v1",
+  "schema_version": 1,
+  "name": "RP-AICE confirmed snapshot calculations",
+  "description": "Disabled candidate. Update inputs only after confirmed events; never auto-commit.",
+  "scan_depth": null,
+  "token_budget": null,
+  "min_activations": null,
+  "max_recursion_steps": null,
+  "entries": [
+    {
+      "title": "Confirmed snapshot calculations",
+      "content": "",
+      "contentKind": "script",
+      "scriptSource": "function run(context) {\n  const out = [];\n  let n;\n  n = (1430) + (25);\n  n = (n) % (1440);\n  out.push(\"Minute of day: \" + n + \" min\");\n  n = (1440) + (30);\n  out.push(\"Elapsed story time: \" + n + \" min\");\n  n = (1500) / (100);\n  out.push(\"Travel duration: \" + n + \" min\");\n  n = (175) * (3);\n  out.push(\"Scaled length: \" + n + \" cm\");\n  n = (5) - (10);\n  n = Math.max(n, 0);\n  out.push(\"Remaining fictional resource: \" + n + \" points\");\n  n = (15) * (3);\n  n = (100) - (n);\n  out.push(\"Balance after purchase: \" + n + \" minor currency units\");\n  n = (12) - (5);\n  out.push(\"Remaining item count: \" + n + \" items\");\n  n = (100) + (25);\n  out.push(\"Experience total: \" + n + \" XP\");\n  n = (5) + (-20);\n  n = Math.max(n, 0);\n  n = Math.min(n, 100);\n  out.push(\"Directional relationship score: \" + n + \" points\");\n  return { text: \"[Confirmed snapshot; not a new event] \" + out.join(\"; \"), state: context && typeof context.state !== \"undefined\" ? context.state : null };\n}\n",
+      "activation": "constant",
+      "keys": [],
+      "probability": 100,
+      "minMessages": 0,
+      "priority": 3,
+      "revealMinCloseness": 0,
+      "position": 0,
+      "enabled": false
+    }
+  ]
+}

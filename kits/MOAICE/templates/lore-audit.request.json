@@ -1,0 +1,53 @@
+[
+  {
+    "id": "port",
+    "scan_depth": 1,
+    "enabled": true,
+    "visibility": "private",
+    "draft": {
+      "schema": "rp-aice.editor-draft/v1",
+      "target": "moescape",
+      "kind": "lorebook",
+      "sections": {
+        "title": "port",
+        "entries": [
+          {
+            "name": "port",
+            "keywords": [
+              "port"
+            ],
+            "content": "Port facts"
+          }
+        ],
+        "activation_plan": "Test triggers"
+      },
+      "review_only": {}
+    }
+  },
+  {
+    "id": "map",
+    "scan_depth": 2,
+    "enabled": true,
+    "visibility": "private",
+    "draft": {
+      "schema": "rp-aice.editor-draft/v1",
+      "target": "moescape",
+      "kind": "lorebook",
+      "sections": {
+        "title": "map",
+        "entries": [
+          {
+            "name": "map",
+            "keywords": [
+              "port",
+              "map"
+            ],
+            "content": "Archive map"
+          }
+        ],
+        "activation_plan": "Test triggers"
+      },
+      "review_only": {}
+    }
+  }
+]

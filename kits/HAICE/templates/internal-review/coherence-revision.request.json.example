@@ -1,0 +1,19 @@
+{
+  "scope": "HAICE-synthetic-projection",
+  "baseline_sha256": "92f68a876d3683520f82f2a4eba7d27133ade751065fed09aa5e4a03e1acc6e8",
+  "fields": {
+    "Lorebook entry": "The private route ledger is unlocked."
+  },
+  "edits": [
+    {
+      "field": "Lorebook entry",
+      "start": 0,
+      "end": 37,
+      "before": "The private route ledger is unlocked.",
+      "after": "The private route ledger is locked.",
+      "issue": "coherence-1",
+      "reason": "Align the candidate with the established fact in this exact branch and epoch."
+    }
+  ],
+  "guards": []
+}

@@ -1,0 +1,9 @@
+/load
+RPS1|digimon|example_v1|c5a73be730cfea8f709ae3bc2d224dfe14e4289580b0acfcd7edfb457a24e6f3|demo_001
+bond_slot_1|demo_1|0|0|7bdb27bc
+evolution_slot_1||demo_1|0|0|0||fe452ba2
+inventory|0||0|48f62521
+journey|0|0|demo_zone|571f27ff
+memory|||6f7122f0
+partner_slot_1|demo_1|demo_form|10|10|0|demo_species|demo_stage||0|e8b6397f
+session_rules|demo|0|322e27ba

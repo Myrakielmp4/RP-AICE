@@ -1,0 +1,317 @@
+{
+  "schema": "rp-aice.universe-maintenance/v1",
+  "before": {
+    "resources": {
+      "world": {
+        "kind": "world",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Harbor council — membership: five seats.",
+          "role_label": "Setting canon"
+        },
+        "sha256": "ad4e267a2abba2c49bda255a1dec1e013946fb60ae9275a09bddbbf1d32905b6",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "book": {
+        "kind": "lorebook",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Consult the canonical source before revising this dependency.",
+          "role_label": "archived World Card note"
+        },
+        "sha256": "b76293effad13e70e36fbd6760073d999113e9aa849af1fa42ef636f8514f541",
+        "requires": [
+          "world"
+        ],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "card": {
+        "kind": "character",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Use the reviewed dependent resource; keep the individual voice.",
+          "role_label": "standalone character"
+        },
+        "sha256": "4cb9550bd135d7e9d57fd95d89352d1c29aec6f48c99e74f7e97c248fddb0630",
+        "requires": [
+          "book"
+        ],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "persona": {
+        "kind": "character",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Harbor council — membership: five seats.",
+          "role_label": "independent character projection"
+        },
+        "sha256": "6fa9dc979dec8498f69ee5ff531dbdac6476ee742a86983797df282bd1b82a20",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "other": {
+        "kind": "character",
+        "world": "harbor",
+        "branch": "alternate",
+        "fields": {
+          "text": "Harbor council — membership: three seats.",
+          "role_label": "Independent alternate branch"
+        },
+        "sha256": "58b98c499f58ebf2f6523232930942b57adbf0c175514532faee890d12a52711",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      }
+    },
+    "claims": [
+      {
+        "id": "a",
+        "resource": "world",
+        "field": "text",
+        "quote": "Harbor council — membership: five seats.",
+        "subject": "Harbor council",
+        "property": "membership",
+        "epoch": "arrival",
+        "value": "five seats",
+        "status": "fact",
+        "role": "primary"
+      },
+      {
+        "id": "b",
+        "resource": "persona",
+        "field": "text",
+        "quote": "Harbor council — membership: five seats.",
+        "subject": "Harbor council",
+        "property": "membership",
+        "epoch": "arrival",
+        "value": "five seats",
+        "status": "fact",
+        "role": "projection"
+      },
+      {
+        "id": "c",
+        "resource": "other",
+        "field": "text",
+        "quote": "Harbor council — membership: three seats.",
+        "subject": "Harbor council",
+        "property": "membership",
+        "epoch": "arrival",
+        "value": "three seats",
+        "status": "fact",
+        "role": "primary"
+      }
+    ],
+    "profiles": [
+      {
+        "id": "main",
+        "active": [
+          "world",
+          "book",
+          "card"
+        ],
+        "active_claims": [
+          "a"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      },
+      {
+        "id": "independent",
+        "active": [
+          "persona"
+        ],
+        "active_claims": [
+          "b"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      },
+      {
+        "id": "alt",
+        "active": [
+          "other"
+        ],
+        "active_claims": [
+          "c"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      }
+    ]
+  },
+  "after": {
+    "resources": {
+      "world": {
+        "kind": "world",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Harbor council — membership: seven seats.",
+          "role_label": "Setting canon"
+        },
+        "sha256": "9285aa8b00ebcb5370f28b64495249afe9187423db62286ab46ffa15c85d28da",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "book": {
+        "kind": "lorebook",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Consult the canonical source before revising this dependency.",
+          "role_label": "archived World Card note"
+        },
+        "sha256": "b76293effad13e70e36fbd6760073d999113e9aa849af1fa42ef636f8514f541",
+        "requires": [
+          "world"
+        ],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "card": {
+        "kind": "character",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Use the reviewed dependent resource; keep the individual voice.",
+          "role_label": "standalone character"
+        },
+        "sha256": "4cb9550bd135d7e9d57fd95d89352d1c29aec6f48c99e74f7e97c248fddb0630",
+        "requires": [
+          "book"
+        ],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "persona": {
+        "kind": "character",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Harbor council — membership: five seats.",
+          "role_label": "independent character projection"
+        },
+        "sha256": "6fa9dc979dec8498f69ee5ff531dbdac6476ee742a86983797df282bd1b82a20",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "other": {
+        "kind": "character",
+        "world": "harbor",
+        "branch": "alternate",
+        "fields": {
+          "text": "Harbor council — membership: three seats.",
+          "role_label": "Independent alternate branch"
+        },
+        "sha256": "58b98c499f58ebf2f6523232930942b57adbf0c175514532faee890d12a52711",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      }
+    },
+    "claims": [
+      {
+        "id": "a",
+        "resource": "world",
+        "field": "text",
+        "quote": "Harbor council — membership: seven seats.",
+        "subject": "Harbor council",
+        "property": "membership",
+        "epoch": "arrival",
+        "value": "seven seats",
+        "status": "fact",
+        "role": "primary"
+      },
+      {
+        "id": "b",
+        "resource": "persona",
+        "field": "text",
+        "quote": "Harbor council — membership: five seats.",
+        "subject": "Harbor council",
+        "property": "membership",
+        "epoch": "arrival",
+        "value": "five seats",
+        "status": "fact",
+        "role": "projection"
+      },
+      {
+        "id": "c",
+        "resource": "other",
+        "field": "text",
+        "quote": "Harbor council — membership: three seats.",
+        "subject": "Harbor council",
+        "property": "membership",
+        "epoch": "arrival",
+        "value": "three seats",
+        "status": "fact",
+        "role": "primary"
+      }
+    ],
+    "profiles": [
+      {
+        "id": "main",
+        "active": [
+          "world",
+          "book",
+          "card"
+        ],
+        "active_claims": [
+          "a"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      },
+      {
+        "id": "independent",
+        "active": [
+          "persona"
+        ],
+        "active_claims": [
+          "b"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      },
+      {
+        "id": "alt",
+        "active": [
+          "other"
+        ],
+        "active_claims": [
+          "c"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      }
+    ]
+  },
+  "before_sha256": "1068b436199597c9b9990d169c7cecdfc3b09bc5efca3957048032a55e3756e8",
+  "after_sha256": "f649288c27090866813179ef3900078e116dc1d1e52443d628c64c9d6c106e68",
+  "inventory_complete": {
+    "before": false,
+    "after": false
+  }
+}

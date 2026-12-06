@@ -1,0 +1,92 @@
+{
+  "playbooks": [
+    {
+      "id": "character_stats",
+      "purpose": "Track explicit confirmed practice",
+      "state_ownership": {
+        "skill": "character.practice_skill"
+      },
+      "requires_playbooks": [],
+      "plan": {
+        "schema": "spaice.editor-plan/v1",
+        "variables": [
+          {
+            "id": "skill",
+            "type": "number",
+            "min": 0,
+            "max": 100,
+            "default": 0,
+            "integer": true
+          }
+        ],
+        "rules": {
+          "before": [
+            {
+              "id": "character_stats_update",
+              "kind": "logic",
+              "condition": {
+                "op": "message",
+                "source": "user",
+                "comparison": "contains",
+                "value": "[stats:practice-confirmed]"
+              },
+              "actions": [
+                {
+                  "op": "increase",
+                  "variable": "skill",
+                  "value": 1
+                }
+              ]
+            }
+          ],
+          "after": []
+        },
+        "lorebooks": []
+      }
+    },
+    {
+      "id": "relationships",
+      "purpose": "Track explicit confirmed relationship progress",
+      "state_ownership": {
+        "trust": "relationship.trust"
+      },
+      "requires_playbooks": [],
+      "plan": {
+        "schema": "spaice.editor-plan/v1",
+        "variables": [
+          {
+            "id": "trust",
+            "type": "number",
+            "min": 0,
+            "max": 100,
+            "default": 0,
+            "integer": true
+          }
+        ],
+        "rules": {
+          "before": [
+            {
+              "id": "relationships_update",
+              "kind": "logic",
+              "condition": {
+                "op": "message",
+                "source": "user",
+                "comparison": "contains",
+                "value": "[relations:trust-confirmed]"
+              },
+              "actions": [
+                {
+                  "op": "increase",
+                  "variable": "trust",
+                  "value": 1
+                }
+              ]
+            }
+          ],
+          "after": []
+        },
+        "lorebooks": []
+      }
+    }
+  ]
+}

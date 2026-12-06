@@ -1,0 +1,121 @@
+{
+  "resources": {
+    "primary": {
+      "kind": "character",
+      "world": "greywater-synthetic",
+      "branch": "main",
+      "fields": {
+        "Card description": "The cabinet is locked."
+      },
+      "sha256": "c83e5dc7243134cf6460c0e91188bed7cc9932e9f1499956b7f8ec7d12b42957",
+      "requires": [],
+      "tokens": null,
+      "tokenizer": null
+    },
+    "candidate": {
+      "kind": "opening",
+      "world": "greywater-synthetic",
+      "branch": "main",
+      "fields": {
+        "first_mes": "The cabinet is unlocked."
+      },
+      "sha256": "b38c0116861688630c9fddf1ee2aa93ec3fc102ab9082e9f2e7e61980add9bd1",
+      "requires": [],
+      "tokens": null,
+      "tokenizer": null
+    },
+    "alternate": {
+      "kind": "opening",
+      "world": "greywater-synthetic",
+      "branch": "alternate",
+      "fields": {
+        "first_mes": "The cabinet is unlocked."
+      },
+      "sha256": "b38c0116861688630c9fddf1ee2aa93ec3fc102ab9082e9f2e7e61980add9bd1",
+      "requires": [],
+      "tokens": null,
+      "tokenizer": null
+    }
+  },
+  "claims": [
+    {
+      "id": "established",
+      "resource": "primary",
+      "field": "Card description",
+      "quote": "The cabinet is locked.",
+      "subject": "map cabinet",
+      "property": "lock state",
+      "epoch": "arrival",
+      "value": "locked",
+      "status": "fact",
+      "role": "primary"
+    },
+    {
+      "id": "projection",
+      "resource": "candidate",
+      "field": "first_mes",
+      "quote": "The cabinet is unlocked.",
+      "subject": "map cabinet",
+      "property": "lock state",
+      "epoch": "arrival",
+      "value": "unlocked",
+      "status": "fact",
+      "role": "projection"
+    },
+    {
+      "id": "alternate-fact",
+      "resource": "alternate",
+      "field": "first_mes",
+      "quote": "The cabinet is unlocked.",
+      "subject": "map cabinet",
+      "property": "lock state",
+      "epoch": "arrival",
+      "value": "unlocked",
+      "status": "fact",
+      "role": "primary"
+    }
+  ],
+  "profiles": [
+    {
+      "id": "base",
+      "active": [
+        "primary"
+      ],
+      "active_claims": [
+        "established"
+      ],
+      "complete": false,
+      "tokenizer": null,
+      "limit": null,
+      "overhead": null
+    },
+    {
+      "id": "explicit-review-overlap",
+      "active": [
+        "primary",
+        "candidate"
+      ],
+      "active_claims": [
+        "established",
+        "projection"
+      ],
+      "complete": false,
+      "tokenizer": null,
+      "limit": null,
+      "overhead": null
+    },
+    {
+      "id": "independent-alternate",
+      "active": [
+        "alternate"
+      ],
+      "active_claims": [
+        "alternate-fact"
+      ],
+      "complete": false,
+      "tokenizer": null,
+      "limit": null,
+      "overhead": null
+    }
+  ]
+}

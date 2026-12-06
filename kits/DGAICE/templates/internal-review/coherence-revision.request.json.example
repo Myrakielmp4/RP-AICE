@@ -1,0 +1,19 @@
+{
+  "scope": "DGAICE-synthetic-projection",
+  "baseline_sha256": "c389915efcb501e44bbdb0a881fa06b4139b1f88364dec88bd957cd861c93a66",
+  "fields": {
+    "Take-Turns opening": "The brass gauge is broken."
+  },
+  "edits": [
+    {
+      "field": "Take-Turns opening",
+      "start": 0,
+      "end": 26,
+      "before": "The brass gauge is broken.",
+      "after": "The brass gauge is intact.",
+      "issue": "coherence-1",
+      "reason": "Align the candidate with the established fact in this exact branch and epoch."
+    }
+  ],
+  "guards": []
+}

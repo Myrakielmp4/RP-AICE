@@ -1,0 +1,14 @@
+{
+  "schema": "rp-aice.editor-draft/v1",
+  "target": "moescape",
+  "kind": "preset",
+  "sections": {
+    "title": "[Preset name]",
+    "purpose": "[Desired response behavior]",
+    "instructions": "[Model and generation settings to review]",
+    "test_cases": [
+      "[Compare same scenario under selected settings]"
+    ]
+  },
+  "review_only": {}
+}

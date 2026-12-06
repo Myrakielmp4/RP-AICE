@@ -1,0 +1,17 @@
+{
+  "target": "spicychat",
+  "source": {
+    "entries": {
+      "1": {
+        "key": [
+          "North Pier"
+        ],
+        "content": "Fishing boats dock at North Pier.",
+        "comment": "North Pier",
+        "constant": false,
+        "disable": false
+      }
+    }
+  },
+  "name": "Example Harbor"
+}

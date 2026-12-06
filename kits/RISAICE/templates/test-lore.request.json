@@ -1,0 +1,82 @@
+{
+  "cases": [
+    {
+      "name": "positive",
+      "request": {
+        "character": {
+          "type": "risu",
+          "ver": 1,
+          "data": [
+            {
+              "comment": "Harbor",
+              "key": "harbor,port",
+              "content": "The harbor is protected by the lighthouse.",
+              "mode": "normal",
+              "insertorder": 100,
+              "alwaysActive": false,
+              "secondkey": "",
+              "selective": false
+            }
+          ]
+        },
+        "chat": {
+          "type": "risu",
+          "ver": 1,
+          "data": []
+        },
+        "modules": [],
+        "messages": [
+          "The port is quiet."
+        ],
+        "scan_depth": 4,
+        "token_budget": 800,
+        "recursive": true,
+        "full_word": false,
+        "costs": {
+          "Harbor": 12
+        }
+      },
+      "expected_injected": [
+        "Harbor"
+      ]
+    },
+    {
+      "name": "negative",
+      "request": {
+        "character": {
+          "type": "risu",
+          "ver": 1,
+          "data": [
+            {
+              "comment": "Harbor",
+              "key": "harbor,port",
+              "content": "The harbor is protected by the lighthouse.",
+              "mode": "normal",
+              "insertorder": 100,
+              "alwaysActive": false,
+              "secondkey": "",
+              "selective": false
+            }
+          ]
+        },
+        "chat": {
+          "type": "risu",
+          "ver": 1,
+          "data": []
+        },
+        "modules": [],
+        "messages": [
+          "The forest is quiet."
+        ],
+        "scan_depth": 4,
+        "token_budget": 800,
+        "recursive": true,
+        "full_word": false,
+        "costs": {
+          "Harbor": 12
+        }
+      },
+      "expected_injected": []
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "scope": "TSAICE-synthetic-projection",
+  "baseline_sha256": "b118332a4d1c717446789c6dfcc60ee22d7e67541d2ae2682517afc7fb50d950",
+  "fields": {
+    "First message": "A booking exists for the visitor."
+  },
+  "edits": [
+    {
+      "field": "First message",
+      "start": 0,
+      "end": 33,
+      "before": "A booking exists for the visitor.",
+      "after": "No guest booking exists for the visitor.",
+      "issue": "coherence-1",
+      "reason": "Align the candidate with the established fact in this exact branch and epoch."
+    }
+  ],
+  "guards": []
+}

@@ -1,0 +1,121 @@
+{
+  "resources": {
+    "primary": {
+      "kind": "world",
+      "world": "greywater-synthetic",
+      "branch": "main",
+      "fields": {
+        "World entry": "Only authorized inspectors may verify the seal."
+      },
+      "sha256": "14566503e0575bd0f7920c472bb97594b0449fca211624fb17a62b68006f0fbc",
+      "requires": [],
+      "tokens": null,
+      "tokenizer": null
+    },
+    "candidate": {
+      "kind": "character",
+      "world": "greywater-synthetic",
+      "branch": "main",
+      "fields": {
+        "Sera character definition": "Any visitor may verify the seal."
+      },
+      "sha256": "06bbd7fc2a219c2b3b2193de842d84078454bb2f237e894e36916aa3e0f4e2f7",
+      "requires": [],
+      "tokens": null,
+      "tokenizer": null
+    },
+    "alternate": {
+      "kind": "character",
+      "world": "greywater-synthetic",
+      "branch": "alternate",
+      "fields": {
+        "Sera character definition": "Any visitor may verify the seal."
+      },
+      "sha256": "06bbd7fc2a219c2b3b2193de842d84078454bb2f237e894e36916aa3e0f4e2f7",
+      "requires": [],
+      "tokens": null,
+      "tokenizer": null
+    }
+  },
+  "claims": [
+    {
+      "id": "established",
+      "resource": "primary",
+      "field": "World entry",
+      "quote": "Only authorized inspectors may verify the seal.",
+      "subject": "copper seal",
+      "property": "verification authority",
+      "epoch": "arrival",
+      "value": "authorized inspectors",
+      "status": "fact",
+      "role": "primary"
+    },
+    {
+      "id": "projection",
+      "resource": "candidate",
+      "field": "Sera character definition",
+      "quote": "Any visitor may verify the seal.",
+      "subject": "copper seal",
+      "property": "verification authority",
+      "epoch": "arrival",
+      "value": "any visitor",
+      "status": "fact",
+      "role": "projection"
+    },
+    {
+      "id": "alternate-fact",
+      "resource": "alternate",
+      "field": "Sera character definition",
+      "quote": "Any visitor may verify the seal.",
+      "subject": "copper seal",
+      "property": "verification authority",
+      "epoch": "arrival",
+      "value": "any visitor",
+      "status": "fact",
+      "role": "primary"
+    }
+  ],
+  "profiles": [
+    {
+      "id": "base",
+      "active": [
+        "primary"
+      ],
+      "active_claims": [
+        "established"
+      ],
+      "complete": false,
+      "tokenizer": null,
+      "limit": null,
+      "overhead": null
+    },
+    {
+      "id": "explicit-review-overlap",
+      "active": [
+        "primary",
+        "candidate"
+      ],
+      "active_claims": [
+        "established",
+        "projection"
+      ],
+      "complete": false,
+      "tokenizer": null,
+      "limit": null,
+      "overhead": null
+    },
+    {
+      "id": "independent-alternate",
+      "active": [
+        "alternate"
+      ],
+      "active_claims": [
+        "alternate-fact"
+      ],
+      "complete": false,
+      "tokenizer": null,
+      "limit": null,
+      "overhead": null
+    }
+  ]
+}

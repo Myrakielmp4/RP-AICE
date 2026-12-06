@@ -1,0 +1,29 @@
+{
+  "sources": {
+    "source-r1": "The station gate is locked in opening A."
+  },
+  "facts": [
+    {
+      "id": "fact-001",
+      "source": "source-r1",
+      "quote": "The station gate is locked in opening A.",
+      "continuity": "greeting.station",
+      "audience": "shared within opening A",
+      "placements": [
+        "greeting.station"
+      ]
+    }
+  ],
+  "destinations": {
+    "greeting.station": "Opening A: the station gate remains locked."
+  },
+  "observations": [
+    {
+      "fact": "fact-001",
+      "placement": "greeting.station",
+      "status": "paraphrased",
+      "quote": "Opening A: the station gate remains locked.",
+      "reason": "The explicitly scoped fact is retained in this synthetic worksheet."
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "id": "social",
+  "name": "Character and Social Continuity",
+  "adaptation": "LCSE; Bias Design, NPC Gravity and NPC information access",
+  "variables": [
+    {
+      "id": "cast_anchor",
+      "name": "Present Cast",
+      "type": "text",
+      "default": "Unspecified",
+      "hide_from_status": false
+    },
+    {
+      "id": "bond_anchor",
+      "name": "Relationship Evidence",
+      "type": "text",
+      "default": "Unspecified",
+      "hide_from_status": false
+    },
+    {
+      "id": "knowledge_anchor",
+      "name": "Knowledge Boundaries",
+      "type": "text",
+      "default": "Unspecified",
+      "hide_from_status": false
+    }
+  ],
+  "chapters": [
+    {
+      "key": "cast",
+      "title": "Social — distinct and persistent cast",
+      "text": "When several characters share a scene, keep each person’s location, initiative, goals, voice and access to information distinct. A mention does not establish presence. Reuse a known NPC only when plausible; absent characters do not acquire current scene knowledge. Distinguish voluntary recurring interaction from forced plot relevance.",
+      "default_enabled": true
+    },
+    {
+      "key": "bonds",
+      "title": "Social — earned relationships",
+      "text": "When a social interaction changes the relationship, identify the observable evidence and the affected direction. Familiarity, trust, attraction, obligation and commitment are separate. Respect rejection and conflict; do not reset earned history or manufacture reconciliation. An act of kindness need not imply attraction. Never infer player feelings or consent.",
+      "default_enabled": true
+    },
+    {
+      "key": "knowledge",
+      "title": "Social — observation, discovery and privacy",
+      "text": "When a person could reveal a secret, separate observable details, discoverable information and private steering facts. Dialogue should reflect the person’s motives, knowledge and context. Do not reveal a private fact merely because the model has access. An involuntary tell is a cue, not proof of the secret. Preserve uncertainty until discovery is earned.",
+      "default_enabled": true
+    },
+    {
+      "key": "voice",
+      "title": "Social — speech and embodied communication",
+      "text": "When a language, accent, dialect, sign system or bodily form affects interaction, use established abilities and circumstances. Separate speaking, comprehension and literacy; do not assign understanding to the player. Keep voice distinct through rhythm, vocabulary and goals, not stereotyped intelligence or unreadable accent spelling.",
+      "default_enabled": true
+    }
+  ],
+  "notes": [
+    "Anchors are explicit evidence, not computed affinity. Record directional change and source. No global cast database or automatic romance."
+  ]
+}

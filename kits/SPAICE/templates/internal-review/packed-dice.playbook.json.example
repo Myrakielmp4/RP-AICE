@@ -1,0 +1,50 @@
+{
+  "draft": {
+    "name": "Confirmed resource owner",
+    "description": "Reviewed numbered actions, time, resource changes and recurrences.",
+    "short_description": "Standalone resource owner.",
+    "user_instructions": "Use only confirmed numbered actions.",
+    "fallback_user_instructions": "Keep state conditional; do not infer time or player intent.",
+    "definition": {
+      "variables": [
+        {
+          "id": "rpa_state",
+          "name": "Confirmed resource state",
+          "type": "text",
+          "default": "v2|d6862edcbebdc2a5afa0d6cf|0|0|0|i|10,0,5,10|42|0",
+          "hide_from_status": true
+        }
+      ],
+      "starting_context": {
+        "lorebooks": []
+      },
+      "rules": {
+        "phase_1": [
+          {
+            "type": "logic",
+            "id": "rpa_confirmed",
+            "label": "Confirmed resource owner",
+            "condition": {
+              "type": "always"
+            },
+            "actions": [
+              {
+                "type": "run_code",
+                "code": "local p={[\"actions\"]={[\"pay\"]={{[\"amount\"]=4,[\"op\"]=\"transfer\",[\"source\"]=\"wallet\",[\"target\"]=\"merchant\"}},[\"roll\"]={{[\"id\"]=\"hit\",[\"op\"]=\"roll\",[\"sides\"]=6}},[\"wait\"]={{[\"minutes\"]=4,[\"op\"]=\"advance\"}}},[\"caps\"]={[\"food\"]=100,[\"merchant\"]=100,[\"strength\"]=100,[\"wallet\"]=100},[\"initial\"]=\"v2|d6862edcbebdc2a5afa0d6cf|0|0|0|i|10,0,5,10|42|0\",[\"keys\"]={\"food\",\"merchant\",\"strength\",\"wallet\"},[\"minute\"]=0,[\"rules\"]={{[\"delta\"]=-3,[\"first\"]=2,[\"interval\"]=2,[\"last\"]=6,[\"policy\"]=\"clamp\",[\"resource\"]=\"food\"}},[\"seed\"]=42,[\"tag\"]=\"d6862edcbebdc2a5afa0d6cf\"}\nif type(state)~=\"table\" or type(state.rpa_state)~=\"string\" or #state.rpa_state>200 or type(user_message)~=\"string\" or #user_message>100 then return {} end\nlocal function encode(n,r,t,status,v,seed,last)\n local vals={}\n for _,k in ipairs(p.keys) do vals[#vals+1]=string.format(\"%d\",v[k]) end\n return \"v2|\"..p.tag..\"|\"..string.format(\"%d|%d|%d|\",n,r,t)..status..\"|\"..table.concat(vals,\",\")..string.format(\"|%d|%d\",seed,last)\nend\nlocal tag,n,r,t,status,raw,seed,last=state.rpa_state:match(\"^v2|([0-9a-f]+)|([0-9]+)|([0-9]+)|([0-9]+)|([icb])|([0-9,]+)|([0-9]+)|([0-9]+)$\")\nif not seed or #seed>10 or #last>4 then return {} end\nseed,last=tonumber(seed),tonumber(last)\nif seed<1 or seed>=2147483647 or last>1000 or (last==0 and seed~=p.seed) then return {} end\nif tag~=p.tag or not n or #n>2 or #r>2 or #t>7 then return {} end\nn,r,t=tonumber(n),tonumber(r),tonumber(t)\nif n>64 or r>n or t<p.minute or t>1000000 or (n==0)~=(status==\"i\") or (status==\"c\" and r==0) or (status==\"b\" and r==n) then return {} end\nlocal v={};local count=0\nfor value in raw:gmatch(\"[^,]+\") do\n count=count+1;local k=p.keys[count]\n if not k or #value>7 then return {} end\n local z=tonumber(value);if not z or z<0 or z>p.caps[k] then return {} end;v[k]=z\nend\nif count~=#p.keys or encode(n,r,t,status,v,seed,last)~=state.rpa_state or (r==0 and (seed~=p.seed or last~=0)) or (r==0 and encode(0,0,t,\"i\",v,seed,last)~=p.initial) then return {} end\nlocal seq,rev,action=user_message:match(\"^%[rpa:\"..p.tag..\":([1-9][0-9]*):([0-9]+):([a-z][a-z0-9_]*)%]$\")\nif not seq or #seq>2 or #rev>2 or #action>32 then return {} end\nseq,rev=tonumber(seq),tonumber(rev)\nif seq~=n+1 or seq>64 or rev>64 or not p.actions[action] or user_message~=(\"[rpa:\"..p.tag..\":\"..seq..\":\"..rev..\":\"..action..\"]\") then return {} end\nlocal old={};for _,k in ipairs(p.keys) do old[k]=v[k] end;local oldt=t;local oldseed,oldlast=seed,last\nlocal function change(k,delta)\n local x=v[k]+delta;if x<0 or x>p.caps[k] then return false end;v[k]=x;return true\nend\nlocal function advance(minutes)\n local target=t+minutes;if target>1000000 then return false end\n local nextdue={};local ticks=0\n for j,q in ipairs(p.rules) do\n  local elapsed=math.min(t,q.last);local done=elapsed<q.first and 0 or math.floor((elapsed-q.first)/q.interval)+1\n  ticks=ticks+done;nextdue[j]=q.first+done*q.interval\n end\n while true do\n  local index=nil;local due=target+1\n  for j,q in ipairs(p.rules) do if nextdue[j]<=q.last and nextdue[j]<due then due=nextdue[j];index=j end end\n  if not index then break end\n  ticks=ticks+1;if ticks>4096 then return false end\n  local q=p.rules[index];local active=not q.when or v[q.when.resource]>=q.when.minimum\n  local x=v[q.resource]+(active and q.delta or 0)\n  if q.policy==\"block\" and (x<0 or x>p.caps[q.resource]) then return false end\n  v[q.resource]=math.max(0,math.min(p.caps[q.resource],x));nextdue[index]=due+q.interval\n end\n t=target;return true\nend\nlocal ok=rev==r\nif ok then for _,a in ipairs(p.actions[action]) do\n if a.op==\"advance\" then ok=advance(a.minutes)\n elseif a.op==\"resource\" then ok=change(a.id,a.delta)\n elseif a.op==\"transfer\" then ok=change(a.source,-a.amount) and change(a.target,a.amount)\n elseif a.op==\"roll\" then\n  local bound=math.floor(2147483646/a.sides)*a.sides;local raw=-1\n  for j=1,64 do seed=(seed*48271)%2147483647;raw=seed-1;if raw<bound then break end end\n  ok=raw>=0 and raw<bound;if ok then last=raw%a.sides+1 end\n elseif a.op==\"produce\" then\n  for k,x in pairs(a.inputs) do if not change(k,-x) then ok=false;break end end\n  if ok then for k,x in pairs(a.outputs) do if not change(k,x) then ok=false;break end end end\n else ok=false end\n if not ok then break end\nend end\nlocal result=ok and encode(seq,r+1,t,\"c\",v,seed,last) or encode(seq,r,oldt,\"b\",old,oldseed,oldlast)\nif #result>200 then return {} end\nreturn {rpa_state=result}\n"
+              }
+            ]
+          }
+        ],
+        "phase_2": []
+      },
+      "starting_scenarios": [],
+      "status_template": null,
+      "prompt_template": null
+    },
+    "lorebooks": [],
+    "lorebook_ids": [],
+    "very_nsfw": false
+  },
+  "metadata": {},
+  "reviewed": false
+}

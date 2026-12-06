@@ -1,0 +1,34 @@
+{
+  "fields": {
+    "name": "Ada",
+    "description": "Archivist",
+    "personality": "",
+    "scenario": "",
+    "first_mes": "Ada: The bell rings.",
+    "mes_example": "",
+    "creator_notes": "private note",
+    "system_prompt": "Do not control the player.",
+    "post_history_instructions": "",
+    "creator": "",
+    "character_version": "",
+    "alternate_greetings": [
+      "Ada: The door opens."
+    ],
+    "tags": [],
+    "extensions": {}
+  },
+  "book": {
+    "extensions": {},
+    "entries": [
+      {
+        "keys": [
+          "map"
+        ],
+        "content": "Map lore",
+        "enabled": true,
+        "insertion_order": 100,
+        "extensions": {}
+      }
+    ]
+  }
+}

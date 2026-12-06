@@ -1,0 +1,2 @@
+# Character authoring workbench
+Identity, body/appearance, history, psychology, motives, behavior, relationships, voice, social context, secrets and knowledge boundary, player role, scenario, opening variants, example dialogue, tags, public notes, prompt overrides if justified, associated lore, optional mechanics and dependencies. For world narrator: distinguish cast from environment and maintain NPC autonomy without controlling player. Place each item in native fields intentionally; no rigid duplication.

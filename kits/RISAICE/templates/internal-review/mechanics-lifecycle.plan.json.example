@@ -1,0 +1,125 @@
+{
+  "schema": "rp-aice.mechanics-lifecycle/v1",
+  "scope": {
+    "world": "Greywater Coast (synthetic)",
+    "branch": "selected review branch",
+    "consumer": "RISAICE Enabled module / state review"
+  },
+  "artifacts": [
+    {
+      "id": "module-contract",
+      "text": "A confirmed action spends two energy once; a display transform or inactive module cannot change the declared amount.\nSynthetic editorial design; no native execution or import implied.",
+      "sha256": "5435aed93502b69d8f4845ec3a552b313a552121ec8172a855f80361496fa635"
+    }
+  ],
+  "states": [
+    {
+      "id": "selected-chat.energy",
+      "owner": "module-contract",
+      "kind": "int",
+      "initial": 6,
+      "min": 0,
+      "max": 6
+    }
+  ],
+  "cases": [
+    {
+      "id": "normal-and-recovery",
+      "kind": "normal",
+      "steps": [
+        {
+          "id": "confirm",
+          "operation": "commit",
+          "actor": "module-contract",
+          "input": "Confirmed event in selected scope",
+          "expected": {
+            "selected-chat.energy": 4
+          },
+          "event": "confirmed-1"
+        },
+        {
+          "id": "repeat",
+          "operation": "replay",
+          "actor": "module-contract",
+          "input": "Same accepted event presented again",
+          "expected": {
+            "selected-chat.energy": 4
+          },
+          "event": "confirmed-1"
+        },
+        {
+          "id": "decline",
+          "operation": "blocked",
+          "actor": "module-contract",
+          "input": "A different proposed event is not authorized",
+          "expected": {
+            "selected-chat.energy": 4
+          },
+          "event": "refused-2"
+        },
+        {
+          "id": "checkpoint",
+          "operation": "save",
+          "actor": "module-contract",
+          "input": "Record manual reference snapshot",
+          "expected": {
+            "selected-chat.energy": 4
+          },
+          "checkpoint": "review-snapshot"
+        },
+        {
+          "id": "initial",
+          "operation": "reset",
+          "actor": "module-contract",
+          "input": "Reset independent test to initial values",
+          "expected": {
+            "selected-chat.energy": 6
+          }
+        },
+        {
+          "id": "recover",
+          "operation": "restore",
+          "actor": "module-contract",
+          "input": "Restore reference snapshot in the synthetic review",
+          "expected": {
+            "selected-chat.energy": 4
+          },
+          "checkpoint": "review-snapshot"
+        }
+      ]
+    },
+    {
+      "id": "branch-guard",
+      "kind": "branch",
+      "steps": [
+        {
+          "id": "freeze",
+          "operation": "branch_freeze",
+          "actor": "module-contract",
+          "input": "Branch changed; freeze until reconciliation",
+          "expected": {
+            "selected-chat.energy": 6
+          }
+        },
+        {
+          "id": "display",
+          "operation": "render",
+          "actor": "module-contract",
+          "input": "Read state without mutation",
+          "expected": {
+            "selected-chat.energy": 6
+          }
+        },
+        {
+          "id": "invalid",
+          "operation": "failure",
+          "actor": "module-contract",
+          "input": "Malformed input rejected",
+          "expected": {
+            "selected-chat.energy": 6
+          }
+        }
+      ]
+    }
+  ]
+}

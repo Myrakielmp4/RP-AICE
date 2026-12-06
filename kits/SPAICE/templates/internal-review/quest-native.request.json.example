@@ -1,0 +1,250 @@
+{
+  "scope": {
+    "world": "w",
+    "branch": "main",
+    "actor": "hero",
+    "epoch": "e"
+  },
+  "initial": {
+    "minute": 0,
+    "resources": {
+      "food": {
+        "value": 10,
+        "capacity": 100,
+        "unit": "point"
+      },
+      "wallet": {
+        "value": 10,
+        "capacity": 100,
+        "unit": "coin"
+      },
+      "merchant": {
+        "value": 0,
+        "capacity": 100,
+        "unit": "coin"
+      },
+      "strength": {
+        "value": 5,
+        "capacity": 100,
+        "unit": "point"
+      }
+    },
+    "flags": [],
+    "quests": [],
+    "effects": [],
+    "deadlines": {},
+    "cooldowns": {},
+    "location": "town",
+    "seed": 42
+  },
+  "quests": {
+    "intro": [],
+    "end": [
+      "intro"
+    ]
+  },
+  "places": [
+    "town"
+  ],
+  "links": [],
+  "effects": {},
+  "actions": {
+    "pay": {
+      "steps": [
+        {
+          "op": "transfer",
+          "source": "wallet",
+          "target": "merchant",
+          "amount": 4
+        }
+      ],
+      "requires": {
+        "all": [],
+        "any": [],
+        "none": []
+      },
+      "cooldown": 0
+    },
+    "wait": {
+      "steps": [
+        {
+          "op": "advance",
+          "minutes": 4
+        }
+      ],
+      "requires": {
+        "all": [],
+        "any": [],
+        "none": []
+      },
+      "cooldown": 0
+    },
+    "fail": {
+      "steps": [
+        {
+          "op": "advance",
+          "minutes": 2
+        },
+        {
+          "op": "resource",
+          "id": "wallet",
+          "delta": -100
+        }
+      ],
+      "requires": {
+        "all": [],
+        "any": [],
+        "none": []
+      },
+      "cooldown": 0
+    },
+    "intro": {
+      "steps": [
+        {
+          "op": "quest",
+          "id": "intro"
+        }
+      ],
+      "requires": {
+        "all": [],
+        "any": [],
+        "none": []
+      },
+      "cooldown": 0
+    },
+    "key": {
+      "steps": [
+        {
+          "op": "flag",
+          "id": "key"
+        }
+      ],
+      "requires": {
+        "all": [],
+        "any": [],
+        "none": []
+      },
+      "cooldown": 0
+    },
+    "win": {
+      "steps": [
+        {
+          "op": "resolve",
+          "id": "end",
+          "outcome": "success"
+        }
+      ],
+      "requires": {
+        "all": [],
+        "any": [],
+        "none": []
+      },
+      "cooldown": 0
+    },
+    "lose": {
+      "steps": [
+        {
+          "op": "flag",
+          "id": "lost"
+        },
+        {
+          "op": "resolve",
+          "id": "end",
+          "outcome": "failure"
+        }
+      ],
+      "requires": {
+        "all": [],
+        "any": [],
+        "none": []
+      },
+      "cooldown": 0
+    },
+    "rollback": {
+      "steps": [
+        {
+          "op": "flag",
+          "id": "bribe"
+        },
+        {
+          "op": "roll",
+          "id": "die",
+          "sides": 6
+        },
+        {
+          "op": "resource",
+          "id": "food",
+          "delta": -99
+        }
+      ],
+      "requires": {
+        "all": [],
+        "any": [],
+        "none": []
+      },
+      "cooldown": 0
+    },
+    "reward": {
+      "steps": [
+        {
+          "op": "resource",
+          "id": "food",
+          "delta": 1
+        }
+      ],
+      "requires": {
+        "all": [
+          "key"
+        ],
+        "any": [],
+        "none": [
+          "lost"
+        ]
+      },
+      "cooldown": 0
+    }
+  },
+  "events": [],
+  "dynamics": {
+    "recurring": {
+      "hunger": {
+        "first": 2,
+        "interval": 2,
+        "last": 6,
+        "resource": "food",
+        "delta": -3,
+        "policy": "clamp"
+      }
+    },
+    "modifiers": {},
+    "grids": {},
+    "positions": {},
+    "owners": {
+      "wallet": "hero",
+      "merchant": "npc"
+    },
+    "objectives": {
+      "end": {
+        "success": {
+          "all": [],
+          "any": [
+            "key",
+            "bribe"
+          ],
+          "none": [
+            "lost"
+          ]
+        },
+        "failure": {
+          "all": [
+            "lost"
+          ],
+          "any": [],
+          "none": []
+        }
+      }
+    },
+    "failed": [],
+    "views": {}
+  }
+}

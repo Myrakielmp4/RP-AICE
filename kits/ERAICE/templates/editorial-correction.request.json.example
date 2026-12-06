@@ -1,0 +1,29 @@
+{
+  "scope": "ERAICE-synthetic-correction",
+  "baseline_sha256": "7917106bb81ccda8849cc71b8937f6b8a3d92a186ff33dd88ec2053824ebace3",
+  "fields": {
+    "Prose pr-open": "You pocket the key. The brass key starts on the desk.",
+    "Prose pr-alt0": "Leda opens a window and leaves the key on the desk."
+  },
+  "edits": [
+    {
+      "field": "Prose pr-open",
+      "start": 0,
+      "end": 19,
+      "before": "You pocket the key.",
+      "after": "Leda glances at the brass key. \"May I help you?\"",
+      "issue": "opening-agency-1",
+      "reason": "Remove imposed player action while retaining NPC initiative."
+    }
+  ],
+  "guards": [
+    {
+      "field": "Prose pr-open",
+      "quote": "The brass key starts on the desk."
+    },
+    {
+      "field": "Prose pr-alt0",
+      "quote": "Leda opens a window and leaves the key on the desk."
+    }
+  ]
+}

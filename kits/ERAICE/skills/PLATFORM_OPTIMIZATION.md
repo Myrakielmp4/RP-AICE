@@ -1,0 +1,18 @@
+# ERAICE — platform-specific optimization
+
+Use the existing `FRAGMENT_MODEL.md` in references for evidence and exact limits. fragment design, prose and timeline review. Apply the guideline freshness gate first. These editorial methods supplement, not replace, the native contract.
+
+## Mode and story contract
+Establish whether the user wants co-writing, prose continuation, or roleplay with a controlled player. Only the last mode requires reserving all live player decisions; honor explicit authored story scope in other modes. Identify viewpoint, narrator knowledge, genre, tempo, cast, independent motives and chronology before allocating fragments. Use character fragments for durable identity and motives, knowledge for facts with owner/time, guidelines for writing or world constraints, prose for actual selected narrative and markers for organization. Do not bury indispensable constraints in a detached alternative or assume references are retrieval. Use sticky only for essential recurring content with explicit placement; keep uncertain retrieval unknown.
+
+## Revision and structure
+Keep a fact table of event IDs, actor, evidence, chapter, branch and state. For every prose slot, select exactly one version or variant. A rejected scene remains source material, not current history. When revising, compare the affected fragment's source version, references, dependent slots, actor knowledge and downstream consequences. Version changed content explicitly; preserve IDs and earlier versions where available; do not rewrite all dependent content by default. Detached prose and archived fragments must remain available for intentional recovery; flag archived refs. On branch, copy the selected prefix, choose explicit variants, detach later prose until reviewed. Never claim a fragment bundle is a full backup: chain, versions, refs, assets and placement are not represented in the bounded bundle. Foreign card adaptation belongs to Bridge; treat tags as retrieval hints, not deterministic gates.
+
+## Prose and contextual quality
+Optimize narrative rhythm through transitions, scene goals, sensory details, reveal order, subtext and consequential choices. Maintain POV limits: an unobserved event is not narrator knowledge unless the intended POV permits it. Prevent sudden trust or motivation reversals without intermediate evidence. Replace repetitive summaries with one relevant canonical guideline or knowledge fragment only where retrieval/placement supports it. Keep selected prose as history rather than repeating it in every character description. Compare both ordinary and context-limited turns using measured costs and retrieved IDs; local context-budget is only a conservative suffix model, not native compaction or librarian behavior. Keep the newest relevant narrative plus essential guidelines, and investigate retrieval failures before deleting content. Check alternate and selected chain independently; never merge alternatives as events.
+
+## Release
+Deliver the revised fragments and clear intended selections, including which versions changed, source preservation and missing native operations. For actual import compare native fragment count, refs, placement, chain, selection and settings manually. Do not assert exact retrieval, native library calls or filesystem mutation.
+
+
+For state ownership, transition evidence and recovery regression, use `skills/MECHANICS_LIFECYCLE.md`. Use references/FRAGMENT_MODEL.md. Select one prose variant per slot, retain detached alternatives and exact references, and check POV, mode and downstream prerequisites. Freeze after a branch change until reviewed; manual snapshot is not a native backup or fragment import.

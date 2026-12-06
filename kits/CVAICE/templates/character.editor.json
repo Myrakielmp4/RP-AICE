@@ -1,0 +1,25 @@
+{
+  "schema": "rp-aice.editor-draft/v1",
+  "target": "caveduck",
+  "kind": "character",
+  "sections": {
+    "title": "[Name]",
+    "character_name": "[Name]",
+    "description": "[Identity, appearance, history]",
+    "personality": "[Motives, voice, behavior]",
+    "premise": "[Scene]",
+    "openings": [
+      "[NPC opening]"
+    ],
+    "publication": "[Public synopsis; review before sharing]",
+    "world_title": "[World title]",
+    "production_type": "roleplay",
+    "secret": "[Private facts]",
+    "style": "[Narrative style]",
+    "persona_guides": [
+      "[Optional player role]"
+    ],
+    "variable_plan": "[Up to three variables, rules, initial values per episode; manual setup]"
+  },
+  "review_only": {}
+}

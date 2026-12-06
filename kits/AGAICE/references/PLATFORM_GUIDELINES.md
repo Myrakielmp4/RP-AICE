@@ -1,0 +1,2 @@
+# Policy check — 2026-11-28
+Attempted official https://agnai.chat/terms-of-service ; retrieved page had no readable text. No successful date or publication compliance claim. Existing user-supplied technical guide includes AI Safety, not comprehensive hosted policies. Check official hosted terms, sharing/publication restrictions, image and provider policies for actual scope; continue editorial work with UNVERIFIED/PARTIAL as appropriate. Do not infer rules from open-source license.

@@ -1,0 +1,317 @@
+{
+  "schema": "rp-aice.universe-maintenance/v1",
+  "before": {
+    "resources": {
+      "world": {
+        "kind": "world",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Harbor permit — validity: two days.",
+          "role_label": "Setting charter"
+        },
+        "sha256": "9baff93a06117c461d791d1dd70efaf7da9d2ef7845d9248eda74d78c36ee490",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "book": {
+        "kind": "lorebook",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Consult the canonical source before revising this dependency.",
+          "role_label": "Story Card reference"
+        },
+        "sha256": "286f540774bb59142965d3a9b2d2092f02550545eb34ef401e9407f5471b10f8",
+        "requires": [
+          "world"
+        ],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "card": {
+        "kind": "scenario",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Use the reviewed dependent resource; keep the individual voice.",
+          "role_label": "scenario choice leaf"
+        },
+        "sha256": "2e1e89124bf62381676f9d6dbfff9ec570c5fb512aaa7a2eae5305ccf93b606b",
+        "requires": [
+          "book"
+        ],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "persona": {
+        "kind": "scenario",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Harbor permit — validity: two days.",
+          "role_label": "independent scenario projection"
+        },
+        "sha256": "060f7df3a3dee5cea2a356b7a263c81cea92f4ab5984d1fe9ece6a690ef19929",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "other": {
+        "kind": "scenario",
+        "world": "harbor",
+        "branch": "alternate",
+        "fields": {
+          "text": "Harbor permit — validity: one day.",
+          "role_label": "Independent alternate branch"
+        },
+        "sha256": "28af44721859ec9b0e9870692639473b43a89e80cfbe55be89036152984a1480",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      }
+    },
+    "claims": [
+      {
+        "id": "a",
+        "resource": "world",
+        "field": "text",
+        "quote": "Harbor permit — validity: two days.",
+        "subject": "Harbor permit",
+        "property": "validity",
+        "epoch": "arrival",
+        "value": "two days",
+        "status": "fact",
+        "role": "primary"
+      },
+      {
+        "id": "b",
+        "resource": "persona",
+        "field": "text",
+        "quote": "Harbor permit — validity: two days.",
+        "subject": "Harbor permit",
+        "property": "validity",
+        "epoch": "arrival",
+        "value": "two days",
+        "status": "fact",
+        "role": "projection"
+      },
+      {
+        "id": "c",
+        "resource": "other",
+        "field": "text",
+        "quote": "Harbor permit — validity: one day.",
+        "subject": "Harbor permit",
+        "property": "validity",
+        "epoch": "arrival",
+        "value": "one day",
+        "status": "fact",
+        "role": "primary"
+      }
+    ],
+    "profiles": [
+      {
+        "id": "main",
+        "active": [
+          "world",
+          "book",
+          "card"
+        ],
+        "active_claims": [
+          "a"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      },
+      {
+        "id": "independent",
+        "active": [
+          "persona"
+        ],
+        "active_claims": [
+          "b"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      },
+      {
+        "id": "alt",
+        "active": [
+          "other"
+        ],
+        "active_claims": [
+          "c"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      }
+    ]
+  },
+  "after": {
+    "resources": {
+      "world": {
+        "kind": "world",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Harbor permit — validity: five days.",
+          "role_label": "Setting charter"
+        },
+        "sha256": "788d1d276f0ab2ce7ee805d6f9627a96ecdd38edb4e8e5239d19c6b5b59a041f",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "book": {
+        "kind": "lorebook",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Consult the canonical source before revising this dependency.",
+          "role_label": "Story Card reference"
+        },
+        "sha256": "286f540774bb59142965d3a9b2d2092f02550545eb34ef401e9407f5471b10f8",
+        "requires": [
+          "world"
+        ],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "card": {
+        "kind": "scenario",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Use the reviewed dependent resource; keep the individual voice.",
+          "role_label": "scenario choice leaf"
+        },
+        "sha256": "2e1e89124bf62381676f9d6dbfff9ec570c5fb512aaa7a2eae5305ccf93b606b",
+        "requires": [
+          "book"
+        ],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "persona": {
+        "kind": "scenario",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Harbor permit — validity: two days.",
+          "role_label": "independent scenario projection"
+        },
+        "sha256": "060f7df3a3dee5cea2a356b7a263c81cea92f4ab5984d1fe9ece6a690ef19929",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "other": {
+        "kind": "scenario",
+        "world": "harbor",
+        "branch": "alternate",
+        "fields": {
+          "text": "Harbor permit — validity: one day.",
+          "role_label": "Independent alternate branch"
+        },
+        "sha256": "28af44721859ec9b0e9870692639473b43a89e80cfbe55be89036152984a1480",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      }
+    },
+    "claims": [
+      {
+        "id": "a",
+        "resource": "world",
+        "field": "text",
+        "quote": "Harbor permit — validity: five days.",
+        "subject": "Harbor permit",
+        "property": "validity",
+        "epoch": "arrival",
+        "value": "five days",
+        "status": "fact",
+        "role": "primary"
+      },
+      {
+        "id": "b",
+        "resource": "persona",
+        "field": "text",
+        "quote": "Harbor permit — validity: two days.",
+        "subject": "Harbor permit",
+        "property": "validity",
+        "epoch": "arrival",
+        "value": "two days",
+        "status": "fact",
+        "role": "projection"
+      },
+      {
+        "id": "c",
+        "resource": "other",
+        "field": "text",
+        "quote": "Harbor permit — validity: one day.",
+        "subject": "Harbor permit",
+        "property": "validity",
+        "epoch": "arrival",
+        "value": "one day",
+        "status": "fact",
+        "role": "primary"
+      }
+    ],
+    "profiles": [
+      {
+        "id": "main",
+        "active": [
+          "world",
+          "book",
+          "card"
+        ],
+        "active_claims": [
+          "a"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      },
+      {
+        "id": "independent",
+        "active": [
+          "persona"
+        ],
+        "active_claims": [
+          "b"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      },
+      {
+        "id": "alt",
+        "active": [
+          "other"
+        ],
+        "active_claims": [
+          "c"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      }
+    ]
+  },
+  "before_sha256": "f4300b2b64e5c2564136db59de6350b8aa41b04912ed59dcd1580d4dafb50c18",
+  "after_sha256": "73d1e97a07bd333db0f14138791604ff55e690ec27ee71be245eead6035f9ad4",
+  "inventory_complete": {
+    "before": false,
+    "after": false
+  }
+}

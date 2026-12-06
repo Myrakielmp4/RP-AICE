@@ -1,0 +1,10 @@
+{
+  "schema": "rp-aice.editor-draft/v1",
+  "target": "xchar",
+  "kind": "persona",
+  "sections": {
+    "title": "[Player persona]",
+    "description": "[Player-controlled identity]"
+  },
+  "review_only": {}
+}

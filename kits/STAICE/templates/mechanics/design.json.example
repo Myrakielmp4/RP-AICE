@@ -1,0 +1,77 @@
+{
+  "profile": "P0",
+  "state": [
+    {
+      "id": "example.status",
+      "type": "enum",
+      "values": [
+        "a",
+        "b"
+      ],
+      "initial": "a",
+      "scope": "chat",
+      "authority": "manual"
+    }
+  ],
+  "mechanics": [
+    {
+      "id": "example.transition",
+      "category": "narrative",
+      "mode": "semantic",
+      "placement": "card",
+      "trigger": "confirmed_event",
+      "reads": [
+        "example.status"
+      ],
+      "writes": [
+        "example.status"
+      ],
+      "depends_on": [],
+      "rule": "Only change after a confirmed event.",
+      "replay": "reconcile",
+      "critical": true
+    }
+  ],
+  "cases": [
+    {
+      "mechanic": "example.transition",
+      "kind": "success",
+      "given": {
+        "example.status": "a"
+      },
+      "expected": {
+        "example.status": "b"
+      }
+    },
+    {
+      "mechanic": "example.transition",
+      "kind": "blocked",
+      "given": {
+        "example.status": "a"
+      },
+      "expected": {
+        "example.status": "a"
+      }
+    },
+    {
+      "mechanic": "example.transition",
+      "kind": "replay",
+      "given": {
+        "example.status": "a"
+      },
+      "expected": {
+        "example.status": "a"
+      }
+    },
+    {
+      "mechanic": "example.transition",
+      "kind": "branch",
+      "given": {
+        "example.status": "a"
+      },
+      "expected": {
+        "example.status": "a"
+      }
+    }
+  ]
+}

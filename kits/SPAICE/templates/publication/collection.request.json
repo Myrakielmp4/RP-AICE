@@ -1,0 +1,19 @@
+{
+  "kind": "collection",
+  "name": "Lantern Harbor Stories",
+  "description": "**A coastal setting for connected stories.**\n\nExplore the harbor through its inhabitants and shared history.",
+  "companions": [
+    {
+      "name": "Harbor Watch",
+      "description": "A watch officer on the western quay."
+    }
+  ],
+  "lorebooks": [
+    {
+      "name": "Lantern Harbor",
+      "description": "Setting reference and local institutions."
+    }
+  ],
+  "lorebook_display": "custom_lorebooks",
+  "access_level": "private"
+}

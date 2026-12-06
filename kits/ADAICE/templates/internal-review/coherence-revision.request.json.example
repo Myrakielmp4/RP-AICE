@@ -1,0 +1,19 @@
+{
+  "scope": "ADAICE-synthetic-projection",
+  "baseline_sha256": "4234dcff55fe379274c2542bc0719eace6b3ee53342be881264d9f30b6ad6651",
+  "fields": {
+    "Story Card payload": "The Lantern Archive holds navigation charts only."
+  },
+  "edits": [
+    {
+      "field": "Story Card payload",
+      "start": 0,
+      "end": 49,
+      "before": "The Lantern Archive holds navigation charts only.",
+      "after": "The Lantern Archive holds weather journals.",
+      "issue": "coherence-1",
+      "reason": "Align the candidate with the established fact in this exact branch and epoch."
+    }
+  ],
+  "guards": []
+}

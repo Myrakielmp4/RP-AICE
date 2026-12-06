@@ -1,0 +1,29 @@
+{
+  "sources": {
+    "source-r1": "Only the archivist knows the vault code."
+  },
+  "facts": [
+    {
+      "id": "fact-001",
+      "source": "source-r1",
+      "quote": "Only the archivist knows the vault code.",
+      "continuity": "launcher.a.book.vault",
+      "audience": "archivist only",
+      "placements": [
+        "launcher.a.book.vault"
+      ]
+    }
+  ],
+  "destinations": {
+    "launcher.a.book.vault": "The archivist alone knows the vault code."
+  },
+  "observations": [
+    {
+      "fact": "fact-001",
+      "placement": "launcher.a.book.vault",
+      "status": "paraphrased",
+      "quote": "The archivist alone knows the vault code.",
+      "reason": "The explicitly scoped fact is retained in this synthetic worksheet."
+    }
+  ]
+}

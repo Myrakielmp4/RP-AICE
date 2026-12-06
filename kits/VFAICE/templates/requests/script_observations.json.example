@@ -1,0 +1,10 @@
+{
+  "schema": "vfaice.script-observations/v1",
+  "budgets": {"text_bytes": 200, "state_bytes": 200},
+  "observations": [
+    {"chat":"test-chat", "entry":"A", "branch":"main", "event":"first", "status":"executed", "input_state":null, "output":{"text":"[VFAICE LAB A: 1; input=null]", "state":{"owner":"A","count":1}}},
+    {"chat":"test-chat", "entry":"B", "branch":"main", "event":"first", "status":"executed", "input_state":null, "output":{"text":"[VFAICE LAB B: 1; input=null]", "state":{"owner":"B","count":1}}},
+    {"chat":"test-chat", "entry":"A", "branch":"main", "event":"normal", "status":"executed", "input_state":{"owner":"A","count":1}, "output":{"text":"[VFAICE LAB A: 2; input=own]", "state":{"owner":"A","count":2}}},
+    {"chat":"test-chat", "entry":"A", "branch":"main", "event":"regenerate", "status":"unavailable"}
+  ]
+}

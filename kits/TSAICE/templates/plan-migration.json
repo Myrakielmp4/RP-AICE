@@ -1,0 +1,42 @@
+{
+  "existing": [
+    {
+      "kind": "card",
+      "name": "Ada",
+      "sha256": "1813a224b3f3847e0fd721527a902d14c63cc15c69d088d41f4e03a1a2d02a9a"
+    }
+  ],
+  "incoming": [
+    {
+      "kind": "card",
+      "name": "Ada",
+      "sha256": "1813a224b3f3847e0fd721527a902d14c63cc15c69d088d41f4e03a1a2d02a9a",
+      "id": "a"
+    },
+    {
+      "kind": "world",
+      "name": "Port",
+      "sha256": "36a8bb625ec853447fc5787fc0e0f6aeb47b0a3b8ca6d36f502b392ce991e410",
+      "id": "w"
+    },
+    {
+      "kind": "preset",
+      "name": "Base",
+      "sha256": "7896486b31834128507224a6d354256b8b6f30b244c97e75d5e4bba66ef2cc87",
+      "id": "p"
+    }
+  ],
+  "decisions": {
+    "a": {
+      "action": "rename",
+      "name": "Ada 2"
+    }
+  },
+  "bindings": [
+    {
+      "card": "a",
+      "world": "w",
+      "preset": "p"
+    }
+  ]
+}

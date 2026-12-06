@@ -1,0 +1,317 @@
+{
+  "schema": "rp-aice.universe-maintenance/v1",
+  "before": {
+    "resources": {
+      "world": {
+        "kind": "world",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Harbor ferry — capacity: six passengers.",
+          "role_label": "World canon"
+        },
+        "sha256": "5b94ba60bfe97c306049969f657bad6bd8a515b9ab9ad6982c36c979ce839580",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "book": {
+        "kind": "lorebook",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Consult the canonical source before revising this dependency.",
+          "role_label": "Lorebook reference"
+        },
+        "sha256": "b1305b2d916e03ab227bcf374a8694b8953fe8616f5a57eef6b019c8515a8d0a",
+        "requires": [
+          "world"
+        ],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "card": {
+        "kind": "scenario",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Use the reviewed dependent resource; keep the individual voice.",
+          "role_label": "world scenario"
+        },
+        "sha256": "37d4132b415961112a3f8ee5205756732b3b4cb677e8a376c9cbbbbc21ebb9be",
+        "requires": [
+          "book"
+        ],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "persona": {
+        "kind": "character",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Harbor ferry — capacity: six passengers.",
+          "role_label": "independent character projection"
+        },
+        "sha256": "dc7f0a0eedc837215d9e55255b7cee1b64d9da4f03853f859ab71ec6571f74fc",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "other": {
+        "kind": "scenario",
+        "world": "harbor",
+        "branch": "alternate",
+        "fields": {
+          "text": "Harbor ferry — capacity: four passengers.",
+          "role_label": "Independent alternate branch"
+        },
+        "sha256": "803ea26a9819053f44d775204d17254e3e26179384cc104dddedf60aef3fb634",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      }
+    },
+    "claims": [
+      {
+        "id": "a",
+        "resource": "world",
+        "field": "text",
+        "quote": "Harbor ferry — capacity: six passengers.",
+        "subject": "Harbor ferry",
+        "property": "capacity",
+        "epoch": "arrival",
+        "value": "six passengers",
+        "status": "fact",
+        "role": "primary"
+      },
+      {
+        "id": "b",
+        "resource": "persona",
+        "field": "text",
+        "quote": "Harbor ferry — capacity: six passengers.",
+        "subject": "Harbor ferry",
+        "property": "capacity",
+        "epoch": "arrival",
+        "value": "six passengers",
+        "status": "fact",
+        "role": "projection"
+      },
+      {
+        "id": "c",
+        "resource": "other",
+        "field": "text",
+        "quote": "Harbor ferry — capacity: four passengers.",
+        "subject": "Harbor ferry",
+        "property": "capacity",
+        "epoch": "arrival",
+        "value": "four passengers",
+        "status": "fact",
+        "role": "primary"
+      }
+    ],
+    "profiles": [
+      {
+        "id": "main",
+        "active": [
+          "world",
+          "book",
+          "card"
+        ],
+        "active_claims": [
+          "a"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      },
+      {
+        "id": "independent",
+        "active": [
+          "persona"
+        ],
+        "active_claims": [
+          "b"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      },
+      {
+        "id": "alt",
+        "active": [
+          "other"
+        ],
+        "active_claims": [
+          "c"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      }
+    ]
+  },
+  "after": {
+    "resources": {
+      "world": {
+        "kind": "world",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Harbor ferry — capacity: eight passengers.",
+          "role_label": "World canon"
+        },
+        "sha256": "2da311204cb1f0265e42f33f50899efd8a8f58c1ba232c5f6bf6bce73325a326",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "book": {
+        "kind": "lorebook",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Consult the canonical source before revising this dependency.",
+          "role_label": "Lorebook reference"
+        },
+        "sha256": "b1305b2d916e03ab227bcf374a8694b8953fe8616f5a57eef6b019c8515a8d0a",
+        "requires": [
+          "world"
+        ],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "card": {
+        "kind": "scenario",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Use the reviewed dependent resource; keep the individual voice.",
+          "role_label": "world scenario"
+        },
+        "sha256": "37d4132b415961112a3f8ee5205756732b3b4cb677e8a376c9cbbbbc21ebb9be",
+        "requires": [
+          "book"
+        ],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "persona": {
+        "kind": "character",
+        "world": "harbor",
+        "branch": "main",
+        "fields": {
+          "text": "Harbor ferry — capacity: six passengers.",
+          "role_label": "independent character projection"
+        },
+        "sha256": "dc7f0a0eedc837215d9e55255b7cee1b64d9da4f03853f859ab71ec6571f74fc",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      },
+      "other": {
+        "kind": "scenario",
+        "world": "harbor",
+        "branch": "alternate",
+        "fields": {
+          "text": "Harbor ferry — capacity: four passengers.",
+          "role_label": "Independent alternate branch"
+        },
+        "sha256": "803ea26a9819053f44d775204d17254e3e26179384cc104dddedf60aef3fb634",
+        "requires": [],
+        "tokens": null,
+        "tokenizer": null
+      }
+    },
+    "claims": [
+      {
+        "id": "a",
+        "resource": "world",
+        "field": "text",
+        "quote": "Harbor ferry — capacity: eight passengers.",
+        "subject": "Harbor ferry",
+        "property": "capacity",
+        "epoch": "arrival",
+        "value": "eight passengers",
+        "status": "fact",
+        "role": "primary"
+      },
+      {
+        "id": "b",
+        "resource": "persona",
+        "field": "text",
+        "quote": "Harbor ferry — capacity: six passengers.",
+        "subject": "Harbor ferry",
+        "property": "capacity",
+        "epoch": "arrival",
+        "value": "six passengers",
+        "status": "fact",
+        "role": "projection"
+      },
+      {
+        "id": "c",
+        "resource": "other",
+        "field": "text",
+        "quote": "Harbor ferry — capacity: four passengers.",
+        "subject": "Harbor ferry",
+        "property": "capacity",
+        "epoch": "arrival",
+        "value": "four passengers",
+        "status": "fact",
+        "role": "primary"
+      }
+    ],
+    "profiles": [
+      {
+        "id": "main",
+        "active": [
+          "world",
+          "book",
+          "card"
+        ],
+        "active_claims": [
+          "a"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      },
+      {
+        "id": "independent",
+        "active": [
+          "persona"
+        ],
+        "active_claims": [
+          "b"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      },
+      {
+        "id": "alt",
+        "active": [
+          "other"
+        ],
+        "active_claims": [
+          "c"
+        ],
+        "complete": false,
+        "tokenizer": null,
+        "limit": null,
+        "overhead": null
+      }
+    ]
+  },
+  "before_sha256": "4372d3a08130121886a029fb4499dc5f7719a983402c0025732e35cad302d8aa",
+  "after_sha256": "9c2176ecb1f062b504ec638780689753bc2bad3ee5f9f4ca0df0b3d1966d23b2",
+  "inventory_complete": {
+    "before": false,
+    "after": false
+  }
+}

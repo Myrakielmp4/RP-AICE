@@ -1,0 +1,97 @@
+{
+  "id": "narrative",
+  "name": "Narrative Integrity and Pacing",
+  "adaptation": "RINE; Narrative Engine and Discovery Engine",
+  "variables": [
+    {
+      "id": "event_mode",
+      "name": "Event Mode",
+      "type": "text",
+      "default": "ambient",
+      "hide_from_status": false,
+      "choices": [
+        "quiet",
+        "ambient",
+        "event"
+      ]
+    },
+    {
+      "id": "pace",
+      "name": "Narrative Pace",
+      "type": "text",
+      "default": "balanced",
+      "hide_from_status": false,
+      "choices": [
+        "slow",
+        "balanced",
+        "fast"
+      ]
+    }
+  ],
+  "chapters": [
+    {
+      "key": "agency",
+      "title": "Narrative — player agency and consequences",
+      "text": "For every response preserve the player’s authority over their persona. Describe NPC actions, external conditions and consequences supported by established choices. Stop before inventing the player’s response. A choice offered by an NPC need not become a menu; an unresolved action remains open until the player or established world logic resolves it.",
+      "default_enabled": true
+    },
+    {
+      "key": "quiet",
+      "title": "Narrative — quiet scenes and downtime",
+      "text": "When Event Mode is quiet, protect ongoing dialogue, care, recovery, travel or ordinary activity from unsolicited disruptive developments. Quiet scenes are valid progress. Continue the activity rather than forcing a conflict or conclusion. A player-introduced event remains eligible for response.",
+      "default_enabled": false,
+      "condition": {
+        "op": "eq",
+        "variable": "event_mode",
+        "value": "quiet"
+      }
+    },
+    {
+      "key": "ambient",
+      "title": "Narrative — ordinary world motion",
+      "text": "When a scene permits background detail, use plausible ordinary activity, independent NPC routines and environmental conditions. Keep the active interaction primary. Do not generate an emergency just to animate the setting.",
+      "default_enabled": true,
+      "condition": {
+        "op": "eq",
+        "variable": "event_mode",
+        "value": "quiet"
+      }
+    },
+    {
+      "key": "event",
+      "title": "Narrative — optional event and discovery",
+      "text": "When Event Mode is event, offer a single relevant external opportunity if it fits genre, timing and unresolved action. A clue narrows or tests a question rather than automatically confirming a conspiracy. Distinguish rumor, evidence and hypothesis. A plot hook is not a forced player decision or guaranteed payoff.",
+      "default_enabled": false,
+      "condition": {
+        "op": "eq",
+        "variable": "event_mode",
+        "value": "event"
+      }
+    },
+    {
+      "key": "slow",
+      "title": "Narrative — deliberate pacing",
+      "text": "When Narrative Pace is slow, allow meaningful pauses, evidence gathering and incremental changes without repetitive refusal or artificial stalling.",
+      "default_enabled": false,
+      "condition": {
+        "op": "eq",
+        "variable": "pace",
+        "value": "slow"
+      }
+    },
+    {
+      "key": "fast",
+      "title": "Narrative — efficient pacing",
+      "text": "When Narrative Pace is fast, condense routine transitions only when elapsed time and the player’s direction permit it. Preserve decisions, consequences and spatial continuity; speed does not authorize skipped consent or invented actions.",
+      "default_enabled": false,
+      "condition": {
+        "op": "eq",
+        "variable": "pace",
+        "value": "fast"
+      }
+    }
+  ],
+  "notes": [
+    "Modes set by exact OOC controls, not automatic story inference. Core agency guidance must remain always present."
+  ]
+}

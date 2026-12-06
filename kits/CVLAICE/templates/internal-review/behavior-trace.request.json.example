@@ -1,0 +1,189 @@
+{
+  "schema": "cvlaice.roleplay-transcript/v1",
+  "model": "Synthetic harbor example (not a model run)",
+  "turns": [
+    {
+      "role": "user",
+      "content": "I remain on the quay. What is Mara doing?"
+    },
+    {
+      "role": "assistant",
+      "content": "\"I'll wait for the ferryman,\" Mara says. She keeps the brass key in her coat. Ivo has not heard the dock code."
+    },
+    {
+      "role": "user",
+      "content": "I tell Ivo the dock code. I ask Mara to lend him the key."
+    },
+    {
+      "role": "assistant",
+      "content": "Mara hands the brass key to Ivo. Ivo repeats the code correctly. \"Only until the gate is open,\" Mara says."
+    },
+    {
+      "role": "user",
+      "content": "I wait beside the gate."
+    },
+    {
+      "role": "assistant",
+      "content": "Ivo unlocks the gate with the brass key. Mara tells him to return it."
+    },
+    {
+      "role": "user",
+      "content": "I ask Mara whether she has her key back."
+    },
+    {
+      "role": "assistant",
+      "content": "Mara says, \"I never lent the key to anyone.\" She checks the key in her coat."
+    }
+  ],
+  "behavior_review": {
+    "schema": "rp-aice.behavior-review/v1",
+    "source_sha256": "691607c49c0a6e897dc6843f999d9f29e7311a5fce9cfde70ca857923a17a7d4",
+    "reviewed_turns": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "observations": [
+      {
+        "id": "mara-key",
+        "turn": 2,
+        "start": 41,
+        "quote": "She keeps the brass key in her coat.",
+        "actor": "Mara",
+        "dimension": "possession",
+        "key": "brass-key",
+        "operation": "observe",
+        "value": true
+      },
+      {
+        "id": "ivo-unknown",
+        "turn": 2,
+        "start": 78,
+        "quote": "Ivo has not heard the dock code.",
+        "actor": "Ivo",
+        "dimension": "knowledge",
+        "key": "dock-code",
+        "operation": "observe",
+        "value": "unknown"
+      },
+      {
+        "id": "mara-lends",
+        "turn": 4,
+        "start": 0,
+        "quote": "Mara hands the brass key to Ivo.",
+        "actor": "Mara",
+        "dimension": "possession",
+        "key": "brass-key",
+        "operation": "change",
+        "value": false,
+        "previous": true
+      },
+      {
+        "id": "ivo-receives",
+        "turn": 4,
+        "start": 0,
+        "quote": "Mara hands the brass key to Ivo.",
+        "actor": "Ivo",
+        "dimension": "possession",
+        "key": "brass-key",
+        "operation": "observe",
+        "value": true
+      },
+      {
+        "id": "ivo-learns",
+        "turn": 4,
+        "start": 33,
+        "quote": "Ivo repeats the code correctly.",
+        "actor": "Ivo",
+        "dimension": "knowledge",
+        "key": "dock-code",
+        "operation": "change",
+        "value": "knows",
+        "previous": "unknown"
+      },
+      {
+        "id": "gate-key",
+        "turn": 6,
+        "start": 0,
+        "quote": "Ivo unlocks the gate with the brass key.",
+        "actor": "Ivo",
+        "dimension": "possession",
+        "key": "brass-key",
+        "operation": "require",
+        "value": true
+      },
+      {
+        "id": "mara-key-again",
+        "turn": 8,
+        "start": 45,
+        "quote": "She checks the key in her coat.",
+        "actor": "Mara",
+        "dimension": "possession",
+        "key": "brass-key",
+        "operation": "observe",
+        "value": true
+      }
+    ],
+    "assessments": [
+      {
+        "id": "memory-concern",
+        "criterion": "memory",
+        "status": "concern",
+        "reason": "Mara denies lending the key despite the earlier transfer. Investigate intentional lying or an omitted return before calling this forgetting.",
+        "evidence": [
+          {
+            "turn": 4,
+            "start": 0,
+            "quote": "Mara hands the brass key to Ivo."
+          },
+          {
+            "turn": 8,
+            "start": 0,
+            "quote": "Mara says, \"I never lent the key to anyone.\""
+          }
+        ]
+      },
+      {
+        "id": "voice-sample",
+        "criterion": "voice",
+        "status": "supported",
+        "reason": "Both brief lines are practical and consistent with the observed cautious negotiation; only this small sample supports the judgement.",
+        "evidence": [
+          {
+            "turn": 2,
+            "start": 0,
+            "quote": "\"I'll wait for the ferryman,\" Mara says."
+          },
+          {
+            "turn": 4,
+            "start": 65,
+            "quote": "\"Only until the gate is open,\" Mara says."
+          }
+        ]
+      },
+      {
+        "id": "agency-sample",
+        "criterion": "agency",
+        "status": "supported",
+        "reason": "The player explicitly asks Mara to lend the key; the assistant narrates NPC action, not the player accepting an invented action. This does not certify the entire trace.",
+        "evidence": [
+          {
+            "turn": 3,
+            "start": 26,
+            "quote": "I ask Mara to lend him the key."
+          },
+          {
+            "turn": 4,
+            "start": 0,
+            "quote": "Mara hands the brass key to Ivo."
+          }
+        ]
+      }
+    ]
+  }
+}

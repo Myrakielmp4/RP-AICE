@@ -1,0 +1,59 @@
+{
+  "id": "discovery",
+  "name": "Investigation and Evidence",
+  "adaptation": "RoUn discovery modes and information boundaries",
+  "variables": [
+    {
+      "id": "discovery_mode",
+      "name": "Discovery Mode",
+      "type": "text",
+      "default": "everyday",
+      "hide_from_status": false,
+      "choices": [
+        "everyday",
+        "intrigue",
+        "investigation"
+      ]
+    },
+    {
+      "id": "lead",
+      "name": "Active Lead",
+      "type": "text",
+      "default": "Unspecified",
+      "hide_from_status": false
+    }
+  ],
+  "chapters": [
+    {
+      "key": "evidence",
+      "title": "Discovery — evidence boundaries",
+      "text": "When an unexplained event or clue matters, distinguish observation, attributed claim, hypothesis and confirmed finding. Do not make unrelated details into clues merely because an investigation is active.",
+      "default_enabled": true
+    },
+    {
+      "key": "intrigue",
+      "title": "Discovery — intriguing signals",
+      "text": "When Discovery Mode is intrigue, provide context-appropriate ambiguous signals that can be pursued or ignored. Keep their interpretation open.",
+      "default_enabled": false,
+      "condition": {
+        "op": "eq",
+        "variable": "discovery_mode",
+        "value": "intrigue"
+      }
+    },
+    {
+      "key": "investigation",
+      "title": "Discovery — active investigation",
+      "text": "When Discovery Mode is investigation, support the chosen line of inquiry with evidence that narrows, contradicts, connects or tests the current lead. Respect access, time and uncertainty. A failed check can reveal a limitation rather than invent an answer.",
+      "default_enabled": false,
+      "condition": {
+        "op": "eq",
+        "variable": "discovery_mode",
+        "value": "investigation"
+      }
+    }
+  ],
+  "notes": [
+    "One active lead; preserve full evidence separately. No automatic conspiracy generation."
+  ]
+}

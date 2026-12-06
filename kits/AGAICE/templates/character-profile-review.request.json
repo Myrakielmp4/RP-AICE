@@ -1,0 +1,44 @@
+{
+  "card": {
+    "name": "Unit",
+    "description": "Stable facts.",
+    "personality": "",
+    "first_mes": "Hello",
+    "scenario": "Scene",
+    "mes_example": "Unit: Hi",
+    "spec": "chara_card_v2",
+    "spec_version": "2.0",
+    "data": {
+      "name": "Unit",
+      "description": "Stable facts.",
+      "personality": "",
+      "first_mes": "Hello",
+      "scenario": "Scene",
+      "mes_example": "Unit: Hi",
+      "creator_notes": "Public note",
+      "alternate_greetings": [
+        "Other"
+      ],
+      "extensions": {
+        "depth_prompt": {
+          "prompt": "Depth",
+          "depth": 3
+        },
+        "agnai": {
+          "persona": {
+            "kind": "text",
+            "attributes": {
+              "text": [
+                "Stable facts."
+              ]
+            }
+          },
+          "appearance": "Visual cue",
+          "voice": {},
+          "json": {},
+          "sprite": null
+        }
+      }
+    }
+  }
+}

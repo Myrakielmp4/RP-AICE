@@ -1,0 +1,61 @@
+{
+  "scenario": {
+    "prompt": "The gate is closed.",
+    "override": true,
+    "user_instructions": "Choose freely.",
+    "events": [
+      {
+        "id": "start",
+        "trigger": "greeting",
+        "type": "world",
+        "prompt": "A bell rings.",
+        "required": [],
+        "assign": []
+      },
+      {
+        "id": "open",
+        "trigger": "manual",
+        "type": "hidden",
+        "prompt": "Open the gate.",
+        "required": [
+          "!open"
+        ],
+        "assign": [
+          "open"
+        ]
+      },
+      {
+        "id": "close",
+        "trigger": "manual",
+        "type": "character",
+        "prompt": "The gate closes.",
+        "required": [
+          "open"
+        ],
+        "assign": [
+          "!open"
+        ],
+        "speaker": "Ada"
+      }
+    ]
+  },
+  "participants": [
+    "Ada",
+    "Bryn"
+  ],
+  "initial_flags": [],
+  "steps": [
+    {
+      "trigger": "greeting"
+    },
+    {
+      "trigger": "greeting"
+    },
+    {
+      "trigger": "manual"
+    },
+    {
+      "trigger": "manual"
+    }
+  ]
+}

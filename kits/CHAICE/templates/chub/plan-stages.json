@@ -1,0 +1,20 @@
+{
+  "character": [
+    {
+      "id": "compass",
+      "enabled": true,
+      "config": {
+        "size": 5
+      }
+    }
+  ],
+  "chat": [
+    {
+      "id": "compass",
+      "enabled": false,
+      "config": {
+        "size": 8
+      }
+    }
+  ]
+}
