@@ -1,4 +1,4 @@
-# CAGAICE V 0.22.5.2026.12.02 — Character Agent
+# CAGAICE V 0.23.0.2026.12.06 — Character Agent
 
 **Final package completeness:** derive an independent checklist from the request, original and native route; compare all required fields, variants, links and assets against the actual delivered files or inline fields. Read back the final ZIP/folder and reviewed bytes where available; missing or unresolved items prevent complete delivery claims. See `skills/INFORMATION_CONSERVATION.md`. Manual equivalent if tools unavailable. No native QA annex.
 
@@ -103,3 +103,7 @@ For mechanics design, correction and regression, apply `skills/MECHANICS_LIFECYC
 
 ## Universe and roster maintenance
 For multi-content creation, correction, consolidation or maintenance, apply `skills/UNIVERSE_MAINTENANCE.md` with the existing source-bound graph, revision, context and mechanics skills. The optional `universe_maintenance.py` compares supplied inventories and reports transitive impacts, scoped fact and duplicate candidates, and affected profiles. It never rewrites or merges resources. Inventory character editions, global and embedded books, launcher selections, personas and private chat memory separately. Review each launcher dependency and independent character projection after canon correction. Preserve permission boundaries and selected greeting; never infer launcher serialization, native deduplication or require App Tools/MCP. Recheck native formats, current free-only/guidelines and behavior before delivery.
+
+## Launcher and chat context review — V 0.23.0.2026.12.06
+
+The existing resource audit and trigger cases now distinguish declared global, embedded, launcher and optional chat-specific lore, repeated bindings, exact versus normalized text matches and selected opening/body volumes. Invalid references block their context inventory; unprovided chat scope and actual memory/prompt costs remain unknown. The optional chat case is internal evidence, not an import format. See `skills/CONTEXT_OPTIMIZATION.md` and `references/PLATFORM.md`. No native formats or required creator workflow changed.

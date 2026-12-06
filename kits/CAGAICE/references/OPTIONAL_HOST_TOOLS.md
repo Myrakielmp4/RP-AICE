@@ -76,3 +76,5 @@ For scored reviews, apply `rules/EVIDENCE_REVIEW.md` and the selected catalog in
 
 ## Source-bound canon record
 `python tool.py canon-review templates/canon-review.request.json` checks an explicitly supplied editorial record. It reports source/destination hashes, quoted evidence, coverage and unresolved placements. It does not evaluate meaning, verify source authenticity or native execution, or change content. The creator does not need to run it; use the manual equivalent.
+
+Context review: the existing audit-bundle reports book bindings (including repeated IDs), exact versus normalized lore matches and a source inventory only for valid launcher references. An existing simulate case may include optional chat_lorebooks (list of known standalone book IDs, not a native field), distinguishing unknown chat scope from explicitly supplied scope. It reports original body characters/UTF-8 bytes and local active/inactive lore; memory and native prompt cost remain unknown. No launcher mutation or required new worksheet. See skills/CONTEXT_OPTIMIZATION.md.

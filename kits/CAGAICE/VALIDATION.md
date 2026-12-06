@@ -1,3 +1,7 @@
+# V 0.23.0.2026.12.06 — Launcher and chat lore context review
+
+- RED: original implementation plus eight synthetic cases, [Actions 47678416949](https://github.com/Myrakielmp4/RP-AICE/actions/runs/47678416949): 592 tests discovered, 2 failures, 4 errors, 0 skipped. The unknown-chat-reference and legacy-case controls and 584 existing tests passed. Corrected candidate requires a successful full CAGAICE regression before publication. No native import, live model, memory retrieval, tool execution, or current policy/free-entitlement validation.
+
 # V 0.22.5.2026.12.02 — Character revision conservation
 
 - Six new tests for this kit: three RED failures reproduced; 48 focused tests GREEN; full local unittest discovery: 584 passing. Existing incomplete cards and core redistribution retained, with unchanged book, extension and mirror values checked. Indexed technical documentation reviewed 2026-12-02; no native import, live conversation, or full policy/free-entitlement validation.

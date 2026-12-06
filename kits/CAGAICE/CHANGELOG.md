@@ -1,3 +1,7 @@
+# V 0.23.0.2026.12.06 — Launcher and chat lore context review
+
+- Report repeated global/launcher/chat bindings separately from locally deduplicated entry counts. Optional chat-specific book references in existing internal trigger cases do not modify the launcher or invent native fields. Distinguish exact body duplicates from whitespace-normalized matches. Do not emit a context inventory for launchers with missing character/persona/book/memory references or invalid greetings. Inventory selected greeting and fixed/constant/conditional lore characters and UTF-8 bytes, including locally active/inactive bodies in cases; leave unsupplied chat scope and native dynamic costs unknown. Preserve native builders, local matching, permissions, scoring and manual authoring workflow. Eight synthetic controls added.
+
 # V 0.22.5.2026.12.02 — Character revision conservation
 
 - Prevent accidental removal of populated name, main greeting and complete character core across Tavern V1/V2/V3. Preserve existing incomplete drafts, field redistribution, legacy mirrors and all other data. Align conversational workflow with the local helper; no change to native formats or scoring.

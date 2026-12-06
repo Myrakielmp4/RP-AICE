@@ -10,3 +10,8 @@ Official documentation consulted:
 - https://characteragent.ai/guides/under-the-hood/ — models, story settings, presets; local estimates are not actual prompt lengths.
 
 Standard candidate fields use the CCv2 and CCv3 public specifications. CAGAICE limits its authoring profile to known text fields and simple character books with explicit integer entry IDs, order, enabled flag and constant flag. V3 sets use_regex=false. Unknown metadata, disabled entries, group-only greetings, selective logic, arbitrary regex and active extensions require separate review. Bounds: local 8 MiB JSON and 4096 entries; no verified native ceiling implied. External assets can be separately handled by generic Bridge tools; this profile will not silently remove them.
+
+
+## 2026-12-06 — Scope and continuity documentation refresh
+
+Official [Lorebooks guide](https://characteragent.ai/guides/world-builder/) and [Long stories and continuity](https://characteragent.ai/long-running-stories/) (page states last updated 2026-11-23) were reviewed through current search results on 2026-12-06. Four lorebook attachment scopes (global, card, launcher, chat) and normal/constant strategies are documented. Learned memory, pinned entries, secret labels, summary import and Catch Up are separate continuity mechanisms. [Build a world by talking](https://characteragent.ai/guides/build-a-world-by-talking/) documents approval and configurable App Tools/MCP access. No native serialized launcher, chat test or memory schema, duplicate precedence, matching details, tokenizer, or free-plan entitlement is inferred. The optional local simulator accepts additional declared chat book IDs only as test evidence, not a native import field; its union and ID deduplication conventions remain local.
