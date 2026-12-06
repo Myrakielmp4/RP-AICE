@@ -57,7 +57,6 @@ class MemoryTests(unittest.TestCase):
   r=plan_memory_command({'history':history(),'count':2});self.assertEqual(r['command'],'/memory-cards 2');self.assertEqual(r['source_ids'],['m2','m3']);self.assertEqual(r['source_sha256'],source_digest(history()[1:]))
  def test_command_out_of_bounds(self):
   with self.assertRaises(ValueError):plan_memory_command({'history':history(),'count':4})
-if __name__=='__main__':unittest.main()
 
 class BudgetTests(unittest.TestCase):
  def test_no_assumption_on_retrieval(self):
@@ -90,3 +89,50 @@ class OpeningPrivacyTests(unittest.TestCase):
   p=project();p['draft']['sections']['openings'][0]='SECRET NOTE'
   r=plan_editor(p);self.assertEqual(r['editor']['opening'],'A bell sounds.');self.assertEqual(r['unplaced']['alternate_openings'],['SECRET NOTE'])
   self.assertTrue(any(f['code']=='private_marker_unplaced_opening' for f in r['findings']))
+
+
+class ContextContinuityReview(unittest.TestCase):
+ def test_exact_and_normalized_card_and_opening_matches(self):
+  p=project();p['story_cards'][0]['content']='US';p['story_cards'][1]['content']='us'
+  p['draft']['sections']['openings']=['US','us'];f=audit_project(p)['findings'];codes=[x['code'] for x in f]
+  self.assertNotIn('duplicate_card_content',codes);self.assertNotIn('duplicate_opening',codes)
+  self.assertIn('normalized_card_content_match',codes);self.assertIn('normalized_opening_match',codes)
+ def test_normalized_fixed_match_not_exact(self):
+  p=project();p['draft']['sections']['setting']='A HARBOR.';f=audit_project(p)['findings']
+  self.assertFalse(any(x['code']=='fixed_context_duplicate' and x['where']=='port' for x in f))
+  self.assertTrue(any(x['code']=='normalized_fixed_context_match' and x['where']=='port' and x['detail']=='setting' for x in f))
+ def test_source_lore_mapping_visible_and_preserved(self):
+  p=project();p['draft']['sections']['story_cards']=['A harbor.','Unmapped fact'];p['story_card_sources']=[{'source_index':0,'card_id':'port'}]
+  snapshot=copy.deepcopy(p);r=plan_editor(p)
+  self.assertEqual(r['story_card_coverage']['mapped'],p['story_card_sources']);self.assertEqual(r['story_card_coverage']['unmapped_source_indices'],[1])
+  self.assertEqual(r['unplaced']['story_cards_text'],p['draft']['sections']['story_cards']);self.assertEqual(p,snapshot)
+  self.assertIn('unmapped_story_card_source',[x['code'] for x in r['findings']])
+ def test_mapping_rejects_rewritten_or_duplicate_source(self):
+  p=project();p['story_card_sources']=[{'source_index':0,'card_id':'port'}]
+  with self.assertRaisesRegex(ValueError,'source text'):plan_editor(p)
+  p['draft']['sections']['story_cards']=['A harbor.'];p['story_card_sources']*=2
+  with self.assertRaisesRegex(ValueError,'Duplicate'):plan_editor(p)
+ def test_inventory_separates_pinned_candidates_and_chat(self):
+  p=project();p['story_cards'][0]['content']='é';p['story_cards'][1]['content']='水';v=audit_project(p)['context_inventory']
+  self.assertEqual(v['story_cards']['stored'],{'entries':2,'body_chars':2,'body_utf8_bytes':5})
+  self.assertEqual(v['story_cards']['pinned']['entries'],1);self.assertEqual(v['story_cards']['unpinned']['entries'],1)
+  self.assertEqual(v['openings']['selected_index'],1);self.assertEqual(v['openings']['alternatives']['entries'],1)
+  self.assertEqual(v['chat_only']['instructions_chars'],len(p['chat']['instructions']))
+ def test_memory_overlap_reports_evidence_not_semantic_duplicate(self):
+  m=memory();m['cards'].append({'id':'c','summary':'Ada and visitor enter.','source_ids':['m2','m3'],'source_sha256':source_digest(m['history'][1:])})
+  r=audit_memory(m);self.assertEqual(r['overlapping_source_messages'],{'m2':['a','c'],'m3':['b','c']})
+  self.assertEqual(r['cards'][0]['status'],'source_unchanged');self.assertEqual(r['context_inventory']['summaries']['entries'],3)
+ def test_branch_distinguishes_removed_future_from_preexisting_missing(self):
+  m=memory();m['cards'].append({'id':'c','summary':'Missing source.','source_ids':['m9'],'source_sha256':'0'*64})
+  m['cards'].append({'id':'d','summary':'Spans fork.','source_ids':['m2','m3'],'source_sha256':source_digest(m['history'][1:])})
+  snapshot=copy.deepcopy(m);r=plan_branch({'memory':m,'through':'m2'})
+  self.assertEqual(r['removed_history_ids'],['m3']);self.assertEqual(r['branch_source_impact']['b']['removed_by_branch'],['m3'])
+  self.assertEqual(r['branch_source_impact']['c']['preexisting_missing'],['m9'])
+  self.assertEqual(r['branch_source_impact']['d']['retained_source_ids'],['m2'])
+  self.assertEqual(r['review'],['b','c','d']);self.assertEqual(m,snapshot)
+ def test_observed_case_partial_scope_visible(self):
+  r=compare_observed({'project':project(),'cases':[{'id':'x','expected_active':['port'],'expected_inactive':[],'observed_active':['port','guild']}]})
+  self.assertTrue(r['passed']);self.assertEqual(r['cases'][0]['unasserted_cards'],['guild']);self.assertEqual(r['cases'][0]['unasserted_observed'],['guild']);self.assertFalse(r['complete_expectation_coverage'])
+ def test_legacy_plan_does_not_drop_unmapped_text(self):
+  p=project();r=plan_editor(p);self.assertEqual(r['unplaced']['story_cards_text'],p['draft']['sections']['story_cards'])
+if __name__=='__main__':unittest.main()
