@@ -130,9 +130,11 @@ def plan_vflip_lore(source,name=None,source_format=None):
         if row['dynamic']:note(path,'Withheld: script or decorator metadata requires separate mechanics review');continue
         if not row['body'].strip():note(path,'Withheld: empty source entry');continue
         idx=len(d['entries']);d['entries'].append(new_write(row['title'],row['body'],row['keys'],idx));mapping.append({'source':path,'target':'/entries/'+str(idx)})
-        note(path,'Review source entry controls, keys, IDs, disabled state, privacy and retrieval semantics; candidate disabled with neutral observed defaults'+('; dynamic or ambiguous keys withheld' if row['unsafe_keys'] else ''))
+        note(path,'Review source entry controls, keys, IDs, disabled state, privacy and retrieval semantics; candidate disabled with neutral observed defaults'+('; dynamic or ambiguous keys withheld' if row['unsafe_keys'] else '')+('; source constant flag absent, not explicitly conditional' if kind=='janitor_native_lorebook' and 'constant' not in e else ''))
         if row['unsafe_keys'] and row['key_field'] in e:note(path+'/'+row['key_field'],'Dynamic or ambiguous keys withheld; supply reviewed literal replacements or retain outside static adapter')
-        for tail,reason in static_control_paths(row):note(path+tail,reason)
+        for tail,reason in static_control_paths(row):
+            if kind=='janitor_native_lorebook' and tail=='/constant' and e['constant'] is True:reason+=' Explicit constant: review equivalent always-on placement before enabling the candidate.'
+            note(path+tail,reason)
     for k in root:
         if k not in (field,'name'):note(prefix+'/'+pointer(k),'Review source-level metadata, classification, budgets and relationships')
     note('@activation','Resolve semantic retrieval, regex, secondary conditions, recursion and secrets manually; all entries remain disabled pending target review')
@@ -145,7 +147,7 @@ def build_vflip_lore(request):
     try:p=plan_vflip_lore(request.get('source'),request.get('name'),request.get('source_format'))
     except (ValueError,TypeError) as e:return result([str(e)])
     errors=[];check_review(request,p,errors);d=request.get('lorebook');original=p['draft']
-    if 'source_format' in p and 'reviewed_draft_sha256' not in request:errors.append('Explicit book selection requires reviewed draft fingerprint')
+    if ('source_format' in p or p['source_kind']=='janitor_native_lorebook') and 'reviewed_draft_sha256' not in request:errors.append('Explicit book selection or Janitor native array requires reviewed draft fingerprint')
     if 'reviewed_draft_sha256' in request:
         try:
             if request['reviewed_draft_sha256']!=digest(d):errors.append('Reviewed draft fingerprint mismatch')

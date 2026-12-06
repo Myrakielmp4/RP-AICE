@@ -1,3 +1,7 @@
+# V 0.58.0.2026.12.06 — Native Janitor source conversion
+
+- Recognize the observed Janitor editor array in the existing direct static source inventory and inspection routes. Extend vFlip and Saucepan draft conversion, preserve original array fingerprints and JSON Pointer paths, validate observed native controls and record missing constant flags explicitly. Retain all source review and candidate build gates, reject same-format legacy partition conversion. No new native runtime or strict Tavern/shared-stack format changes.
+
 # V 0.57.0.2026.12.06 — Community conversion correspondence and hybrid safety
 
 - Add exact one-to-one lore entry correspondence by content and ordered trigger arrays, with independent row and book metadata changes, unmatched entries, duplicate ambiguity and raw source fingerprints. Add a CLI route without changing exact JSON readback.

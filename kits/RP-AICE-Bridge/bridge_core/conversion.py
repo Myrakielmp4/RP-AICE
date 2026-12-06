@@ -12,9 +12,9 @@ from .reverse import digest as source_digest
 
 
 def convert(source, name=None, source_format=None):
-    if not isinstance(source,dict):raise ValueError('Expected source object')
+    if not isinstance(source,(dict,list)):raise ValueError('Expected source object or native Janitor array')
     review=[]; mapping=[]; unmapped=[]
-    if source_format is not None:
+    if source_format is not None or isinstance(source,list):
         k,root,prefix,field,rows=static_lore_source(source,source_format)
         info={'shape_ok':True,'errors':[]}
     elif source.get('spec')=='chara_card_v3':
@@ -22,7 +22,7 @@ def convert(source, name=None, source_format=None):
         k='chara_card_v3';info={'shape_ok':True,'errors':[]}
     else:
         info=inspect_external(source);k=info['kind']
-    if source_format is None and k not in {'chara_card_v2','chara_card_v3','vflip_character_v1','vflip_authoring_only','sillytavern_world_info','vflip_lorebook_v1','lorebook_v3'}:
+    if source_format is None and k not in {'chara_card_v2','chara_card_v3','vflip_character_v1','vflip_authoring_only','sillytavern_world_info','vflip_lorebook_v1','lorebook_v3','janitor_native_lorebook'}:
         raise ValueError('Unsupported source format: '+k)
     if k!='vflip_authoring_only' and not info['shape_ok']:raise ValueError('; '.join(info['errors']))
     def note(path,reason):review.append({'path':path,'reason':reason})
@@ -95,9 +95,10 @@ def convert(source, name=None, source_format=None):
         note('public profile','Supply reviewed public description, preview, tags, warnings and real image reference; never infer classification')
         target='companion'
     else:
-        if source_format is None:_,root,prefix,field,rows=static_lore_source(source)
+        if source_format is None and k!='janitor_native_lorebook':_,root,prefix,field,rows=static_lore_source(source)
+        pointer_mode=bool(prefix) or source_format is not None or k=='janitor_native_lorebook'
         target='lorebook';d={'name':name or root.get('name',''),'content':[]}
-        if not isinstance(d['name'],str) or not d['name'].strip():raise ValueError('Supply a lorebook name (--name for unnamed World Info)')
+        if not isinstance(d['name'],str) or not d['name'].strip():raise ValueError('Supply a lorebook name (--name for unnamed World Info or Janitor array)')
         for row in rows:
             path=row['legacy_path'];e=row['entry']
             if row['dynamic']:
@@ -107,11 +108,14 @@ def convert(source, name=None, source_format=None):
             if not row['body'].strip():note(path,'Empty entry withheld');continue
             if row['unsafe_keys']:
                 key=row['key_field']
-                tail=('/'+key if prefix or source_format is not None else '.'+key) if key in e else ''
+                tail=('/'+key if pointer_mode else '.'+key) if key in e else ''
                 note(path+tail,'Dynamic or ambiguous keys withheld; semantic cues cannot replace their logic')
             text=('Semantic cues: '+', '.join(row['keys'])+'\n' if row['keys'] else '')+row['body']
             d['content'].append({'title':row['title'],'text':text});mapped(path,'content['+str(len(d['content'])-1)+']')
-            for tail,reason in static_control_paths(row,pointer=bool(prefix) or source_format is not None):note(path+tail,reason)
+            if k=='janitor_native_lorebook' and 'constant' not in e:note(path,'Source constant flag absent; activation remains unknown, not explicitly conditional.')
+            for tail,reason in static_control_paths(row,pointer=pointer_mode):
+                if k=='janitor_native_lorebook' and tail=='/constant' and e['constant'] is True:reason+=' Explicit constant: preserve indispensable always-on guidance through a reviewed destination field; semantic retrieval is not equivalent.'
+                note(path+tail,reason)
         for key in root:
             if key not in {'name',field,'schema','schema_version'}:note(key if not prefix and source_format is None else prefix+'/'+key.replace('~','~0').replace('/','~1'),'Source-level lore metadata not reproduced; review before build')
         note('content','Semantic cues are not keyword gates; review all chapters for secret access and constant/conditional behavior. One source entry per draft chapter; regroup and rechunk deliberately.')

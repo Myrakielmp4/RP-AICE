@@ -295,6 +295,27 @@ def build_lore_profile(request):
     return reviewed_lore_payload(request, plan_lore_profile(request))
 
 
+def _validate_janitor_array(source):
+    """Observed 2026-12-02 editor baseline; no import or runtime claim."""
+    require(0 < len(source) <= MAX_ENTRIES, '/', 'expected nonempty bounded Janitor editor array')
+    ids=set()
+    for i,e in enumerate(source):
+        path=f'/{i}'
+        require(type(e) is dict,path,'expected native Janitor entry object')
+        for k in ('category','id','content','keysRaw','keywordsRaw'):
+            require(type(e.get(k)) is str and (k not in ('category','id') or bool(e[k].strip())),path+'/'+k,'invalid native editor text field')
+        require(e['id'].casefold() not in ids,path+'/id','duplicate native ID')
+        ids.add(e['id'].casefold())
+        require(type(e.get('enabled')) is bool,path+'/enabled','expected explicit native enablement')
+        require(type(e.get('key')) is list and all(type(k) is str for k in e['key']),path+'/key','expected native string key array')
+        for k in ('minMessages','priority','probability','insertion_order'):
+            require(type(e.get(k)) is int and e[k]>=0 and (k!='probability' or e[k]<=100),path+'/'+k,'invalid native integer control')
+        require(not e['enabled'] or bool(e['content'].strip()),path+'/content','enabled content cannot be blank')
+        if 'uid' in e:require(type(e['uid']) is int,path+'/uid','expected integer legacy UID')
+        if 'constant' in e:require(type(e['constant']) is bool,path+'/constant','expected explicit boolean if supplied')
+        if 'keys' in e:require(type(e['keys']) is list and e['keys']==e['key'],path+'/keys','conflicting primary-key alias')
+
+
 def static_lore_source(source, source_format=None):
     """Shared, nonexecuting inventory for bounded static native drafts.
 
@@ -303,7 +324,8 @@ def static_lore_source(source, source_format=None):
     destination policy (e.g. retain disabled candidate vs withhold chapter).
     """
     size(source)
-    require(type(source) is dict, '/', 'expected lore source object')
+    native_array=type(source) is list
+    require(type(source) is dict or (native_array and source_format is None), '/', 'expected lore source object or native Janitor array')
     pending=[source]
     while pending:
         value=pending.pop()
@@ -311,7 +333,13 @@ def static_lore_source(source, source_format=None):
             require(all(type(k) is str for k in value), '/', 'JSON object keys must be strings')
             pending.extend(value.values())
         elif type(value) is list:pending.extend(value)
-    if source_format is not None:
+    if native_array:
+        _validate_janitor_array(source)
+        # Internal inventory view only; hashes and paths refer to the original array.
+        root, prefix = {'entries':source}, ''
+        kind, field, body, title, keys = 'janitor_native_lorebook', 'entries', 'content', 'comment', 'key'
+        items = enumerate(source)
+    elif source_format is not None:
         root, prefix = standard_book(source, source_format)
         kind, field, body, title, keys = source_format, 'entries', 'content', 'name', 'keys'
         items = enumerate(root[field])
@@ -341,7 +369,7 @@ def static_lore_source(source, source_format=None):
     rows=[]; seen=set()
     def escape(k):return str(k).replace('~','~0').replace('/','~1')
     for i,e in items:
-        path=prefix+'/'+field+'/'+escape(i)
+        path='/'+escape(i) if native_array else prefix+'/'+field+'/'+escape(i)
         require(type(e) is dict, path, 'expected entry object')
         require(type(e.get(body)) is str, path+'/'+body, 'expected entry text')
         label_field=title if title in e else 'comment' if 'comment' in e else None
@@ -369,7 +397,7 @@ def static_lore_source(source, source_format=None):
         dynamic=any(k in e or k in ext for k in ('scriptSource','contentKind','script','code')) or any(x.get('activationScript') not in (None,'') or x.get('activation_script') not in (None,'') or x.get('automationId') not in (None,'') or x.get('automation_id') not in (None,'') for x in (e,ext)) or has_decorator(e[body])
         # Unknown extension data stays in original, never executed or copied into static text.
         unsafe_keys=not literal_keys(raw) or any(x.get(k) is True for x in (e,ext) for k in ('use_regex','useRegex'))
-        rows.append({'path':path,'legacy_path':path if prefix or source_format is not None else f'{field}.{i}', 'entry':e,
+        rows.append({'path':path,'legacy_path':path if native_array or prefix or source_format is not None else f'{field}.{i}', 'entry':e,
                      'title':label or f'Entry {i}', 'body':e[body], 'keys':[] if unsafe_keys else deepcopy(raw),
                      'unsafe_keys':unsafe_keys,'dynamic':dynamic,'disabled':e.get('disable') is True or e.get('enabled') is False,
                      'key_field':keys, 'text_fields':{body} | ({label_field} if label_field else set()) | ({keys} if keys else set())})
@@ -394,6 +422,8 @@ def static_review_errors(request, plan):
 
 def static_control_reason(key):
     """Explain what needs reconciliation, without asserting target equivalence."""
+    if key in {'keysRaw','keywordsRaw'}:
+        return 'Janitor editor text representation: preserve original; do not reconstruct matching or infer alternate keys from raw text.'
     if key in {'disable','enabled','constant','activation','selective','selectiveLogic','secondary','secondary_keys','keysecondary','use_regex','useRegex','case_sensitive','caseSensitive','matchWholeWords','match_whole_words','minMessages','maxMessages','revealMinCloseness'}:
         return 'Activation/visibility: resolve literal matching, conditions and knowledge access in destination; not translated.'
     if key in {'sticky','cooldown','delay','delayUntilRecursion','delay_until_recursion'}:

@@ -24,7 +24,12 @@ def inspect_external(d):
         if not isinstance(obj,dict):errors.append(loc+' must be object');return
         for key,typ in expected.items():
             if type(obj.get(key)) is not typ:errors.append(loc+'.'+key+' must be '+typ.__name__)
-    if isinstance(d,dict):
+    if isinstance(d,list):
+        try:
+            from .lore_profiles import static_lore_source
+            k,*_=static_lore_source(d)
+        except (ValueError,TypeError) as e:errors.append(str(e))
+    elif isinstance(d,dict):
         if 'spec' in d and 'schema' in d:
             errors.append('Ambiguous source envelope: both spec and schema present')
         elif d.get('spec')=='lorebook_v3':

@@ -125,9 +125,9 @@
     "manifest_sha256": "fea87c2fa14cc75665dce92e4ed520ba2179e50b32a826465889b7943b84d30c"
   },
   "RP-AICE-Bridge": {
-    "version": "V 0.57.0.2026.12.06",
-    "members": 330,
-    "manifest_sha256": "411a447e03752894962f3fb7236ced48ffcd990a67243b7789be6e4e427b35ed"
+    "version": "V 0.58.0.2026.12.06",
+    "members": 331,
+    "manifest_sha256": "f640287a034c41e9d46f0c802831670929a391dee845a8732ee4279344e3a718"
   },
   "SCAICE": {
     "version": "V 0.22.4.2026.12.01",

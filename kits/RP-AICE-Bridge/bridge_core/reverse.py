@@ -56,6 +56,7 @@ def build_janitor(request):
 def plan_janitor_lore(source,name=None,source_format=None):
     from .lore_profiles import static_lore_source,static_control_paths,EMBEDDED_BOOKS,BINDING_REVIEW
     kind,root,prefix,field,rows=static_lore_source(source,source_format)
+    if kind=='janitor_native_lorebook':raise ValueError('Same-format native work belongs to JAICE')
     d={'name':name if name is not None else root.get('name',''),'entries':[]}
     text(d,'name',True);mapping=[];review=[]
     def note(path,reason):review.append({'path':path,'reason':reason})
