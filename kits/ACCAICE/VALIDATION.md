@@ -1,3 +1,7 @@
+# V 0.21.6.2026.12.06 — Community World Info alias safety
+
+- Eleven new synthetic test methods: nine failed before correction (13 failed assertions/subtests); all eleven passed after correction. The 42 original interchange and seven local route tests also passed, 60/60 targeted local tests in total. Original module and both original test modules matched repository SHA-256; revised module and new test matched the locally executed SHA-256 digests. Inspected 15 AICharacterCards files and 15 SillyTavern counterparts: 1,003 entries per platform; 224 hybrid entries with 896 matching identity/key/activation aliases; 971 exact text and key matches by UID outside Combat; 32 exact unique comment/text/key/secondary-key tuple matches in Combat after remapping. These corpus comparisons used parsed JSON in connector-side analysis, not a native import or a complete Python replay of all books. Full kit suite, hosted retrieval, real upload/re-download, current policy/free validation and native AICC runtime support remain unverified. No manually dispatched Actions regression.
+
 # V 0.21.5.2026.12.01 — Native content revision
 
 - 5 targeted regression/control cases; 3 reproduced failures on the original, all targeted cases pass after correction. Full local `python -m unittest discover -s tests`: 577 passed. No native upload, actual chat, LLM or complete current policy/free validation. Targeted public-source checks documented in platform references.

@@ -70,6 +70,17 @@ def inspect_json(raw):
             if world:
                 typed(e,'uid',int,ep,True);typed(e,'order',int,ep,True);typed(e,'position',int,ep,True)
                 if 'uid' in e and (type(e['uid']) is not int or str(e['uid'])!=i):error(ep,'UID/key mismatch')
+                # Hybrid community World Info carries both native fields and aliases.
+                # Compare only observed pairs; do not infer missing defaults or order semantics.
+                for alias,original in (('id','uid'),('keys','key'),('secondary_keys','keysecondary'),('enabled','disable')):
+                    if alias not in e:continue
+                    path=_ptr(ep,alias)
+                    if alias in ('keys','secondary_keys'):keys(e,alias,ep)
+                    else:typed(e,alias,int if alias=='id' else bool,ep)
+                    if original not in e:continue
+                    mirrors.append(path)
+                    expected=not e[original] if alias=='enabled' and type(e[original]) is bool else e[original]
+                    if not _same(e[alias],expected):error(path,'hybrid alias conflicts with '+original)
             else:
                 typed(e,'enabled',bool,ep,True);typed(e,'extensions',dict,ep,True)
                 if type(e.get('insertion_order')) not in (int,float):error(_ptr(ep,'insertion_order'),'expected numeric insertion order')

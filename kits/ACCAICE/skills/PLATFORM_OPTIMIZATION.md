@@ -14,3 +14,6 @@ Review image independently for identity, silhouette, expression, attire, scene, 
 ## Lifecycle review
 
 For state ownership, transition evidence and recovery regression, use `skills/MECHANICS_LIFECYCLE.md`. Review the exact downloadable card, embedded book and extensions, then review supplied downstream or Test Chat evidence separately. Retain original bytes, rights and mechanics requirements; never execute imported extensions or infer a native catalog state engine. No paid Test Chat prerequisite; absent downstream evidence remains unknown.
+
+## Optional community lorebook integration
+Read the pinned community inventory, the hybrid safeguards in TAVERN_INTERCHANGE.md and the dated PLATFORM.md evidence. Preserve separate shared books and their associations, compare each actual source to its destination counterpart, and review triggers, scope, position, priority, secondary logic, recursion, budgets and opaque extensions independently. Do not treat catalog publication, preview, or downloadability as proof of runtime execution or completeness of imported metadata. A narrative lorebook is not a deterministic substitute for foreign scripts; document the gap and use a verified destination-specific implementation only when required. Do not publish or execute imported content automatically.

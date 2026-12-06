@@ -1,3 +1,7 @@
+# V 0.21.6.2026.12.06 — Community World Info alias safety
+
+- Audit the pinned 15-book AICharacterCards corpus, document hybrid World Info carriers and cross-version identity remapping. Detect contradictory or malformed id/uid, primary and secondary key and activation aliases in local preflight. Preserve independent ordering metadata and all original bytes. Refresh catalog-format evidence; no new native upload, conversion or runtime support.
+
 # V 0.21.5.2026.12.01 — Native content revision
 
 - Protect existing nonblank name, main greeting and character definition in same-format text revisions; permit reviewed redistribution of definition fields, preserve pre-existing empty fields and all opaque data. Refresh targeted publication evidence without inventing a Lorebook upload schema.

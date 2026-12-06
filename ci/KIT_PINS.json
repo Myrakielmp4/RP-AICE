@@ -1,8 +1,8 @@
 {
   "ACCAICE": {
-    "version": "V 0.21.5.2026.12.01",
-    "members": 135,
-    "manifest_sha256": "386913083b2322349bf1b462db593250e5d3fa8237d2d4e895e1ee05abc56a69"
+    "version": "V 0.21.6.2026.12.06",
+    "members": 136,
+    "manifest_sha256": "b04bbb1e757805aecf3bfa4fa9be77a268d51967d1608185e00679a5a17af84a"
   },
   "ADAICE": {
     "version": "V 0.22.5.2026.12.02",
