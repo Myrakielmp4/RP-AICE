@@ -66,3 +66,44 @@ class SceneTests(unittest.TestCase):
   c=card();book={'extensions':{},'entries':[{'keys':['map'],'content':'Map lore','enabled':True,'insertion_order':100,'extensions':{}}]};b=build_card_book(c['data'],book);self.assertEqual(b['data']['character_book'],book);self.assertNotIn('character_book',c['data']);r=request();r['card']=b;self.assertEqual(plan_import(r)['world_entries'][0]['text'],'Map lore')
  def test_bad_card_book(self):
   c=card();self.assertRaises(ValueError,build_card_book,c['data'],{'entries':[]});r=request();r['card']['data']['character_book']=None;self.assertRaises(ValueError,plan_import,r)
+
+
+class SceneContextReview(unittest.TestCase):
+ def test_player_and_cast_revision_without_activation_cases(self):
+  a=scene();b=copy.deepcopy(a);b['characters'][0]['player']=True;b['characters'][1]['player']=False;b['characters'][0]['name']='Ada North'
+  r=compare_pins(a,b,[])
+  self.assertEqual(r['changed_characters'],['ada','sam']);self.assertTrue(r['player_changed']);self.assertFalse(r['perspectives_changed'])
+ def test_scene_source_order_and_perspectives(self):
+  a=scene();b=copy.deepcopy(a);b['entries'].reverse();b['pins'].reverse();b['perspectives']=False
+  r=compare_pins(a,b,[]);self.assertEqual(r['changed_entries'],[]);self.assertEqual(r['changed_pins'],[])
+  self.assertEqual(r['source_order_changed'],['entries','pins']);self.assertTrue(r['perspectives_changed'])
+ def test_unpinned_entries_not_lost_in_comparison(self):
+  a=scene();a['entries'].append({'id':'harbor','text':'The port closes at dusk.','known_by':None,'tokens':9});b=copy.deepcopy(a);b['entries'][-1]={'id':'hill','text':'The summit is sacred.','known_by':None,'tokens':8}
+  r=compare_pins(a,b,[{'state':{},'audience':'ada'}])
+  self.assertEqual(r['changed_cases'],[]);self.assertEqual(r['source_changes']['entries']['added'],['hill']);self.assertEqual(r['source_changes']['entries']['removed'],['harbor'])
+ def test_exact_and_normalized_with_distinct_audiences(self):
+  s=scene();s['entries']=[{'id':i,'text':v,'known_by':aud,'tokens':3} for i,v,aud in [('a','US',['ada']),('b','us',['sam']),('c','US',None)]]
+  s['pins']=[];findings=audit_scene(s)['findings']
+  self.assertEqual([x['entries'] for x in findings if x['code']=='duplicate_context'],[['a','c']])
+  self.assertEqual([x['entries'] for x in findings if x['code']=='normalized_context_match'],[['a','b','c']])
+  self.assertTrue(any(x['code']=='duplicate_context' and x['different_audiences'] for x in findings))
+ def test_audit_volume_separates_pinned_and_retrievable_sources(self):
+  s=scene();s['entries'].append({'id':'port','text':'é','known_by':None,'tokens':0});v=audit_scene(s)['context_inventory']
+  self.assertEqual(v['entries']['stored']['entries'],3);self.assertEqual(v['entries']['unpinned']['body_utf8_bytes'],2)
+  self.assertEqual(v['entries']['unpinned']['unmeasured_tokens'],['port']);self.assertEqual(v['entries']['pinned']['declared_tokens'],35)
+  self.assertEqual(v['tracked_states']['by_method']['conversation']['entries'],1)
+ def test_unknown_zero_cost_does_not_certify_fit(self):
+  s=scene();s['entries'][1]['tokens']=0;s['tracked_states'][0]['tokens']=0
+  r=context_budget(s,dict(state={},audience='ada',capacity=100,fixed=30,response=20,reserve=5,task='dialogue'))
+  self.assertEqual(r['unmeasured_active_pins'],['weather']);self.assertEqual(r['unmeasured_attached_states'],['location'])
+  self.assertFalse(r['mandatory_costs_complete']);self.assertIsNone(r['mandatory_fit']);self.assertFalse(r['native_verified'])
+ def test_optional_retrieval_and_uncertain_pins_separate(self):
+  s=scene();s['entries'].append({'id':'port','text':'Dock','known_by':None,'tokens':7})
+  s['pins'][0]={'entry':'secret','mode':'prompt','question':'Is the map found?'}
+  s['tracked_states'].append({'id':'clock','owner':None,'method':'passive','tokens':4,'value':'Dusk'})
+  r=context_budget(s,dict(state={},audience='ada',capacity=100,fixed=30,response=20,reserve=5,task='dialogue'))
+  self.assertEqual(r['unbudgeted_context_entries'],['port']);self.assertEqual(r['uncertain_pin_tokens'],20)
+  self.assertEqual(r['unbudgeted_tracked_states'],['clock']);self.assertEqual(r['remaining_if_unknown_active'],0)
+  self.assertFalse(r['complete_prompt_budget']);self.assertTrue(r['mandatory_costs_complete']);self.assertTrue(r['mandatory_fit'])
+ def test_complete_source_nonmutation(self):
+  a=scene();b=copy.deepcopy(a);snapshot=copy.deepcopy((a,b));compare_pins(a,b,[{'state':{},'audience':'ada'}]);self.assertEqual((a,b),snapshot)
