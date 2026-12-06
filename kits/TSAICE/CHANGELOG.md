@@ -1,3 +1,8 @@
+# V 0.24.0.2026.12.06 — World Book context scope and migration readback
+
+- Inventory original body volume for stored, disabled, enabled literal and advanced/indeterminate entries. Distinguish exact duplicate bodies from distinct case/outer-whitespace-normalized matches. Treat nonzero World Info position as an unverified advanced placement control in the conservative probe; do not infer native selection. Report separate unbound, disabled, candidate, indeterminate and unmatched body volumes.
+- Extend reconcile-import with optional observed_bindings for exact card/world/preset display-name rows. Compare multisets without losing repeated rows; preserve legacy definition matches separately and qualify absent association evidence. Complete reconciliation is limited to the declared definitions and binding rows, not actual conversation identity, active prompts or histories. Qualify zero supplied preset costs and incomplete prompt budget. Preserve existing World Info builder, content fingerprints, collision decisions, legacy V2 and arithmetic. Nine synthetic regression cases; no native import or mutation.
+
 # V 0.23.5.2026.12.02 — Card revision conservation
 
 - Align same-format textual revisions with the existing authoring profile: protect populated identity, primary opening and combined character definition. Preserve incomplete drafts, field redistribution, lore and opaque metadata. No changes to native schemas or scores.

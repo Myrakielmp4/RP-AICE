@@ -160,9 +160,9 @@
     "manifest_sha256": "d1b00e0eceb5cece668f301098b74fcd072d10f20668ae1a88357823038a31c9"
   },
   "TSAICE": {
-    "version": "V 0.23.5.2026.12.02",
+    "version": "V 0.24.0.2026.12.06",
     "members": 145,
-    "manifest_sha256": "c3ac884d6a5be2a857f4206709a5185368f5945d77d0eabcc96c28765b348f7c"
+    "manifest_sha256": "ceafcb40e791c10a743c671d70f97d56c20bbb837ad8df48772f523296b07909"
   },
   "TVAICE": {
     "version": "V 0.23.0.2026.12.06",

@@ -62,5 +62,12 @@
       "name": "Base",
       "sha256": "7896486b31834128507224a6d354256b8b6f30b244c97e75d5e4bba66ef2cc87"
     }
+  ],
+  "observed_bindings": [
+    {
+      "card": "Ada 2",
+      "world": "Port",
+      "preset": "Base"
+    }
   ]
 }

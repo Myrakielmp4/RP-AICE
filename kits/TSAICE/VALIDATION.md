@@ -1,3 +1,7 @@
+# V 0.24.0.2026.12.06 — World Book context scope and migration readback
+
+- RED: [Actions 47691254804](https://github.com/Myrakielmp4/RP-AICE/actions/runs/47691254804): 629 discovered, 1 failure, 7 errors, zero skipped; eight new gaps reproduced, compatibility control and 620 prior tests passed. Corrected candidate requires full TSAICE regression before publication. Official import and world-book guides rechecked 2026-12-06. No actual app import, native binding verification, tokenizer, runtime model or entitlement test.
+
 # V 0.23.5.2026.12.02 — Card revision conservation
 
 - Three regression tests fail before the fix and pass afterward; two positive controls preserve lore and incomplete drafts. Full local unittest discovery: 620 passing tests. CLI version verified. No native conversation, native import, full guideline or free-access certification.

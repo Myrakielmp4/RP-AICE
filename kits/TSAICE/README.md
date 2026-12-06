@@ -1,4 +1,4 @@
-# TSAICE V 0.23.5.2026.12.02 — Tavern Studio
+# TSAICE V 0.24.0.2026.12.06 — Tavern Studio
 
 **Final package completeness:** derive an independent checklist from the request, original and native route; compare all required fields, variants, links and assets against the actual delivered files or inline fields. Read back the final ZIP/folder and reviewed bytes where available; missing or unresolved items prevent complete delivery claims. See `skills/INFORMATION_CONSERVATION.md`. Manual equivalent if tools unavailable. No native QA annex.
 
@@ -95,3 +95,7 @@ For mechanics design, correction and regression, apply `skills/MECHANICS_LIFECYC
 
 ## Universe and roster maintenance
 For multi-content creation, correction, consolidation or maintenance, apply `skills/UNIVERSE_MAINTENANCE.md` with the existing source-bound graph, revision, context and mechanics skills. The optional `universe_maintenance.py` compares supplied inventories and reports transitive impacts, scoped fact and duplicate candidates, and affected profiles. It never rewrites or merges resources. Track each independent World Book, character, preset and explicit binding; retain original stable local identity, edition and native export, including embedded versus independent copies. A change to a World Book triggers review of the declared consumers and independent copied entries, not a global overwrite. Verify actual selected books and context. Recheck native formats, current free-only/guidelines and behavior before delivery.
+
+## World Book context and association conservation — V 0.24.0.2026.12.06
+
+The existing World Info authoring profile is unchanged. Diagnostics partition stored and potentially available bodies, and reconcile-import optionally compares supplied card/world/preset binding rows separately from definition fingerprints. Missing association evidence remains unknown. Review actual Chat Settings and selected model before final delivery. See `references/STUDIO_PROFILE.md` and `skills/CONTEXT_OPTIMIZATION.md`.
