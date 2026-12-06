@@ -1,3 +1,7 @@
+# V 0.23.0.2026.12.06 — Keyword Book source conservation and episode delivery
+
+- RED: original implementation plus nine synthetic cases, [Actions 47679401750](https://github.com/Myrakielmp4/RP-AICE/actions/runs/47679401750): 621 tests discovered, 3 failures, 4 errors, zero skipped; two controls and 612 prior tests passed. Corrected candidate requires full CVAICE regression before publication. No native editor, live Prompt Watch, script/widget/dice execution, or current free-entitlement certification.
+
 # V 0.22.5.2026.12.02 — Character transfer completeness
 
 - Five original failures reproduced (blank name, overlong fallback, tag overflow, private name, unmapped dialogue); sixth failure reproduced when explicit example mode mapping was requested. Eight new tests pass, including valid tags and invalid/incomplete dialogue mode mapping. Full local unittest discovery: 612 passing tests. Official Basic Character Creation Guide rechecked. No native editor, live LLM, policy or free-tier validation.

@@ -84,14 +84,16 @@
       "widget": "Status",
       "dice": [
         "Weather"
-      ]
+      ],
+      "keyword_book": "default"
     },
     {
       "initial": {
         "Trust": 5
       },
       "widget": "Status",
-      "dice": []
+      "dice": [],
+      "keyword_book": "default"
     }
   ],
   "widgets": {

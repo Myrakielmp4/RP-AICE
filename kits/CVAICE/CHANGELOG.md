@@ -1,3 +1,7 @@
+# V 0.23.0.2026.12.06 — Keyword Book source conservation and episode delivery
+
+- Compare all Basic entry names, fields and order, book metadata and candidate/selected changes, including dormant entries and zero test cases. Distinguish exact body duplicates from normalized matches and report stored, candidate, selected, cap-excluded and untriggered body volumes in characters, UTF-8 bytes and UTF-16 units. Require explicit episode Keyword Book choice when books are supplied; support named local book plans with Basic and Shortcut entries together or shortcut-only, without inventing a native import schema. Legacy lorebook/shortcuts form maps to local default; preserve original fields and sources. Validate references, retain episode variable/widget/dice settings, and screen shortcut metadata for declared private markers. Nine synthetic regression cases; no new dependencies or files.
+
 # V 0.22.5.2026.12.02 — Character transfer completeness
 
 - Fix blank-name fallback and resulting name limit; flag declared private text in the resolved name. Enforce documented ten-tag limit. Map source dialogue examples explicitly to Always Applied or Contextually Applied without altering text or order; unresolved modes block readiness. Keep source intact; output remains a manual editor plan.

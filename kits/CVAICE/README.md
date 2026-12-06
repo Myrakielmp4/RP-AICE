@@ -1,4 +1,4 @@
-# CVAICE V 0.22.5.2026.12.02 — Caveduck
+# CVAICE V 0.23.0.2026.12.06 — Caveduck
 
 **Character delivery:** Use the nonblank Character Name or, if absent/blank, the source title; check the resulting name against the documented 50-character bound and screen it for declared private text before public delivery. Keep at most ten proposed tags; preserve the full source if selection is needed. Example dialogues must retain their text and order. Explicitly select Always Applied (persistent context) or Contextually Applied (retrieved when relevant) for each dialogue. Do not silently drop them or place all examples in permanent context. The optional bundle plan accepts `example_modes` (`always` or `contextual` per source example); unresolved modes block readiness. No native file schema inferred. Source: https://docs.caveduck.io/en/articles/-Basic-Character-Creation-Guide-183ad6c3.
 
@@ -104,3 +104,7 @@ For mechanics design, correction and regression, apply `skills/MECHANICS_LIFECYC
 
 ## Universe and roster maintenance
 For multi-content creation, correction, consolidation or maintenance, apply `skills/UNIVERSE_MAINTENANCE.md` with the existing source-bound graph, revision, context and mechanics skills. The optional `universe_maintenance.py` compares supplied inventories and reports transitive impacts, scoped fact and duplicate candidates, and affected profiles. It never rewrites or merges resources. Inventory Worldview, character, episode, private secrets, Keyword and Shortcut Books and variable/widget contracts separately. Review shared sources and episode-dependent projections without exposing secrets or resetting session values. Verify actual free access, scope and Prompt Watch; no assumed native JSON schema or paid episode dependency. Recheck native formats, current free-only/guidelines and behavior before delivery.
+
+## Keyword Book and episode review — V 0.23.0.2026.12.06
+
+The existing source comparison and bundle plan now track all Basic entries, saved order, body volumes and explicit per-episode book assignment, with Basic and Shortcut resources grouped by book. See `references/ADVANCED_WORKFLOW.md` and `skills/CONTEXT_OPTIMIZATION.md` for the additive private worksheet options and native editor verification. No platform import schema or required creator workflow added.
