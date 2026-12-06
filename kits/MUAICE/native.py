@@ -91,3 +91,42 @@ def validate_draft(d):
 
 def new_draft(target,kind,sections,review_only=None):
  return validate_draft({'schema':'rp-aice.editor-draft/v1','target':target,'kind':kind,'sections':sections,'review_only':{} if review_only is None else review_only})
+
+
+def context_inventory(d):
+ """Inventory text in a validated MuahAI worksheet; never infer native injection."""
+ d=validate_draft(d)
+ if d['target']!='muahai' or d['kind'] not in ('character','xcard'):
+  raise ValueError('MuahAI character or X-Card worksheet required')
+ categories={'core_data':'core_data','look_like':'visual','openings':'opening_variants',
+             'examples':'examples','lorebook_plan':'lore_plan','title':'identity_label',
+             'character_name':'identity_label','publication':'public_or_visibility',
+             'tags':'public_or_visibility','visibility':'public_or_visibility'}
+ def measure(value):
+  return {'characters':len(value),'utf8_bytes':len(value.encode('utf-8'))}
+ def add(a,b):
+  for key in a:a[key]+=b[key]
+ groups={k:{'characters':0,'utf8_bytes':0} for k in sorted(set(categories.values())|{'other_authoring_source','review_only'})}
+ total={'characters':0,'utf8_bytes':0}
+ fields={}; exact={}; normalized={}; variants=[]
+ for area in ('sections','review_only'):
+  for key,raw in sorted(d[area].items()):
+   category='review_only' if area=='review_only' else categories.get(key,'other_authoring_source')
+   values=enumerate(raw) if isinstance(raw,list) else [(None,raw)]
+   for index,value in values:
+    if not isinstance(value,str):continue  # validated empty extensions map
+    path=area+'.'+key+('['+str(index)+']' if index is not None else '')
+    size=measure(value)
+    fields[path]={'group':category,**size}
+    add(groups[category],size);add(total,size)
+    if area=='sections' and key=='openings':
+     variants.append({'index':index,**size})
+    if value.strip():
+     exact.setdefault(value,[]).append(path)
+     normalized.setdefault(' '.join(value.split()).casefold(),[]).append((value,path))
+ return {'scope':'stored worksheet text only; not native context',
+         'native_verified':False,'native_token_count':None,'selected_opening':None,
+         'stored_text':total,'groups':groups,'fields':fields,'opening_variants':variants,
+         'exact_duplicates':sorted(sorted(paths) for paths in exact.values() if len(paths)>1),
+         'normalized_matches':sorted(sorted(path for _,path in rows) for rows in normalized.values()
+                                     if len({value for value,_ in rows})>1)}

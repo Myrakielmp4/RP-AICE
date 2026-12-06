@@ -19,3 +19,6 @@ Make a small internal matrix: resource / owner / target / activation / lifetime 
 
 
 For placement and before/after optimization, consult `skills/CONTEXT_PLACEMENT.md`. Do not infer preserved behavior from a smaller arithmetic result.
+
+## MuahAI stored-text audit and independent contexts
+Optional `python tool.py audit draft.json` reports `context_inventory`: individual text leaf character/UTF-8 byte sizes, separate Core Data, visual, public/visibility, identity, alternative openings, examples, lore plan, other authoring source and review-only groups. Totals describe stored worksheet text, not concatenated prompt or serialized JSON overhead. Exact duplicates and distinct normalized matches are path-based review candidates; neither proves redundant runtime injection. No text is changed, and no selected opening or native token count is assumed. Review independent starts, current slot, actual saved Core Prompt and Look-Like, active model/chat mode, summary and available history. Compare native costs only with actual equivalent renderings and account counters. The model-facing core remains usable if optional memory or visual generation is unavailable. Use manual review if the helper cannot run.

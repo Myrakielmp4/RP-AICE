@@ -110,9 +110,9 @@
     "manifest_sha256": "f840ab3f9157748fe060537cbeae9f0a0d054bd92d17c5e1757103ead8961d2f"
   },
   "MUAICE": {
-    "version": "V 0.21.4.2026.12.02",
+    "version": "V 0.22.0.2026.12.06",
     "members": 128,
-    "manifest_sha256": "391fbb1bca94c77516d189958d4fdd7620c3078bed5eb9534273dbf1b55091e9"
+    "manifest_sha256": "29ac4963179dd83452fc982603c8e8490451875ee7799f13b2813e6bdc7cfac6"
   },
   "RICAICE": {
     "version": "V 0.21.4.2026.12.01",

@@ -18,3 +18,6 @@ Do not deliver the form unless requested; fill only relevant fields and output t
 - Public hook, tags, content warnings, role/premise, credits and requested visual identity. Use only supported format. Do not publish private instructions or notes by default.
 ## Deliverable
 - Complete native fields/resources as requested. Verify canon, contradictions, autonomy, actual native syntax and limits. Optional semantic score/report; no compulsory annex.
+
+## MuahAI internal transfer review (omit from delivery)
+Record source card format/revision, intended slot, AI Name, selected Core Prompt/Core Data, Look-Like, AI Core/model and chat mode (not card version), separate complete opening candidates, examples, private source metadata, existing summary and history when authorized. Preserve every source unit and identify exact saved editor destination or unresolved mapping. Count stored characters/bytes separately from observed native prompt tokens; leave selected opening and native costs unknown unless actually established. Review saved fields and slot state without triggering reset/clear/import over existing work. No paid features or native X-Card keys assumed.

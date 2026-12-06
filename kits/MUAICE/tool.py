@@ -1,14 +1,14 @@
 import argparse,json
 from pathlib import Path
 from trace_audit import audit_trace,compare_traces,read_long_trace,read_long_comparison
-from native import new_draft,validate_draft
+from native import new_draft,validate_draft,context_inventory
 from json_io import strict_load
 from review_metrics import scorecard
 from evidence_review import checklist,evidence_review
 from canon_review import review_canon
 TARGET='muahai'
 PLATFORM='MuahAI'
-VERSION='0.21.4.2026.12.02'
+VERSION='0.22.0.2026.12.06'
 def own(d):
  d=validate_draft(d)
  if d['target']!=TARGET:raise ValueError('Wrong platform; use Bridge for conversions')
@@ -35,7 +35,7 @@ def run():
    elif a.cmd=='canon-review':r=review_canon(data)
    elif a.cmd=='build':r=own(data)
    elif a.cmd=='audit':
-    d=own(data);s=d['sections'];r={'valid':True,'native_verified':False,'scope':'manual editor worksheet only','kind':d['kind'],'section_sizes':{k:len(v) if isinstance(v,str) else sum(len(x['content']) if isinstance(x,dict) and 'content' in x else len(x) for x in v) for k,v in s.items()},'review_only_keys':sorted(d['review_only']),'review_required':['canon and player agency','actual editor mapping and mode','visibility and classification','retrieval or runtime behavior']}
+    d=own(data);s=d['sections'];r={'valid':True,'native_verified':False,'scope':'manual editor worksheet only','kind':d['kind'],'section_sizes':{k:len(v) if isinstance(v,str) else sum(len(x['content']) if isinstance(x,dict) and 'content' in x else len(x) for x in v) for k,v in s.items()},'review_only_keys':sorted(d['review_only']),'context_inventory':context_inventory(d),'review_required':['canon and player agency','actual editor mapping and mode','visibility and classification','retrieval or runtime behavior']}
    elif a.cmd=='compare':
     x=own(data);y=own(strict_load(a.other.read_text(encoding='utf-8-sig')))
     if x['kind']!=y['kind']:raise ValueError('Compare the same resource kind')

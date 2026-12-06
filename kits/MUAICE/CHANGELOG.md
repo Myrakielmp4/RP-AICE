@@ -1,3 +1,8 @@
+# V 0.22.0.2026.12.06 — Slot-aware context and source inventory
+
+- Add a non-mutating text inventory to the existing audit route, separating stored Core Data, visual text, independent opening variants, other authoring fields, public text and review metadata. Report UTF-8 bytes and characters, exact and normalized duplicate candidates, with native token counts and selected opening unknown. Preserve prior audit output and worksheet schemas.
+- Refresh technical evidence for current Core Prompt/AI Core, card versus chat V1/V2, slot and memory scopes, reset risks and variable entitlement. Expand manual production and source conservation; no paid dependency or native schema invented.
+
 # V 0.21.4.2026.12.02 — Native content delivery correction
 
 - MuahAI character drafts may use nonblank Core Data as their sole character definition; do not duplicate it in Description or Personality. Look Like alone is not a character definition. Keep original punctuation and the chosen greeting in the worksheet. X-Card remains a separate three-field route. See https://card.muah.ai/help/importing-exporting/ (consulted 2026-12-02).
