@@ -51,7 +51,7 @@ RP-AICE does not require a separate server or paid service. You need your own lo
 
 ### 1. Get the source
 
-Install Git if needed, then run in a terminal (Windows, macOS or Linux):
+Install a current Git version with SHA-256 repository support if needed, then run in a terminal (Windows, macOS or Linux):
 
 ```sh
 git clone https://github.com/Myrakielmp4/RP-AICE.git

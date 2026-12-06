@@ -21,19 +21,20 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-        with:
-          persist-credentials: false
-          ref: ${{ github.ref }}
-      - name: Verify the triggering commit
-        env:
-          EXPECTED_SHA: ${{ github.sha }}
+      - name: Fetch and verify the triggering commit
+        shell: bash
         run: |
-          actual="$(git rev-parse HEAD)"
-          if [ "$actual" != "$EXPECTED_SHA" ]; then
-            echo "Checked-out commit does not match the workflow event." >&2
-            exit 1
-          fi
+          set -euo pipefail
+          case "${#GITHUB_SHA}" in
+            40) format=sha1 ;;
+            64) format=sha256 ;;
+            *) echo "Unsupported Git object ID length" >&2; exit 1 ;;
+          esac
+          git init --object-format="$format" .
+          git remote add origin "${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}.git"
+          git fetch --no-tags --depth=1 origin "$GITHUB_SHA"
+          git checkout --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
       - run: python3 -m unittest discover -s ci -v
       - run: python3 ci/run_kits.py --integrity-only
   regression:
@@ -42,17 +43,18 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-        with:
-          persist-credentials: false
-          ref: ${{ github.ref }}
-      - name: Verify the triggering commit
-        env:
-          EXPECTED_SHA: ${{ github.sha }}
+      - name: Fetch and verify the triggering commit
+        shell: bash
         run: |
-          actual="$(git rev-parse HEAD)"
-          if [ "$actual" != "$EXPECTED_SHA" ]; then
-            echo "Checked-out commit does not match the workflow event." >&2
-            exit 1
-          fi
+          set -euo pipefail
+          case "${#GITHUB_SHA}" in
+            40) format=sha1 ;;
+            64) format=sha256 ;;
+            *) echo "Unsupported Git object ID length" >&2; exit 1 ;;
+          esac
+          git init --object-format="$format" .
+          git remote add origin "${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}.git"
+          git fetch --no-tags --depth=1 origin "$GITHUB_SHA"
+          git checkout --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
       - run: python3 ci/run_kits.py --workers 2 --timeout 180
