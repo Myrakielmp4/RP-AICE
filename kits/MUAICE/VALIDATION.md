@@ -1,6 +1,6 @@
 # V 0.22.0.2026.12.06 — Slot-aware context and source inventory
 
-- Seven new local regression cases reproduce missing context inventory and CLI output on the previous code ([RED CI](https://github.com/Myrakielmp4/RP-AICE/actions/runs/47705126544)); all 582 pre-existing tests passed in that run. Candidate checks cover character/byte metrics, scope separation, independent openings, exact versus normalized matches, full text inventory, input preservation, X-Card handling and CLI compatibility. GREEN results must be checked on the candidate commit. Current official indexed documentation reviewed 2026-12-06; native editor save, actual prompts, model behavior and free entitlement unverified.
+- Seven new local regression cases reproduce missing context inventory and CLI output on the previous code ([RED CI](https://github.com/Myrakielmp4/RP-AICE/actions/runs/47705126544)); all 582 pre-existing tests passed in that run. Candidate checks cover character/byte metrics, scope separation, independent openings, exact versus normalized matches, full text inventory, input preservation, X-Card handling and CLI compatibility. [GREEN CI](https://github.com/Myrakielmp4/RP-AICE/actions/runs/47705317789) passed all 589 tests (zero skipped), with all 37 kit inventories verified and 128 MUAICE members preserved. Current official indexed documentation reviewed 2026-12-06; native editor save, actual prompts, model behavior and free entitlement unverified.
 
 # V 0.21.4.2026.12.02 — Native content delivery correction
 

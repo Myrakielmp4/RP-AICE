@@ -112,7 +112,7 @@
   "MUAICE": {
     "version": "V 0.22.0.2026.12.06",
     "members": 128,
-    "manifest_sha256": "29ac4963179dd83452fc982603c8e8490451875ee7799f13b2813e6bdc7cfac6"
+    "manifest_sha256": "f4e234041370fb8e142b9f1d58c6694656a94fbf6ecf242f27d478ff5f09603e"
   },
   "RICAICE": {
     "version": "V 0.21.4.2026.12.01",
