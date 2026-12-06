@@ -72,7 +72,7 @@
   "CVLAICE": {
     "version": "V 0.22.5.2026.12.02",
     "members": 131,
-    "manifest_sha256": "818299b10666343dd9447a101dfd489b955b4d1d091cf1c4e71b3ce07b0a1db4"
+    "manifest_sha256": "67a01affb6b7d779a83df3faf09903b21e4ee32a37cfacc77c0e7e700bdc7781"
   },
   "DGAICE": {
     "version": "V 0.23.0.2026.12.06",
