@@ -1,3 +1,7 @@
+# V 0.22.0.2026.12.06 — Explicit CharSnap editor fields and lore scope
+
+- RED: [Actions 47699571604](https://github.com/Myrakielmp4/RP-AICE/actions/runs/47699571604) discovered 583 tests; 1 failure, 6 errors, zero skipped; seven new cases exposed the missing editor/attachment plan, 576 prior tests passed. Corrected candidate requires full CSAICE regression before publication. Official indexed Character Creation, Attachments, Worlds and Chatting guides retrieved 2026-12-06; some index captures are old, no live editor or current account evidence. No native attachment, matching, save, model, tokenizer or entitlement test.
+
 # V 0.21.5.2026.12.02 — Native content delivery correction
 
 - Full local unittest discovery passed 576 tests. Documentation/template correction only; no new executable behavior or test cases. No live platform or cross-LLM testing. Indexed official technical guidance consulted on 2026-12-02; current free entitlement and policy coverage not certified.

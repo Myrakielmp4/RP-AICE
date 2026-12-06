@@ -1,3 +1,7 @@
+# V 0.22.0.2026.12.06 — Explicit CharSnap editor fields and lore scope
+
+- Add optional manual plan-charsnap using the existing character worksheet and explicitly named lorebook sources. Preserve all source books, character fields, review metadata and alternative openings. Distinguish at most three creator books, optional separate player book and unassigned sources; reject duplicate or unknown associations. Check documented 200-entry and 1500-character references conservatively without truncation. Preserve WIP trigger conditions and block claims that they operate. Inventory original body volume and temporary/permanent context, leave actual selection unknown, review private markers, examples and unplaced fields. Preserve existing worksheet and Bridge contracts. Seven new synthetic regression cases; no native schema or runtime.
+
 # V 0.21.5.2026.12.02 — Native content delivery correction
 
 - Manual lorebook creation and revision: distinguish three creator attachments from separate player-side slot; preserve all books and reconcile essential facts before delivery. Updated template and representative attachment plan.

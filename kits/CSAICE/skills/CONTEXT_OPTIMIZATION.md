@@ -19,3 +19,10 @@ Make a small internal matrix: resource / owner / target / activation / lifetime 
 
 
 For placement and before/after optimization, consult `skills/CONTEXT_PLACEMENT.md`. Do not infer preserved behavior from a smaller arithmetic result.
+
+
+## CharSnap — permanent core and independent attachments (2026-12-06)
+
+Keep identity, behavior, essential knowledge and player agency in Description and Personality. Scenario, First Message and Example Messages are documented as temporary; example events have not occurred in the conversation. Do not move permanent traits exclusively to those fields or public Memo/Tagline. Distinguish complete character variants, independent openings and dynamic intros. For each intended variant review actual scenario, photos, examples and attachments. A creator may associate up to three lorebooks; the separately documented player slot is optional, not part of the creator's definition. Unassigned sources are not active. The guide describes 200 entries per book, 1500-character description limit, roughly 500 recommended and up to 25 triggered per message. Multiple matches are not proof of actual selected/injected text; cross-book arbitration and exact matching are unknown. Retain entry names and type metadata; Trigger Condition is documented WIP, so do not rely on it for timing, privacy or state. Review the actual two-message window and case/plural/possessive variants, unrelated terms and overlap. Never remove source rules silently or automatically enable a disabled foreign entry.
+
+The local editor plan partitions stored, creator, optional player and unassigned body volumes, and reports original Unicode/UTF-8/UTF-16 counts for stable and selected temporary text. Other prompt elements, native tokens and selection remain unknown. Do not sum alternative greetings as simultaneous history. Verify actual selected model, attached resources, persona, history, overhead, response reserve and free allowance. Separate optional always-active guidance and scenario attachments from required creator behavior. Keep the whole original and assess unplaced material before final replacement; no automatic publishing or new runtime.

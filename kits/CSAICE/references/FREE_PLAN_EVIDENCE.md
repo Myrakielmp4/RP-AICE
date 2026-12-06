@@ -16,3 +16,8 @@ Update working evidence at each use, not archive silently.
 ## 2026-11-28 supplementary check — PARTIAL
 Indexed official subscription-tier page confirms free-tier models, but full table failed to fetch. Token guidance warns of quality degradation near 3,000 tokens (approximate recommendation). No exact free context, quotas or free attachment entitlement established. https://charsnap.gitbook.io/charsnap/basics-for-everyone/subscriptions/subscription-tiers/individual-tier-benefits https://charsnap.gitbook.io/charsnap/tips/what-are-tokens
 No free fit or native execution certified. Confirm actual free entitlement and counters before release.
+
+
+## 2026-12-06 — Partial documentation refresh
+
+Official indexed Character Creation and Attachments guides establish the technical references above, but not a verified current free context or attachment entitlement. Character borders are explicitly described as premium; never require them. The 25-entry triggering reference is not a token budget, and the 500-character recommendation is not a free limit. Current native counters and model/plan availability require actual editor evidence. No paid dependency, full free-fit or current policy certification.
