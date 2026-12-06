@@ -80,3 +80,39 @@ class ScenarioTests(unittest.TestCase):
  def test_cli(self):
   with tempfile.TemporaryDirectory() as d:
    p=Path(d)/'in.json';o=Path(d)/'out.json';p.write_text(json.dumps(request(entry('A','port'))));cmd=[sys.executable,str(ROOT/'tool.py'),'simulate-memory',str(p),'--output',str(o)];a=subprocess.run(cmd,capture_output=True,text=True);self.assertEqual(a.returncode,0,a.stdout+a.stderr);self.assertEqual(json.loads(o.read_text())['selected'],['world:0']);self.assertNotEqual(subprocess.run(cmd,capture_output=True).returncode,0)
+
+
+class MemoryContextAuditTests(unittest.TestCase):
+ def test_exact_duplicate_distinct_from_normalized_match(self):
+  r=request(entry('A','port'),entry('B','port'),entry('C','port'))
+  for e,body in zip(r['books'][0]['book']['entries'],('Port of A','Port of A','port  of A')):e['entry']=body
+  findings=audit_memory(r)['findings']
+  self.assertIn(dict(code='duplicate-content',refs=['world:0','world:1']),findings)
+  self.assertIn(dict(code='normalized-content-match',refs=['world:0','world:1','world:2']),findings)
+ def test_normalized_match_not_exact_duplicate(self):
+  r=request(entry('A','port'),entry('B','port'))
+  for e,body in zip(r['books'][0]['book']['entries'],('US','us')):e['entry']=body
+  codes={f['code'] for f in audit_memory(r)['findings']}
+  self.assertNotIn('duplicate-content',codes);self.assertIn('normalized-content-match',codes)
+ def test_normalized_matches_respect_character_scope(self):
+  r=request();r['books']=[dict(id='a',owner='Ada',book=book(dict(entry('A','port'),entry='Port'))),dict(id='b',owner='Bryn',book=book(dict(entry('B','port'),entry='port')))];r['costs']={}
+  self.assertFalse(any(f['code'] in ('duplicate-content','normalized-content-match') for f in audit_memory(r)['findings']))
+ def test_global_scope_overlaps_with_character_scope(self):
+  r=request(dict(entry('A','port'),entry='Port'))
+  r['books'] += [dict(id='b',owner='Bryn',book=book(dict(entry('B','port'),entry='port')))]
+  self.assertIn(dict(code='normalized-content-match',refs=['b:0','world:0']),audit_memory(r)['findings'])
+ def test_static_volume_partitions_by_enabled_and_speaker_scope(self):
+  r=request(dict(entry('A','port'),entry='é'),dict(entry('B','port',enabled=False),entry='éé'))
+  r['books'] += [dict(id='b',owner='Bryn',book=book(dict(entry('C','port'),entry='水'),dict(entry('D','port',enabled=False),entry='x')))]
+  a=audit_memory(r)['inventory'];t=a['total'];self.assertEqual(a['speaker'],'Ada')
+  self.assertEqual(t['enabled_in_speaker_scope'],dict(entries=1,body_chars=1,body_utf8_bytes=2))
+  self.assertEqual(t['enabled_other_speaker'],dict(entries=1,body_chars=1,body_utf8_bytes=3))
+  self.assertEqual(t['disabled'],dict(entries=2,body_chars=3,body_utf8_bytes=5))
+  self.assertEqual(t['stored'],dict(entries=4,body_chars=5,body_utf8_bytes=10))
+  self.assertEqual(a['books'][1]['owner'],'Bryn')
+ def test_simulation_volume_is_rendered_and_budget_limited(self):
+  r=request(dict(entry('A','port',priority=9),entry='{{char}}: é'),dict(entry('B','port',priority=1),entry='{{user}}: 水'));r['budget']=11
+  v=simulate_memory(r)['context_volume'];self.assertEqual(v['candidate_bodies'],dict(entries=2,body_chars=len('Ada: é')+len('Player: 水'),body_utf8_bytes=len('Ada: éPlayer: 水'.encode())))
+  self.assertEqual(v['selected_bodies'],dict(entries=1,body_chars=len('Ada: é'),body_utf8_bytes=len('Ada: é'.encode())))
+  self.assertEqual(v['selected_prompt'],dict(chars=len('Ada: é'),utf8_bytes=len('Ada: é'.encode())))
+  r['budget']=100;v=simulate_memory(r)['context_volume'];self.assertEqual(v['selected_prompt']['chars'],v['selected_bodies']['body_chars']+1)

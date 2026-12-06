@@ -1,3 +1,7 @@
+# V 0.25.0.2026.12.06 — Memory Book context review
+
+- Separate exact duplicate bodies from normalized-content matches in potentially overlapping declared speaker scopes. Preserve existing keyword and scope diagnostics; neither finding authorizes deletion. Add per-book and aggregate original-body counts, with disabled and other-speaker entries separated. Report local rendered candidate/selected body and joined prompt sizes without conflating them with supplied token costs. No native schema, activation, ordering, budget-stop, scoring or runtime change. Six focused regression/control cases.
+
 # V 0.24.5.2026.12.01 — Same-format character revision conservation
 
 - Preserve opaque depth-prompt metadata, rejecting new or modified unmapped members. Require separate semantic review before changing a nonblank V2 personality alongside an embedded Agnai persona. Preserve ordinary independent edits and portable V2 revisions. Ten regression/control cases; no new native fields, scoring changes or dependencies.

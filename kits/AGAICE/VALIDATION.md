@@ -1,3 +1,7 @@
+# V 0.25.0.2026.12.06 — Memory Book context review
+
+- Six focused local cases using the original memory functions and validation subset in an isolated environment: RED 3 failures, 2 missing-report errors, 1 control passed; GREEN 6/6. Full kit regression requested by release commit. Synthetic fixtures only; no native import, tokenizer, runtime, hosted LLM or policy/free-entitlement validation.
+
 # V 0.24.5.2026.12.01 — Same-format character revision conservation
 
 - Five targeted failures reproduced, then all 22 character-profile tests passed, including ten new regression/control cases. Complete local unittest discovery passed 631 tests. Public guide/editor descriptions checked for persona and depth fields only; no native import, precedence readback, LLM or policy/free-entitlement validation.

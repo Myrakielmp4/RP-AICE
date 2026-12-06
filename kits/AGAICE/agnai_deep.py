@@ -26,6 +26,24 @@ def pattern(k):
  # No arbitrary regex. Limit stars and line size in contract.
  p=''.join(r'\w*' if c=='*' else r'\w' if c=='?' else re.escape(c) for c in k)
  return re.compile(r'\b(?:'+p+r')\b',re.I|re.ASCII)
+def body_volume(bodies):
+ stats=dict(entries=0,body_chars=0,body_utf8_bytes=0)
+ for body in bodies:
+  stats['entries']+=1;stats['body_chars']+=len(body);stats['body_utf8_bytes']+=len(body.encode('utf-8'))
+ return stats
+
+def memory_inventory(r,refs):
+ categories=('stored','enabled_in_speaker_scope','enabled_other_speaker','disabled')
+ def empty():return {category:body_volume([]) for category in categories}
+ total=empty();books={b['id']:dict(id=b['id'],owner=b['owner'],**empty()) for b in r['books']}
+ for ref,(owner,e) in refs.items():
+  category='disabled' if not e['enabled'] else ('enabled_in_speaker_scope' if owner is None or owner==r['speaker'] else 'enabled_other_speaker')
+  stats=body_volume([e['entry']]);book=books[ref.split(':',1)[0]]
+  for dest in (total,book):
+   for bucket in ('stored',category):
+    for key,value in stats.items():dest[bucket][key]+=value
+ return dict(speaker=r['speaker'],total=total,books=list(books.values()),note='Original stored bodies only; enabled in scope does not mean retrieved or injected.')
+
 def simulate_memory(r):
  refs=memory_request(r);hist=list(reversed(r['history'][-r['depth']:]))
  matches=[];inactive=[];out_scope=[];disabled=[];warnings=[]
@@ -45,15 +63,18 @@ def simulate_memory(r):
   if used+m['tokens']>=r['budget']:blocked=m['ref'];break
   allowed.append(m);used+=m['tokens']
  ordered=list(reversed(sorted(allowed,key=lambda m:(-m['weight'],m['age']))))
- return dict(native_verified=False,scope='local bounded dev-source model; measured expanded token costs',selected=[m['ref'] for m in ordered],candidates=[m['ref'] for m in ranked],blocked_by_budget=[m['ref'] for m in ranked[len(allowed):]],first_blocked=blocked,used=used,prompt='\n'.join(m['text'] for m in ordered),details=ranked,inactive=inactive,out_of_scope=out_scope,disabled=disabled,warnings=warnings)
+ prompt='\n'.join(m['text'] for m in ordered)
+ volume=dict(candidate_bodies=body_volume(m['text'] for m in ranked),selected_bodies=body_volume(m['text'] for m in ordered),selected_prompt=dict(chars=len(prompt),utf8_bytes=len(prompt.encode('utf-8'))),note='Local rendered body and joined prompt sizes only; not observed native injections or token counts.')
+ return dict(native_verified=False,scope='local bounded dev-source model; measured expanded token costs',selected=[m['ref'] for m in ordered],candidates=[m['ref'] for m in ranked],blocked_by_budget=[m['ref'] for m in ranked[len(allowed):]],first_blocked=blocked,used=used,prompt=prompt,context_volume=volume,details=ranked,inactive=inactive,out_of_scope=out_scope,disabled=disabled,warnings=warnings)
 def audit_memory(r):
- refs=memory_request(r);findings=[];keys=defaultdict(list);contents=defaultdict(list)
+ refs=memory_request(r);findings=[];keys=defaultdict(list);contents=defaultdict(list);normalized=defaultdict(list)
  for ref,(owner,e) in refs.items():
   if not e['enabled']:continue
   for k in e['keywords']:
    keys[k.lower()].append((ref,owner))
    if k=='*':findings.append(dict(code='broad-wildcard',refs=[ref]))
-  contents[' '.join(e['entry'].split()).casefold()].append((ref,owner))
+  body=e['entry'];contents[body].append((ref,owner))
+  normalized[' '.join(body.split()).casefold()].append((ref,owner,body))
  for code,groups in [('shared-keyword',keys),('duplicate-content',contents)]:
   for group in groups.values():
    # Different character-only books never compete in a single speaker context.
@@ -61,7 +82,16 @@ def audit_memory(r):
    for _,owner in group:counts[owner]+=1
    overlapping=[ref for ref,owner in group if (owner is None and len(group)>1) or (owner is not None and (counts[None] or counts[owner]>1))]
    if overlapping:findings.append(dict(code=code,refs=sorted(set(overlapping))))
- return dict(native_verified=False,findings=findings,review_required=['semantic redundancy, canon, confidentiality, actual prompt and tokenizer'])
+ for group in normalized.values():
+  all_bodies={body for _,_,body in group}
+  if len(all_bodies)<2:continue
+  by_owner=defaultdict(set)
+  for _,owner,body in group:by_owner[owner].add(body)
+  def different(bodies,body):return len(bodies)>1 or (bool(bodies) and body not in bodies)
+  overlapping=[ref for ref,owner,body in group if (owner is None and different(all_bodies,body)) or (owner is not None and (different(by_owner[owner],body) or different(by_owner[None],body)))]
+  if overlapping:findings.append(dict(code='normalized-content-match',refs=sorted(set(overlapping))))
+ return dict(native_verified=False,findings=findings,inventory=memory_inventory(r,refs),review_required=['semantic redundancy, canon, confidentiality, actual prompt and tokenizer','Even exact duplicate bodies may have distinct triggers, priorities or scopes; normalized matches are not exact duplicates. No automatic deletion.'])
+
 def compare_memory(r):
  exact(r,{'before','after'});a=simulate_memory(r['before']);b=simulate_memory(r['after']);x=memory_request(r['before']);y=memory_request(r['after'])
  return dict(native_verified=False,changed=sorted(k for k in set(x)|set(y) if x.get(k)!=y.get(k)),changed_settings=sorted(k for k in ('participants','speaker','user','history','depth','budget','costs','guest') if r['before'].get(k)!=r['after'].get(k)),selected_before=a['selected'],selected_after=b['selected'],prompt_changed=a['prompt']!=b['prompt'],used_before=a['used'],used_after=b['used'])

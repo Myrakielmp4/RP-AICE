@@ -1,4 +1,4 @@
-# AGAICE V 0.24.5.2026.12.01 — Agnai Chat
+# AGAICE V 0.25.0.2026.12.06 — Agnai Chat
 
 **Final package completeness:** derive an independent checklist from the request, original and native route; compare all required fields, variants, links and assets against the actual delivered files or inline fields. Read back the final ZIP/folder and reviewed bytes where available; missing or unresolved items prevent complete delivery claims. See `skills/INFORMATION_CONSERVATION.md`. Manual equivalent if tools unavailable. No native QA annex.
 
@@ -100,3 +100,7 @@ For mechanics design, correction and regression, apply `skills/MECHANICS_LIFECYC
 
 ## Universe and roster maintenance
 For multi-content creation, correction, consolidation or maintenance, apply `skills/UNIVERSE_MAINTENANCE.md` with the existing source-bound graph, revision, context and mechanics skills. The optional `universe_maintenance.py` compares supplied inventories and reports transitive impacts, scoped fact and duplicate candidates, and affected profiles. It never rewrites or merges resources. Maintain canonical native/Legacy/V2 character identity and exact source separately; map Memory Books and Character Books, Library scenario references, event/flag contracts and participant-specific prompt scope. Review every dependent scenario, preset and event condition after a lore or flag change. Do not equate copied Memory Book entries with shared native identity; verify actual associations, triggers and free access. Recheck native formats, current free-only/guidelines and behavior before delivery.
+
+## Memory Book context review — V 0.25.0.2026.12.06
+
+The existing optional `audit-memory` and `simulate-memory` routes distinguish original stored body volume, speaker scope, local candidates and selected rendered text. Exact duplicate bodies and normalized textual matches are separate findings. Preserve control metadata and review all relevant contexts before deduplicating. See `skills/MEMORY_OPTIMIZATION.md`; no changes to native import formats or required creator workflow.
