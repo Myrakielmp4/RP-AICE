@@ -94,3 +94,64 @@ class Chub(unittest.TestCase):
   for p in (root/'templates'/'chub').glob('*.json'):
    run=subprocess.run([sys.executable,str(root/'tool.py'),p.stem,str(p)],capture_output=True,text=True);self.assertEqual(run.returncode,0,p.name+': '+run.stdout+run.stderr)
   self.assertGreaterEqual(len(list((root/'templates'/'chub').glob('*.json'))),10)
+
+
+class LoreContextReviewTests(unittest.TestCase):
+ def test_dormant_entry_removal_is_visible_even_without_selection_change(self):
+  before=request(entry(),entry('mountain','The summit is sacred.',id=9))
+  after=copy.deepcopy(before);after['books'][0]['book']['entries'].pop()
+  after['costs'].pop('shared:1')
+  report=c.compare({'before':before,'after':after})
+  self.assertEqual(report['removed'],[])
+  self.assertEqual(report['source_removed'],['shared:1'])
+  self.assertEqual(report['source_added'],[])
+ def test_dormant_source_addition_is_distinct_from_activation(self):
+  before=request(entry());after=copy.deepcopy(before)
+  after['books'][0]['book']['entries'].append(entry('mountain','A sacred peak.'))
+  result=c.compare({'before':before,'after':after})
+  self.assertEqual(result['added'],[])
+  self.assertEqual(result['source_added'],['shared:1'])
+ def test_book_scope_and_settings_change_reported(self):
+  before=request(entry());after=copy.deepcopy(before)
+  after['books'][0].update(scope='character',owner='Ada')
+  after['books'][0]['book']['scan_depth']=3
+  after['chat_settings']={'token_budget':12}
+  result=c.compare({'before':before,'after':after})
+  self.assertEqual(result['changed_books'],['shared'])
+  self.assertEqual(result['changed_settings'],['chat_settings'])
+  self.assertFalse(result['order_changed'])
+ def test_book_order_change_is_explicit(self):
+  before=request(entry());before['books'].append({'id':'extra','scope':'chat','book':book(entry('mountain'))})
+  after=copy.deepcopy(before);after['books'].reverse()
+  self.assertTrue(c.compare({'before':before,'after':after})['book_order_changed'])
+ def test_normalized_matches_not_exact_duplicates(self):
+  result=c.audit_book(book(entry(content='US'),entry(content='us'),entry(content='US')))
+  self.assertEqual(result['duplicate_content'],[[0,2]])
+  self.assertEqual(result['normalized_content_matches'],[[0,1,2]])
+ def test_source_volume_separates_disabled_entries_and_constant_candidates(self):
+  disabled=entry(content='水',constant=True);disabled['enabled']=False
+  report=c.audit_book(book(entry(content='é',constant=True),disabled,entry(content='Port')))
+  volume=report['volume']
+  self.assertEqual(volume['stored'],{'entries':3,'body_chars':6,'body_utf8_bytes':9})
+  self.assertEqual(volume['disabled'],{'entries':1,'body_chars':1,'body_utf8_bytes':3})
+  self.assertEqual(volume['enabled_constant'],{'entries':1,'body_chars':1,'body_utf8_bytes':2})
+  self.assertEqual(volume['enabled_conditional'],{'entries':1,'body_chars':4,'body_utf8_bytes':4})
+ def test_simulation_separates_stored_out_of_scope_and_budget_selection(self):
+  disabled=entry(content='water');disabled['enabled']=False
+  r=request(entry(content='é',priority=3),entry(content='{{char}}: 水',priority=1),disabled,chat_settings={'token_budget':5})
+  r['books'].append({'id':'other','scope':'character','owner':'Bryn','book':book(entry(content='Other'))})
+  result=c.simulate(r);v=result['context_volume']
+  self.assertEqual(v['stored']['entries'],4)
+  self.assertEqual(v['out_of_scope']['entries'],1)
+  self.assertEqual(v['disabled_in_scope']['entries'],1)
+  self.assertEqual(v['enabled_in_scope']['entries'],2)
+  self.assertEqual(v['candidate_bodies']['entries'],2)
+  self.assertEqual(v['selected_bodies'],{'entries':1,'body_chars':1,'body_utf8_bytes':2})
+  self.assertEqual(result['used'],5)
+  self.assertEqual(result['selected'],['shared:0'])
+ def test_comparison_does_not_mutate_source(self):
+  before=request(entry(),entry('mountain'));after=copy.deepcopy(before)
+  after['books'][0]['book']['entries'].pop();after['costs'].pop('shared:1')
+  snapshot=copy.deepcopy((before,after))
+  c.compare({'before':before,'after':after})
+  self.assertEqual((before,after),snapshot)
