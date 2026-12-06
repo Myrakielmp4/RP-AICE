@@ -167,7 +167,7 @@
   "TVAICE": {
     "version": "V 0.22.4.2026.12.02",
     "members": 136,
-    "manifest_sha256": "1b5502908cb161f485f52458fa02ec726a71430b0b2a79ee183b8785c6f57e4e"
+    "manifest_sha256": "ac40357a51329ccc7d0d679a5bce8a76f1bece710a0b7111f065441357e34cd5"
   },
   "VFAICE": {
     "version": "V 0.48.0.2026.12.06",
