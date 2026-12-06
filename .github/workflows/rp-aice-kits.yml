@@ -112,3 +112,30 @@ jobs:
                       else:
                           print(row.get("detail", "No test log produced"))
           PY
+
+  history_audit:
+    if: github.event_name == 'push' && contains(github.event.head_commit.message, '[history-audit]')
+    needs: integrity
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Fetch and verify the triggering commit
+        shell: bash
+        run: |
+          set -euo pipefail
+          case "${#GITHUB_SHA}" in
+            40) format=sha1 ;;
+            64) format=sha256 ;;
+            *) echo "Unsupported Git object ID length" >&2; exit 1 ;;
+          esac
+          git init --object-format="$format" .
+          git remote add origin "${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}.git"
+          git fetch --no-tags --depth=1 origin "$GITHUB_SHA"
+          git checkout --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - name: Fetch reachable branch and tag history
+        run: |
+          git fetch --unshallow --tags origin '+refs/heads/*:refs/remotes/origin/*'
+          test "$(git rev-parse --is-shallow-repository)" = false
+      - name: Read-only privacy audit (aggregate counts only)
+        run: python3 ci/history_privacy_audit.py
