@@ -1,4 +1,4 @@
-# HARPAICE agent — V 0.20.4.2026.12.01
+# HARPAICE agent — V 0.21.0.2026.12.06
 
 ## Start here — conversational workflow
 
@@ -104,3 +104,6 @@ During same-format Tavern source revision, preserve an existing nonblank name, p
 
 
 Manual editor transfer only: remix availability on the free plan is not established by the indexed remix documentation; keep drafts provisional and do not require a paid remix. Creator permission and private-copy boundaries remain mandatory. Official indexed manual: https://harpy.chat/docs/benefits/remix-bots ; direct retrieval unsuccessful on 2026-12-01.
+
+## Harpy free group and revision route
+Apply references/PLATFORM.md and skills/PLATFORM_OPTIMIZATION.md. Deliver complete independent actor definitions and public openings; keep participant scheduling, persona, lore and account-wide model settings separate. Do not require Max Remix, membership content, premium memory or Smart replies. Preserve original variants and rights. No native serializer or mandatory CLI.

@@ -19,3 +19,8 @@ No free fit or native execution certified. Confirm actual free entitlement and c
 
 
 Manual editor transfer only: remix availability on the free plan is not established by the indexed remix documentation; keep drafts provisional and do not require a paid remix. Creator permission and private-copy boundaries remain mandatory. Official indexed manual: https://harpy.chat/docs/benefits/remix-bots ; direct retrieval unsuccessful on 2026-12-01.
+
+
+## Current documented evidence — 2026-12-06
+
+PARTIAL, official subscription and dedicated feature guides linked in PLATFORM.md. Use the advertised free model, standard unstyled cards, public openings and Auto Reply Off, Random or Round Robin. Do not require Smart, per-role model settings, expanded memory, automated summarization, member-only openings or native Remix. Free persona count 10; shared media allowance 100 MB, individual emotion images capped at 5 MB outside that allowance. These storage and slot references are not context limits. Existing sources must be retained if the account has no remaining slots or media space; do not delete or merge unrelated resources automatically. No live entitlement, exact context, group maximum, lore runtime or actual creator editor verified. The older uncertain free-remix note is superseded by the Max-specific official guide.

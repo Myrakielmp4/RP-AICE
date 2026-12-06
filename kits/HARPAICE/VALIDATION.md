@@ -1,3 +1,7 @@
+# V 0.21.0.2026.12.06 — Access-aware group and revision production
+
+Instruction/template/reference-only intervention. Original shared code and tests unchanged. Official indexed Harpy manual and subscription comparison checked 2026-12-06; direct Remix retrieval failed, full indexed text available. The expanded Night Watch candidate retains the original opening, canon and optional lore; public alternatives are newly authored independent scenes. Editorial walkthrough checks actor knowledge, speaker scheduling, optional lore absence and branch-local continuity. No live editor, LLM, account, import, native context or retrieval test. Existing regression required before publication.
+
 # V 0.20.4.2026.12.01 — Source revision conservation
 
 - Complete local unittest discovery: 493 tests passed. Seven new same-format revision cases (four RED, all GREEN). Local guard preserves nonblank essential source fields; unchanged linked lore, extensions and independent greetings checked. Incomplete drafts can be repaired. Native import, live LLM behavior and free entitlement not verified.

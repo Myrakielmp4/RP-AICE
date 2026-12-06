@@ -19,3 +19,12 @@ Make a small internal matrix: resource / owner / target / activation / lifetime 
 
 
 For placement and before/after optimization, consult `skills/CONTEXT_PLACEMENT.md`. Do not infer preserved behavior from a smaller arithmetic result.
+
+
+## Harpy — independent actors, public branches and continuity
+
+Review context by actual participant set and chosen opening, not all variants added together. Each character has a durable identity and actor-specific knowledge, while shared scene facts describe the initial state. Record which facts intentionally repeat to keep a standalone participant coherent. A reply from an actor is not evidence that the actor witnessed another actor's private event. In Random or Round Robin, irrelevant turns may occur; keep each actor able to acknowledge uncertainty or defer. The manual mode remains useful for precise speaker selection. Do not add a scripted scheduler or assume Smart is free.
+
+A selected public first message must establish the essential playable situation without any member-only alternate, automatic summary, premium memory or optional lore. Preserve inaccessible or unapproved variants separately, and do not reconstruct their unseen text. Distinguish public card, character definition, persona, scenario/narration, lore, live history, summary and generation configuration. Model control settings affect existing chats at account level, not just a newly created bot; do not change them as part of content delivery.
+
+For long conversations without verified automatic summarization, prepare only player-approved continuity text when needed: confirmed events, actor-specific observations, open choices and unresolved facts. Do not make a speculative statement permanent, substitute a manual note for proven native memory, or silently overwrite the previous state. Inventory actual original text and body lengths by active character, one opening, optional lore and measured history; actual model prompt size and retrieval remain unknown. Compare quiet and matching turns, changed speaker, contradictory observation, absent participant, independent openings and edited history. Do not claim a native free-fit certificate.

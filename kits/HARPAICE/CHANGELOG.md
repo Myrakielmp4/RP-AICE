@@ -1,3 +1,8 @@
+# V 0.21.0.2026.12.06 — Access-aware group and revision production
+
+- Refresh official free-model, scheduling, persona/media, public versus membership openings, Max Remix and account-wide generation-control evidence; keep exact native context and lore rules unknown.
+- Expand existing Night Watch source into separate complete character definitions, independent public openings, shared scene and optional lore, with a source coverage check and manual regression walkthrough. Correct production instructions so free use requires no Smart, private Remix, member content or premium memory. Preserve prior source, no executable changes or new mandatory dependencies.
+
 # V 0.20.4.2026.12.01 — Source revision conservation
 
 - During same-format Tavern source revision, preserve an existing nonblank name, primary greeting and character core (Description or Personality). A core may move between Description and Personality; compare meaning against the source before delivery. An incomplete draft may receive unrelated edits or be repaired, but this does not certify publication readiness. Keep alternate greetings, embedded lore and opaque extensions unchanged unless the creator explicitly requests a separate reviewed change. These safeguards are editorial, not native format requirements. Apply in conversation without Python. Manual editor transfer only: remix availability on the free plan is not established by the indexed remix documentation; keep drafts provisional and do not require a paid remix. Creator permission and private-copy boundaries remain mandatory.

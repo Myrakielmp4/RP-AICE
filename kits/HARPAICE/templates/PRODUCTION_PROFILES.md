@@ -15,3 +15,8 @@ Confirm creator permission; retain original unchanged and keep remix private as 
 
 
 Manual editor transfer only: remix availability on the free plan is not established by the indexed remix documentation; keep drafts provisional and do not require a paid remix. Creator permission and private-copy boundaries remain mandatory. Official indexed manual: https://harpy.chat/docs/benefits/remix-bots ; direct retrieval unsuccessful on 2026-12-01.
+
+
+## Access-aware group and revision profile
+
+Use the complete Night Watch example in references/PRODUCTION_EXAMPLE.md for a two-character manual delivery. Preserve separate character cores, a chosen main character, public independent greetings, shared scene, actor-specific voice and explicit optional lore. Distinguish actual persona and participant associations from account-wide model settings. Free candidates must work in Auto Reply Off and not require Smart, membership content, automatic summary or paid card style. Record all untouched variants during revisions; check each actual saved association. Preserve source, no invented native format.

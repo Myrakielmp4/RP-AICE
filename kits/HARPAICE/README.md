@@ -1,4 +1,4 @@
-# HARPAICE V 0.20.4.2026.12.01 — Harpy
+# HARPAICE V 0.21.0.2026.12.06 — Harpy
 
 **Final package completeness:** derive an independent checklist from the request, original and native route; compare all required fields, variants, links and assets against the actual delivered files or inline fields. Read back the final ZIP/folder and reviewed bytes where available; missing or unresolved items prevent complete delivery claims. See `skills/INFORMATION_CONSERVATION.md`. Manual equivalent if tools unavailable. No native QA annex.
 
@@ -85,3 +85,7 @@ For mechanics design, correction and regression, apply `skills/MECHANICS_LIFECYC
 
 ## Universe and roster maintenance
 For multi-content creation, correction, consolidation or maintenance, apply `skills/UNIVERSE_MAINTENANCE.md` with the existing source-bound graph, revision, context and mechanics skills. The optional `universe_maintenance.py` compares supplied inventories and reports transitive impacts, scoped fact and duplicate candidates, and affected profiles. It never rewrites or merges resources. Inventory manual group participants, personas, lore, greetings and private remixes with explicit owner and permission. Preserve original bot and remix identity; never propagate source edits automatically into private copies or publish a remix without permission. Review manual turn selection and keep core independent of paid scheduling; no native import or script assumed. Recheck native formats, current free-only/guidelines and behavior before delivery.
+
+## Free group and access-aware authoring — V 0.21.0.2026.12.06
+
+Expanded original Night Watch example with complete separate character cores, public openings, explicit participant setup, optional lore and source coverage. Updated official free/paid feature references, persona/media scope and private Remix rules. Manual editor route only; no native serializer or new executable.
