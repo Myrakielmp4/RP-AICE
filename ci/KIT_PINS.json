@@ -62,7 +62,7 @@
   "CUIAICE": {
     "version": "V 0.22.5.2026.12.02",
     "members": 136,
-    "manifest_sha256": "f09d73387c5f839d39374e535f496230c472d0803df3bc97cd8da83b5285b08c"
+    "manifest_sha256": "ebc6f11da0358868b08d71baf2e29bf3ae7696fba716c73e6bc7ae91e4fa494f"
   },
   "CVAICE": {
     "version": "V 0.23.0.2026.12.06",
