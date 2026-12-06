@@ -18,3 +18,8 @@ The allocation and activation models are local simulations. No account-side vali
 
 ## Story Card capacity — 2026-12-02
 Official Story Cards FAQ and import/export guide rechecked: maximum 5,000 cards per Adventure/Scenario; JSON import replaces the collection, and selecting multiple files does not combine them. The common local validator checks capacity for builds, scenario validation and merged arrays. Preserve oversized originals; resolve capacity through explicit editorial review, not automatic truncation or serial imports. Boolean field spelling uncertainty remains; no native import tested.
+
+
+## 2026-12-06 — Story Card context and replacement documentation
+
+Reopened official [import/export guide](https://help.aidungeon.com/story-cards-import-and-export), [Story Cards FAQ](https://help.aidungeon.com/faq/story-cards) and [context allocation guide](https://help.aidungeon.com/faq/what-goes-into-the-context-sent-to-the-ai). They describe full replacement imports, 5,000-card cap, case-insensitive triggers with significant surrounding spaces, Entry-only narrative lore prefixed by World Lore, and separate Character Creator type/notes roles. The import technical section identifies exact keys/value duplicates; the FAQ describes identical ordered trigger strings less precisely. The existing conservative merge review remains unchanged; no claim that shared triggers necessarily invalidate native cards. Required elements, dynamic allocations and recent/frequent relevance are documented; exact ranking/rounding and runtime behavior remain unverified. Local source/body inventory and selection comparisons do not infer native token costs, assembled context, or actual retrieval. No native schema expansion.

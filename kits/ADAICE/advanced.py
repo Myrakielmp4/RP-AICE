@@ -28,6 +28,18 @@ def context_budget(capacity,required,memory_bank=True):
     lore=dynamic//4; mem=dynamic//4 if memory_bank else 0
     return {'native_verified':False,'model':MODEL,'capacity':capacity,'required_cap':cap,'requested':requested,'included':included,'trimmed':{k:requested[k]-included[k] for k in REQUIRED},'required_total':total,'required_over_cap':max(0,total-cap),'overflow':max(0,total-capacity),'dynamic':dynamic,'story_cards':lore,'history':dynamic-lore-mem,'memory_bank':mem,'scan_actions':scan_depth(lore)}
 
+def body_volume(cards):
+    result={'entries':0,'body_chars':0,'body_utf8_bytes':0}
+    for c in cards:
+        body=c['value']
+        result['entries']+=1
+        result['body_chars']+=len(body)
+        result['body_utf8_bytes']+=len(body.encode('utf-8'))
+    return result
+
+def source_volume(cards):
+    return {'stored':body_volume(cards),'metadata_chars':{k:sum(len(c.get(k,'')) for c in cards) for k in ('keys','title','type','description')},'creator_options':sum(c.get('useForCharacterCreation',False) for c in cards),'note':'Source text inventory only. Metadata is separate from narrative Entry bodies; Character Creator uses type and notes separately.'}
+
 def simulate(cards,actions,card_budget,costs,ranking='recent'):
     cards=validate_cards(cards);integer(card_budget,'card_budget')
     if not isinstance(actions,list) or not all(isinstance(a,str) for a in actions): raise ValueError('Actions must be chronological text array, current input included if applicable')
@@ -48,15 +60,19 @@ def simulate(cards,actions,card_budget,costs,ranking='recent'):
         i=m['index']
         if m['cost']<=remaining: selected.append(i);remaining-=m['cost']
         else: omitted.append(i)
-    return {'native_verified':False,'model':'literal lowercase substring; no automatic pin/recursive retrieval; full-card greedy selection (local hypothesis)','ranking':ranking,'scan_actions':depth,'scanned_indices':list(range(start,len(actions))),'candidates':[m['index'] for m in matches],'matches':matches,'selected':selected,'omitted':omitted,'used':card_budget-remaining,'remaining':remaining}
+    candidates={m['index'] for m in matches}
+    volume=source_volume(cards)
+    volume.update(candidate_bodies=body_volume(cards[i] for i in sorted(candidates)),selected_bodies=body_volume(cards[i] for i in selected),budget_excluded_bodies=body_volume(cards[i] for i in omitted),untriggered_bodies=body_volume(c for i,c in enumerate(cards) if i not in candidates))
+    return {'context_volume':volume,'native_verified':False,'model':'literal lowercase substring; no automatic pin/recursive retrieval; full-card greedy selection (local hypothesis)','ranking':ranking,'scan_actions':depth,'scanned_indices':list(range(start,len(actions))),'candidates':[m['index'] for m in matches],'matches':matches,'selected':selected,'omitted':omitted,'used':card_budget-remaining,'remaining':remaining}
 
 def normalized(s):return ' '.join(s.lower().split())
 
 def audit_cards(cards):
-    cards=validate_cards(cards); findings=[];keys=defaultdict(set);entries=defaultdict(list)
+    cards=validate_cards(cards); findings=[];keys=defaultdict(set);entries=defaultdict(list);normalized_entries=defaultdict(list)
     def add(code,indices,**evidence):findings.append({'code':code,'cards':sorted(indices),'status':'review','evidence':evidence})
     for i,c in enumerate(cards):
-        entries[normalized(c['value'])].append(i)
+        entries[c['value']].append(i)
+        normalized_entries[normalized(c['value'])].append(i)
         title=c.get('title','')
         if title and title.lower() not in c['value'].lower():add('title_absent',[i],field='value')
         local=set()
@@ -71,13 +87,15 @@ def audit_cards(cards):
         if len(ids)>1:add('shared_trigger',ids,trigger=k)
     for ids in entries.values():
         if len(ids)>1:add('duplicate_entry',ids)
+    for ids in normalized_entries.values():
+        if len({cards[i]['value'] for i in ids})>1:add('normalized_entry_match',ids)
     # Bound quadratic overlap work; never imply complete review after cap.
     checked=0;limit=200000;truncated=False
     for a,b in combinations(sorted(keys),2):
         if checked>=limit:truncated=True;break
         checked+=1
         if (a in b or b in a) and keys[a]!=keys[b]:add('overlapping_trigger',keys[a]|keys[b],triggers=[a,b])
-    return {'native_verified':False,'count':len(cards),'entry_characters':sum(len(c['value']) for c in cards),'findings':findings,'overlap_pairs_checked':checked,'overlap_review_truncated':truncated,'replacement_warning':'Import replaces the collection. Export a backup first.'}
+    return {'volume':source_volume(cards),'native_verified':False,'count':len(cards),'entry_characters':sum(len(c['value']) for c in cards),'findings':findings,'overlap_pairs_checked':checked,'overlap_review_truncated':truncated,'replacement_warning':'Import replaces the collection. Export a backup first.'}
 
 def audit_scenario(scenario,private_terms=None):
     s=validate_scenario(scenario);terms=[] if private_terms is None else private_terms
@@ -102,10 +120,12 @@ def audit_scenario(scenario,private_terms=None):
     return {'native_verified':False,'findings':findings,'lore_audit':audit_cards(s['story_cards']) if s['story_cards'] else None,'model_facing_fields':['opening','ai_instructions','plot_essentials','authors_note','story_cards[].value'],'editorial_only':True}
 
 def compare_activation(before,after,actions,card_budget,before_costs,after_costs,ranking='recent'):
-    """Stable positional identity only; changed order is visible, not inferred."""
+    """Positional source comparison and separate activation/cost comparison."""
     a=simulate(before,actions,card_budget,before_costs,ranking);b=simulate(after,actions,card_budget,after_costs,ranking)
     common=set(a['selected'])&set(b['selected']);changed=sorted(i for i in common if before[i]!=after[i] or before_costs[i]!=after_costs[i])
-    return {'native_verified':False,'identity':'array position; review reorder/add/delete independently','before':a,'after':b,'added_candidates':sorted(set(b['candidates'])-set(a['candidates'])),'removed_candidates':sorted(set(a['candidates'])-set(b['candidates'])),'changed_selected':changed,'same':before==after and before_costs==after_costs and a==b}
+    shared=range(min(len(before),len(after)))
+    source_fields={str(i):sorted(k for k in before[i].keys()|after[i].keys() if k not in before[i] or k not in after[i] or before[i][k]!=after[i][k]) for i in shared if before[i]!=after[i]}
+    return {'native_verified':False,'identity':'array position; insertion/deletion/reordering can appear as positional changes; reconcile original identities independently','before':a,'after':b,'source_added':list(range(len(before),len(after))),'source_removed':list(range(len(after),len(before))),'source_changed':[i for i in shared if str(i) in source_fields],'source_fields_changed':source_fields,'cost_changed':[i for i in shared if before_costs[i]!=after_costs[i]],'added_candidates':sorted(set(b['candidates'])-set(a['candidates'])),'removed_candidates':sorted(set(a['candidates'])-set(b['candidates'])),'added_selected':sorted(set(b['selected'])-set(a['selected'])),'removed_selected':sorted(set(a['selected'])-set(b['selected'])),'selection_order_changed':a['selected']!=b['selected'],'changed_selected':changed,'same':before==after and before_costs==after_costs and a==b}
 
 def test_cases(cards,cases):
     if not isinstance(cases,list) or not cases:raise ValueError('Nonempty test case list required')

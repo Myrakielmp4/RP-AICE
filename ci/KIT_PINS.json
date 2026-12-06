@@ -5,9 +5,9 @@
     "manifest_sha256": "3284df2342364cb04fded89e9943054180cc9c76c32cd975c3d0ac58082a32bb"
   },
   "ADAICE": {
-    "version": "V 0.22.5.2026.12.02",
+    "version": "V 0.23.0.2026.12.06",
     "members": 152,
-    "manifest_sha256": "b790b1bcd06f4b895bb2e85be462c1cc2d84f16aea67746858f0e12c93f0f16f"
+    "manifest_sha256": "6d418439e219462a727ac38d498904b0f5ae52b268dfcce05a221146afd42d41"
   },
   "AGAICE": {
     "version": "V 0.25.0.2026.12.06",

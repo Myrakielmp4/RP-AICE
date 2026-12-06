@@ -1,4 +1,4 @@
-# ADAICE V 0.22.5.2026.12.02 — AI Dungeon
+# ADAICE V 0.23.0.2026.12.06 — AI Dungeon
 
 **Story Card delivery limit:** AI Dungeon documents a maximum of 5,000 Story Cards per Adventure/Scenario. Check the entire final replacement array, including the combined result of merges and each selected branch’s effective cards. If over capacity, preserve the full source, explain the excess, and keep the candidate provisional; do not silently truncate, deduplicate, split into sequential replacement imports or claim native readiness. Imports replace existing cards; back up the existing collection and verify the final re-export. Source: https://help.aidungeon.com/faq/story-cards and https://help.aidungeon.com/story-cards-import-and-export.
 
@@ -104,3 +104,7 @@ For mechanics design, correction and regression, apply `skills/MECHANICS_LIFECYC
 
 ## Universe and roster maintenance
 For multi-content creation, correction, consolidation or maintenance, apply `skills/UNIVERSE_MAINTENANCE.md` with the existing source-bound graph, revision, context and mechanics skills. The optional `universe_maintenance.py` compares supplied inventories and reports transitive impacts, scoped fact and duplicate candidates, and affected profiles. It never rewrites or merges resources. Inventory scenarios and selected choice leaves, Plot Components, Story Cards, hook source and state contracts separately. Distinguish shared authoring source from copied or imported Story Cards; inspect replacement scope and branch inheritance before updating. Review every dependent scenario and hook prerequisite, preserving player role and prior adventure history. Verify current hook availability and free model context; do not assume native links or execute imported code. Recheck native formats, current free-only/guidelines and behavior before delivery.
+
+## Story Card source and context review — V 0.23.0.2026.12.06
+
+The existing audit and activation comparison routes distinguish all source changes, including dormant entries and creator metadata, from local selection and cost changes. Source body volume is separate from metadata, candidates, budget exclusions and selected bodies. Exact duplicate and normalized-only matches are separate review findings. Preserve full native replacement arrays and reconcile positional identities before delivery. See `skills/CONTEXT_OPTIMIZATION.md` and `references/PLATFORM.md`. No native formats or required creator workflow changed.

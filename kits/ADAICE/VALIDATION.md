@@ -1,3 +1,7 @@
+# V 0.23.0.2026.12.06 — Story Card source conservation and context review
+
+- RED: original implementation plus eight synthetic cases, [Actions 47678911405](https://github.com/Myrakielmp4/RP-AICE/actions/runs/47678911405): 610 tests discovered, 1 failure, 5 errors, zero skipped; the complete native-shaped merge and source non-mutation controls and 602 prior tests passed. Corrected candidate requires full ADAICE regression before publication. No live import, actual tokenizer, native ranking, script execution in AI Dungeon or current free-entitlement certification.
+
 # V 0.22.5.2026.12.02 — Story Card delivery capacity
 
 - Four reproduced failures in oversized direct validation, scenario validation, merge planning and CLI build; five new cases pass (including 5,000-card boundary and source preservation). Full local unittest discovery: 602 passing tests. Official Story Cards and import/export documentation rechecked 2026-12-02; no native import, runtime, free entitlement or policy certification.

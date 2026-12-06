@@ -1,3 +1,7 @@
+# V 0.23.0.2026.12.06 — Story Card source conservation and context review
+
+- Compare all source positions and changed fields, including untriggered entries, separately from declared token costs, candidate and selected sets and selection sequence. Distinguish exact body duplicates from normalized-only matches. Inventory source body characters and UTF-8 bytes separately from metadata and Character Creator option counts; report candidate, selected, excluded and untriggered body volumes in the existing local simulator. Preserve native import schema, replacement safety, existing matching, budget and ranking assumptions, scoring and optional workflow. Eight synthetic cases include complete merged-array construction with metadata preservation and non-mutation controls.
+
 # V 0.22.5.2026.12.02 — Story Card delivery capacity
 
 - Enforce the documented 5,000-card limit in the existing common native validator, including complete merged arrays and scenario fields. Preserve originals; block oversized builds before writing output. Align conversational instructions and acceptance checklist. No new native fields or score changes.

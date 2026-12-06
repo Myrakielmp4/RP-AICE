@@ -72,3 +72,5 @@ Advanced review: read `references/ADVANCED_WORKFLOW.md`, inventory sources and c
 
 ## Source-bound canon record
 `python tool.py canon-review templates/canon-review.request.json` checks an explicitly supplied editorial record. It reports source/destination hashes, quoted evidence, coverage and unresolved placements. It does not evaluate meaning, verify source authenticity or native execution, or change content. The creator does not need to run it; use the manual equivalent.
+
+Story Card context review: audit-cards distinguishes exact Entry bodies from normalized-only matches, and measures body characters/UTF-8 bytes separately from metadata characters. The existing simulate and compare-activation routes now separate candidate/selected/excluded/untriggered body volumes, full positional source changes, supplied cost changes, and selection changes. Reconcile identity after reorder and review every source before replacement. No native tokenizer or execution claim. See skills/CONTEXT_OPTIMIZATION.md.

@@ -19,3 +19,12 @@ Make a small internal matrix: resource / owner / target / activation / lifetime 
 
 
 For placement and before/after optimization, consult `skills/CONTEXT_PLACEMENT.md`. Do not infer preserved behavior from a smaller arithmetic result.
+
+
+## AI Dungeon Story Card source and context review (2026-12-06)
+
+Before optimizing or replacing an imported collection, review the entire original native array, including untriggered cards, significant trigger spaces, title, type, notes and Character Creator flag. The existing `compare-activation` command now reports changed source positions and fields, added/removed positions, changed supplied token costs and candidate/selected changes separately. Array position is not a stable native identity: insertion, deletion and reordering can appear as changed positions; reconcile original content and order independently. Identical selected context is not proof of complete conservation.
+
+In `audit-cards`, distinguish exact Entry bodies from case/whitespace-normalized-only matches. Neither establishes semantic equivalence, shared activation or safe deletion. Keep titles, notes, type, keys and creator flag independent of the model-facing body. Character Creator uses type and notes for selection; do not remove them as supposedly unused narrative context. The source inventory reports body characters and UTF-8 bytes separately from metadata characters; the existing simulator reports candidate/selected/budget-excluded/untriggered body volumes. These are not token costs, nor assembled prompt sizes: retain externally measured costs including formatting where known, and actual native context observations when available. Preserve existing local matching and ranking hypotheses; do not mistake them for the platform algorithm.
+
+The official import guide documents collection replacement and exact duplicate purging, although its FAQ wording about identical trigger strings is less precise than its technical section. Preserve the existing conservative merge review gate, never truncate or silently merge conflicting cards. Build one complete native array, retain independent backups, inspect all metadata and verify import/readback before replacing originals. No additional artifact is mandatory for creators.
