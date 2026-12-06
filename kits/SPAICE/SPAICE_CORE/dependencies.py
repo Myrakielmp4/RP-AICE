@@ -1,4 +1,5 @@
 """Dependency inventory of validated editor plans; not native runtime dataflow."""
+import re
 from .editor_plan import audit_editor_plan
 from .luau_review import review_luau
 
@@ -8,15 +9,27 @@ def analyze_plan(plan):
     base={'ready':audit['ready'],'native_verified':False,'audit':audit,
           'scope':'Declared writers and condition/gate readers; lexical code references only, prompts and dynamic indexing not resolved. Shared writers are review hints, not conflicts. Status or external consumer usage may be absent.'}
     if not audit['ready']:
-        return base
+        # Never traverse or execute a rejected plan. Surface the authoritative audit
+        # findings while preserving the established dependency diagnostic code.
+        findings=[]
+        for finding in audit['findings']:
+            f=dict(finding)
+            if f['code']=='PHASE_INPUT':
+                f.update(code='PHASE_SOURCE',audit_code='PHASE_INPUT')
+                match=re.match(r'^rules\.before\[(\d+)\]',f['path'])
+                if match and isinstance(plan,dict) and isinstance(plan.get('rules'),dict):
+                    rows=plan['rules'].get('before')
+                    index=int(match.group(1))
+                    if isinstance(rows,list) and index<len(rows) and isinstance(rows[index],dict) and isinstance(rows[index].get('id'),str):
+                        f['rule']=rows[index]['id']
+            findings.append(f)
+        return {**base,'findings':findings}
     variables={v['id']:{'writers':[], 'condition_readers':[], 'chapter_readers':[], 'action_readers':[], 'code_readers':[]} for v in plan['variables']}
     findings=[];code_findings=[];rules=[]
     def mark(v,field,owner):
         if v in variables and owner not in variables[v][field]:variables[v][field].append(owner)
     def condition(c,owner,field,phase):
         if c['op'] in ('eq','ne','gt','gte','lt','lte','contains','not_contains','starts_with'):mark(c['variable'],field,owner)
-        if c['op']=='message' and c['source']=='generated' and phase=='before':
-            findings.append({'code':'PHASE_SOURCE','rule':owner,'severity':'warning','message':'Generated message is not yet available in the before phase'})
         if c['op'] in ('all','any'):
             for child in c['conditions']:condition(child,owner,field,phase)
     def code(src,owner,phase,kind,path):

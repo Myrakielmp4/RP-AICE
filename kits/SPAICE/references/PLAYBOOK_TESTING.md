@@ -10,3 +10,8 @@ Suggested design checks: explicit defaults, exact event guards, lower and upper 
 
 ## Asset
 The user-selected original cookbook emblem is included as `assets/SPAICE.png` (512 x 512) and `assets/SPAICE.ico` (16, 24, 32, 48, 64, 128 and 256 px). The original illustration is unchanged in design; resized to icon formats. These are toolkit branding, not Companion media or a requirement for native imports.
+
+## Blocking phase validation (2026-12-06)
+
+The editor-plan audit remains the authoritative blocking phase gate. A before-phase condition reading the current generated response, including a nested condition or LLM fallback, is an invalid plan, not an unmodeled simulation step. Reject it before any state update, supplied outcome or gate preview. `plan-dependencies` returns the blocking `PHASE_SOURCE` diagnostic (underlying audit code `PHASE_INPUT`) with the source path and rule ID when available; it does not invent a dependency inventory for an invalid plan. Previous companion messages and after-phase generated responses are distinct valid sources under the reported contract. Neither this audit nor local replay establishes native runtime behavior.
+For invalid plans, the dependency report retains the original audit, returns its findings at the top level, and translates only the phase-input code to the established dependency code. The underlying audit code is retained. The simulation's `complete:false` remains reserved for valid plans with unmodeled operations; invalid input raises an error instead.

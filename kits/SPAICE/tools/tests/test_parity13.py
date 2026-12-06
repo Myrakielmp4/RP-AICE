@@ -25,7 +25,24 @@ class Dependencies(unittest.TestCase):
     def test_script_unknown_reference(self):
         p=plan();p['rules']['before'][0]['code']='return {score=state.missing}';r=analyze_plan(p);self.assertIn('UNKNOWN_STATE',{x['code'] for x in r['code_findings']})
     def test_generated_phase_hazard(self):
-        p=plan();p['rules']['before'][0]['condition']={'op':'message','source':'generated','comparison':'contains','value':'a'};self.assertIn('PHASE_SOURCE',{x['code'] for x in analyze_plan(p)['findings']})
+        p=plan();p['rules']['before'][0]['condition']={'op':'message','source':'generated','comparison':'contains','value':'a'}
+        r=analyze_plan(p);self.assertFalse(r['ready']);self.assertFalse(r['native_verified']);self.assertNotIn('variables',r)
+        f=next(x for x in r['findings'] if x['code']=='PHASE_SOURCE')
+        self.assertEqual((f['audit_code'],f['severity'],f['rule'],f['path']),('PHASE_INPUT','blocking','script','rules.before[0].condition.source'))
+        self.assertIn('PHASE_INPUT',{x['code'] for x in r['audit']['findings']})
+    def test_nested_and_fallback_phase_diagnostics(self):
+        p=plan();message={'op':'message','source':'generated','comparison':'contains','value':'a'}
+        p['rules']['before'][0]['condition']={'op':'all','conditions':[{'op':'always'},{'op':'any','conditions':[message]}]}
+        review=p['rules']['after'].pop();review['fallback']['condition']=deepcopy(message);p['rules']['before'].append(review)
+        r=analyze_plan(p);self.assertFalse(r['ready']);self.assertNotIn('variables',r)
+        self.assertEqual({(f['rule'],f['path'],f['severity']) for f in r['findings'] if f['code']=='PHASE_SOURCE'},
+                         {('script','rules.before[0].condition.1.0.source','blocking'),('review','rules.before[2].fallback.condition.source','blocking')})
+    def test_invalid_plan_diagnostics_not_traversed(self):
+        r=analyze_plan({'rules':{'before':None}});self.assertFalse(r['ready']);self.assertNotIn('variables',r);self.assertTrue(r['findings'])
+        self.assertEqual(r['findings'],r['audit']['findings'])
+    def test_valid_generated_after_has_no_phase_diagnostic(self):
+        p=plan();p['rules']['after'][0]['condition']={'op':'message','source':'generated','comparison':'contains','value':'a'}
+        r=analyze_plan(p);self.assertTrue(r['ready']);self.assertNotIn('PHASE_SOURCE',{f['code'] for f in r['findings']})
     def test_compositions_accepted(self):
         p=compose({})['plan'];self.assertTrue(analyze_plan(p)['ready'])
     def test_invalid_plan(self):

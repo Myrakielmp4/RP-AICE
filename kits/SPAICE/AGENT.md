@@ -1,4 +1,4 @@
-# SPAICE — Saucepan AI Content Enhancer · V 0.77.6.2026.12.06
+# SPAICE — Saucepan AI Content Enhancer · V 0.77.7.2026.12.06
 
 ## Start here — conversational workflow
 
@@ -182,3 +182,5 @@ For optional systemic confirmed-event simulations, follow `skills/SYSTEMIC_STATE
 
 For optional community resources, use the [suite's pinned community reference](../../docs/COMMUNITY_LIBRARY.md) and its machine-readable inventory in the repository; never assume that a book is installed, required, or readable by another Playbook. When working from a standalone kit without the suite docs, consult the separate Community Books repository or the supplied native sources. Treat phase and storage behavior as reported until tested in the editor.
 An editor plan must not depend on the current generated response in `before`, including nested conditions and LLM fallbacks; record confirmed response consequences in `after`. Reject unknown phase keys rather than silently dropping their rules. These are local design checks, not a native execution guarantee.
+
+The editor-plan audit remains the authoritative blocking phase gate. A before-phase condition reading the current generated response, including a nested condition or LLM fallback, is an invalid plan, not an unmodeled simulation step. Reject it before any state update, supplied outcome or gate preview. `plan-dependencies` returns the blocking `PHASE_SOURCE` diagnostic (underlying audit code `PHASE_INPUT`) with the source path and rule ID when available; it does not invent a dependency inventory for an invalid plan. Previous companion messages and after-phase generated responses are distinct valid sources under the reported contract. Neither this audit nor local replay establishes native runtime behavior.

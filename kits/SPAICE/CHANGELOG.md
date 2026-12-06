@@ -1,3 +1,7 @@
+## V 0.77.7.2026.12.06 — Phase diagnostic compatibility
+
+- Preserve blocking editor-plan phase checks while returning actionable dependency diagnostics on rejected plans, including nested conditions and fallbacks. Align the legacy simulation regression with the stricter pre-execution audit and add positive after-phase/previous-message controls. No native export or simulator execution-policy change.
+
 ## V 0.77.6.2026.12.06 — Community Playbook phase safety
 
 - Reject current-generated-response conditions in before-phase editor plans, including nested groups and LLM fallbacks; reject unrecognized phases rather than dropping rules. Synchronize optional community book references and request lifecycle guidance. No change to native exports, scoring, or runtime engines.

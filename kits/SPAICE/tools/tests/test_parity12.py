@@ -37,7 +37,18 @@ class Simulation(unittest.TestCase):
  def test_regex_skipped(self):
   p=self.plan();p['rules']['before'][0]['condition']={'op':'message','source':'user','comparison':'regex','value':'.'};r=simulate({'plan':p,'turns':[{'user':'x'}]});self.assertEqual(r['state']['n'],9);self.assertFalse(r['complete'])
  def test_phase_message(self):
-  p=self.plan();p['rules']['before'][0]['condition']={'op':'message','source':'generated','comparison':'contains','value':'x'};r=simulate({'plan':p,'turns':[{'generated':'x'}]});self.assertFalse(r['complete']);self.assertEqual(r['state']['n'],9)
+  p=self.plan();p['rules']['before'][0]['condition']={'op':'message','source':'generated','comparison':'contains','value':'x'}
+  audit=audit_editor_plan(p);self.assertFalse(audit['ready']);self.assertIn('PHASE_INPUT',{f['code'] for f in audit['findings']})
+  with self.assertRaisesRegex(ValueError,'Invalid editor plan'):simulate({'plan':p,'turns':[{'generated':'x'}]})
+ def test_generated_after_is_modeled(self):
+  p=self.plan();rule=p['rules']['before'].pop(0);rule['condition']={'op':'message','source':'generated','comparison':'contains','value':'x'};p['rules']['after'].append(rule)
+  r=simulate({'plan':p,'turns':[{'generated':'x'}]});self.assertTrue(r['complete']);self.assertEqual(r['state'],{'n':10,'flag':False});self.assertEqual(r['trace'][0]['rules'][-1]['status'],'applied')
+ def test_previous_companion_before_is_modeled(self):
+  p=self.plan();p['rules']['before'][0]['condition']={'op':'message','source':'previous_companion','comparison':'contains','value':'x'}
+  r=simulate({'plan':p,'turns':[{'previous_companion':'x','generated':'other'}]});self.assertTrue(r['complete']);self.assertEqual(r['state'],{'n':10,'flag':True})
+ def test_nested_phase_rejection_not_short_circuited(self):
+  p=self.plan();p['rules']['before'][0]['condition']={'op':'any','conditions':[{'op':'always'},{'op':'message','source':'generated','comparison':'contains','value':'x'}]}
+  with self.assertRaisesRegex(ValueError,'Invalid editor plan'):simulate({'plan':p,'turns':[{'generated':'x'}]})
  def test_seeded(self):
   p=self.plan();p['rules']['before'][0]['condition']={'op':'chance','percent':50};q={'plan':p,'turns':[{}]*10,'seed':9};self.assertEqual(simulate(q),simulate(q))
  def test_invalid_overrides(self):

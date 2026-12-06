@@ -20,7 +20,7 @@ Read the complete P0 section in `skills/INFORMATION_CONSERVATION.md` before opti
 ## Information conservation (mandatory)
 Apply `skills/INFORMATION_CONSERVATION.md` before and after every optimization, conversion, rebuild or substantive revision. Compare the complete baseline and complete destination resources. No unique source information may disappear; a reformulation or relocation must preserve meaning and effective availability. An archive alone is not equivalent to active retention. Unmapped or lost source information blocks replacement; unknowns remain provisional. A lower-level build or score is never sufficient.
 
-**V 0.77.6.2026.12.06 · 2026-11-28 · RP-AICE Suite**
+**V 0.77.7.2026.12.06 · 2026-11-28 · RP-AICE Suite**
 
 ![SPAICE cookbook emblem](assets/SPAICE.png)
 
@@ -224,3 +224,7 @@ Optional quest_native.pack adds v3 flags, prerequisite DAG quests, terminal alte
 
 For optional community resources, use the [suite's pinned community reference](../../docs/COMMUNITY_LIBRARY.md) and its machine-readable inventory in the repository; never assume that a book is installed, required, or readable by another Playbook. When working from a standalone kit without the suite docs, consult the separate Community Books repository or the supplied native sources. Treat phase and storage behavior as reported until tested in the editor.
 The 2026-12-06 inspection of the public collection found 15 Saucepan lorebooks and 13 Playbooks. The 13 Playbooks declare 3–15 variables each, one `run_code` action in phase 1 each and no starting-context lorebook attachments. These are observed export structures, not hosted execution results. Review attachment UUIDs, phase availability, request provenance, clearing of handled requests, and output bounds for each actual use.
+
+## V 0.77.7.2026.12.06 — Phase diagnostics and regression alignment
+
+The editor-plan audit remains the authoritative blocking phase gate. A before-phase condition reading the current generated response, including a nested condition or LLM fallback, is an invalid plan, not an unmodeled simulation step. Reject it before any state update, supplied outcome or gate preview. `plan-dependencies` returns the blocking `PHASE_SOURCE` diagnostic (underlying audit code `PHASE_INPUT`) with the source path and rule ID when available; it does not invent a dependency inventory for an invalid plan. Previous companion messages and after-phase generated responses are distinct valid sources under the reported contract. Neither this audit nor local replay establishes native runtime behavior.

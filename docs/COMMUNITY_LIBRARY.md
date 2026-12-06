@@ -42,7 +42,7 @@ These independent versions were synchronized with the pinned community inventory
 | --- | --- | --- |
 | [VFAICE](../kits/VFAICE/README.md) | V 0.47.5.2026.12.06 | State scope and script composition checks |
 | [JAICE](../kits/JAICE/README.md) | V 1.26.9.2026.12.06 | Context marker substitution safety |
-| [SPAICE](../kits/SPAICE/README.md) | V 0.77.6.2026.12.06 | Playbook phase and message visibility checks |
+| [SPAICE](../kits/SPAICE/README.md) | V 0.77.7.2026.12.06 | Playbook phase/message visibility and blocked-plan dependency diagnostics |
 | [STAICE](../kits/STAICE/README.md) | V 0.42.6.2026.12.06 | Literal World Info preview compatibility |
 | [ACCAICE](../kits/ACCAICE/README.md) | V 0.21.6.2026.12.06 | Hybrid World Info alias safety |
 | [RP-AICE-Bridge](../kits/RP-AICE-Bridge/README.md) | V 0.57.0.2026.12.06 | Cross-format entry correspondence and conversion guards |
@@ -52,3 +52,5 @@ The community Git tree was rechecked against the complete 101-file inventory: al
 For the 15 SillyTavern/AICharacterCards pairs, all 1,003 exact content and ordered primary/secondary trigger tuples correspond uniquely, with no unmatched or ambiguous entries in this comparison. There are 32 reassigned local UIDs, 585 changed position values and 799 changed order values. These metadata differences overlap and must not be interpreted as text loss or automatically normalized. The count is from parsed source comparison, not native prompt inspection. All 224 hybrid entries in five AICharacterCards books have consistent observed identity, keyword and activation aliases. The 585 historical useRegex=false flags in SillyTavern exports are tolerated by STAICE's literal preview only, not automatically stripped from a conversion.
 
 Bridge V 0.57.0.2026.12.06 passed its full local-regression suite in GitHub Actions (1,167 tests, zero skipped), and all 37 kit inventories were verified in [the same run](https://github.com/Myrakielmp4/RP-AICE/actions/runs/47663468309). These are development tests, not hosted LLM or native-platform tests. See each kit's VALIDATION.md for the scope of its own evidence. The latest actual platform settings, policy/free entitlement, deployment, attachment, runtime equivalence and corpus reconstruction limitations still require independent review.
+
+The follow-up five-specialist regression (run 47664810285) passed ACCAICE (588), JAICE (966), STAICE (989) and VFAICE (1,202) without skips; SPAICE ran 1,266 tests with two errors and zero skips. V 0.77.7.2026.12.06 addresses these two regressions while retaining the blocking phase contract. Its new full regression is requested by the corrective release commit; verify the result independently.
