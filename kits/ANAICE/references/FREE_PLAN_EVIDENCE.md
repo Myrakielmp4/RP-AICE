@@ -15,3 +15,8 @@ Update working evidence at each use, not archive silently.
 ## 2026-11-28 supplementary check — PARTIAL
 Official Studio and Quick Start index confirm editing and sign-in; free model/context, quota and region availability unresolved. FAQ direct retrieval failed. https://docs.anime.gf/quick-start https://docs.anime.gf/tokens-and-faq
 No free fit or native execution certified. Confirm actual free entitlement and counters before release.
+
+
+## 2026-12-06 documentation refresh — PARTIAL
+
+Official indexed Studio and FAQ guides establish writing counters and describe automatic memory fragments; they do not establish a current complete free model/token/usage limit. The approximate four-character-per-token counter and roughly 8000-new-chat-token memory-fragment interval are not free quotas. The Studio transfer plan intentionally returns native_free_fit:null and complete_prompt_budget:false. Verify actual editor, model, plan and regional access before release. No premium dependency.

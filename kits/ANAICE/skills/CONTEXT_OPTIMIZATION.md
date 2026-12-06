@@ -19,3 +19,10 @@ Make a small internal matrix: resource / owner / target / activation / lifetime 
 
 
 For placement and before/after optimization, consult `skills/CONTEXT_PLACEMENT.md`. Do not infer preserved behavior from a smaller arithmetic result.
+
+
+## anime.gf — permanent identity and independent scene allocation (2026-12-06)
+
+The documented Studio Permanent counter covers Name and Description; Total also includes Greeting, Lore and Message Examples. Keep stable identity, behavior, essential setting constraints and player agency in Description. Lore is additional world/scenario text; no verified trigger-based entries or conditional activation. Do not depend on Lore being retrieved when a rule is essential. Examples demonstrate behavior rather than add canon events. Keep greetings independent, not accumulated history. The optional plan-studio inventories original Unicode character, UTF-8 byte and UTF-16 unit counts for proposed fields and per-opening totals; estimated_tokens rounds up combined characters/4. These are local editorial approximations, not native counters or measured context. The exact live counting of alternate greetings and structured example separators remains unverified. Title, tagline and tags are not included in this documented counter model.
+
+Review extra source sections before explicit placement; keep unplaced information visible in the review and never silently delete it. Separate private creator material, persona, chat history and model preferences from the shared character. The official FAQ describes automatic memory fragments roughly every 8000 new chat tokens and later condensation/archive; do not make a required fact depend on that approximate interval, infer permanent availability or treat fragments as authored lore. After edit, regeneration or imported history, reconcile event evidence and actual persona mapping; preserve originals. Verify actual context, free allowance and visible editor counters separately. No guessed hard limits, paid dependencies, native simulation or mandatory tools.

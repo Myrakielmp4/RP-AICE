@@ -1,3 +1,7 @@
+# V 0.22.0.2026.12.06 — Explicit Studio transfer and context inventory
+
+- RED: [Actions 47696436909](https://github.com/Myrakielmp4/RP-AICE/actions/runs/47696436909): 590 tests, 1 failure, 7 errors, zero skipped; eight new tests exposed missing Studio transfer route, 582 previous tests passed. Corrected candidate requires full ANAICE regression before publication. Official indexed Studio, identity, lore, visibility, FAQ and import guides reviewed 2026-12-06. No actual editor, native import, model, tokenizer, memory or account entitlement test.
+
 # V 0.21.5.2026.12.02 — Native content delivery correction
 
 - Full local unittest discovery passed 582 tests. 2 added focused cases failed on original, then passed after fix. No live platform or cross-LLM testing. Indexed official technical guidance consulted on 2026-12-02; current free entitlement and policy coverage not certified.

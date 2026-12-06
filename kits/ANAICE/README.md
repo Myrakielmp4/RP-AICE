@@ -1,4 +1,4 @@
-# ANAICE V 0.21.5.2026.12.02 — anime.gf
+# ANAICE V 0.22.0.2026.12.06 — anime.gf
 
 **Final package completeness:** derive an independent checklist from the request, original and native route; compare all required fields, variants, links and assets against the actual delivered files or inline fields. Read back the final ZIP/folder and reviewed bytes where available; missing or unresolved items prevent complete delivery claims. See `skills/INFORMATION_CONSERVATION.md`. Manual equivalent if tools unavailable. No native QA annex.
 
@@ -101,3 +101,7 @@ For mechanics design, correction and regression, apply `skills/MECHANICS_LIFECYC
 
 ## Universe and roster maintenance
 For multi-content creation, correction, consolidation or maintenance, apply `skills/UNIVERSE_MAINTENANCE.md` with the existing source-bound graph, revision, context and mechanics skills. The optional `universe_maintenance.py` compares supplied inventories and reports transitive impacts, scoped fact and duplicate candidates, and affected profiles. It never rewrites or merges resources. Inventory Studio descriptions, lore, examples, selected greeting and alternate greetings separately. Review lore and dependent character projections without treating alternate openings or example dialogue as history. Preserve imported source and unknown extensions; no inferred native lore sharing or script runtime. Verify actual free context. Recheck native formats, current free-only/guidelines and behavior before delivery.
+
+## Studio transfer and context inventory — V 0.22.0.2026.12.06
+
+Optional `plan-studio` prepares reviewed manual editor fields from the existing worksheet, preserving independent openings and unplaced source sections. Explicit placement of additional approved text, separate permanent/per-opening inventory and privacy review are supported. It is not a native import file. See `skills/CONTENT_AUTHORING.md` and `references/PRODUCTION_EXAMPLE.md`. Existing worksheet and Bridge routes are unchanged.

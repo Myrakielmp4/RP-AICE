@@ -1,7 +1,7 @@
 import argparse,json
 from pathlib import Path
 from trace_audit import audit_trace,compare_traces,read_long_trace,read_long_comparison
-from native import new_draft,validate_draft
+from native import new_draft,validate_draft,plan_studio
 from json_io import strict_load
 from review_metrics import scorecard
 from evidence_review import checklist,evidence_review
@@ -15,7 +15,7 @@ def own(d):
  return d
 def run():
  p=argparse.ArgumentParser(description=PLATFORM+' editorial authoring, no native import');s=p.add_subparsers(dest='cmd',required=True);s.add_parser('version');s.add_parser('review-checklist').add_argument('kind')
- for name in ('trace-audit','trace-compare','trace-long','trace-long-compare','audit','build','scorecard','compare','canon-review','evidence-review'):
+ for name in ('trace-audit','trace-compare','trace-long','trace-long-compare','audit','build','scorecard','compare','canon-review','evidence-review','plan-studio'):
   q=s.add_parser(name);q.add_argument('input',type=Path);q.add_argument('--output',type=Path)
   if name=='compare':q.add_argument('other',type=Path)
  a=p.parse_args()
@@ -34,6 +34,7 @@ def run():
    elif a.cmd=='evidence-review':r=evidence_review(**data)
    elif a.cmd=='canon-review':r=review_canon(data)
    elif a.cmd=='build':r=own(data)
+   elif a.cmd=='plan-studio':r=plan_studio(data)
    elif a.cmd=='audit':
     d=own(data);s=d['sections'];r={'valid':True,'native_verified':False,'scope':'manual editor worksheet only','kind':d['kind'],'section_sizes':{k:len(v) if isinstance(v,str) else sum(map(len,v)) for k,v in s.items()},'review_only_keys':sorted(d['review_only']),'review_required':['canon and player agency','actual editor mapping and mode','visibility and classification','retrieval or runtime behavior']}
     # A worksheet may intentionally be incomplete; report missing native placement without rewriting it.

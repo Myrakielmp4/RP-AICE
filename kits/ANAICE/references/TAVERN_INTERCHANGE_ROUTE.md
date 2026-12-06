@@ -6,3 +6,8 @@ Technical evidence (2026-11-29; indexed or cached, not native execution): refere
 
 ## Worked synthetic check
 The local regression constructs a V2 card containing a disabled book entry, private guidance, examples and opaque extensions; simulates a change/loss at `/data/mes_example`; requires a precise path diagnostic and a provisional status without destination evidence; confirms unrelated text revisions do not touch these values. No real platform readback implied.
+
+
+## 2026-12-06 indexed import guide review
+
+The documented separate Chat import supports JSONL, TXT and supported JSON formats; identify the player's speaker(s) explicitly and choose the existing target character. The guide recommends native JSONL export for higher-fidelity chat backup and describes persona setup from source user names. Preserve independent card, chat, persona and media originals and compare the actual readback. Do not mix chat messages into the character definition or claim full field retention from format recognition. No native chat serializer is implemented. Use the existing Bridge route for foreign conversion; direct Studio fields are not an import JSON format.

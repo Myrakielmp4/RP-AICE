@@ -20,9 +20,9 @@
     "manifest_sha256": "18d0c57b661b61534632b99b6ca9c85bf431c30a7ace3b9fbdfc6d82ba2e5921"
   },
   "ANAICE": {
-    "version": "V 0.21.5.2026.12.02",
+    "version": "V 0.22.0.2026.12.06",
     "members": 132,
-    "manifest_sha256": "4a8c22dbd6320a7a11d6d3dd88473d49037671724ec47855bd5acf123bcca00f"
+    "manifest_sha256": "d2e51a22aeaa93ffcc12a24225c426a7b479e1f0877c3a811ccf3464936360ab"
   },
   "CAGAICE": {
     "version": "V 0.23.0.2026.12.06",

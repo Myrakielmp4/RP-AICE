@@ -1,3 +1,7 @@
+# V 0.22.0.2026.12.06 — Explicit Studio transfer and context inventory
+
+- Add optional plan-studio review for the existing character worksheet. Preserve title and in-chat name separately, combine Description and Personality without trimming, select independent greetings, retain Lore and raw example text for manual structured exchange review. Explicitly allocate supported source sections and reviewed instructions to Description or Lore; retain all unplaced sections and review metadata. Report missing identity/visibility, private literal matches and changed instruction placement. Inventory permanent, lore, examples, stored openings and alternative per-opening totals without treating estimates as measured runtime tokens. Preserve original worksheet and Bridge interchange. Eight new synthetic cases; no native serializer or runtime.
+
 # V 0.21.5.2026.12.02 — Native content delivery correction
 
 - Studio transfer: explicitly report pending in-chat name, Description and documented visibility; preserve draft unchanged. Distinguish public Title and in-chat Name, document Studio counters, avoid invented keyword-based lore activation.
