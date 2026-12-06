@@ -1,6 +1,6 @@
 # V 0.23.0.2026.12.06 — TavernAI 2 native text card packs
 
-- RED: [Actions 47688483897](https://github.com/Myrakielmp4/RP-AICE/actions/runs/47688483897), 578 discovered, 1 failure, 6 errors, zero skipped; seven new cases exposed the missing native authoring route and review, all 571 existing tests passed. Corrected candidate requires full TVAICE regression before publication. Source: official TAI Pack format and documentation at TavernAI/TavernAI commit af3008ef75190ac6f190abca06cebe74d5029088, rechecked 2026-12-06. No actual import, prompt rendering, model generation, native script, image or current account/provider entitlement test.
+- RED: [Actions 47688483897](https://github.com/Myrakielmp4/RP-AICE/actions/runs/47688483897), 578 discovered, 1 failure, 6 errors, zero skipped; seven new cases exposed the missing native authoring route and review, all 571 existing tests passed. GREEN: corrected candidate [Actions 47688799648](https://github.com/Myrakielmp4/RP-AICE/actions/runs/47688799648) passed all 578 tests, zero skipped; integrity passed for all 37 kits. The publication commit records these results. Source: official TAI Pack format and documentation at TavernAI/TavernAI commit af3008ef75190ac6f190abca06cebe74d5029088, rechecked 2026-12-06. No actual import, prompt rendering, model generation, native script, image or current account/provider entitlement test.
 
 # V 0.22.4.2026.12.02 — Card revision conservation
 
