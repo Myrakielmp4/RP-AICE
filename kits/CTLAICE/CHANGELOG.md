@@ -1,3 +1,7 @@
+# V 0.24.0.2026.12.06 — Source-aware linked world revisions and attachment scope
+
+- Optional previous_source binds the previous import to the recorded canonical JSON fingerprint. For original-language linked-world updates with a supported previous projection, compare local and upstream changes and retain locally edited imported entries when they differ from the incoming candidate; require review. Keep before/after replacement records, expose unresolved baselines and never mark a plan ready for automatic native application. Legacy proposals remain readable; a proposed replacement with unknown provenance requires manual review. Inventory enabled/disabled/pinned world body sizes, secondary-key-to-name-hint conversions, all duplicate occurrences and character-specific attachment overlap. Reconcile exact changed fields as well as titles/order. Nine synthetic regression cases; existing transport and native formats unchanged.
+
 # V 0.23.5.2026.12.02 — Character revision conservation and World metadata
 
 - Preserve populated name, opening and character core in same-format revisions; allow redistribution and incomplete drafts. Preserve opaque extensions and books. Preserve incoming world name and description in inspection and new-world plans, and keep target metadata during updates.

@@ -1,3 +1,7 @@
+# V 0.24.0.2026.12.06 — Source-aware linked world revisions and attachment scope
+
+- RED: original implementation plus nine synthetic cases, [Actions 47684904166](https://github.com/Myrakielmp4/RP-AICE/actions/runs/47684904166): 627 discovered, 3 failures, 5 errors, zero skipped; eight new gaps reproduced, compatibility control and 618 prior tests passed. Corrected candidate requires full CTLAICE regression before publication. No native world import/update, semantic retrieval, LLM conversation or current account entitlement certification.
+
 # V 0.23.5.2026.12.02 — Character revision conservation
 
 - Nine added tests (six initial failures and one error); 84 focused tests passed. World name and description preserved in inspection and new-world plans; existing metadata retained during updates. Full local unittest discovery passed 618 tests. Current official import-guide search excerpts reviewed 2026-12-02; full page retrieval unavailable. No native import, cross-LLM or current full-policy/free-entitlement validation. Existing formats, scoring and resources preserved.

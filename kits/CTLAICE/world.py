@@ -54,6 +54,13 @@ def build_world(request):
  if size(result)>MAX_WORLD:raise ValueError('World JSON exceeds 8 MB')
  return result
 
+def body_volume(values):
+ rows=list(values)
+ return {'entries':len(rows),'body_chars':sum(len(v) for v in rows),'body_utf8_bytes':sum(len(v.encode('utf-8')) for v in rows)}
+
+def world_inventory(entries):
+ return {'stored':body_volume(e['text'] for e in entries),'disabled':body_volume(e['text'] for e in entries if not e['enabled']),'enabled_pinned':body_volume(e['text'] for e in entries if e['enabled'] and e['pinned']),'enabled_conditional':body_volume(e['text'] for e in entries if e['enabled'] and not e['pinned']),'scope':'Original normalized-report body lengths, not measured prompt tokens or actual semantic retrieval.'}
+
 def inspect_world(book):
  """Inventory accepted import shapes. Report dropped semantics; do not convert the source."""
  obj(book,'book');source_hash=digest(book)
@@ -73,7 +80,7 @@ def inspect_world(book):
  # Keep optional source metadata as proposals, not verified native names.
  name=string(raw['name'],'source name',True) if 'name' in raw else None
  description=string(raw['description'],'source description',True) if 'description' in raw else None
- entries=[]
+ entries=[];secondary=[]
  for i,e in enumerate(rows):
   obj(e,'source entry');path=f'entries[{i}]'
   if fmt=='risu' and e.get('mode')=='folder':review.append({'path':path,'reason':'folder skipped'});continue
@@ -94,10 +101,11 @@ def inspect_world(book):
   if not title:raise ValueError('Title and hints absent; choose explicit title before import')
   ignored=sorted(k for k in set(e)-known if not (k=='extensions' and e[k]=={} or k=='selective' and e[k] is False or k=='position' and type(e[k]) is int and e[k]==0 or k=='use_regex' and e[k] is False))
   if ignored:review.append({'path':path,'reason':'metadata behavior not guaranteed: '+', '.join(ignored)})
+  if (fmt=='world_info' and e.get('keysecondary')) or (fmt=='character_book' and e.get('secondary_keys')) or (fmt=='risu' and any(k.strip() for k in e.get('secondkey','').split(','))):secondary.append(title)
   entries.append({'title':title,'text':content,'hints':keys,'pinned':pin,'enabled':enabled,'order':integer(order,'order')})
  entries=entries_checked(entries)
  if not entries:raise ValueError('No nonempty entries')
- return {'format':fmt,'source_sha256':source_hash,'name':name,'description':description,'entries':entries,'pinned_enabled':sum(e['pinned'] and e['enabled'] for e in entries),'review':review,'retrieval':'semantic/name hints; not a keyword activation simulation','native_verified':False}
+ return {'format':fmt,'source_sha256':source_hash,'name':name,'description':description,'entries':entries,'pinned_enabled':sum(e['pinned'] and e['enabled'] for e in entries),'review':review,'context_inventory':world_inventory(entries),'secondary_hint_conversions':secondary,'retrieval':'semantic/name hints; not a keyword activation simulation','native_verified':False}
 
 def plan_card(card):
  obj(card,'card');d=obj(card.get('data'),'data');base=deepcopy(card);book=base['data'].pop('character_book',None)
@@ -137,10 +145,18 @@ def canonical_link(link):
  return 'https://chub.ai/lorebooks/'+ '/'.join(m.groups())
 def plan_update(request):
  obj(request,'request');incoming=inspect_world(request.get('incoming'));old=request.get('existing');link=canonical_link(request.get('source_link'));translation=string(request.get('translation','original'),'translation');new=[dict(e,origin='import') for e in incoming['entries']];action='new_world';issues=[];name=None;desc=None;target=None;existing_hash=None;changes={'added':[],'replaced':[],'unchanged':[],'absent_from_source':[],'preserved_local':[]}
+ replacement_review=[];baseline={};baseline_verified=False
+ if 'previous_source' in request and old is None:raise ValueError('Previous source requires existing world fingerprint')
  if old is not None:
   obj(old,'existing');string(old.get('world_id'),'world_id');name=string(old.get('name'),'name');desc=string(old.get('description',''),'description',True);existing=entries_checked(old.get('entries'),origin=True);prior=canonical_link(old.get('source_link'));old_hash=string(old.get('source_sha256'),'source_sha256')
   if not re.fullmatch('[a-f0-9]{64}',old_hash):raise ValueError('Invalid source fingerprint')
   old_translation=string(old.get('translation'),'translation')
+  if 'previous_source' in request:
+   previous=inspect_world(request['previous_source'])
+   if previous['source_sha256']!=old_hash:raise ValueError('Previous source fingerprint mismatch')
+   # Fingerprint binds the previous source, but translated/unsupported projections cannot establish the previous editor body.
+   baseline_verified=old_translation=='original' and translation=='original' and not previous['review'] and prior is not None and prior==link
+   if baseline_verified:baseline={e['title']:dict(e,origin='import') for e in previous['entries']}
   if old_hash==incoming['source_sha256'] and old_translation==translation and prior==link:
    action='open_existing';new=existing;target=old['world_id'];existing_hash=digest(old)
   elif link is not None and prior==link:
@@ -153,7 +169,17 @@ def plan_update(request):
      i=idx[title]
      if new[i]['origin']=='local':issues.append('Local title collision: '+title)
      else:
-      changes['unchanged' if new[i]==candidate else 'replaced'].append(title);new[i]=candidate
+      current=new[i]
+      if current==candidate:changes['unchanged'].append(title);continue
+      before=baseline.get(title)
+      if before is not None and current==before:status='matches_previous_source'
+      elif before is not None:status='local_edit_preserved' if candidate==before else 'local_edit_conflict'
+      else:status='no_verified_baseline'
+      replacement_review.append({'title':title,'status':status,'existing':deepcopy(current),'previous_source':deepcopy(before),'incoming':deepcopy(candidate)})
+      if status in ('local_edit_preserved','local_edit_conflict') or (baseline_verified and before is None):
+       issues.append('Imported entry has local changes or unresolved provenance; retained for review: '+title)
+       continue
+      changes['replaced'].append(title);new[i]=candidate
     elif norm(title) in normalized:issues.append('Ambiguous case/spacing collision: '+title)
     else:new.append(candidate);changes['added'].append(title)
    if len(new)>MAX_ENTRIES:issues.append('Update would exceed 500 entries; no automatic deletion')
@@ -163,14 +189,14 @@ def plan_update(request):
  if translation!='original' and action!='open_existing':issues.append('Translated text requires separately reviewed observation; no local translation performed')
  if incoming['review'] and action!='open_existing':issues.append('Source metadata/omissions require review before import')
  if issues:action='review_required'
- return {'action':action,'target_world_id':target,'existing_sha256':existing_hash,'changes':changes,'entries':new,'name':name,'description':desc,'source_sha256':incoming['source_sha256'],'source_link':link,'translation':translation,'translation_verified':False,'review':incoming['review']+issues,'native_verified':False}
+ return {'action':action,'native_apply_ready':False,'previous_source_verified':baseline_verified,'replacement_review':replacement_review,'replacement_review_required':any(r['status']!='matches_previous_source' for r in replacement_review),'target_world_id':target,'existing_sha256':existing_hash,'changes':changes,'entries':new,'name':name,'description':desc,'source_sha256':incoming['source_sha256'],'source_link':link,'translation':translation,'translation_verified':False,'review':incoming['review']+issues,'native_verified':False}
 
 def reconcile(request):
  obj(request,'request');a=entries_checked(request.get('expected'));b=entries_checked(request.get('observed'));x={e['title']:e for e in a};y={e['title']:e for e in b}
- return {'missing':sorted(x.keys()-y.keys()),'unexpected':sorted(y.keys()-x.keys()),'changed':sorted(k for k in x.keys()&y.keys() if x[k]!=y[k]),'order_changed':[e['title'] for e in a]!=[e['title'] for e in b],'native_verified':False}
+ return {'missing':sorted(x.keys()-y.keys()),'unexpected':sorted(y.keys()-x.keys()),'changed':sorted(k for k in x.keys()&y.keys() if x[k]!=y[k]),'changed_fields':{k:sorted(f for f in x[k] if x[k][f]!=y[k][f]) for k in sorted(x.keys()&y.keys()) if x[k]!=y[k]},'order_changed':[e['title'] for e in a]!=[e['title'] for e in b],'native_verified':False}
 
 def audit_bundle(request):
- obj(request,'request');worlds={};chars=set();missing=[];attachments={}
+ obj(request,'request');worlds={};chars=set();missing=[];attachments={};character_worlds={}
  for w in arr(request.get('worlds'),'worlds'):
   obj(w,'world');i=string(w.get('id'),'world id')
   if i in worlds:raise ValueError('Duplicate world id')
@@ -180,16 +206,28 @@ def audit_bundle(request):
   if i in chars:raise ValueError('Duplicate character id')
   chars.add(i);ids=hints(c.get('world_ids'))
   if len(set(ids))!=len(ids):raise ValueError('Duplicate attachment')
+  character_worlds[i]=ids
   for w in ids:
    if w not in worlds:missing.append({'character':i,'world':w})
    else:attachments[w].append(i)
- duplicates=[];seen={}
+ duplicates=[];seen={};groups={}
  for w,r in worlds.items():
   for e in r['entries']:
    h=digest(e['text']);prev=seen.get(h)
+   groups.setdefault(h,[]).append({'world':w,'title':e['title'],'enabled':e['enabled'],'pinned':e['pinned']})
    if prev:duplicates.append([prev,{'world':w,'title':e['title']}])
    else:seen[h]={'world':w,'title':e['title']}
- return {'worlds':worlds,'shared_worlds':{k:v for k,v in attachments.items() if len(v)>1},'unattached_worlds':[k for k,v in attachments.items() if not v],'missing_worlds':missing,'duplicate_content':duplicates,'native_verified':False}
+ duplicate_groups=[]
+ for h,occurrences in groups.items():
+  if len(occurrences)<2:continue
+  counts={};enabled_counts={}
+  for o in occurrences:
+   for c in attachments[o['world']]:
+    counts[c]=counts.get(c,0)+1
+    if o['enabled']:enabled_counts[c]=enabled_counts.get(c,0)+1
+  duplicate_groups.append({'body_sha256':h,'occurrences':occurrences,'coattached_characters':sorted(c for c,n in counts.items() if n>1),'enabled_coattached_characters':sorted(c for c,n in enabled_counts.items() if n>1)})
+ character_context={c:{**world_inventory([e for w in ids if w in worlds for e in worlds[w]['entries']]),'world_ids':ids,'missing_world_ids':[w for w in ids if w not in worlds]} for c,ids in character_worlds.items()}
+ return {'worlds':worlds,'duplicate_groups':duplicate_groups,'character_context':character_context,'shared_worlds':{k:v for k,v in attachments.items() if len(v)>1},'unattached_worlds':[k for k,v in attachments.items() if not v],'missing_worlds':missing,'duplicate_content':duplicates,'native_verified':False}
 
 def context_budget(request):
  obj(request,'request');cap=integer(request.get('capacity'),'capacity',1);fixed=integer(request.get('fixed'),'fixed',0);reserve=integer(request.get('reserve'),'reserve',0);known=unknown=0;seen=set()
