@@ -42,7 +42,7 @@
   "COAICE": {
     "version": "V 0.23.0.2026.12.06",
     "members": 142,
-    "manifest_sha256": "9b37f6583bb317d9a631f535b461025fbd0c940de3dfc04d7f761cdc1725a57f"
+    "manifest_sha256": "142eefc079024f080b25e07859013d77e64a46c984ee09d89c9b24a545fbfc4a"
   },
   "CSAICE": {
     "version": "V 0.21.5.2026.12.02",

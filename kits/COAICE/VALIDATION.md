@@ -1,6 +1,6 @@
 # V 0.23.0.2026.12.06 — Standalone character lore allocation and context review
 
-- RED: original implementation plus nine synthetic cases, [Actions 47685621796](https://github.com/Myrakielmp4/RP-AICE/actions/runs/47685621796): 612 discovered, 1 failure, 7 errors, zero skipped; eight new gaps reproduced, compatibility control and 603 prior tests passed. Corrected candidate requires full COAICE regression before publication. No live editor, native note activation, LLM test, full policy or current account entitlement certification.
+- RED: original implementation plus nine synthetic cases, [Actions 47685621796](https://github.com/Myrakielmp4/RP-AICE/actions/runs/47685621796): 612 discovered, 1 failure, 7 errors, zero skipped; eight new gaps reproduced, compatibility control and 603 prior tests passed. GREEN: corrected candidate [Actions 47685814240](https://github.com/Myrakielmp4/RP-AICE/actions/runs/47685814240) passed all 612 tests, zero skipped; integrity passed for all 37 kits. The publication commit records these results. No live editor, native note activation, LLM test, full policy or current account entitlement certification.
 
 # V 0.22.5.2026.12.01 — Character editor handoff
 
