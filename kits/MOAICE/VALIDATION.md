@@ -1,6 +1,6 @@
 # V 0.23.0.2026.12.06 — Retrieval scope, creator presets and disclosure review
 
-- RED: [Actions 47693783244](https://github.com/Myrakielmp4/RP-AICE/actions/runs/47693783244): 612 discovered, 4 failures, 4 errors, zero skipped; eight new gaps reproduced, compatibility control and 603 prior tests passed. Corrected candidate requires full MOAICE regression before publication. Official indexed lore, persona, preset, memory, parameter and group guides reviewed 2026-12-06; indexed pages are several months old. No native editor, retrieval, model, tokenizer, group runtime, preset transfer or entitlement test.
+- RED: [Actions 47693783244](https://github.com/Myrakielmp4/RP-AICE/actions/runs/47693783244): 612 discovered, 4 failures, 4 errors, zero skipped; eight new gaps reproduced, compatibility control and 603 prior tests passed. GREEN: corrected candidate [Actions 47694007194](https://github.com/Myrakielmp4/RP-AICE/actions/runs/47694007194) passed all 612 tests, zero skipped; integrity passed for all 37 kits. The publication commit records these results. Official indexed lore, persona, preset, memory, parameter and group guides reviewed 2026-12-06; indexed pages are several months old. No native editor, retrieval, model, tokenizer, group runtime, preset transfer or entitlement test.
 
 # V 0.22.4.2026.12.01 — Character editor conservation
 
