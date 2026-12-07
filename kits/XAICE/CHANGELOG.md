@@ -1,3 +1,8 @@
+# V 0.22.0.2026.12.07 — Character and persona context inventory
+
+- Add a non-mutating stored-text inventory to the existing audit route for both character and persona: definition, profile, public fields, independent openings, settings, memory/lore plans and review metadata. Measure characters/UTF-8 bytes, report exact and normalized duplicate candidates, and keep actual memory scope and native context unknown. Retain prior audit fields and schema; read CLI version from VERSION.txt.
+- Correct native memory guidance: memories may persist across conversations. Refresh official editor, context controls, paid memory and credit evidence; distinguish fresh chats from verified clean memory, and preserve data with no automatic deletion or publication. Expand manual production and review without inventing native schema or free entitlement.
+
 # V 0.21.4.2026.12.02 — Advanced definition conservation
 
 - Accept a nonblank advanced Definition as valid Xchar character core in the local worksheet and CLI; preserve original definition, opening alternatives and review metadata. Empty cores remain invalid. No new native format or field limit.

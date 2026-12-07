@@ -91,3 +91,40 @@ def validate_draft(d):
 
 def new_draft(target,kind,sections,review_only=None):
  return validate_draft({'schema':'rp-aice.editor-draft/v1','target':target,'kind':kind,'sections':sections,'review_only':{} if review_only is None else review_only})
+
+def context_inventory(d):
+ """Inventory stored Xchar character/persona text, not native prompt or memory."""
+ d=validate_draft(d)
+ if d['target']!='xchar' or d['kind'] not in ('character','persona'):
+  raise ValueError('Xchar character or persona worksheet required')
+ categories={'definition':'definition','description':'persona' if d['kind']=='persona' else 'profile_candidate',
+             'publication':'public_presentation','tags':'public_presentation',
+             'title':'identity_label','character_name':'identity_label','visibility':'configuration',
+             'response_settings':'configuration','voice':'configuration','memory_plan':'memory_plan',
+             'openings':'opening_variants','examples':'examples','lorebook_plan':'lore_plan'}
+ groups={k:{'characters':0,'utf8_bytes':0} for k in sorted(set(categories.values())|{'persona','profile_candidate','authoring_source','review_only'})}
+ total={'characters':0,'utf8_bytes':0}
+ fields={}; exact={}; normalized={}; variants=[]
+ for area in ('sections','review_only'):
+  for key,raw in sorted(d[area].items()):
+   category='review_only' if area=='review_only' else categories.get(key,'authoring_source')
+   for index,value in (enumerate(raw) if isinstance(raw,list) else [(None,raw)]):
+    if not isinstance(value,str):continue  # validated empty extensions map
+    path=area+'.'+key+('['+str(index)+']' if index is not None else '')
+    size={'characters':len(value),'utf8_bytes':len(value.encode('utf-8'))}
+    fields[path]={'group':category,**size}
+    for unit,count in size.items():
+     groups[category][unit]+=count
+     total[unit]+=count
+    if area=='sections' and key=='openings':
+     variants.append({'index':index,**size})
+    if value.strip():
+     exact.setdefault(value,[]).append(path)
+     normalized.setdefault(' '.join(value.split()).casefold(),[]).append((value,path))
+ return {'scope':'stored local worksheet text; not native context or live memory',
+         'native_verified':False,'native_token_count':None,'native_context_limit':None,
+         'native_memory_scope':None,'kind':d['kind'],'selected_opening':None,
+         'stored_text':total,'groups':groups,'fields':fields,'opening_variants':variants,
+         'exact_duplicates':sorted(sorted(paths) for paths in exact.values() if len(paths)>1),
+         'normalized_matches':sorted(sorted(path for _,path in rows) for rows in normalized.values()
+                                     if len({value for value,_ in rows})>1)}

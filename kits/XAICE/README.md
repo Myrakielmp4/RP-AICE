@@ -1,4 +1,4 @@
-# XAICE V 0.21.4.2026.12.02 — Xchar
+# XAICE V 0.22.0.2026.12.07 — Xchar
 
 **Character core and transfer:** An existing Xchar advanced Definition may contain the whole behavioral definition. Accept that as a valid local editorial core without requiring duplicate Description or Personality text. Preserve the exact advanced definition, OOC instructions, alternate openings and private metadata. When preparing editor-ready fields, provide a concise profile description where required by the actual editor, and select one first message; do not claim native acceptance without evidence. Source: https://docs.xchar.ai/editing-character.
 
@@ -104,3 +104,6 @@ For mechanics design, correction and regression, apply `skills/MECHANICS_LIFECYC
 
 ## Universe and roster maintenance
 For multi-content creation, correction, consolidation or maintenance, apply `skills/UNIVERSE_MAINTENANCE.md` with the existing source-bound graph, revision, context and mechanics skills. The optional `universe_maintenance.py` compares supplied inventories and reports transitive impacts, scoped fact and duplicate candidates, and affected profiles. It never rewrites or merges resources. Inventory public character profile, advanced definition, selected opening, private persona and conversation memory separately. Maintain essential canonical facts in independent definitions, not generated memory. Do not expose private chat content, concatenate greetings or require paid memory; verify current editor limits and actual free context. Recheck native formats, current free-only/guidelines and behavior before delivery.
+
+## Xchar current character, persona and memory review (2026-12-07)
+Apply `references/PLATFORM.md`, `skills/PLATFORM_OPTIMIZATION.md` and `skills/CONTEXT_OPTIMIZATION.md`. Distinguish profile, advanced Definition/OOC, selected First Message, independent alternatives, persona, model/response/voice settings and actual memories. The official conversation guide describes automatic memories appended to the card and persisting across conversations; intended branch scope is not a native isolation guarantee. Check actual retained memories in new chats and across persona changes. Preserve source, do not delete any memory or publish without authorization, and do not depend on paid memory or external rewards. Optional `python tool.py audit draft.json` now inventories stored character and persona text separately without mutation; exact native activation, memory scope and context remain unknown. Manual equivalent remains sufficient.

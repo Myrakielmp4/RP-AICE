@@ -1,3 +1,7 @@
+# V 0.22.0.2026.12.07 — Character and persona context inventory
+
+- Seven new regression cases reproduce missing scope inventory and CLI output on previous code ([RED CI](https://github.com/Myrakielmp4/RP-AICE/actions/runs/47792325595)); all 584 existing tests passed. Candidate cases cover definition/profile/privacy separation, persona route, independent openings, memory plan/configuration separation, duplicate candidates, preservation, total coverage, unknown native limits and both CLI routes. GREEN results must be checked on the candidate commit. Official indexed documentation and targeted policy sources reviewed 2026-12-07; authenticated editor, actual memory scope, native context, free inference and live behavior not verified.
+
 # V 0.21.4.2026.12.02 — Advanced definition conservation
 
 - Two original failures reproduced; four new cases pass (definition-only core, empty core rejection, description-only compatibility, CLI source preservation). Full local unittest discovery: 584 passing tests. Official editor documentation rechecked. No native editor or LLM, policy or free-tier validation.

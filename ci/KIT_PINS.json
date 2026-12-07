@@ -180,8 +180,8 @@
     "manifest_sha256": "b5ae834b9f9d7b187127cc3ddbd14f51d9c68faebf9bc9a6e72675811d0481cd"
   },
   "XAICE": {
-    "version": "V 0.21.4.2026.12.02",
+    "version": "V 0.22.0.2026.12.07",
     "members": 128,
-    "manifest_sha256": "25bdad9c8f31d1440e06d8f21fa4e444fc357d823803009b3838cd6bb63d801f"
+    "manifest_sha256": "78c2e81d4fccacd1af083aa6e25a85fdff1b59ac9707ee872a3dd5a6082e47db"
   }
 }
