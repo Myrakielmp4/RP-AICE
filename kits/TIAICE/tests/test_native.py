@@ -41,3 +41,51 @@ class DraftTests(unittest.TestCase):
   self.assertEqual(d['sections'],sections)
  def test_tipsy_public_synopsis_not_core(self):
   with self.assertRaisesRegex(ValueError,'Character core'):new_draft('tipsy','character',{'title':'Mara','character_type':'single','publication':'A mystery.','openings':['Hello.']})
+
+class TipsyContextInventoryTests(unittest.TestCase):
+ def draft(self,**extra):
+  return new_draft('tipsy','character',{'title':'Harbor','character_type':'multi','background':'Café ⚓','publication':'Public','cast':['Mara','Iona'],'openings':['Opening A','Opening B longer'],'examples':['Voice'],'tags':['sea'],**extra},{'creator_notes':'Private'})
+ def inventory(self,d):
+  from native import context_inventory
+  return context_inventory(d)
+ def test_background_public_and_review_are_distinct(self):
+  r=self.inventory(self.draft())
+  self.assertEqual(r['groups']['background'],{'characters':6,'utf8_bytes':9})
+  self.assertEqual(r['groups']['public_presentation'],{'characters':9,'utf8_bytes':9})
+  self.assertEqual(r['groups']['review_only'],{'characters':7,'utf8_bytes':7})
+ def test_modes_and_openings_remain_independent(self):
+  r=self.inventory(self.draft())
+  self.assertEqual(r['character_type'],'multi')
+  self.assertEqual(self.inventory(self.draft(character_type='single'))['character_type'],'single')
+  self.assertEqual(r['opening_variants'],[{'index':0,'characters':9,'utf8_bytes':9},{'index':1,'characters':16,'utf8_bytes':16}])
+  self.assertIsNone(r['selected_opening'])
+ def test_cast_and_examples_do_not_count_as_background(self):
+  r=self.inventory(self.draft())
+  self.assertEqual(r['groups']['authoring_source']['characters'],8)
+  self.assertEqual(r['groups']['examples']['characters'],5)
+ def test_duplicate_candidates_and_preservation(self):
+  d=self.draft(description='Café ⚓',personality='  CAFÉ ⚓  ')
+  original=copy.deepcopy(d)
+  r=self.inventory(d)
+  self.assertIn(['sections.background','sections.description'],r['exact_duplicates'])
+  self.assertIn(['sections.background','sections.description','sections.personality'],r['normalized_matches'])
+  self.assertEqual(d,original)
+ def test_total_covers_all_text_leaves(self):
+  d=self.draft()
+  r=self.inventory(d)
+  values=[v for area in ('sections','review_only') for raw in d[area].values() for v in (raw if isinstance(raw,list) else [raw]) if isinstance(v,str)]
+  self.assertEqual(r['stored_text'],{'characters':sum(map(len,values)),'utf8_bytes':sum(len(v.encode('utf-8')) for v in values)})
+ def test_native_limits_and_attachments_unknown(self):
+  r=self.inventory(self.draft())
+  self.assertIsNone(r['native_token_count'])
+  self.assertIsNone(r['native_context_limit'])
+  self.assertIsNone(r['attachment_activation'])
+  self.assertFalse(r['native_verified'])
+ def test_cli_retains_previous_fields(self):
+  with tempfile.TemporaryDirectory() as t:
+   f=Path(t)/'draft.json';f.write_text(json.dumps(self.draft()),encoding='utf-8')
+   result=subprocess.run([sys.executable,str(ROOT/'tool.py'),'audit',str(f)],capture_output=True,text=True)
+   self.assertEqual(result.returncode,0)
+   r=json.loads(result.stdout)
+   self.assertEqual(r['section_sizes']['background'],6)
+   self.assertEqual(r['context_inventory']['groups']['background']['utf8_bytes'],9)

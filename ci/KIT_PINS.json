@@ -152,7 +152,7 @@
   "TIAICE": {
     "version": "V 0.21.4.2026.12.01",
     "members": 129,
-    "manifest_sha256": "1034509693caeca0d32edeb8b74a5bb896c5079da253366ec2648af31066aba8"
+    "manifest_sha256": "48ba294a84b9d7947776d53ee91383b327dcd38dea22fcb3b6caed76a119793e"
   },
   "TMAICE": {
     "version": "V 0.25.0.2026.12.06",
