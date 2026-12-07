@@ -1,6 +1,6 @@
 # V 0.22.0.2026.12.07 — Tipsy editor scope and stored-text inventory
 
-- Seven new regression cases reproduce missing scope inventory and CLI output on previous code ([RED CI](https://github.com/Myrakielmp4/RP-AICE/actions/runs/47790964325)); all 579 existing tests passed. Candidate cases check grouped character/byte counts, explicit modes, independent openings, duplicates, preservation, total coverage, unknown native/attachment activation and CLI compatibility. GREEN results must be checked on the candidate commit. Public indexed sources reviewed 2026-12-07; authenticated editor, actual field counters, attachment interpretation, free inference and live behavior not verified.
+- Seven new regression cases reproduce missing scope inventory and CLI output on previous code ([RED CI](https://github.com/Myrakielmp4/RP-AICE/actions/runs/47790964325)); all 579 existing tests passed. Candidate cases check grouped character/byte counts, explicit modes, independent openings, duplicates, preservation, total coverage, unknown native/attachment activation and CLI compatibility. [GREEN CI](https://github.com/Myrakielmp4/RP-AICE/actions/runs/47791324755) passed all 586 tests (zero skipped), with all 37 kit inventories verified and 129 TIAICE members preserved. Public indexed sources reviewed 2026-12-07; authenticated editor, actual field counters, attachment interpretation, free inference and live behavior not verified.
 
 # V 0.21.4.2026.12.01 — Native content revision
 
