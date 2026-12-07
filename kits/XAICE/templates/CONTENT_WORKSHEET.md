@@ -18,3 +18,6 @@ Do not deliver the form unless requested; fill only relevant fields and output t
 - Public hook, tags, content warnings, role/premise, credits and requested visual identity. Use only supported format. Do not publish private instructions or notes by default.
 ## Deliverable
 - Complete native fields/resources as requested. Verify canon, contradictions, autonomy, actual native syntax and limits. Optional semantic score/report; no compulsory annex.
+
+## Xchar optional internal review
+Record source revision and character/persona route, profile, complete Definition and OOC, chosen First Message and alternatives, publication/visibility, model, response settings, optional voice, current conversation and selected persona. Distinguish memory plan from actual observed memory entries and record intended source branch, provenance, relevance, privacy, supersession and observed cross-chat reuse. Inspect actual Context Length and model budget if available. Flag unknown macro names, field mappings and memory activation instead of guessing. Preserve all original material; never clear or delete memories automatically. Deliver only actual requested editor-ready fields, not this worksheet.
