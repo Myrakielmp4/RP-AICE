@@ -65,3 +65,40 @@ def validate_draft(d):
 
 def new_draft(target,kind,sections,review_only=None):
  return validate_draft({'schema':'rp-aice.editor-draft/v1','target':target,'kind':kind,'sections':sections,'review_only':{} if review_only is None else review_only})
+
+def context_inventory(d):
+ """Inventory stored Tipsy worksheet text; never infer native prompt assembly."""
+ d=validate_draft(d)
+ if d['target']!='tipsy' or d['kind']!='character':
+  raise ValueError('Tipsy character worksheet required')
+ categories={'background':'background','publication':'public_presentation','tags':'public_presentation',
+             'title':'identity_label','character_name':'identity_label','character_type':'configuration',
+             'visibility':'configuration','classification':'configuration','openings':'opening_variants',
+             'examples':'examples','lorebook_plan':'lore_plan'}
+ groups={k:{'characters':0,'utf8_bytes':0} for k in sorted(set(categories.values())|{'authoring_source','review_only'})}
+ total={'characters':0,'utf8_bytes':0}
+ fields={}; exact={}; normalized={}; variants=[]
+ for area in ('sections','review_only'):
+  for key,raw in sorted(d[area].items()):
+   category='review_only' if area=='review_only' else categories.get(key,'authoring_source')
+   for index,value in (enumerate(raw) if isinstance(raw,list) else [(None,raw)]):
+    if not isinstance(value,str):continue  # validated empty extensions map
+    path=area+'.'+key+('['+str(index)+']' if index is not None else '')
+    size={'characters':len(value),'utf8_bytes':len(value.encode('utf-8'))}
+    fields[path]={'group':category,**size}
+    for unit,count in size.items():
+     groups[category][unit]+=count
+     total[unit]+=count
+    if area=='sections' and key=='openings':
+     variants.append({'index':index,**size})
+    if value.strip():
+     exact.setdefault(value,[]).append(path)
+     normalized.setdefault(' '.join(value.split()).casefold(),[]).append((value,path))
+ return {'scope':'stored local worksheet text; not native context or attachment budget',
+         'native_verified':False,'native_token_count':None,'native_context_limit':None,
+         'attachment_activation':None,'character_type':d['sections']['character_type'],
+         'selected_opening':None,'stored_text':total,'groups':groups,'fields':fields,
+         'opening_variants':variants,
+         'exact_duplicates':sorted(sorted(paths) for paths in exact.values() if len(paths)>1),
+         'normalized_matches':sorted(sorted(path for _,path in rows) for rows in normalized.values()
+                                     if len({value for value,_ in rows})>1)}

@@ -150,9 +150,9 @@
     "manifest_sha256": "a5c5401ba13b0ce9ac49afaf5b2e3934f99a1208a60ab0260a52b7c71bb6c271"
   },
   "TIAICE": {
-    "version": "V 0.21.4.2026.12.01",
+    "version": "V 0.22.0.2026.12.07",
     "members": 129,
-    "manifest_sha256": "48ba294a84b9d7947776d53ee91383b327dcd38dea22fcb3b6caed76a119793e"
+    "manifest_sha256": "a0f29d5ebe174c37d99d516f4f4d7f0cac7349cdad46575dd3877e42be532826"
   },
   "TMAICE": {
     "version": "V 0.25.0.2026.12.06",

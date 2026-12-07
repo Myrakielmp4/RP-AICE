@@ -18,3 +18,6 @@ Do not deliver the form unless requested; fill only relevant fields and output t
 - Public hook, tags, content warnings, role/premise, credits and requested visual identity. Use only supported format. Do not publish private instructions or notes by default.
 ## Deliverable
 - Complete native fields/resources as requested. Verify canon, contradictions, autonomy, actual native syntax and limits. Optional semantic score/report; no compulsory annex.
+
+## Tipsy optional internal review
+Record single/multi, actor-specific source/knowledge/voice, shared setting, chosen independent Opening, alternate starts, complete Background, public Description, Background visibility, overall visibility, rating, tags and current saved counters. For supplied attachments record source bytes, intended facts, required/optional status, actual supported format, saved visibility/readback and observed activation. Keep Role Cards and live memory separate. Review each actor's absence, refusal and independent response; never default player identity. Unknown native limits and selection stay unresolved, not guessed. Deliver only actual editor fields/resources requested, no required worksheet.

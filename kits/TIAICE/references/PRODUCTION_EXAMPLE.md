@@ -20,3 +20,7 @@ Review: verify no pre-existing engine inspection, no clearance inferred from adv
 
 ## Manual delivery of the multi-character example
 Mode: multi. Name: Mara and Iona — The Ferry Ledger. User-visible Description: A quiet coastal mystery with two harbor workers; choose how to participate. Opening and Background: use the separate complete texts above, not the public description as character definition. Example dialogue stays separate until the actual editor placement is verified. Confirm per-role fields, Background visibility, current format, tags, rating and counters; do not infer availability from this draft.
+
+## Independent starts and attachment fallback
+Retain the original Mara/Iona opening. An alternative is: *Iona sets down her toolbox beside the moored ferry.* "I haven't checked the engine yet." *Mara waits by the ledger.* Neither opening implies a visitor's role or response.
+An optional station reference file may contain local weather record details; do not treat uploading it as verified retrieval. The essential amber advisory, uninspected engine and each actor's authority remain in Background. Public Description stays the short premise, with Background visibility chosen explicitly. Preserve both opening candidates; select just one for a fresh editor candidate. Check the actual renderer for speaker attribution and observed context if available; this is editorial evidence, not native execution.

@@ -1,7 +1,7 @@
 import argparse,json
 from pathlib import Path
 from trace_audit import audit_trace,compare_traces,read_long_trace,read_long_comparison
-from native import new_draft,validate_draft
+from native import new_draft,validate_draft,context_inventory
 from json_io import strict_load
 from evidence_review import checklist, evidence_review
 from canon_review import review_canon
@@ -35,7 +35,7 @@ def run():
    elif a.cmd=='canon-review':r=review_canon(data)
    elif a.cmd=='build':r=own(data)
    elif a.cmd=='audit':
-    d=own(data);s=d['sections'];r={'valid':True,'native_verified':False,'scope':'manual editor worksheet only','kind':d['kind'],'section_sizes':{k:len(v) if isinstance(v,str) else sum(map(len,v)) for k,v in s.items()},'review_only_keys':sorted(d['review_only']),'review_required':['canon and player agency','actual editor mapping and mode','visibility and classification','retrieval or runtime behavior']}
+    d=own(data);s=d['sections'];r={'valid':True,'native_verified':False,'scope':'manual editor worksheet only','kind':d['kind'],'section_sizes':{k:len(v) if isinstance(v,str) else sum(map(len,v)) for k,v in s.items()},'review_only_keys':sorted(d['review_only']),'context_inventory':context_inventory(d),'review_required':['canon and player agency','actual editor mapping and mode','visibility and classification','retrieval or runtime behavior']}
    elif a.cmd=='compare':
     x=own(data);y=own(strict_load(a.other.read_text(encoding='utf-8-sig')))
     if x['kind']!=y['kind']:raise ValueError('Compare the same resource kind')

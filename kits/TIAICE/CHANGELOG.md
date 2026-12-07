@@ -1,3 +1,8 @@
+# V 0.22.0.2026.12.07 — Tipsy editor scope and stored-text inventory
+
+- Add a non-mutating context inventory to the existing audit route: Background, public fields, other authoring source, independent openings, examples, configuration, metadata and duplicate candidates. Keep schema and prior audit output unchanged; actual tokens, selection, context and attachment activation unknown.
+- Refresh indexed editor counters, TXT/JSON upload evidence, separate visibility, multi-character formatting and conflicting memory/free-plan evidence. Expand manual production, attachment review and source conservation without imposing guessed limits, native import or paid dependency.
+
 # V 0.21.4.2026.12.01 — Native content revision
 
 - Enforce explicit Tipsy single/multi selection in the existing worksheet; accept a complete Background as character definition without requiring redundant description/personality fields. Keep public synopsis separate. Clarify actual manual editor delivery and dated source evidence. CLI reads VERSION.txt.
