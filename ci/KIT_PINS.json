@@ -124,6 +124,11 @@
     "members": 144,
     "manifest_sha256": "7bb083d32a0c8d3f1d52fe5714b12d28475fd2e33d60b3c666bc4f760b50c7c0"
   },
+  "RLAICE": {
+    "version": "V 0.2.0.2026.12.08",
+    "members": 6,
+    "manifest_sha256": "25954afeab621a5a86c9d85e705753eb41701da1d180f3353de07954a9ef66d8"
+  },
   "RP-AICE-Bridge": {
     "version": "V 0.58.0.2026.12.06",
     "members": 331,
