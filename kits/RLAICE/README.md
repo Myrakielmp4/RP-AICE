@@ -12,7 +12,7 @@ Autonomous conversational specialist for RedLine. Create, review, optimize, scor
 | Systems | Documented Forge fields or module title/category/target/template with intended story associations |
 | Media | Chat backgrounds, outfits/emotions, cover/banner, supported video and HTML card text/asset plan |
 
-Use templates/PRODUCTION_PROFILES.md and references/PRODUCTION_EXAMPLE.md. All template text is for manual transfer to the named editor fields. The optional JSON examples are local worksheets, never RedLine imports. Foreign conversions are Bridge's responsibility. The previously reported private RLAICE alpha could not be located in the accessible repository/Drive/Library; this is the first public candidate based on the recovered 5 December guide and the creator's 8 December field report, not a byte-preserving upgrade of an unseen archive.
+Use templates/PRODUCTION_PROFILES.md and references/PRODUCTION_EXAMPLE.md. All template text is for manual transfer to the named editor fields. The optional JSON examples are local worksheets, never RedLine imports. Foreign conversions are Bridge's responsibility. A dedicated automated RedLine mapping in Bridge has not been added; use a source-preserving manual transfer with the destination specialist and report unresolved mappings. The previously reported private RLAICE alpha could not be located in the accessible repository/Drive/Library; this is the first public candidate based on the recovered 5 December guide and the creator's 8 December field report, not a byte-preserving upgrade of an unseen archive.
 
 ## Optional host tools
 ```sh

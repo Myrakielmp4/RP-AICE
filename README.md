@@ -72,7 +72,7 @@ Replace JAICE with the specialist directory you need. For optional suite-wide re
 
 Choose a locally installed instruction-following model and a compatible runtime such as llama.cpp or Ollama. A file-aware client or coding agent (for example OpenCode configured with a compatible local provider) can expose the working directory to the model. Follow the runtime/client's own installation and provider configuration instructions; RP-AICE does not bundle model weights, a runtime, provider configuration or a separate local agent.
 
-Choose a context window large enough for the relevant references and your source. Model size, quantization, RAM and VRAM determine feasibility; a smaller model may miss instructions or make unreliable judgments. Use a new chat for each task or a well-maintained project context. Avoid loading all 37 kits into a single prompt.
+Choose a context window large enough for the relevant references and your source. Model size, quantization, RAM and VRAM determine feasibility; a smaller model may miss instructions or make unreliable judgments. Use a new chat for each task or a well-maintained project context. Avoid loading all kits into a single prompt.
 
 ### 3. Start the specialist
 
@@ -109,7 +109,7 @@ Ask the assistant to produce the requested native fields/files, keep incompatibl
 
 ## Platform specialists
 
-**Available** means a specialist is included in this repository. It does not imply that every feature, version, account tier, import/export route or live behavior has been verified. Each linked kit contains its own more detailed instructions and versioned references; use these rather than extrapolating capabilities from other platforms. The 36 platform specialists and the separate Bridge have independent versions, listed in [the active kit inventory](ci/KIT_PINS.json).
+**Available** means a specialist is included in this repository. It does not imply that every feature, version, account tier, import/export route or live behavior has been verified. Each linked kit contains its own more detailed instructions and versioned references; use these rather than extrapolating capabilities from other platforms. The 37 platform specialists and the separate Bridge have independent versions, listed in [the active kit inventory](ci/KIT_PINS.json).
 
 | Target platform | Specialist | Content focus |
 | --- | --- | --- |
@@ -141,6 +141,7 @@ Ask the assistant to produce the requested native fields/files, keep incompatibl
 | MuahAI | [MUAICE](kits/MUAICE/README.md) | Core Data/Core Prompt, Look Like, X-Card transfer review, independent openings, and slot-aware memory review. |
 | RinChat | [RICAICE](kits/RICAICE/README.md) | Bounded V2 card preparation, manual AICC editor routes, lore/memory, Game Mode and extension authoring review. |
 | RisuAI | [RISAICE](kits/RISAICE/README.md) | Character cards, lore and supported native content, RisuRealm presentation, and format review. |
+| RedLine | [RLAICE](kits/RLAICE/README.md) | Universe, Story Template, Character/OC profiles, openings, Codex, Secrets, Systems/Forge, media and HTML; manual editor-ready alpha. |
 | SpicyChat | [SCAICE](kits/SCAICE/README.md) | Character definitions, public descriptions, greetings, and supported editor fields. |
 | ScyllaChat | [SCYAICE](kits/SCYAICE/README.md) | Character content, local library metadata, and portable creator notes. |
 | Tipsy | [TIAICE](kits/TIAICE/README.md) | Single/multi-character Background, public Description, independent openings, Role Cards and attachment-aware review. |
@@ -164,12 +165,13 @@ These platforms do **not** have an active specialist in this release. Their incl
 | Pinkerton AI | Next update / research pending — creation contract not sufficiently verified. |
 | DarluxAI | Next update / research pending — creation contract not sufficiently verified. |
 | DarLink | Next update / research pending — creation contract not sufficiently verified. |
-| RedLine | Next update / research pending — registered for future specialist development; no published kit. |
 | Backyard | Historical migration research only; closure was recorded in the source register but has not been reverified. No active specialist; a future update is conditional on availability. |
 
-## Suite-wide validation status (2026-12-07)
+## Suite-wide validation status (2026-12-08)
 
-**Current baseline: all 37 kits (36 platform specialists and Bridge) completed the context-scope and content-production review.** The [full regression on the published kit inventory](https://github.com/Myrakielmp4/RP-AICE/actions/runs/47793148669) succeeded at commit `b8db1d8e30605114d239950a98ab2fd080758132eeedcf0e076c6b839b869c2e` on 2026-12-07: 24,772 kit tests, zero failures, zero skipped; 5,965 verified kit members; 27 additional CI infrastructure tests. All reported kit versions and member counts match the pinned inventory. The Lua and image-inspection test dependencies were available in this run; WYAICE's previously skipped Lua test was executed successfully. These are local regression and integrity results, not native import, live-model, current policy or free-account acceptance. No remaining specialist is outstanding in this review cycle.
+**Current inventory: 38 kits (37 platform specialists and Bridge).** [RLAICE](kits/RLAICE/README.md) V 0.2.0.2026.12.08 is the first public RedLine alpha, based on the creator-supplied 5 December guide and 8 December editor report. [Targeted CI](https://github.com/Myrakielmp4/RP-AICE/actions/runs/48087000302) passed 74 tests with zero skipped and verified all 38 kit inventories; the other 37 pins are unchanged. The local worksheets are not native imports; native acceptance and a dedicated automated Bridge mapping remain unverified. The full regression of the preceding 37-kit inventory remains the historical baseline below.
+
+**Previous 37-kit baseline (2026-12-07): all 36 then-active platform specialists and Bridge completed the context-scope and content-production review.** The [full regression on the published kit inventory](https://github.com/Myrakielmp4/RP-AICE/actions/runs/47793148669) succeeded at commit `b8db1d8e30605114d239950a98ab2fd080758132eeedcf0e076c6b839b869c2e` on 2026-12-07: 24,772 kit tests, zero failures, zero skipped; 5,965 verified kit members; 27 additional CI infrastructure tests. All reported kit versions and member counts match the pinned inventory. The Lua and image-inspection test dependencies were available in this run; WYAICE's previously skipped Lua test was executed successfully. These are local regression and integrity results, not native import, live-model, current policy or free-account acceptance. No remaining specialist is outstanding in this review cycle.
 
 ### Historical review sequence (2026-12-06 to 2026-12-07)
 
