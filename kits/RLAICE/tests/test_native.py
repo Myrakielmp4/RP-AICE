@@ -3,7 +3,7 @@ from copy import deepcopy
 from native import audit, PROFILE_FIELDS, TARGETS
 
 def opening():
-    return {'hook':'A storm isolates the harbor while a missing report leaves two keepers questioning whether the ferry can safely depart tonight alone.',
+    return {'hook':'A storm isolates the harbor while a missing report leaves two keepers questioning whether the ferry can safely depart tonight.',
             'scene':'The bell rings. Mara waits beside the ledger.'}
 
 def story():
@@ -86,3 +86,44 @@ class RedLineContractTests(unittest.TestCase):
     def test_non_mutating_unknown_source(self):
         d=story();d['opaque']={'native_source':'preserve'}
         original=deepcopy(d);self.assertFalse(audit(d)['structure_valid']);self.assertEqual(d,original)
+
+    def test_forge_fields_and_limits(self):
+        d={'kind':'system_forge','name':'Harbor forge','fields':{'writing_style':'Measured prose','functions_prompt':'Use confirmed facts.','system_reminder':'No automatic departure.','dice_rolls':''},'stories':['Harbor']}
+        r=audit(d,{'writing_style':4000,'functions_prompt':5001,'system_reminder':101,'dice_rolls':0})
+        self.assertTrue(r['structure_valid'])
+        self.assertEqual(r['token_budgets']['functions_prompt']['status'],'over')
+        self.assertEqual(r['token_budgets']['dice_rolls']['limit'],500)
+        self.assertFalse(r['native_verified'])
+    def test_unicode_inventory_and_unknown_count(self):
+        d=story();d['fields']['prompt_plot']='Café ⚓'
+        r=audit(d)
+        self.assertEqual(r['field_sizes']['fields.prompt_plot'],{'characters':6,'utf8_bytes':9})
+        self.assertIsNone(r['token_budgets']['prompt_plot']['count'])
+    def test_invalid_nested_types_are_reported(self):
+        for bad in (None,False,[],{'hook':'Hello','scene':[]}):
+            d=story();d['fields']['openings']=[bad]
+            self.assertFalse(audit(d)['structure_valid'])
+    def test_codex_count_observation(self):
+        d={'kind':'codex','name':'Harbor codex','scope':'character','owner':'Mara','entries':[{'title':'Pier','type':'location','description':'The pier.','keywords':['pier'],'links':[],'options':['Pinned']}]}
+        r=audit(d,{'entries[0].description':1501})
+        self.assertTrue(r['structure_valid'])
+        self.assertEqual(r['token_budgets']['entries[0].description']['status'],'over')
+    def test_completed_example_all_routes(self):
+        import json
+        from pathlib import Path
+        items=json.loads((Path(__file__).resolve().parents[1]/'templates'/'editor-examples.json').read_text(encoding='utf-8'))
+        self.assertEqual({x['kind'] for x in items},{'universe','story','character','codex','system','system_forge','media'})
+        for item in items:
+            self.assertTrue(audit(item)['structure_valid'],item['name'])
+            self.assertFalse(audit(item)['native_verified'])
+            for row in audit(item)['openings']:
+                self.assertEqual(row['hook_words'],20)
+    def test_strict_json(self):
+        from native import strict_load
+        for raw in ('{"x":1,"x":2}','{"n":NaN}','{"n":1e999}'):
+            with self.assertRaises(ValueError):strict_load(raw)
+    def test_score_uses_existing_rubric(self):
+        from review_metrics import scorecard
+        r=scorecard('bot',{'intent':'partial'},[])
+        self.assertIsNone(r['global_review_score'])
+        self.assertEqual(r['reviewed_coverage'],20)

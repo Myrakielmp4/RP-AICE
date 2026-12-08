@@ -126,8 +126,8 @@
   },
   "RLAICE": {
     "version": "V 0.2.0.2026.12.08",
-    "members": 6,
-    "manifest_sha256": "25954afeab621a5a86c9d85e705753eb41701da1d180f3353de07954a9ef66d8"
+    "members": 26,
+    "manifest_sha256": "ac8bc163bc34ddfab8e2446ad3da7ec3931b4fd77ddec0ce71d32e60868f153e"
   },
   "RP-AICE-Bridge": {
     "version": "V 0.58.0.2026.12.06",
